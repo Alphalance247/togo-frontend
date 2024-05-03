@@ -327,7 +327,7 @@ const Routes = ({ previousRoute }) => {
               placeholder="Gidan Kwanu"
               className="w-full h-10 rounded-[10px] p-3 gap-[10px] bg-[#f3f3f3] outline-none "
               value={busStop}
-              onChange={(e) => setRouteFrom(e.target.value)}
+              onChange={(e) => setBusStop(e.target.value)}
             />
           </div>
         </div>
