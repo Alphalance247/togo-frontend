@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalnia:wght@100;200;300;400;500;600;700&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.logo-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  width: 3.35713rem;
+  height: 4.7rem;
+  flex-shrink: 0;
+}
+
+.custom-bg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('../assets/Rectangle\ 8.png');
+  background-repeat: no-repeat;
+  background-size: 90%;
+  background-position: center;
+}
+.custom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* background-image: url('img/Image3.png'); */
+  background-repeat: no-repeat;
+  background-size: 80%;
+  background-position: bottom;
+}
+
+.typo {
+  color: var(--Grey-40, #1d1e1d);
+  font-family: 'Poppins', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+}
+.break {
+  max-height: 3em; /* Set the maximum height */
+  overflow: hidden; /* Hide the overflow */
+  text-overflow: ellipsis; /* Display ellipsis for overflow text */
+  line-height: 1.5; /* Set line height for better readability */
+  white-space: nowrap;
+}
+
+.typo-next {
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5rem;
+  width: 100%;
+}
+.btn {
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  padding: 0.5rem 5.5rem;
+  gap: 0.625rem;
+  border-radius: 0.625rem;
+  background: var(--Grey-40, #1d1e1d);
+}
+
+.container {
+  width: 100%;
+  overflow-x: 'scroll';
+  position: relative;
+}
+
+.scrollable-wrapper {
+  overflow-x: hidden;
+  white-space: nowrap;
+  height: 100%;
+  padding-bottom: 20px;
+  position: relative;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollable-content {
+  display: inline-flex;
+}
+
+.input-email {
+  @apply font-[1.2rem] xs:font-[1rem];
+}
+
+.input-email::placeholder {
+  @apply grow shrink basis-0 opacity-30 text-neutral-900 text-sm font-normal font-['Poppins'] leading-none flex flex-col;
+}
+
+.icon {
+  @apply w-8 h-8 flex justify-center items-center bg-gray-100 rounded-lg;
+}
+button {
+  outline: none;
+}
+
+.icon {
+  margin-right: 8px;
+}
+.custom-select {
+  @apply grow shrink basis-0 opacity-50 text-black text-sm font-normal font-['Poppins'] leading-none;
+}
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: '';
+  height: 14px;
+  width: 14px;
+  left: 5px;
+  bottom: 3px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #2196f3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196f3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(15px);
+  -ms-transform: translateX(26px);
+  transform: translateX(15px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.inputwrapper {
+  position: relative;
+}
+.inputwrapper::after {
+  @apply text-neutral-900 text-sm font-normal font-['Poppins'] leading-none;
+  content: attr(data-required);
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  font-size: 15px;
+  transform: translateY(-50%);
+}
+.visible {
+  display: block;
+}
+.hidden {
+  display: none;
+}
+
+.vector {
+  background-image: url('/assets/Vector.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.map {
+  background-image: url('/assets/passenger-map.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.black {
+  @apply text-zinc-300;
+}
+.black:hover,
+.black:focus,
+.black:active {
+  @apply text-stone-900;
+}
+.clicked {
+  @apply w-[100px] h-[88px] relative bg-gray-200 rounded-[10px] border border-stone-900;
+}
+.unclicked {
+  @apply w-[100px] h-[88px] relative bg-gray-200 rounded-[10px];
+}
+
+/* Rider Styles */
+.rider-welcome,
+.go-online,
+.today-earning,
+.earnings-amount,
+.trips,
+.driver-score-card,
+.inbox,
+.rider-map,
+.poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+.rider-map {
+  background-image: url('../assets//basemap-image.png');
+  background-size: cover;
+}
+
+/* For webkit-based browsers (Chrome, Safari) */
+.scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: #f4f4f4;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 8px;
+}
+
+/* For Firefox */
+.scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc #f4f4f4;
+}
+
+
+
+/* .rider-img {
+  background-image: url("../assets/rider-img.png");
+  background-size: cover;
+} */
+
+/* Hide the up and down buttons */
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* .circle {
+  animation: rotateCircle 5s linear infinite;
+}
+
+@keyframes rotateCircle {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) translateY(50%);
+  }
+} */
+
+/* .outer-circle {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  background-color: black;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.inner-circle {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  opacity: 0.5;
+  background-color: white;
+  border-radius: 50%;
+  animation: rotateCircle 3s linear infinite;
+}
+
+@keyframes rotateCircle {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) translateY(-2rem) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) translateY(-2rem)
+      rotate(-360deg);
+  }
+} */
+
+
+/* Time Picker */
+
+

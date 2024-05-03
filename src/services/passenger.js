@@ -1,0 +1,34 @@
+import axios from 'axios';
+const baseUrl = 'https://togo-backend-2e254d713f2f.herokuapp.com/api';
+
+export const searchWhereTo = async (token, query) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(
+    `${baseUrl}/where-to-search/?search=${query}`,
+    config
+  );
+  return response;
+};
+export const searchOptions = async (token) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/search-option`, config);
+  return response;
+};
+export const searchTrips = async (token, dataObj) => {
+  const {route_from, route_to, vehicle_type, min_price, max_price} = dataObj;
+
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/search/?$route_from=${route_from}&route_to=${route_to}&vehicle_type=${vehicle_type}&min_price=${min_price}&max_price=${max_price}`, config);
+  return response;
+};
+
+export const confirmOrder = async (credentials) => {
+  const response = await axios.post(`${baseUrl}/passenger/order`, credentials);
+  return response;
+};
