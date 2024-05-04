@@ -28,7 +28,11 @@ export const searchTrips = async (token, dataObj) => {
   return response;
 };
 
-export const confirmOrder = async (credentials) => {
-  const response = await axios.post(`${baseUrl}/passenger/order`, credentials);
+export const confirmOrder = async (token, credentials) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  
+  const response = await axios.post(`${baseUrl}/passenger/order`, credentials, config);
   return response;
 };

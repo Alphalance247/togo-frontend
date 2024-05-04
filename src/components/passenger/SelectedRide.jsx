@@ -1,60 +1,87 @@
-import NavigateBack from '../common/NavigateBack';
-import Avatar2 from '../../../assets/Ellipse 2.png';
-import Star from '../../../assets/star2.svg';
-import Car from '../../../assets/Motor-car.png';
-import blackCheckBox from '../../../assets/black-checkbox.png';
-import lightCheckBox from '../../../assets/light-checkbox.png';
-import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { useParams } from 'react-router-dom';
+import NavigateBack from "../common/NavigateBack";
+import Avatar2 from "../../../assets/Ellipse 2.png";
+import Star from "../../../assets/star2.svg";
+import Car from "../../../assets/Motor-car.png";
+import blackCheckBox from "../../../assets/black-checkbox.png";
+import lightCheckBox from "../../../assets/light-checkbox.png";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
+import { newNotification } from "../../reducers/notificationReducer";
+import { confirmOrder } from "../../services/passenger";
+import { toggleLoader } from "../../reducers/loaderReducer";
 
-const RideAvability = () => {
+const SelectedRide = () => {
   const trips = useSelector((state) => state.trips);
+  const { token } = useSelector((state) => state.user);
   const { userId } = useParams();
-
+  const dispatch = useDispatch();
   const selectedRider = trips.find((trip) => trip.id === Number(userId));
-  // const length = selectedRider.rider_route.landmarks.length;
-  // let landmarks = selectedRider?.rider_route?.landmarks;
   const [landmarks, setLandmarks] = useState([]);
   const [isClicked, setIsClicked] = useState([]);
-  const [landmarkId, setLandmarkId] = useState('');
+  const [landmarkId, setLandmarkId] = useState("");
 
+  useEffect(() => {
+    const newLandmarks = [
+      {
+        route_to: selectedRider.rider_route.route_to,
+        rider_price: selectedRider.rider_route.rider_price,
+        id: null,
+      },
+      ...selectedRider?.rider_route?.landmarks,
+    ];
+    setLandmarks(newLandmarks);
+    setIsClicked(Array(newLandmarks.length).fill(false));
+  }, []);
 
-  useEffect( () => {
-    setLandmarks([{route_to: selectedRider.rider_route.route_to, rider_price: selectedRider.rider_route.rider_price, id: null}, ...(selectedRider?.rider_route?.landmarks)]);
-    setIsClicked(Array(landmarks?.length + 1).fill(false))
-  }, [])
-
-  const handleClick = (id) => {
-    console.log(id);
-    const updated = isClicked.map((isClick, index) => {
+  const handleLandmarkClick = (id) => {
+    const updated = isClicked.map((_isClick, index) => {
       if (index === id) {
-        return !isClick;
+        return true;
       } else {
-        return isClick;
+        return false;
       }
     });
     setIsClicked(updated);
   };
 
-  const handleConfirmOrder = async (e) => {
+  const handleConfirmOrder = async () => {
+    if (landmarkId === "") {
+      dispatch(
+        newNotification({
+          message: "Select a landmark",
+          extraMessage: "",
+          type: "warning",
+        })
+      );
+    }
     try {
+      dispatch(toggleLoader(true));
       const formData = new FormData();
-      formData.append('trip_id', selectedRider.rider.id);
-      formData.append('landmark_id', landmarkId);
+      formData.append("trip_id", selectedRider.rider.id);
+      if (landmarkId !== null) formData.append("landmark_id", landmarkId); // landmark_id defaults to route_to according to the backend
+      const response = await confirmOrder(token, formData);
+      if(response.status === 200) {
+        dispatch(toggleLoader(false));
+      }
     } catch (error) {
-      console.log(error);
+      dispatch(toggleLoader(false));
+      dispatch(
+        newNotification({
+          message: "Something went wrong!",
+          extraMessage: "Please try again or send report",
+          type: "error",
+        })
+      );
     }
   };
 
-  
-
   return (
     <>
-      <div className="bg-black h-screen mx-auto  max-w-[390px]">
+      <div className="bg-black h-screen mx-auto max-w-[390px]">
         <NavigateBack
           currentRoute=""
-          previousRoute={'order'}
+          previousRoute={"order"}
           currentRouteWidth="46px"
         />
         <div className="mt-[2rem] mb-[3rem] ml-6 gap-4 flex items-center">
@@ -110,12 +137,12 @@ const RideAvability = () => {
               />
             </div>
             <p className="text-neutral-900 text-[8px] font-normal font-['Poppins'] leading-none">
-              You and {selectedRider.seats_taken} other passengers
+              You and {selectedRider.seats_taken} other passengers from{" "}
+              {selectedRider.rider_route.route_from}
             </p>
           </div>
           <div className="w-[90%] max-w-[390px] mx-auto flex flex-col justify-center items-center">
             <div className="w-full p-3 rounded-[30px] rounded-b-[10px] bg-white">
-              
               {landmarks.map((landmark, index) => {
                 return (
                   <div
@@ -126,8 +153,9 @@ const RideAvability = () => {
                       <div className="flex gap-2 items-center justify-center">
                         <img
                           onClick={() => {
-                            handleClick(index);
-                            setLandmarkId(index);
+                            handleLandmarkClick(index);
+                            setLandmarkId(landmark.id);
+                            console.log(landmark.id);
                           }}
                           src={isClicked[index] ? blackCheckBox : lightCheckBox}
                           alt="Checkbox"
@@ -145,7 +173,10 @@ const RideAvability = () => {
               })}
             </div>
           </div>
-          <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+          <div
+            onClick={handleConfirmOrder}
+            className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex"
+          >
             <button className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
               Confirm Order
             </button>
@@ -155,4 +186,4 @@ const RideAvability = () => {
     </>
   );
 };
-export default RideAvability;
+export default SelectedRide;

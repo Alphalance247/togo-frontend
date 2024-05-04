@@ -8,7 +8,7 @@ import Car from '../../../assets/smallcar.png';
 import { useSelector } from 'react-redux';
 import NavigateBack from '../common/NavigateBack';
 import { Link, useNavigate } from 'react-router-dom';
-import RideAvability from './RideAvability';
+// import SelectedRide from './SelectedRide';
 
 const AvailableRides = () => {
   const trips = useSelector((state) => state.trips);

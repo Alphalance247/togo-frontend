@@ -268,7 +268,7 @@ const Routes = ({ previousRoute }) => {
         setEndTime(scheduleData?.end_time);
         dispatch(
           newNotification({
-            message: "Updated route details ✔",
+            message: "Updated route details",
             extraMessage: "",
             type: "success",
           })

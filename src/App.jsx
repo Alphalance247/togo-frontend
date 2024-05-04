@@ -35,7 +35,7 @@ import { updateUser } from './reducers/userReducer';
 import { useHttpErrorInterceptor } from './utils';
 import VerifyOTP from './components/auth/VerifyOTP';
 import AvailableRides from './components/passenger/AvailableRides';
-import RideAvability from './components/passenger/RideAvability';
+import SelectedRide from './components/passenger/SelectedRide';
 import NotFound from './components/common/NotFound';
 import PassengerPayment from './components/passenger/Payment';
 import Promotion from './components/passenger/Promotion';
@@ -107,7 +107,7 @@ function App() {
         <Route path="/passenger/available_rides" element={<AvailableRides />} />
         <Route
           path="/passenger/available_rides/:userId"
-          element={<RideAvability />}
+          element={<SelectedRide />}
         />
 
         <Route
