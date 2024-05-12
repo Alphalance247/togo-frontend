@@ -39,6 +39,8 @@ import SelectedRide from './components/passenger/SelectedRide';
 import NotFound from './components/common/NotFound';
 import PassengerPayment from './components/passenger/Payment';
 import Promotion from './components/passenger/Promotion';
+import ProceedToPay from './components/passenger/ProceedToPay';
+import MediumSizedNotification from './components/common/MediumSizedNotification';
 // import { useEffect } from "react";
 
 function App() {
@@ -108,6 +110,14 @@ function App() {
         <Route
           path="/passenger/available_rides/:userId"
           element={<SelectedRide />}
+        />
+        <Route
+          path="/passenger/proceed_to_pay"
+          element={<ProceedToPay />}
+        />
+        <Route
+          path="/passenger/notification"
+          element={<MediumSizedNotification />}
         />
 
         <Route
