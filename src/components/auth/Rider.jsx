@@ -703,7 +703,7 @@ const Rider = () => {
                   onChange={({ target }) => {
                     setRouteTo(target.value);
                   }}
-                  placeholder="To Gwagalada"
+                  placeholder="To Minna"
                 />
                 {errors.routeTo && (
                   <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">

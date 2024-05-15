@@ -1,4 +1,4 @@
-import profilePic from "../../../assets/message-profile-pic-3.png";
+import riderPic from "../../../assets/message-profile-pic-3.png";
 import profilePic1 from "../../../assets/message-profile-pic-1.png";
 import profilePic2 from "../../../assets/message-profile-pic-2.png";
 import profilePic4 from "../../../assets/message-profile-pic-4.png";
@@ -12,7 +12,7 @@ const ProceedToPay = () => {
     <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-[90%] flex">
         <div className="w-[200px] flex justify-between pt-12 pl-4">
-          <img src={profilePic} className="w-12 h-12" alt="" />
+          <img src={riderPic} className="w-12 h-12" alt="" />
           <div className="flex flex-col justify-between">
             <p className="text-white font-semibold text-[15.33px]">
               Daniel Rasheed

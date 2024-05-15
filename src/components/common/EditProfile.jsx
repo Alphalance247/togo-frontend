@@ -161,7 +161,7 @@ const EditProfile = ({role}) => {
 
         dispatch(
           newNotification({
-            message: "Updated user details sucessfully",
+            message: "Updated sucessfully!",
             extraMessage: "",
             type: "success",
           })
@@ -216,11 +216,11 @@ const EditProfile = ({role}) => {
         />
       </div>
       <div className="w-full h-[544px] flex flex-col gap-6">
-        <div className="w-[128px] h-[112px] flex flex-col gap-2 mx-auto self-center items-center mt-4 relative">
+        <div className="h-[112px] flex flex-col gap-2 mx-auto self-center items-center mt-4 relative">
           <div>
             <img className="w-20 h-20 rounded-full object-cover object-center" src={userPic} alt="" />
             <FaPlusCircle
-              className="absolute right-[22px] bottom-12 cursor-pointer"
+              className="absolute right-[25px] bottom-12 cursor-pointer"
               onClick={handlePictureClick}
             />
             <input
@@ -233,7 +233,7 @@ const EditProfile = ({role}) => {
             />
           </div>
 
-          <p className="poppins leading-6 font-semibold text-[#121212] text-[14.33px]">
+          <p className="poppins leading-6 text-center w-full font-semibold text-[#121212] text-[14.33px]">
             {`${firstName} ${lastName}`}
           </p>
         </div>
