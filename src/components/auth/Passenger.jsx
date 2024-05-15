@@ -407,6 +407,14 @@ const Passenger = () => {
             </div>
           </form>
         </div>
+        <div className="flex items-center justify-center my-3">
+            <p className="typo">
+              Have an account?{" "}
+              <Link to="/signin" className=" text-black font-bold">
+                Sign in
+              </Link>
+            </p>
+          </div>
       </div>
     </>
   );

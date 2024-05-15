@@ -65,8 +65,6 @@ const Rider = () => {
     format: "AM",
   });
 
-  
-
   const [clickedTimeValue, setClickedTimeValue] = useState("");
 
   const handleSaveTime = () => {
@@ -638,6 +636,14 @@ const Rider = () => {
               </div>
             </form>
           </div>
+          <div className="flex items-center justify-center my-3">
+            <p className="typo">
+              Have an account?{" "}
+              <Link to="/signin" className=" text-black font-bold">
+                Sign in
+              </Link>
+            </p>
+          </div>
         </div>
       )}
 
@@ -820,6 +826,14 @@ const Rider = () => {
               </div>
             </form>
           </div>
+          <div className="flex items-center justify-center my-3">
+            <p className="typo">
+              Have an account?{" "}
+              <Link to="/signin" className=" text-black font-bold">
+                Sign in
+              </Link>
+            </p>
+          </div>
         </>
       )}
 
@@ -975,7 +989,7 @@ const Rider = () => {
                         : "bg-zinc-100"
                     } rounded-[10px] flex-col justify-center items-center gap-2.5 inline-flex`}
                   >
-                    <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                    <p className=" text-sm font-normal font-['Poppins'] leading-none">
                       M
                     </p>
                   </div>
@@ -987,7 +1001,7 @@ const Rider = () => {
                         : "bg-zinc-100"
                     } rounded-[10px] flex-col justify-center items-center gap-2.5 inline-flex`}
                   >
-                    <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                    <p className=" text-sm font-normal font-['Poppins'] leading-none">
                       T
                     </p>
                   </div>
@@ -999,7 +1013,7 @@ const Rider = () => {
                         : "bg-zinc-100"
                     } rounded-[10px] flex-col justify-center items-center gap-2.5 inline-flex`}
                   >
-                    <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                    <p className=" text-sm font-normal font-['Poppins'] leading-none">
                       W
                     </p>
                   </div>
@@ -1011,7 +1025,7 @@ const Rider = () => {
                         : "bg-zinc-100"
                     } rounded-[10px] flex-col justify-center items-center gap-2.5 inline-flex`}
                   >
-                    <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                    <p className=" text-sm font-normal font-['Poppins'] leading-none">
                       T
                     </p>
                   </div>
@@ -1023,7 +1037,7 @@ const Rider = () => {
                         : "bg-zinc-100"
                     } rounded-[10px] flex-col justify-center items-center gap-2.5 inline-flex`}
                   >
-                    <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                    <p className=" text-sm font-normal font-['Poppins'] leading-none">
                       F
                     </p>
                   </div>
@@ -1035,7 +1049,7 @@ const Rider = () => {
                         : "bg-zinc-100"
                     } rounded-[10px] flex-col justify-center items-center gap-2.5 inline-flex`}
                   >
-                    <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                    <p className=" text-sm font-normal font-['Poppins'] leading-none">
                       S
                     </p>
                   </div>
@@ -1047,7 +1061,7 @@ const Rider = () => {
                         : "bg-zinc-100"
                     } rounded-[10px] flex-col justify-center items-center gap-2.5 inline-flex`}
                   >
-                    <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                    <p className=" text-sm font-normal font-['Poppins'] leading-none">
                       S
                     </p>
                   </div>
@@ -1128,6 +1142,14 @@ const Rider = () => {
                 handleSaveTime={handleSaveTime}
               />
             )}
+          </div>
+          <div className="flex items-center justify-center my-3">
+            <p className="typo">
+              Have an account?{" "}
+              <Link to="/signin" className=" text-black font-bold">
+                Sign in
+              </Link>
+            </p>
           </div>
         </>
       )}

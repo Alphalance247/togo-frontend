@@ -72,7 +72,7 @@ const Notification = () => {
       <div
         className={`w-[90%] max-w-[390px] fixed top-4 py-2 pl-6 rounded-[20px] flex gap-28 border z-50  ${getStyle()}`}
       >
-        <div className={"flex h-8 gap-4"}>
+        <div className={"flex h-8 gap-3"}>
           <img className="w-6 h-6 self-center" src={getIcon()} />
           <div className={!extraMessage ? "flex gap-2 items-center": "flex flex-col gap-1 items-center"}>
             <div className={`poppins w-full font-semibold xxsm:text-[11.5px] text-[13.33px] leading-4 text-[#121212] break-words ${extraMessage && 'self-start '}`}>

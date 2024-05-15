@@ -216,11 +216,11 @@ const EditProfile = ({role}) => {
         />
       </div>
       <div className="w-full h-[544px] flex flex-col gap-6">
-        <div className="h-[112px] flex flex-col gap-2 mx-auto self-center items-center mt-4 relative">
-          <div>
+        <div className="h-[112px] flex flex-col gap-2 mx-auto self-center items-center mt-4 ">
+          <div className="relative">
             <img className="w-20 h-20 rounded-full object-cover object-center" src={userPic} alt="" />
             <FaPlusCircle
-              className="absolute right-[25px] bottom-12 cursor-pointer"
+              className="absolute right-[2px] bottom-1 cursor-pointer"
               onClick={handlePictureClick}
             />
             <input
