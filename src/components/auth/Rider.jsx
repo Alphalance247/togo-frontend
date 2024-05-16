@@ -296,7 +296,7 @@ const Rider = () => {
         dispatch(toggleLoader(false));
         dispatch(
           newNotification({
-            message: "Registration Successful!",
+            message: "Registration Success!",
             extraMessage: "",
             type: "success",
           })

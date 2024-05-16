@@ -26,7 +26,7 @@ const SelectedRide = () => {
       {
         route_to: selectedRider.rider_route.route_to,
         rider_price: selectedRider.rider_route.rider_price,
-        id: null,
+        id: 'undefined',
       },
       ...selectedRider?.rider_route?.landmarks,
     ];
@@ -46,7 +46,8 @@ const SelectedRide = () => {
   };
 
   const handleConfirmOrder = async () => {
-    if (landmarkId === "") {
+    console.log(landmarkId)
+    if (!landmarkId) {
       dispatch(
         newNotification({
           message: "Select a landmark",
@@ -54,14 +55,15 @@ const SelectedRide = () => {
           type: "warning",
         })
       );
+      return;
     }
     try {
       dispatch(toggleLoader(true));
       const formData = new FormData();
-      formData.append("trip_id", selectedRider.rider.id);
-      if (landmarkId !== null) formData.append("landmark_id", landmarkId); // landmark_id defaults to route_to according to the backend
+      formData.append("trip_id", selectedRider.id);
+      if (landmarkId !== "undefined") formData.append("landmark_id", landmarkId); // landmark_id defaults to route_to according to the backend
       const response = await confirmOrder(token, formData);
-      if(response.status === 200) {
+      if(response.status === 201) {
         dispatch(toggleLoader(false));
       }
     } catch (error) {
@@ -81,7 +83,7 @@ const SelectedRide = () => {
       <div className="bg-black h-screen mx-auto max-w-[390px]">
         <NavigateBack
           currentRoute=""
-          previousRoute={"order"}
+          previousRoute={"available_rides"}
           currentRouteWidth="46px"
         />
         <div className="mt-[2rem] mb-[3rem] ml-6 gap-4 flex items-center">
@@ -138,7 +140,7 @@ const SelectedRide = () => {
             </div>
             <p className="text-neutral-900 text-[8px] font-normal font-['Poppins'] leading-none">
               You and {selectedRider.seats_taken} other passengers from{" "}
-              {selectedRider.rider_route.route_from}
+              <span className="font-bold">{selectedRider.rider_route.route_from}</span>
             </p>
           </div>
           <div className="w-[90%] max-w-[390px] mx-auto flex flex-col justify-center items-center">

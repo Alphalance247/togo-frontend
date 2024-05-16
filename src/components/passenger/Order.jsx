@@ -258,7 +258,7 @@ const Order = () => {
             Ride Preference
           </p>
           <div className="carousel">
-            {optionsToSearch?.vehicle_types?.length > 0 ? (
+            {optionsToSearch?.vehicle_types?.length > 0 && optionsToSearch?.vehicle_types?.find(vehicle => vehicle.available) ? (
               <Swiper
                 spaceBetween={1}
                 slidesPerView={3}

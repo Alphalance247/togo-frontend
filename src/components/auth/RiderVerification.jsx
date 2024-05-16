@@ -85,7 +85,7 @@ const Verification = () => {
         dispatch(updateUser({ token, user }));
         dispatch(
           newNotification({
-            message: 'Email verified successfully!',
+            message: 'Email verified!',
             extraMessage: '',
             type: 'success',
           })
@@ -162,7 +162,7 @@ const Verification = () => {
         dispatch(toggleLoader(false));
         dispatch(
           newNotification({
-            message: 'New code sent successfully!',
+            message: 'New code sent!',
             extraMessage: '',
             type: 'success',
           })

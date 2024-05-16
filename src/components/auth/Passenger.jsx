@@ -115,7 +115,7 @@ const Passenger = () => {
         setSelectedFile(null);
         dispatch(
           newNotification({
-            message: 'Registration Successful!',
+            message: 'Registration Success!',
             extraMessage: '',
             type: 'success',
           })

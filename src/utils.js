@@ -49,7 +49,7 @@ export const getCurrentTime = () => {
 export const signout = (navigate, dispatch, message = null) => {
   dispatch(
     newNotification({
-      message: !message ? "Logged out successfully!" : "Session timeout!",
+      message: !message ? "Logged out!" : "Session timeout!",
       extraMessage: !message ? "" : "Kindly signin again",
       type: "warning",
     })

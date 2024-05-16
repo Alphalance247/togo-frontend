@@ -33,6 +33,6 @@ export const confirmOrder = async (token, credentials) => {
     headers: { Authorization: `Bearer ${token}` },
   };
   
-  const response = await axios.post(`${baseUrl}/passenger/order`, credentials, config);
+  const response = await axios.post(`${baseUrl}/passenger/order/`, credentials, config);
   return response;
 };

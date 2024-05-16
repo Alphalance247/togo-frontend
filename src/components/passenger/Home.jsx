@@ -107,7 +107,7 @@ const Home = () => {
                     className="px-3 py-2 cursor-pointer hover:bg-gray-100"
                     onClick={() => {
                       setShowSuggestions(false);
-                      navigate('/passenger/RidersPage')
+                      navigate('/passenger/available_rides')
                     }}
                   >
                     {getMatchingStringFromTrip(trip, query)}

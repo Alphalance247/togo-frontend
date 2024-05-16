@@ -51,7 +51,7 @@ const ChangePassword = () => {
         dispatch(toggleLoader(false));
         dispatch(
           newNotification({
-            message: "Password set successfully!",
+            message: "Password reset!",
             extraMessage: "Kindly sign in to continue",
             type: "success",
           })

@@ -75,7 +75,7 @@ const VerifyOTP = () => {
         dispatch(toggleLoader(false));
         dispatch(
           newNotification({
-            message: "Email verified successfully!",
+            message: "Email verified!",
             extraMessage: "Please set your password to continue",
             type: "success",
           })
