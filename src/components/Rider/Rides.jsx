@@ -174,69 +174,6 @@ const Ride = () => {
         if (response.status === 200) {
           dispatch(toggleLoader(false));
           dispatch(addRides(response.data?.orders));
-          const newRides = [
-            {
-              id: 0,
-              passenger: {
-                id: 0,
-                first_name: "Bola",
-                last_name: "Joko",
-                email: "string",
-                phone_no: "string",
-                created_at: "2019-08-24T14:15:22Z",
-                user_picture: "http://example.com",
-                is_verified: true,
-                user_type: "rider",
-                online_status: "string",
-                rider_rating: "string",
-              },
-              route_from: "Bosso",
-              bus_stop: "GK",
-              rider_price: "500",
-              trip_duration: "0hr 45mins",
-              reference: "string",
-              passenger_order_status: "Pending",
-              rider_order_status: "Pick Up",
-              rider_pay_ref: "59fd7b4d-1b74-430d-a8ef-c210978a7221",
-              has_paid: true,
-              order_datetime: "2019-08-24T14:15:22Z",
-              accept_order: true,
-              payment_type: "Pending",
-              trip: 0,
-              landmark: 0,
-            },
-            {
-              id: 1,
-              passenger: {
-                id: 0,
-                first_name: "Adams",
-                last_name: "Badmus",
-                email: "string",
-                phone_no: "string",
-                created_at: "2019-08-24T14:15:22Z",
-                user_picture: "http://example.com",
-                is_verified: true,
-                user_type: "rider",
-                online_status: "string",
-                rider_rating: "string",
-              },
-              route_from: "Bosso",
-              bus_stop: "Kpakungu",
-              rider_price: "400",
-              trip_duration: "0hr 30mins",
-              reference: "string",
-              passenger_order_status: "Pending",
-              rider_order_status: "On Transit",
-              rider_pay_ref: "59fd7b4d-1b74-430d-a8ef-c210978a7221",
-              has_paid: false,
-              order_datetime: "2019-08-24T14:15:22Z",
-              accept_order: true,
-              payment_type: "Pending",
-              trip: 0,
-              landmark: 0,
-            },
-          ];
-          dispatch(addRides(newRides));
         }
       } catch (error) {
         dispatch(toggleLoader(false));
@@ -313,7 +250,7 @@ const Ride = () => {
                 </p>
                 <img src={arrowDown} alt="" />
               </div>
-              {showStatus[ride.id] && (
+              {showStatus[ride.id] && ride?.has_paid && (
                 <RideStatus
                   updateShowStatus={updateShowStatus}
                   rideId={ride.id}
