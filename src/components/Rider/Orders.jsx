@@ -12,6 +12,7 @@ import { toggleLoader } from "../../reducers/loaderReducer";
 
 const Orders = () => {
   const orders = useSelector((state) => state.orders);
+  console.log(orders)
   const { token } = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
@@ -22,6 +23,7 @@ const Orders = () => {
         const response = await getRiderOrders(token);
         if (response.status === 200) {
           dispatch(toggleLoader(false));
+          console.log('insideUeff',response.data?.orders)
           dispatch(addOrders(response.data?.orders));
         }
       } catch (error) {
@@ -44,7 +46,7 @@ const Orders = () => {
       dispatch(toggleLoader(true));
       const formData = new FormData();
       formData.append("accept_order", false);
-      const response = await acceptOrder(token, id, "decline")
+      const response = await acceptOrder(token, id, formData)
       if (response.status === 200) {
         dispatch(toggleLoader(false));
         dispatch(removeOrder(id));

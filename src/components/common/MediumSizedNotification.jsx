@@ -2,7 +2,7 @@ import riderPic from "../../../assets/message-profile-pic-3.png";
 
 const MediumSizedNotification = () => {
   return (
-    <div className="w-[90%] max-w-[390px] poppins h-[151px] rounded-[30px] border border-[#25BC73] py-6 px-[22px] bg-[#eafff5] mx-auto mt-4 flex flex-col justify-between">
+    <div className="w-[90%] max-w-[390px] fixed top-4 poppins h-[151px] rounded-[30px] border border-[#25BC73] py-6 px-[22px] bg-[#eafff5] mx-auto flex flex-col justify-between z-[200]">
 
         <div className="flex gap-4 h-10 items-center">
             <img src={riderPic} className="w-10 h-10" />
