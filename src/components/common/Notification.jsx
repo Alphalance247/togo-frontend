@@ -70,7 +70,7 @@ const Notification = () => {
   return (
     isVisible && (
       <div
-        className={`w-[90%] max-w-[390px] fixed top-4 py-2 pl-6 rounded-[20px] flex gap-28 border z-50  ${getStyle()}`}
+        className={`w-[90%] max-w-[390px] fixed top-4 z-[250] py-2 pl-6 rounded-[20px] flex gap-28 border ${getStyle()}`}
       >
         <div className={"flex h-8 gap-3"}>
           <img className="w-6 h-6 self-center" src={getIcon()} />

@@ -48,8 +48,8 @@ export const acceptOrder = async (token, orderId, credentials) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.get(
-    `${baseUrl}/accept_order/?order_id=${orderId}`, credentials,
+  const response = await axios.post(
+    `${baseUrl}/orders-accept-decline/${orderId}/`, credentials,
     config
   );
   return response;

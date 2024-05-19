@@ -40,12 +40,14 @@ import NotFound from './components/common/NotFound';
 import PassengerPayment from './components/passenger/Payment';
 import Promotion from './components/passenger/Promotion';
 import ProceedToPay from './components/passenger/ProceedToPay';
+import LargeSizedNotification from './components/common/LargeSizedNotification';
 import MediumSizedNotification from './components/common/MediumSizedNotification';
 // import { useEffect } from "react";
 
 function App() {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
+
 
   if (window.localStorage.getItem('TogoUserData')) {
     const { token, user } = JSON.parse(
@@ -59,6 +61,8 @@ function App() {
       <Loader />
       <div className="w-full flex justify-center">
         <Notification />
+        <LargeSizedNotification />
+        {/* <MediumSizedNotification /> */}
       </div>
       <Routes>
         <Route path="/" element={<OnBoarding />} />
@@ -87,8 +91,6 @@ function App() {
           }
         />
 
-
-
         <Route
           path="/signup/rider/verification/:userId"
           element={<RiderVerification />}
@@ -116,8 +118,8 @@ function App() {
           element={<ProceedToPay />}
         />
         <Route
-          path="/passenger/notification"
-          element={<MediumSizedNotification />}
+          path="/notification"
+          element={<LargeSizedNotification />}
         />
 
         <Route
