@@ -9,9 +9,10 @@ const LargeSizedNotification = () => {
   const [isVisible, setIsVisible] = useState(false);
   const { token } = useSelector((state) => state.user);
   const { user } = useSelector((state) => state.user);
-  const userType = user?.user_type
+  const userType = user?.user_type;
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
+  const [tripId, setTripId] = useState('')
 
   const setupWebSocket = () => {
     const socket = new W3CWebSocket(
@@ -25,16 +26,22 @@ const LargeSizedNotification = () => {
     socket.onmessage = (event) => {
       const parsedMessage = JSON.parse(event.data);
       if (parsedMessage.type === "notify.passenger.acceptdecline") {
-        const { message, data: { acc_dec } } = parsedMessage;
+        const {
+          message,
+          trip_id,
+          data: { acc_dec },
+        } = parsedMessage;
 
         // Save the message and status to local storage for easy retrieval
         const rideInfo = {
-          rideStatus: acc_dec === 'accepted' ? 'accepted' : 'declined',
+          rideStatus: acc_dec === "accepted" ? "accepted" : "declined",
           rideMessage: message,
+          rideId: trip_id
         };
         localStorage.setItem("rideInfo", JSON.stringify(rideInfo));
 
         setMessage(message);
+        setTripId(trip_id)
         setStatus(acc_dec);
         setIsVisible(true);
       }
@@ -49,29 +56,26 @@ const LargeSizedNotification = () => {
     };
 
     // Clean up WebSocket connection on component unmount
-    return () => {
-      socket.close();
-    };
+    if (socket.readyState === 1)
+      return () => {
+        socket.close();
+      };
   };
 
   const initializeNotification = () => {
-    // 1. If user type is not passenger, return early
     if (userType !== "passenger") return;
 
-    // 2. Retrieve ride status and message from local storage
     const storedRideInfo = localStorage.getItem("rideInfo");
     if (storedRideInfo) {
-      const { rideStatus, rideMessage } = JSON.parse(storedRideInfo);
+      const { rideStatus, rideMessage, rideId } = JSON.parse(storedRideInfo);
 
-      // 3. If it exists, set the message and status state to the value extracted,
       if (rideStatus && rideMessage) {
         setMessage(rideMessage);
+        setTripId(rideId);
         setStatus(rideStatus);
 
-        // 4. Make the component visible
         setIsVisible(true);
 
-        // 5. Return early
         return;
       }
     }
@@ -109,7 +113,11 @@ const LargeSizedNotification = () => {
       <div
         className={`w-[90%] max-w-[390px] fixed top-4 z-[200] poppins h-[192px] rounded-[30px] border ${getStyle()} py-6 px-[22px] mx-auto mt-4 flex gap-6`}
       >
-        <img src={status === "accepted" ? greenCheck : NotificationErrorIcon} className="w-6 h-6" alt="Notification Icon" />
+        <img
+          src={status === "accepted" ? greenCheck : NotificationErrorIcon}
+          className="w-6 h-6"
+          alt="Notification Icon"
+        />
         <div className="flex flex-col gap-4 h-10 items-start">
           <p className="text-[14.75px]">{message}</p>
           {status === "accepted" ? (
@@ -124,7 +132,7 @@ const LargeSizedNotification = () => {
 
           {status === "accepted" ? (
             <Link
-              to="/passenger/proceed_to_pay"
+              to={`/passenger/proceed_to_pay/${tripId}`}
               className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
               onClick={handleLinkClick}
             >
@@ -146,19 +154,6 @@ const LargeSizedNotification = () => {
 };
 
 export default LargeSizedNotification;
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // import { useState, useEffect } from "react";
 // import { Link } from "react-router-dom";
@@ -272,5 +267,3 @@ export default LargeSizedNotification;
 // };
 
 // export default LargeSizedNotification;
-
-

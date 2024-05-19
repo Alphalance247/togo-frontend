@@ -114,7 +114,7 @@ function App() {
           element={<SelectedRide />}
         />
         <Route
-          path="/passenger/proceed_to_pay"
+          path="/passenger/proceed_to_pay/:tripId"
           element={<ProceedToPay />}
         />
         <Route
