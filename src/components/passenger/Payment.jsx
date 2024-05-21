@@ -1,55 +1,118 @@
-import Card from '../../../assets/card.svg';
-import Tag from '../../../assets/tag.svg';
-import UserCard from '../../../assets/Frame 200.png'
-import Money from '../../../assets/money.svg';
-import NavigateBack from '../common/NavigateBack'
+import Card from "../../../assets/card.svg";
+import Tag from "../../../assets/tag.svg";
+import UserCard from "../../../assets/Frame 200.png";
+import Money from "../../../assets/money.svg";
+import NavigateBack from "../common/NavigateBack";
+import { useLocation, useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { newNotification } from "../../reducers/notificationReducer";
+import { paymentMethod } from "../../services/passenger";
+import { toggleLoader } from "../../reducers/loaderReducer";
 
 const Payment = () => {
-    return (
-      <>
-        <div className=" bg-white ">
-          <div className=" flex gap-[1rem] items-center justify-start mt-[1.5rem] ml-[1.5rem]">
-          <NavigateBack
-          currentRoute="Payment Method"
-          previousRoute={'settings'}
-          currentRouteWidth="46px"
-        />
-          </div>
-          <div className="mt-[2rem] flex justify-center items-center">
-            <img src={UserCard} alt="" />
-          </div>
+  const { tripId } = useParams();
+  const dispatch = useDispatch();
+  const { token } = useSelector((state) => state.user);
 
-          <div className="mt-[1.5rem] flex gap-[1rem] justify-center items-center">
-            <div className="w-40 h-10 px-[51px] py-3 bg-zinc-100 rounded-[10px] justify-center items-center gap-2 flex">
-              <img src={Card} alt="" />
-              <h1 className="grow shrink basis-0 text-black text-sm font-normal font-['Poppins'] leading-none">
-                Card
-              </h1>
-            </div>
-            <div className="w-40 h-10 px-[51px] py-3 bg-zinc-100 rounded-[10px] justify-center items-center gap-2 flex">
-              <img src={Money} alt="" />
-              <h1 className="grow shrink basis-0 text-black text-sm font-normal font-['Poppins'] leading-none">
-                Cash
-              </h1>
-            </div>
-          </div>
-          <div className="flex flex-col items-start justify-center mt-[1.5rem] ml-[1.6rem]">
-            <h1 className="text-neutral-900 text-base font-semibold font-['Poppins'] leading-normal">
-              Promotion
-            </h1>
-            <div className="w-[334px] h-[3rem] rounded-[10px] justify-start items-center  bg-zinc-100 text-stone-900 gap-[13px] flex">
-              <div className="w-5 h-5 justify-center items-center flex">
-                <img src={Tag} className="w-5 h-5 ml-[1rem] relative" />
-              </div>
-              <input
-                className="input-email  bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none"
-                placeholder="Enter Promo code"
-              />
-            </div>
-          </div>
-        </div>
-      </>
+  function useQuery() {
+    return new URLSearchParams(useLocation().search);
+  }
+  const query = useQuery();
+  const price = query.get("price");
+
+  const handleWalletClick = () => {
+    dispatch(
+      newNotification({
+        message: "Please use card payment.",
+        extraMessage: "Wallet payment is not available yet.",
+        type: "warning",
+      })
     );
   };
 
-  export default Payment
+  const handleCardClick = async () => {
+    const formData = new FormData();
+    formData.append("payment_method", "Card");
+    dispatch(toggleLoader(true));
+    const tripTransactionInfo = {
+      tripPrice: price,
+      tripId,
+    };
+    localStorage.setItem("tripTransactionInfo", JSON.stringify(tripTransactionInfo));
+    try {
+      const response = await paymentMethod(token, tripId, formData);
+      if (response.status === 200) {
+        dispatch(toggleLoader(false));
+        dispatch(
+          newNotification({
+            message: "Please wait...",
+            extraMessage: "You're being redirected to the payment page.",
+            type: "success",
+          })
+        );
+        window.location.href = response.data.data.authorization_url;
+      }
+    } catch (error) {
+      console.error(error)
+      dispatch(toggleLoader(false));
+      dispatch(
+        newNotification({
+          message: "Something went wrong!",
+          extraMessage: "Please try again or send report",
+          type: "error",
+        })
+      );
+    }
+  };
+  return (
+    <div className="max-w-[390px] w-[90%] mx-auto pt-4 flex flex-col gap-4">
+      <div className="w-full -ml-4">
+        <NavigateBack
+          currentRoute="Payment Method"
+          previousRoute={`proceed_to_pay/${tripId}`}
+        />
+      </div>
+      <div className="relative w-full">
+        <img src={UserCard} className="w-full mt-4" alt="" />
+        <div className="w-[190px] xxsm:w-[180px] bg-[#F3F3F3] rounded-lg h-[60px] flex justify-center items-center absolute top-[43%] right-[25%]">
+          <p className="font-bold poppins text-[39.81px] absolute">N{price}</p>
+        </div>
+      </div>
+
+      <div className="mt-[1.5rem] flex justify-between items-center">
+        <div onClick={handleCardClick} className="w-[45%] cursor-pointer h-10 px-[51px] py-3 bg-zinc-100 rounded-[10px] justify-center items-center gap-2 flex">
+          <img src={Card} alt="" />
+          <h1 className="grow shrink basis-0 text-black text-sm font-normal font-['Poppins'] leading-none">
+            Card
+          </h1>
+        </div>
+        <div
+          onClick={handleWalletClick}
+          className="w-[45%] cursor-pointer h-10 px-[51px] py-3 bg-zinc-100 rounded-[10px] justify-center items-center gap-2 flex"
+        >
+          <img src={Money} alt="" />
+          <h1 className="grow shrink basis-0 text-black text-sm font-normal font-['Poppins'] leading-none">
+            Wallet
+          </h1>
+        </div>
+      </div>
+      <div className="flex w-full flex-col items-start justify-center mt-[1.5rem]">
+        <h1 className="text-neutral-900 text-base font-semibold font-['Poppins'] leading-normal">
+          Promotion
+        </h1>
+        <div className="w-full cursor-pointer h-[3rem] rounded-[10px] justify-start items-center  bg-zinc-100 text-stone-900 gap-[13px] flex">
+          <div className="w-5 h-5   justify-center items-center flex">
+            <img src={Tag} className="w-5 h-5 ml-[1rem] relative" />
+          </div>
+          <input
+            className="input-email outline-none cursor-pointer  bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none"
+            placeholder="Enter Promo code"
+            readOnly
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Payment;

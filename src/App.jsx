@@ -42,6 +42,7 @@ import Promotion from './components/passenger/Promotion';
 import ProceedToPay from './components/passenger/ProceedToPay';
 import LargeSizedNotification from './components/common/LargeSizedNotification';
 import MediumSizedNotification from './components/common/MediumSizedNotification';
+import ConfirmPaymentStatus from './components/passenger/ConfirmPaymentStatus';
 // import { useEffect } from "react";
 
 function App() {
@@ -75,6 +76,10 @@ function App() {
           element={<PassengerVerification />}
         />
         <Route
+          path="/passenger/payment/:tripId"
+          element={<PassengerPayment />}
+        />
+        <Route
           path="/passenger/settings/payment"
           element={<PassengerPayment />}
         />
@@ -90,6 +95,15 @@ function App() {
               <Promotion />
           }
         />
+
+         <Route
+          path="/passenger/confirm_payment_status"
+          element={
+              <ConfirmPaymentStatus />
+          }
+        />
+
+
 
         <Route
           path="/signup/rider/verification/:userId"
