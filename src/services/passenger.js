@@ -52,3 +52,11 @@ export const paymentMethod = async (token, tripId, paymentData) => {
   const response = await axios.post(`${baseUrl}/passenger/payment-method/${tripId}/`, paymentData, config);
   return response;
 };
+
+export const confirmPaymentStatus = async (token, ref) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/payment/${ref}/`, config);
+  return response;
+};

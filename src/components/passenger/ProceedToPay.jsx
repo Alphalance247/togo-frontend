@@ -19,6 +19,7 @@ const ProceedToPay = () => {
   const [trip, setTrip] = useState({});
   const [price, setPrice] = useState('');
 
+
   useEffect(() => {
     const retrieveTrip = async () => {
       try {
@@ -82,7 +83,7 @@ const ProceedToPay = () => {
               <div className="w-[88px] pl-4 flex">
                 {
                   trip?.other_user_orders?.map((order) => (
-                    <img key={trip?.other_user_orders.id} src={order.passenger.user_picture} className="w-8 h-8 rounded-full -ml-4" alt="" />
+                    <img key={order.id} src={order.passenger.user_picture} className="w-8 h-8 rounded-full -ml-4" alt="" />
                   ))
                 }
               </div>

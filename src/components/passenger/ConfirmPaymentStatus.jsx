@@ -2,9 +2,15 @@ import { Link } from "react-router-dom";
 import success from "../../../assets/success.png";
 import failed from "../../../assets/failed.png";
 import { motion } from "framer-motion";
+import { useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { confirmPaymentStatus } from "../../services/passenger";
+import { toggleLoader } from "../../reducers/loaderReducer";
+import { newNotification } from "../../reducers/notificationReducer";
 
 const PaymentSuccessUI = () => {
-    localStorage.removeItem("tripTransactionInfo");
+  localStorage.removeItem("tripTransactionInfo");
   return (
     <div className="flex flex-col gap-20 poppins">
       <motion.div
@@ -41,7 +47,7 @@ const PaymentFailedUI = () => {
   let tripId, tripPrice;
   if (storedTripTransactionInfo) {
     tripId = JSON.parse(storedTripTransactionInfo).tripId;
-    tripPrice= JSON.parse(storedTripTransactionInfo).tripPrice;
+    tripPrice = JSON.parse(storedTripTransactionInfo).tripPrice;
   }
   return (
     <div className="flex flex-col gap-20 poppins">
@@ -69,13 +75,56 @@ const PaymentFailedUI = () => {
 };
 
 const ConfirmPaymentStatus = () => {
-  // 1. in a useEffect call the confirm payment api
-  // 2. if payment success, display the payment success ui
-  // 3. else if payment fail, display payment failed UI
+  const { token } = useSelector((state) => state.user);
+  const dispatch = useDispatch();
+  const [ui, setUi] = useState("loading");
+
+  function useQuery() {
+    return new URLSearchParams(useLocation().search);
+  }
+  const query = useQuery();
+  const ref = query.get("trxref");
+
+  useEffect(() => {
+    const getPaymentStatus = async () => {
+      dispatch(toggleLoader(true));
+      try {
+        const response = await confirmPaymentStatus(token, ref);
+        const paymentData = response.data.data;
+        if (response.status === 200) {
+          dispatch(toggleLoader(false));
+          if (response.data.status === true) {
+            if (paymentData.status === "success") {
+              setUi("success");
+            } else {
+              setUi("failed");
+            }
+          } else {
+            setUi("failed");
+          }
+        }
+
+      } catch (error) {
+        dispatch(toggleLoader(false));
+        setUi("failed");
+        dispatch(
+          newNotification({
+            message: "Something went wrong!",
+            extraMessage: "Please try again or send report",
+            type: "error",
+          })
+        );
+        console.error(error);
+      }
+    };
+
+    getPaymentStatus();
+  }, [token, ref]);
   return (
     <div className="max-w-[390px] w-[90%] mx-auto flex justify-center">
       <div className="mt-24 w-full">
-        <PaymentFailedUI />
+        {ui === "success" && <PaymentSuccessUI />}
+        {ui === "failed" && <PaymentFailedUI />}
       </div>
     </div>
   );

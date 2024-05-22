@@ -41,7 +41,7 @@ import PassengerPayment from './components/passenger/Payment';
 import Promotion from './components/passenger/Promotion';
 import ProceedToPay from './components/passenger/ProceedToPay';
 import LargeSizedNotification from './components/common/LargeSizedNotification';
-import MediumSizedNotification from './components/common/MediumSizedNotification';
+import PaymentNotification from './components/Rider/PaymentNotification';
 import ConfirmPaymentStatus from './components/passenger/ConfirmPaymentStatus';
 // import { useEffect } from "react";
 
@@ -63,7 +63,7 @@ function App() {
       <div className="w-full flex justify-center">
         <Notification />
         <LargeSizedNotification />
-        {/* <MediumSizedNotification /> */}
+        <PaymentNotification />
       </div>
       <Routes>
         <Route path="/" element={<OnBoarding />} />
