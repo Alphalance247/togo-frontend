@@ -44,6 +44,7 @@ import LargeSizedNotification from './components/common/LargeSizedNotification';
 import PaymentNotification from './components/Rider/PaymentNotification';
 import TripNotification from './components/passenger/TripNotification';
 import ConfirmPaymentStatus from './components/passenger/ConfirmPaymentStatus';
+import RideTicket from './components/passenger/RideTicket';
 // import { useEffect } from "react";
 
 function App() {
@@ -102,6 +103,13 @@ function App() {
           path="/passenger/confirm_payment_status"
           element={
               <ConfirmPaymentStatus />
+          }
+        />
+
+         <Route
+          path="/passenger/ride_ticket"
+          element={
+              <RideTicket />
           }
         />
 

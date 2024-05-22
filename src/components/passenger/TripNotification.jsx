@@ -104,6 +104,7 @@ const TripNotification = () => {
       }
     } catch (error) {
         dispatch(toggleLoader(false));
+        setIsVisible(false);
     }
   };
 
