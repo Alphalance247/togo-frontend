@@ -3,6 +3,7 @@ import riderPic from "../../../assets/message-profile-pic-3.png";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { w3cwebsocket as W3CWebSocket } from "websocket";
+import { riderSocket } from "../../services/websocket";
 
 // import { newTripNotification } from "../../reducers/tripNotification.reducer";
 
@@ -15,9 +16,7 @@ const PaymentNotification = () => {
   const userType = user?.user_type;
 
   const setupWebSocket = () => {
-    const socket = new W3CWebSocket(
-      `wss://togo-backend-2e254d713f2f.herokuapp.com/ws/notify-rider/?token=${token}`
-    );
+    const socket = riderSocket(token);
 
     socket.onopen = () => {
       console.log("Connected to payment WebSocket server");

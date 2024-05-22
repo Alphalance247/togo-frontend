@@ -42,6 +42,7 @@ import Promotion from './components/passenger/Promotion';
 import ProceedToPay from './components/passenger/ProceedToPay';
 import LargeSizedNotification from './components/common/LargeSizedNotification';
 import PaymentNotification from './components/Rider/PaymentNotification';
+import TripNotification from './components/passenger/TripNotification';
 import ConfirmPaymentStatus from './components/passenger/ConfirmPaymentStatus';
 // import { useEffect } from "react";
 
@@ -63,6 +64,7 @@ function App() {
       <div className="w-full flex justify-center">
         <Notification />
         <LargeSizedNotification />
+        <TripNotification />
         <PaymentNotification />
       </div>
       <Routes>

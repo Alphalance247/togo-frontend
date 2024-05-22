@@ -60,3 +60,11 @@ export const confirmPaymentStatus = async (token, ref) => {
   const response = await axios.get(`${baseUrl}/payment/${ref}/`, config);
   return response;
 };
+
+export const confirmPickup = async (token, tripId) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/yes_confirmed/${tripId}`, config);
+  return response;
+}
