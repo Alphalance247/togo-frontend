@@ -7,8 +7,8 @@ const NavigateBack = ({ currentRoute, previousRoute, currentRouteWidth }) => {
     <div
       className={
         currentRouteWidth === '46px'
-          ? `w-[102px] h-10 flex gap-4 items-center`
-          : `w-full h-10 flex gap-4 items-center`
+          ? `w-[102px] h-10 flex items-center`
+          : `w-full h-10 flex items-center`
       }
     >
       <Link

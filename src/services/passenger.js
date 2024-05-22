@@ -36,3 +36,35 @@ export const confirmOrder = async (token, credentials) => {
   const response = await axios.post(`${baseUrl}/passenger/order/`, credentials, config);
   return response;
 };
+
+export const getTrip = async (token, tripId) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/passenger/trip/${tripId}`, config);
+  return response;
+}
+
+export const paymentMethod = async (token, tripId, paymentData) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.post(`${baseUrl}/passenger/payment-method/${tripId}/`, paymentData, config);
+  return response;
+};
+
+export const confirmPaymentStatus = async (token, ref) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/payment/${ref}/`, config);
+  return response;
+};
+
+export const confirmPickup = async (token, tripId) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/yes_confirmed/${tripId}`, config);
+  return response;
+}

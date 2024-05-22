@@ -7,6 +7,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import './index.css';
 import messagesReducer from './reducers/messagesReducer.js';
 import notificationReducer from './reducers/notificationReducer.js';
+import tripNotificationReducer from './reducers/tripNotification.reducer.js';
 import userReducer from './reducers/userReducer.js';
 import ordersReducer from './reducers/ordersReducer.js';
 import tripsReducer from './reducers/tripsReducer.js';
@@ -19,12 +20,13 @@ const store = configureStore({
   reducer: {
     messages: messagesReducer,
     notification: notificationReducer,
+    tripNotification: tripNotificationReducer,
     user: userReducer,
     orders: ordersReducer,
     trips: tripsReducer,
     rides: ridesReducer,
     landmarks: landmarksReducer,
-    loader: loaderReducer
+    loader: loaderReducer,
   },
 });
 

@@ -41,7 +41,10 @@ import PassengerPayment from './components/passenger/Payment';
 import Promotion from './components/passenger/Promotion';
 import ProceedToPay from './components/passenger/ProceedToPay';
 import LargeSizedNotification from './components/common/LargeSizedNotification';
-import MediumSizedNotification from './components/common/MediumSizedNotification';
+import PaymentNotification from './components/Rider/PaymentNotification';
+import TripNotification from './components/passenger/TripNotification';
+import ConfirmPaymentStatus from './components/passenger/ConfirmPaymentStatus';
+import RideTicket from './components/passenger/RideTicket';
 // import { useEffect } from "react";
 
 function App() {
@@ -62,7 +65,8 @@ function App() {
       <div className="w-full flex justify-center">
         <Notification />
         <LargeSizedNotification />
-        {/* <MediumSizedNotification /> */}
+        <TripNotification />
+        <PaymentNotification />
       </div>
       <Routes>
         <Route path="/" element={<OnBoarding />} />
@@ -73,6 +77,10 @@ function App() {
         <Route
           path="/signup/passenger/verification/:userId"
           element={<PassengerVerification />}
+        />
+        <Route
+          path="/passenger/payment/:tripId"
+          element={<PassengerPayment />}
         />
         <Route
           path="/passenger/settings/payment"
@@ -90,6 +98,22 @@ function App() {
               <Promotion />
           }
         />
+
+         <Route
+          path="/passenger/confirm_payment_status"
+          element={
+              <ConfirmPaymentStatus />
+          }
+        />
+
+         <Route
+          path="/passenger/ride_ticket"
+          element={
+              <RideTicket />
+          }
+        />
+
+
 
         <Route
           path="/signup/rider/verification/:userId"

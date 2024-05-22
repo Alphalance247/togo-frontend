@@ -17,7 +17,7 @@ const Loader = () => {
   return (
     <div>
       {isVisible && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-5">
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-5 z-[99999999]">
           <div className="relative w-[5rem] h-[5rem] bg-black rounded-full flex justify-center items-center">
             <motion.div
               className="w-[3rem] h-[3rem]  bg-white rounded-full flex justify-center items-center"
