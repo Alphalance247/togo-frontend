@@ -157,7 +157,7 @@ const RideTicket = () => {
             </div>
           </div>
 
-          <button className="w-full poppins mt-8 rounded-[10px] py-3 px-[110px] h-12 bg-[#1d1e1d] text-white mx-auto">
+          <button className="w-full poppins mt-8 rounded-[10px] py-3 h-12 bg-[#1d1e1d] text-white mx-auto">
             Share Receipt
           </button>
         </div>

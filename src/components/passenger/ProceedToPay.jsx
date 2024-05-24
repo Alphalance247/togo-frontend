@@ -108,7 +108,7 @@ const ProceedToPay = () => {
           </div>
 
           <Link to={`/passenger/payment/${tripId}?price=${price}`}
-            className="w-full poppins mt-8 rounded-[10px] py-3 px-[110px] h-12 bg-[#1d1e1d] text-white mx-auto"
+            className="w-full poppins mt-8 rounded-[10px] py-3 h-12 bg-[#1d1e1d] text-white mx-auto flex items-center justify-center"
           >
             Proceed to pay
           </Link >
