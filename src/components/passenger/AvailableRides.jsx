@@ -28,7 +28,7 @@ const AvailableRides = () => {
               key={trip.id}
               className="flex justify-center items-center mt-[1rem] overflow-y-auto"
             >
-              <div className="w-full h-[6rem] flex gap-[12px] items-center px-3 xs:px-1">
+              <div className="w-full h-[6rem] flex gap-8 items-center px-3 xs:px-1">
                 <div className="flex gap-5 items-center">
                   <img
                     className="w-12 h-12 object-cover rounded-full"
@@ -65,13 +65,13 @@ const AvailableRides = () => {
                     <div className=" flex justify-between items-center gap-2">
                       <div className="flex items-center gap-2">
                         <img className="w-3 h-3" src={Contact} alt="" />
-                        <h1 className="text-neutral-400 text-[10.33px] w-fit font-normal font-['Poppins'] leading-none">
+                        <h1 className="text-neutral-400 text-[8.33px] w-fit font-normal font-['Poppins'] leading-none">
                           {trip.seats_available} Seats Available
                         </h1>
                       </div>
                       <div className="flex items-center gap-2">
                         <img className="w-[6px] h-[6px]" src={Dot} alt="" />
-                        <p className="text-neutral-400 text-[10.33px] font-normal font-['Poppins'] leading-none">
+                        <p className="text-neutral-400 text-[8.33px] font-normal font-['Poppins'] leading-none">
                           {trip.rider_route.trip_duration} away
                         </p>
                       </div>
@@ -80,7 +80,7 @@ const AvailableRides = () => {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <h1 className="text-neutral-900 text-[11.11px] font-semibold font-['Poppins'] leading-none">
+                  <h1 className="text-neutral-900 text-[8.5px] font-semibold font-['Poppins'] leading-none">
                     N {trip.rider_route.rider_price}
                   </h1>
                   <img
