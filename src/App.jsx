@@ -107,7 +107,7 @@ function App() {
         />
 
          <Route
-          path="/passenger/ride_ticket"
+          path="/passenger/ride_ticket/:ref"
           element={
               <RideTicket />
           }

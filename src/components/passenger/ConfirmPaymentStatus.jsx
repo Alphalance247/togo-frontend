@@ -9,7 +9,7 @@ import { confirmPaymentStatus } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { newNotification } from "../../reducers/notificationReducer";
 
-const PaymentSuccessUI = () => {
+const PaymentSuccessUI = ({paymentRef}) => {
   localStorage.removeItem("tripTransactionInfo");
   return (
     <div className="flex flex-col gap-20 poppins">
@@ -31,7 +31,7 @@ const PaymentSuccessUI = () => {
         <p className="text-[13.33px]">Continue to view ride details</p>
       </div>
       <Link
-        to={"/passenger/ride_ticket"}
+        to={`/passenger/ride_ticket/${paymentRef}`}
         className="w-full mx-auto flex-col justify-center items-start gap-2 flex"
       >
         <button className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
@@ -123,7 +123,7 @@ const ConfirmPaymentStatus = () => {
   return (
     <div className="max-w-[390px] w-[90%] mx-auto flex justify-center">
       <div className="mt-24 w-full">
-        {ui === "success" && <PaymentSuccessUI />}
+        {ui === "success" && <PaymentSuccessUI paymentRef={ref} />}
         {ui === "failed" && <PaymentFailedUI />}
       </div>
     </div>

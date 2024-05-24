@@ -65,6 +65,14 @@ export const confirmPickup = async (token, tripId) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.get(`${baseUrl}/yes_confirmed/${tripId}`, config);
+  const response = await axios.get(`${baseUrl}/passenger/yes_confirmed/${tripId}/`, config);
+  return response;
+}
+
+export const getRideTicket = (token, paymentRef) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = axios.get(`${baseUrl}/passenger/receipt/${paymentRef}/`, config);
   return response;
 }
