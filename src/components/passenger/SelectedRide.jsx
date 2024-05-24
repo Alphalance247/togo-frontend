@@ -13,7 +13,7 @@ import { toggleLoader } from "../../reducers/loaderReducer";
 
 const SelectedRide = () => {
   const trips = useSelector((state) => state.trips);
-  const { token } = useSelector((state) => state.user);
+  const { token, user } = useSelector((state) => state.user);
   const { userId } = useParams();
   const dispatch = useDispatch();
   const selectedRider = trips.find((trip) => trip.id === Number(userId));
@@ -21,6 +21,7 @@ const SelectedRide = () => {
   const [isClicked, setIsClicked] = useState([]);
   const [landmarkId, setLandmarkId] = useState("");
   const navigate = useNavigate();
+  console.log(user)
 
   useEffect(() => {
     const newLandmarks = [
@@ -97,7 +98,7 @@ const SelectedRide = () => {
           currentRouteWidth="46px"
         />
         <div className="mt-[2rem] mb-[3rem] ml-6 gap-4 flex items-center">
-          <img className="w-12 h-12 rounded-full" src={Avatar2} />
+          <img className="w-12 h-12 rounded-full object-cover" src={selectedRider?.rider.user_picture} />
           <div className="flex flex-col gap-2 items-start justify-start">
             <h2 className="text-white text-[11.11px] font-semibold font-['Poppins'] leading-none">
               {selectedRider?.rider.first_name} {selectedRider.rider.last_name}
@@ -105,16 +106,16 @@ const SelectedRide = () => {
             <div className="flex justify-start items-center gap-[5px]">
               <img className="w-3 h-3 mt-[-2px]" src={Star} alt="" />
               <p className="text-white text-[11.11px] font-normal font-['Poppins'] leading-none">
-                {selectedRider.rider.rider_rating}
+                {selectedRider.rider.rider_rating | 0}
               </p>
             </div>
           </div>
         </div>
 
         <div className="h-[80%] bg-white relative rounded-tr-[1.5rem] rounded-tl-[1.5rem] z-10">
-          <div className="absolute top-[-5rem] right-[1rem] ">
+          <div className="">
             <img
-              className="w-[9rem]"
+              className="w-[95px] h-[95px] rounded-xl absolute left-[254px] -top-10"
               src={selectedRider.vehicle.car_pic}
               alt=""
             />
@@ -133,22 +134,14 @@ const SelectedRide = () => {
               </p>
             </div>
           </div>
-          <div className="flex gap-3 ml-[2.2rem] mt-[1.2rem] items-center">
+          <div className="flex gap-3 ml-6 mt-[1.2rem] items-center">
             <div className="flex gap-[-3rem] items-center">
               <img
-                className="w-[2rem] h-[2rem] -ml-3 rounded-full"
-                src={Avatar2}
-              />
-              <img
-                className="w-[2rem] h-[2rem] -ml-3 rounded-full"
-                src={Avatar2}
-              />
-              <img
-                className="w-[2rem] h-[2rem] -ml-3 rounded-full"
-                src={Avatar2}
+                className="w-[2rem] h-[2rem] rounded-full object-cover"
+                src={user?.user_picture}
               />
             </div>
-            <p className="text-neutral-900 text-[8px] font-normal font-['Poppins'] leading-none">
+            <p className="text-neutral-900 text-[11px] font-normal font-['Poppins'] leading-none">
               You and {selectedRider.seats_taken} other passengers from{" "}
               <span className="font-bold">
                 {selectedRider.rider_route.route_from}

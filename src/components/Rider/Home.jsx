@@ -231,7 +231,7 @@ const Home = () => {
               <div className="w-4 h-4">
                 <img src={clockIcon} alt="" />
               </div>
-              <p className="trips w-full text-[9.11px] text-[#171817]">
+              <p className="trips w-full text-[8.11px] text-[#171817]">
                 {tripDetails?.hrs}
               </p>
             </div>

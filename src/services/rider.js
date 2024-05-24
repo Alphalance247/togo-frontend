@@ -114,3 +114,4 @@ export const getTripsDetails = async (token) => {
   const response = await axios.get(`${baseUrl}/trip-details/`, config);
   return response;
 };
+

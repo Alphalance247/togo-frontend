@@ -9,21 +9,82 @@ import { Link } from "react-router-dom";
 import fromHereToThere from "../../../assets/from-here-to-there.png";
 import discountIcon from "../../../assets/rider-discount-circle.png";
 import Money from "../../../assets/money.svg";
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toggleLoader } from "../../reducers/loaderReducer";
+import { getRideTicket } from "../../services/passenger";
+// import Ticket from "./Ticket";
+import { format, parseISO } from "date-fns";
 
 const RideTicket = () => {
+  const { ref } = useParams();
+  const dispatch = useDispatch();
+  const { token } = useSelector((state) => state.user);
+  const [ticket, setTicket] = useState(null);
+  const [orderDate, setOrderDate] = useState(null);
+
+  // const isoDateString = ticket?.user_order.order_datetime;
+
+  // // Parse the ISO date string
+  // if (isoDateString) {
+  //   const date = parseISO(isoDateString);
+
+  // // Format the date
+  // const formattedDate = format(date, "EEEE do MMMM, yyyy");
+  // }
+
+  const formatDate = (isoDateString) => {
+    const date = parseISO(isoDateString);
+    return format(date, "EEEE do MMMM, yyyy");
+  };
+
+  // Example usage
+  const isoDateString = "2024-05-24T09:13:30.952733+01:00";
+  console.log(formatDate(isoDateString)); // Output: Friday 24th May, 2024
+
+  useEffect(() => {
+    const fetchTicket = async () => {
+      dispatch(toggleLoader(true));
+      try {
+        const response = await getRideTicket(token, ref);
+        if (response.status === 200) {
+          dispatch(toggleLoader(false));
+          console.log(response.data);
+          setTicket(response.data);
+
+          const formattedDate = formatDate(
+            response.data.user_order.order_datetime
+          );
+          setOrderDate(formattedDate);
+        }
+      } catch (error) {
+        dispatch(toggleLoader(false));
+        console.error(error);
+      }
+    };
+
+    fetchTicket();
+  }, []);
   return (
     <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-full flex">
         <div className="flex gap-4 pt-12 px-4">
-          <img src={riderPic} className="w-12 h-12 rounded-full" alt="" />
+          <img
+            src={ticket?.rider.user_picture}
+            className="w-12 h-12 object-cover rounded-full"
+            alt=""
+          />
           <div className="flex flex-col gap-1">
-            <p className="text-white font-semibold text-[13.63px] text-wrap break-words w-[14ch]">
-              {"Daniel"} {"Rasheed"}
+            <p className="text-white font-semibold text-[11.63px] text-wrap break-words w-[20ch]">
+              {ticket?.rider.first_name} {ticket?.rider.last_name}
             </p>
             <div className="flex gap-2 h-4 items-center">
-              <p className="text-[13.33px] text-white">Toyota corolla</p>
+              <p className="text-[13.33px] text-white">
+                {ticket?.vehicle.brand}
+              </p>
               <p className="w-[62px] h-6 rounded-md p-1 flex justify-center items-center gap-2 bg-[#F8F1BA] text-[10.11px] text-[#1D1E1D] font-semibold">
-                {"ABTW578E"}
+                {ticket?.vehicle.plate_no}
               </p>
             </div>
           </div>
@@ -36,48 +97,43 @@ const RideTicket = () => {
 
       <div className="h-[600px] w-full bg-white mt-[80px] p-0 rounded-t-[30px] relative">
         <img
-          src={Car}
+          src={ticket?.vehicle.car_pic}
           alt="The rider's car"
-          className="w-[95px] h-[95px] rounded-xl absolute left-[254px] -top-12"
+          className="w-[95px] h-[95px] rounded-xl absolute left-[254px] -top-10"
         />
         <div className="flex flex-col gap-8 px-4 pt-4">
           <div className=" flex flex-col gap-8 w-full">
             <div className="flex flex-col gap-8 w-[240px]">
               <div className="flex gap-2 items-center">
                 <img src={calendarIcon} className="w-4 h-4" alt="" />
-                <p className="text-[11.33px] poppins font-thin">
-                  Thursday 9th September, 2024
-                </p>
+                <p className="text-[11.33px] poppins font-thin">{orderDate}</p>
               </div>
 
-             <div className="h-12 flex gap-4">
-                  <img className="w-3" src={fromHereToThere} alt="" />
-                  <div className="w-fit h-12 flex flex-col gap-[150px]">
-                    <div className="w-[75px] h-12 flex flex-col gap-6 ">
-                      <p className="w-full h-4 poppins text-[13.11px] leading-3 text-[#1d1e1d]">
-                        Gwagalada
-                      </p>
-                      <p className="w-full h-4 poppins text-[13.11px] leading-4 text-[#1d1e1d]">
-                        Minna
-                      </p>
-                    </div>
+              <div className="h-12 flex gap-4">
+                <img className="w-3" src={fromHereToThere} alt="" />
+                <div className="w-fit h-12 flex flex-col gap-[150px]">
+                  <div className="w-[75px] h-12 flex flex-col gap-6 ">
+                    <p className="w-full h-4 poppins text-[13.11px] leading-3 text-[#1d1e1d]">
+                      {ticket?.user_order.route_from}
+                    </p>
+                    <p className="w-full h-4 poppins text-[13.11px] leading-4 text-[#1d1e1d]">
+                      {ticket?.user_order.bus_stop}
+                    </p>
                   </div>
                 </div>
+              </div>
             </div>
 
             <div className="flex items-center">
               <div className="w-[45px] pl-4 flex">
-                {[1,2,3].map((order, index) => (
-                  <img
-                    key={index}
-                    src={riderPic}
-                    className="w-8 h-8 rounded-full -ml-4"
+              <img
+                    src={ticket?.user_order.passenger.user_picture}
+                    className="w-8 h-8 rounded-full -ml-4 object-cover"
                     alt=""
-                  />
-                ))}
+              />
               </div>
-              <p className="poppins text-[11.5px] ml-8 ">
-                You and 3 other passengers
+              <p className="poppins text-[11.5px]">
+                You and {ticket?.seats_taken} other passengers
               </p>
             </div>
 
@@ -95,18 +151,15 @@ const RideTicket = () => {
               </div>
 
               <div className="flex flex-col gap-8 items-end text-[#121212] text-[19px] font-bold leading-6 poppins">
-                <p className="">N 5500</p>
+                <p className="">N {ticket?.user_order.rider_price}</p>
                 <p>-</p>
               </div>
-
             </div>
           </div>
 
-          <Link
-            className="w-full poppins mt-8 rounded-[10px] py-3 px-[110px] h-12 bg-[#1d1e1d] text-white mx-auto"
-          >
+          <button className="w-full poppins mt-8 rounded-[10px] py-3 px-[110px] h-12 bg-[#1d1e1d] text-white mx-auto">
             Share Receipt
-          </Link>
+          </button>
         </div>
       </div>
     </div>
