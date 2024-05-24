@@ -17,18 +17,21 @@ const AvailableRides = () => {
     <>
       {trips.length > 0 ? (
         <div className="max-w-[390px] w-[90%] mx-auto">
-          <NavigateBack
-            currentRoute=""
-            previousRoute={"home"}
-            currentRouteWidth="46px"
-          />
+          <div className="-ml-4">
+            <NavigateBack
+              currentRoute=""
+              previousRoute={"home"}
+              // currentRouteWidth="46px"
+            />
+          </div>
+
           {trips.map((trip) => (
             <Link
               to={`/passenger/available_rides/${trip.id}`}
               key={trip.id}
-              className="flex justify-center items-center mt-[1rem] overflow-y-auto"
+              className="flex w-full justify-center items-center mt-[1rem] -ml-3 overflow-y-auto"
             >
-              <div className="w-full h-[6rem] flex gap-8 items-center px-3 xs:px-1">
+              <div className="w-full h-[6rem] flex gap-[12px] items-center px-3 xs:px-1">
                 <div className="flex gap-5 items-center">
                   <img
                     className="w-12 h-12 object-cover rounded-full"
