@@ -16,7 +16,7 @@ export const isValidPhoneNumber = (phoneNumber) => {
 
 export const isValidPassword = (password) => {
   const passwordRegex =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W)[A-Za-z\d\W]{8,}$/
   return passwordRegex.test(password);
 };
 

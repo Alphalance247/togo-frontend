@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import NavigateBack from "./NavigateBack";
@@ -12,6 +12,14 @@ const MessageDetails = () => {
   const [message, setMessage] = useState("");
   const messages = useSelector((state) => state.messages);
   const dispatch = useDispatch();
+  const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    if (messagesEndRef.current) {
+        messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+}, [messages]);
+
 
   const currentUser = messages.find(
     (message) => message.userId === Number(userId)
@@ -49,7 +57,7 @@ const MessageDetails = () => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 justify-end overflow-y-auto h-[calc(85vh - 6rem)]">
+      <div className="flex flex-col gap-4 overflow-y-auto hide-scrollbar h-[100%] row">
         {currentUserMessages.map((userMessage, index) => (
           <div
             key={index}
@@ -73,17 +81,18 @@ const MessageDetails = () => {
             </p>
           </div>
         ))}
+        <div ref={messagesEndRef} />
       </div>
 
-      <div className="w-full flex fixed bottom-7">
+      <div className="w-full max-w-[390px] flex fixed bottom-7">
         <input
           type="text"
           value={message}
           onChange={({ target }) => setMessage(target.value)}
-          className="w-[270px] h-11 rounded-[30px] py-3 px-4 bg-[#f3f3f3] outline-none"
+          className="w-[85%] h-11 rounded-[30px] py-3 px-4 bg-[#f3f3f3] outline-none"
           placeholder="Message"
         />
-        <button className="absolute right-10 top-1" onClick={handleSendMessage}>
+        <button className="absolute top-1 right-0" onClick={handleSendMessage}>
           <img src={sendMessageButton} alt="" />
         </button>
       </div>

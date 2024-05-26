@@ -62,60 +62,7 @@ const initialState = [{
         to: "user",
         time: "9:25am",
       },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
-      {
-        message: "I'll soon be there.📌",
-        from: "rider",
-        to: "user",
-        time: "9:25am",
-      },
+  
     ],
   },
   {

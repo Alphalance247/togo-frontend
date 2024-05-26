@@ -17,6 +17,25 @@
   flex-shrink: 0;
 }
 
+.row::before {
+  content: "";
+  flex: 0 0 350px;
+  visibility: hidden;
+}
+
+.hide-scrollbar {
+  /* For webkit browsers (Chrome, Safari) */
+  overflow: auto;
+  -ms-overflow-style: none;  /* Internet Explorer and Edge */
+  scrollbar-width: none;     /* Firefox */
+
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
+
+}
+
 .custom-bg {
   display: flex;
   justify-content: center;

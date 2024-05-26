@@ -728,7 +728,7 @@ const Rider = () => {
                   onChange={({ target }) => {
                     setBusStop(target.value);
                   }}
-                  placeholder="River Bus stop"
+                  placeholder="Input your final destination"
                 />
                 {errors.busStop && (
                   <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
