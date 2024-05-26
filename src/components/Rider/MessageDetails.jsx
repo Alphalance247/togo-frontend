@@ -84,7 +84,7 @@ const MessageDetails = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="w-full max-w-[390px] flex justify-between fixed bottom-7">
+      <div className="w-[90%] max-w-[390px] flex justify-between fixed bottom-7">
         <input
           type="text"
           value={message}
