@@ -84,15 +84,15 @@ const MessageDetails = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="w-full max-w-[390px] flex fixed bottom-7">
+      <div className="w-full max-w-[390px] flex justify-between fixed bottom-7">
         <input
           type="text"
           value={message}
           onChange={({ target }) => setMessage(target.value)}
-          className="w-[85%] h-11 rounded-[30px] py-3 px-4 bg-[#f3f3f3] outline-none"
+          className="w-[80%] h-11 rounded-[30px] py-3 px-4 bg-[#f3f3f3] outline-none"
           placeholder="Message"
         />
-        <button className="absolute top-1 right-0" onClick={handleSendMessage}>
+        <button className="" onClick={handleSendMessage}>
           <img src={sendMessageButton} alt="" />
         </button>
       </div>
