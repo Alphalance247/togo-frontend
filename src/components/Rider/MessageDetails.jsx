@@ -28,6 +28,7 @@ const MessageDetails = () => {
 
   const handleSendMessage = () => {
     if (!message) return;
+    messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
     dispatch(
       sendMessage({
         id: Number(userId),
