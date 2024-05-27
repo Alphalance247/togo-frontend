@@ -45,6 +45,7 @@ import PaymentNotification from './components/Rider/PaymentNotification';
 import TripNotification from './components/passenger/TripNotification';
 import ConfirmPaymentStatus from './components/passenger/ConfirmPaymentStatus';
 import RideTicket from './components/passenger/RideTicket';
+import MessageRider from './components/passenger/MessageRider';
 // import { useEffect } from "react";
 
 function App() {
@@ -141,10 +142,12 @@ function App() {
           path="/passenger/proceed_to_pay/:tripId"
           element={<ProceedToPay />}
         />
+
         <Route
-          path="/notification"
-          element={<LargeSizedNotification />}
+          path="/passenger/message_rider/:userId"
+          element={<MessageRider />}
         />
+       
 
         <Route
           path="/rider/home"

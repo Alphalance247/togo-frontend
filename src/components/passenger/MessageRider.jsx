@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import NavigateBack from "./NavigateBack";
+import NavigateBack from "../common/NavigateBack";
+import arrowLeft from "../../../assets/rider-arrow-left.png";
 import makeACall from "../../../assets/makeACall.png";
 import sendMessageButton from "../../../assets/sendMessageButton.png";
 import { getCurrentTime } from "../../utils";
@@ -16,10 +17,12 @@ const MessageDetails = () => {
 
   useEffect(() => {
     if (messagesEndRef.current) {
-        messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+      // Using setTimeout to ensure DOM is fully updated before scrolling
+      setTimeout(() => {
+        messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+      }, 100);
     }
-}, [messages]);
-
+  }, [messages]);
 
   const currentUser = messages.find(
     (message) => message.userId === Number(userId)
@@ -44,16 +47,32 @@ const MessageDetails = () => {
 
   return (
     <div className="max-w-[390px] w-[90%] mx-auto flex flex-col h-[85vh]">
-      <div className="flex z-50 w-[90%] items-center pt-6 bg-[white] fixed">
-        <NavigateBack
-          currentRoute={`${currentUser.userName}`}
-          previousRoute={"inbox"}
-          currentRouteWidth="30ch"
-        />
-        <div className="w-[3.2rem] h-[3.2rem] p-[10px] flex justify-start gap-[10px] ">
-          <Link to={`/rider/inbox/call/${userId}`}>
-            <img className="w-[50px]" src={makeACall} alt="" />
+      <div className="flex z-50 w-[90%] max-w-[390px] items-center py-6 mb-4 bg-[white] fixed">
+        <div
+          className={`w-full message-header flex items-center justify-between`}
+        >
+          <Link
+            to={`/passenger/ride_ticket/{trip.id}`}
+            className="w-10 h-10 rounded-[10px] border p-2 flex gap-[10px] mt-4 bg-white "
+          >
+            <img src={arrowLeft} alt="" />
           </Link>
+          <div
+            className={`poppins h-6 flex flex-col gap-1 font-semibold leading-6 text-lg text-[#121212]`}
+          >
+            <p>Daniel Rasheed</p>
+            <div className="flex gap-2 items-center">
+              <p className="w-[62px] h-6 rounded-md p-1 flex items-center justify-center gap-2 bg-[#F8F1BA] text-[11.11px] text-[#1D1E1D] font-medium">
+                ABG123HJ
+              </p>
+              <p className="text-[11.11px] font-normal">Toyota Corolla</p>
+            </div>
+          </div>
+          <div className="w-8 h-8 mt-4">
+            <Link to={`/passenger/inbox/call/${userId}`}>
+              <img className="" src={makeACall} alt="" />
+            </Link>
+          </div>
         </div>
       </div>
 

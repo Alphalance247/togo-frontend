@@ -16,10 +16,12 @@ const MessageDetails = () => {
 
   useEffect(() => {
     if (messagesEndRef.current) {
+      // Using setTimeout to ensure DOM is fully updated before scrolling
+      setTimeout(() => {
         messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
     }
-}, [messages]);
-
+  }, [messages]);
 
   const currentUser = messages.find(
     (message) => message.userId === Number(userId)
@@ -28,7 +30,6 @@ const MessageDetails = () => {
 
   const handleSendMessage = () => {
     if (!message) return;
-    messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
     dispatch(
       sendMessage({
         id: Number(userId),

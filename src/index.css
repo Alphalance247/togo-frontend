@@ -19,7 +19,7 @@
 
 .row::before {
   content: "";
-  flex: 0 0 350px;
+  flex: 0 0 400px;
   visibility: hidden;
 }
 
@@ -278,6 +278,18 @@ input:checked + .slider:before {
   scrollbar-width: thin;
   scrollbar-color: #ccc #f4f4f4;
 }
+/* 
+@media screen and (max-width: 410px){
+  .message-header {
+    width: 92%;
+  }
+}
+
+@media screen and (max-width: 380px){
+  .message-header {
+    width: 90%;
+  }
+} */
 
 
 

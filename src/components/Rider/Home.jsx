@@ -182,8 +182,8 @@ const Home = () => {
           onClick={handleGoOnline}
           className={
             onlineStatus === "False"
-              ? "flex justify-around w-full h-[72px] bg-[#e8e9e8] rounded-[20px] cursor-pointer"
-              : "flex justify-around flex-row-reverse w-full h-[72px] bg-[#e8e9e8] rounded-[20px] cursor-pointer"
+              ? "flex justify-around w-full h-[72px] bg-[#e8e9e8] text-black rounded-[20px] cursor-pointer"
+              : "flex justify-around flex-row-reverse w-full h-[72px] bg-[#EAFFF5] text-[#737573] rounded-[20px] cursor-pointer"
           }
         >
           <div className="flex gap-[5px] mt-4 w-[99px] h-10">
@@ -203,7 +203,7 @@ const Home = () => {
             })}
           </div>
 
-          <p className="go-online w-[95px] h-6 mt-6 font-semibold leading-6 text-black text-lg">
+          <p className="go-online w-[95px] h-6 mt-6 font-semibold leading-6 text-lg">
             {onlineStatus === "False" ? "Go Online" : "Go Offline"}
           </p>
         </div>
