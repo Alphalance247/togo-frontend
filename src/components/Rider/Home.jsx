@@ -183,7 +183,7 @@ const Home = () => {
           className={
             onlineStatus === "False"
               ? "flex justify-around w-full h-[72px] bg-[#e8e9e8] text-black rounded-[20px] cursor-pointer"
-              : "flex justify-around flex-row-reverse w-full h-[72px] bg-[#EAFFF5] text-[#737573] rounded-[20px] cursor-pointer"
+              : "flex justify-around flex-row-reverse w-full h-[72px] bg-[#cdfbe4] text-[#737573] rounded-[20px] cursor-pointer"
           }
         >
           <div className="flex gap-[5px] mt-4 w-[99px] h-10">
