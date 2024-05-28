@@ -46,16 +46,16 @@ const MessageDetails = () => {
 
   return (
     <div className="max-w-[390px] w-[90%] mx-auto flex flex-col h-[85vh]">
-      <div className="flex z-50 w-[90%] items-center pt-6 bg-[white] fixed">
+      <div className="flex z-50 w-[90%] max-w-[390px] items-center justify-between pt-6 bg-[white] fixed">
         <NavigateBack
           currentRoute={`${currentUser.userName}`}
           previousRoute={"inbox"}
-          currentRouteWidth="30ch"
+          // currentRouteWidth="30ch"
         />
-        <div className="w-[3.2rem] h-[3.2rem] p-[10px] flex justify-start gap-[10px] ">
-          <Link to={`/rider/inbox/call/${userId}`}>
+        <div className="w-8 h-8 mt-2">
+          {/* <Link to={`/rider/inbox/call/${userId}`}> */}
             <img className="w-[50px]" src={makeACall} alt="" />
-          </Link>
+          {/* </Link> */}
         </div>
       </div>
 
