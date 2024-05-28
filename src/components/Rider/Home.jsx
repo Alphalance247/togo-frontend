@@ -50,13 +50,13 @@ const Home = () => {
         dispatch(toggleLoader(false));
         console.log(response.data?.status);
         if (response.data?.status === "true") {
-          dispatch(
-            newNotification({
-              message: "Online!",
-              extraMessage: "You can now receive orders",
-              type: "success",
-            })
-          );
+          // dispatch(
+          //   newNotification({
+          //     message: "Online!",
+          //     extraMessage: "You can now receive orders",
+          //     type: "success",
+          //   })
+          // );
           const userData = JSON.parse(
             window.localStorage.getItem("TogoUserData")
           );
@@ -78,13 +78,13 @@ const Home = () => {
             JSON.stringify(updatedUserData)
           );
         } else if (response.data?.status === "false") {
-          dispatch(
-            newNotification({
-              message: "Offline!",
-              extraMessage: "You will no longer receive orders",
-              type: "warning",
-            })
-          );
+          // dispatch(
+          //   newNotification({
+          //     message: "Offline!",
+          //     extraMessage: "You will no longer receive orders",
+          //     type: "warning",
+          //   })
+          // );
           const userData = JSON.parse(
             window.localStorage.getItem("TogoUserData")
           );
