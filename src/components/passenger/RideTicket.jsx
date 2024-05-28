@@ -24,24 +24,10 @@ const RideTicket = () => {
   const [ticket, setTicket] = useState(null);
   const [orderDate, setOrderDate] = useState(null);
 
-  // const isoDateString = ticket?.user_order.order_datetime;
-
-  // // Parse the ISO date string
-  // if (isoDateString) {
-  //   const date = parseISO(isoDateString);
-
-  // // Format the date
-  // const formattedDate = format(date, "EEEE do MMMM, yyyy");
-  // }
-
   const formatDate = (isoDateString) => {
     const date = parseISO(isoDateString);
     return format(date, "EEEE do MMMM, yyyy");
   };
-
-  // Example usage
-  const isoDateString = "2024-05-24T09:13:30.952733+01:00";
-  console.log(formatDate(isoDateString)); // Output: Friday 24th May, 2024
 
   useEffect(() => {
     const fetchTicket = async () => {
@@ -89,7 +75,9 @@ const RideTicket = () => {
             </div>
           </div>
           <div className="flex gap-2 items-start ml-4">
-            <img src={message} className="w-10 h-10" alt="" />
+            <Link to={`/passenger/message_rider/?pay_ref=${ref}&rider_id=${ticket?.rider.id}`}>
+              <img src={message} className="w-10 h-10" alt="" />
+            </Link>
             <img src={call} className="w-10 h-10" alt="" />
           </div>
         </div>
@@ -126,11 +114,11 @@ const RideTicket = () => {
 
             <div className="flex items-center">
               <div className="w-[45px] pl-4 flex">
-              <img
-                    src={ticket?.user_order.passenger.user_picture}
-                    className="w-8 h-8 rounded-full -ml-4 object-cover"
-                    alt=""
-              />
+                <img
+                  src={ticket?.user_order.passenger.user_picture}
+                  className="w-8 h-8 rounded-full -ml-4 object-cover"
+                  alt=""
+                />
               </div>
               <p className="poppins text-[11.5px]">
                 You and {ticket?.seats_taken} other passengers

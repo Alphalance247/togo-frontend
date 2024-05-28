@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import NavBar from "./NavBar";
 import Rectangle1 from "../../../assets/Rectangle-1.png";
+import Rectangle2 from "../../../assets/Rectangle_Black.png";
 import goldCoinNaira from "../../../assets/gold-coin-naira-icon.png";
 import carIcon from "../../../assets/rider-car.png";
 import clockIcon from "../../../assets/rider-clock.png";
@@ -183,11 +184,11 @@ const Home = () => {
           className={
             onlineStatus === "False"
               ? "flex justify-around w-full h-[72px] bg-[#e8e9e8] text-black rounded-[20px] cursor-pointer"
-              : "flex justify-around flex-row-reverse w-full h-[72px] bg-[#cdfbe4] text-[#737573] rounded-[20px] cursor-pointer"
+              : "flex justify-around flex-row-reverse w-full h-[72px] bg-[#cdfbe4] text-black rounded-[20px] cursor-pointer"
           }
         >
           <div className="flex gap-[5px] mt-4 w-[99px] h-10">
-            {[1, 2, 3, 4].map((el) => {
+           {onlineStatus === "False" && ([1, 2, 3, 4].map((el) => {
               return (
                 <div key={el} className="w-[21px] h-10">
                   <img
@@ -200,7 +201,22 @@ const Home = () => {
                   />
                 </div>
               );
-            })}
+            }))}
+            {onlineStatus === "True" && ([1, 2, 3].map((el) => {
+              return (
+                <div key={el} className="w-[21px] h-10">
+                  <img
+                    className={
+                      onlineStatus === "True"
+                        ? "rotate-180 absolute transition-all duration-200 ease-in w-12"
+                        : "transition-all duration-200 ease-out"
+                    }
+                    src={Rectangle2}
+                  />
+                </div>
+              );
+            }))}
+
           </div>
 
           <p className="go-online w-[95px] h-6 mt-6 font-semibold leading-6 text-lg">
@@ -259,8 +275,8 @@ const Home = () => {
               Confirmation
               <br /> Rate
             </p>
-            <p className="w-[47px] h-8 absolute top-[77px] xs:left-[14px] left-[23px] font-bold xs:text-[20px] text-[23.04px] leading-8 text-black">
-              {tripDetails?.confirmation_rate}%
+            <p className="w-[47px] text-wrap absolute top-[77px] xs:left-[14px] left-[23px] font-bold xs:text-[20px] text-[23.04px] leading-8 text-black">
+              {(Number(tripDetails?.confirmation_rate)).toFixed(2)}%
             </p>
           </div>
         </div>

@@ -144,7 +144,7 @@ function App() {
         />
 
         <Route
-          path="/passenger/message_rider/:userId"
+          path="/passenger/message_rider"
           element={<MessageRider />}
         />
        
