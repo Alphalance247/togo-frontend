@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import NavBar from "./NavBar";
 import Rectangle1 from "../../../assets/Rectangle-1.png";
-import Rectangle2 from "../../../assets/Rectangle_Black.png";
+import Rectangle2 from "../../../assets/fast-forward.png";
 import goldCoinNaira from "../../../assets/gold-coin-naira-icon.png";
 import carIcon from "../../../assets/rider-car.png";
 import clockIcon from "../../../assets/rider-clock.png";
