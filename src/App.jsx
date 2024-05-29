@@ -18,7 +18,7 @@ import PassengerSettings from './components/passenger/Settings';
 import RiderHome from './components/Rider/Home';
 import RiderOrder from './components/Rider/Orders';
 import RiderInbox from './components/Rider/Inbox';
-import RiderMessageDetails from './components/Rider/MessageDetails';
+import RiderMessageDetails from './components/Rider/MessagePassenger';
 import RiderMakeACall from './components/Rider/MakeACall';
 import RiderRoutes from './components/Rider/Routes';
 import RiderRides from './components/Rider/Rides';
@@ -46,6 +46,9 @@ import TripNotification from './components/passenger/TripNotification';
 import ConfirmPaymentStatus from './components/passenger/ConfirmPaymentStatus';
 import RideTicket from './components/passenger/RideTicket';
 import MessageRider from './components/passenger/MessageRider';
+import PaymentSettings from './components/passenger/PaymentSettings';
+import PassengerTrips from './components/passenger/Trips';
+import Support from './components/passenger/Support';
 // import { useEffect } from "react";
 
 function App() {
@@ -85,7 +88,7 @@ function App() {
         />
         <Route
           path="/passenger/settings/payment"
-          element={<PassengerPayment />}
+          element={<PaymentSettings />}
         />
          <Route
           path="/passenger/settings/profile"
@@ -146,6 +149,16 @@ function App() {
         <Route
           path="/passenger/message_rider"
           element={<MessageRider />}
+        />
+
+        <Route
+          path="/passenger/settings/trips"
+          element={<PassengerTrips />}
+        />
+
+        <Route
+          path="/passenger/settings/support"
+          element={<Support />}
         />
        
 

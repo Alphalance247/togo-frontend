@@ -1,0 +1,17 @@
+import EmptyPage from "../common/EmptyPage";
+import NavigateBack from "../common/NavigateBack";
+const PassengerTrips = () => {
+  return (
+    <div className="w-[90%] max-w-[390px] mt-4">
+      <div className="w-full">
+        <NavigateBack
+          currentRoute="Trips"
+          previousRoute={`settings`}
+        />
+      </div>
+      <EmptyPage text={"Not availble. Coming soon."} />
+    </div>
+  );
+};
+
+export default PassengerTrips;
