@@ -10,7 +10,9 @@ const Trips = () => {
           currentRouteWidth=""
         />
       </div>
-      <EmptyPage text={"Not availble. Coming soon."} />
+      <div className="ml-4">
+        <EmptyPage text={"Not availble. Coming soon."} />
+      </div>
     </div>
   );
 };
