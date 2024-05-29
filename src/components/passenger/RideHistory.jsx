@@ -100,8 +100,8 @@ const RideHistory = () => {
             </div>
           </Link>
         ) : (
-          <div className="absolute h-[112px] mt-4 w-[90%] max-w-[390px]">
-            <EmptyPage text="No ride history." />
+          <div className="absolute mt-4 w-[90%] max-w-[390px]">
+            {/* <EmptyPage text="No ride history." /> */}
           </div>
         )}
       </div>
