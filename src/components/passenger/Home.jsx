@@ -173,9 +173,9 @@ const Home = () => {
           </div>
         </div>
 
-        <div className='w-full'>
+        {/* <div className='w-full'>
           <RideHistory />
-        </div>
+        </div> */}
 
         <div className="w-full mb-24">
           <NavBar currentRoute={'home'} />
