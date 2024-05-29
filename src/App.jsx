@@ -238,7 +238,7 @@ function App() {
           }
         />
         <Route
-          path="/rider/inbox/message/:userId"
+          path="/rider/inbox/message/:passengerId"
           element={
             <ProtectedRoute role={'rider'}>
               <RiderMessageDetails />

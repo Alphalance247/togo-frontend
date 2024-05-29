@@ -14,11 +14,13 @@ import tripsReducer from './reducers/tripsReducer.js';
 import ridesReducer from "./reducers/ridesReducer.js";
 import landmarksReducer from './reducers/landmarksReducer.js';
 import loaderReducer from './reducers/loaderReducer.js';
+import chatReducer from './reducers/chatReducer.js';
 // import FirstPage from './components/FirstPage.jsx';
 
 const store = configureStore({
   reducer: {
     messages: messagesReducer,
+    chat: chatReducer,
     notification: notificationReducer,
     tripNotification: tripNotificationReducer,
     user: userReducer,

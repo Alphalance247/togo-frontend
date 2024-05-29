@@ -115,3 +115,11 @@ export const getTripsDetails = async (token) => {
   return response;
 };
 
+export const getChatConnectedUsers = async (token) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`http://togo-backend-2e254d713f2f.herokuapp.com/chat/conntected-users-list/`, config);
+  return response;
+};
+

@@ -3,6 +3,7 @@ import { useState, useRef  } from 'react';
 import greenCallIcon from '../../../assets/greenCallIcon.png'
 import redCallIcon from '../../../assets/redCallIcon.png'
 import grayCallIcon from '../../../assets/grayCallIcon.png'
+import EmptyPage from '../common/EmptyPage';
 
 const Calls = ({activeTab, handleMessagesClick}) => {
   const swiperRef = useRef(null);
@@ -36,7 +37,8 @@ const Calls = ({activeTab, handleMessagesClick}) => {
       ref={swiperRef}
       className="w-full min-h-[77vh] flex flex-col gap-6"
     >
-      <div className="w-full flex flex-col gap-3 mt-4">
+      <EmptyPage text={'Calls is not availble. Coming soon.'} />
+      {/* <div className="w-full flex flex-col gap-3 mt-4">
           <p className="w-[35px] h-4 poppins 11.11px leading-4 text-[#1d1e1d] font-medium">Today</p>
           <div className="w-full flex flex-col gap-3 ">
             <div className="w-full h-12 rounded-[10px] py-2 px-4 flex items-end gap-[93px] bg-[#f3f3f3] ">
@@ -73,7 +75,7 @@ const Calls = ({activeTab, handleMessagesClick}) => {
               <p className='poppins text-[9.26px] text-[#121212] leading-4 w-[37px] h-4 '>9:23 am</p>
             </div>
           </div>
-      </div>
+      </div> */}
 
     </div>
   );
