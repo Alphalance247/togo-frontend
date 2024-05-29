@@ -18,7 +18,7 @@ const NavigateBack = ({ currentRoute, previousRoute, currentRouteWidth }) => {
         <img src={arrowLeft} alt="" />
       </Link>
       <p
-        className={`poppins w-[${currentRouteWidth}] h-6 mt-4 ml-4 font-semibold leading-6 text-lg text-[#121212]`}
+        className={`poppins w-[${currentRouteWidth}] h-6 mt-4 ml-4 font-semibold leading-6 text-lg `}
       >
         {currentRoute}
       </p>

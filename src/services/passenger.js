@@ -76,3 +76,11 @@ export const getRideTicket = (token, paymentRef) => {
   const response = axios.get(`${baseUrl}/passenger/receipt/${paymentRef}/`, config);
   return response;
 }
+
+export const getTickets = (token) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = axios.get(`${baseUrl}/passenger/tickets/`, config);
+  return response;
+}

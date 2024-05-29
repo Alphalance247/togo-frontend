@@ -134,7 +134,7 @@ function App() {
         />
         <Route path="/passenger/home" element={<PassengerHome />} />
         <Route path="/passenger/order" element={<PassengerOrder />} />
-        <Route path="/passenger/ticket" element={<PassengerTicket />} />
+        <Route path="/passenger/tickets" element={<PassengerTicket />} />
         <Route path="/passenger/settings" element={<PassengerSettings />} />
         <Route path="/passenger/available_rides" element={<AvailableRides />} />
         <Route

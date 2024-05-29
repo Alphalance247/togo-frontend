@@ -16,6 +16,8 @@ import { toggleLoader } from "../../reducers/loaderReducer";
 import { getRideTicket } from "../../services/passenger";
 // import Ticket from "./Ticket";
 import { format, parseISO } from "date-fns";
+import NavigateBack from "../common/NavigateBack";
+import { newNotification } from "../../reducers/notificationReducer";
 
 const RideTicket = () => {
   const { ref } = useParams();
@@ -52,8 +54,21 @@ const RideTicket = () => {
 
     fetchTicket();
   }, []);
+
+  const handleMessageClickWhenRideCompleted = () => {
+    dispatch(
+      newNotification({
+        message: "Ride has been completed",
+        extraMessage: 'Kindly send report for any issues',
+        type: "error",
+      })
+    );
+  }
   return (
     <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
+      <div className="w-full mt-4 text-white">
+        <NavigateBack currentRoute="Ride Ticket" previousRoute={`tickets`} />
+      </div>
       <div className="w-full flex">
         <div className="flex gap-4 pt-12 px-4">
           <img
@@ -75,9 +90,17 @@ const RideTicket = () => {
             </div>
           </div>
           <div className="flex gap-2 items-start ml-4">
-            <Link to={`/passenger/message_rider/?pay_ref=${ref}&rider_id=${ticket?.rider.id}`}>
-              <img src={message} className="w-10 h-10" alt="" />
-            </Link>
+            {ticket?.user_order.rider_order_status !== "Completed" ? (
+              <Link
+                to={`/passenger/message_rider/?pay_ref=${ref}&rider_id=${ticket?.rider.id}`}
+              >
+                <img src={message} className="w-10 h-10" alt="" />
+              </Link>
+            ) : (
+              <div onClick={handleMessageClickWhenRideCompleted}>
+                <img src={message} className="w-10 h-10" alt="" />
+              </div>
+            )}
             <img src={call} className="w-10 h-10" alt="" />
           </div>
         </div>
@@ -145,9 +168,9 @@ const RideTicket = () => {
             </div>
           </div>
 
-          <button className="w-full poppins mt-8 rounded-[10px] py-3 h-12 bg-[#1d1e1d] text-white mx-auto">
+          {/* <button className="w-full poppins mt-8 rounded-[10px] py-3 h-12 bg-[#1d1e1d] text-white mx-auto">
             Share Receipt
-          </button>
+          </button> */}
         </div>
       </div>
     </div>

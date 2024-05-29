@@ -31,7 +31,7 @@ const AvailableRides = () => {
               key={trip.id}
               className="flex w-full justify-center items-center mt-[1rem] overflow-y-auto"
             >
-              <div className="w-full h-[6rem] flex gap-[12px] items-center px-3 xs:px-1">
+              <div className="w-full h-[6rem] flex gap-[12px] justify-around items-center px-3 xs:px-1">
                 <div className="flex gap-5 items-center">
                   <img
                     className="w-12 h-12 object-cover rounded-full"
@@ -75,7 +75,7 @@ const AvailableRides = () => {
                       <div className="flex items-center gap-2">
                         <img className="w-[6px] h-[6px]" src={Dot} alt="" />
                         <p className="text-neutral-400 text-[7px] font-normal font-['Poppins'] leading-none">
-                          {trip.rider_route.trip_duration} away
+                          ~{trip.rider_route.trip_duration}
                         </p>
                       </div>
                     </div>
