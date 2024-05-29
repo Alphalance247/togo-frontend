@@ -30,6 +30,8 @@ const Routes = ({ previousRoute }) => {
     format: "AM",
   });
 
+  console.log(schedule)
+
   const [clickedTimeValue, setClickedTimeValue] = useState("");
   const [isClickedDays, setIsClickedDays] = useState({
     0: false,
