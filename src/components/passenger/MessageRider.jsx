@@ -2,7 +2,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
-import { sendMessage, receiveMessage } from '../../reducers/chatReducer';
+import {
+  sendMessage,
+  receiveMessage,
+  setMessages,
+} from "../../reducers/chatReducer";
 import arrowLeft from "../../../assets/rider-arrow-left.png";
 import makeACall from "../../../assets/makeACall.png";
 import sendMessageButton from "../../../assets/sendMessageButton.png";
@@ -25,48 +29,89 @@ const MessageDetails = () => {
   const payRef = queryParams.get("pay_ref");
   const riderId = queryParams.get("rider_id");
 
-  const setupWebSocket = () => {
-    const socket = chatSocket(token, riderId)
+  const [riderInfo, setRiderInfo] = useState({});
 
-    socket.onopen = () => {
+  const loadRiderChatMessagesFromLocalStorage = () => {
+    // Retrieve existing rider chat data from local storage
+    const riderChatData = JSON.parse(localStorage.getItem("riderChat")) || {};
+    if (riderChatData[riderId]) {
+      setRiderInfo(riderChatData[riderId].riderInfo || {});
+      dispatch(
+        setMessages({ messages: riderChatData[riderId]?.messages || [] })
+      );
+    }
+  };
+
+  const saveRiderChatMessagesToLocalStorage = (newMessage) => {
+    // Retrieve existing rider chat data from local storage
+    const riderChatData = JSON.parse(localStorage.getItem("riderChat")) || {};
+
+    // Retrieve existing messages for the specified riderId, or initialize as an empty array
+    const existingMessages = riderChatData[riderId]?.messages || [];
+
+    // Check if the new message id already exists in the existing messages
+    const isMessageIdExists = existingMessages.some(
+      (msg) => msg.id === newMessage.id
+    );
+
+    // If the message id already exists, do not add it to the existing messages
+    if (isMessageIdExists) {
+      return;
+    }
+    // Merge the new message with existing messages for the rider
+    const updatedMessages = [...existingMessages, newMessage];
+
+    // Update rider chat data with the updated messages for the specified riderId
+    riderChatData[riderId] = {
+      ...riderChatData[riderId],
+      messages: updatedMessages,
+    };
+
+    // Set the updated rider chat data back to local storage
+    localStorage.setItem("riderChat", JSON.stringify(riderChatData));
+  };
+
+  const setupWebSocket = () => {
+    const newSocket = chatSocket(token, riderId);
+
+    newSocket.onopen = () => {
       console.log("Connected to chat WebSocket server");
     };
 
-    socket.onmessage = (event) => {
+    newSocket.onmessage = (event) => {
       const parsedMessage = JSON.parse(event.data);
       if (parsedMessage.type === "chat_message") {
-        const { message, sender, time } = parsedMessage;
-        console.log('message: ', parsedMessage)
-        dispatch(
-          receiveMessage({
-            message: {
-              message,
-              from: sender.user_type,
-              to: 'passenger',
-              time,
-            },
-          })
-        );
+        const { id, message, sender, time } = parsedMessage;
+        console.log("message: ", parsedMessage);
+        const newMessage = {
+          id,
+          message,
+          from: sender.user_type,
+          to: "passenger",
+          time,
+        };
+        dispatch(receiveMessage({ message: newMessage }));
+        saveRiderChatMessagesToLocalStorage(newMessage);
       }
     };
 
-    socket.onerror = (error) => {
+    newSocket.onerror = (error) => {
       console.error("Chat WebSocket error:", error);
     };
 
-    socket.onclose = () => {
+    newSocket.onclose = () => {
       console.log("Disconnected from chat WebSocket server");
     };
 
-    setSocket(socket);
+    setSocket(newSocket);
 
-    if (socket.readyState === 1)
-        return () => {
-          socket.close();
-        };
+    return () => {
+      newSocket.close();
+    };
   };
 
   useEffect(() => {
+    loadRiderChatMessagesFromLocalStorage();
     const cleanup = setupWebSocket();
 
     return () => {
@@ -76,14 +121,15 @@ const MessageDetails = () => {
 
   useEffect(() => {
     if (messagesEndRef.current) {
-      setTimeout(() => {
-        messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages]);
 
   const handleSendMessage = () => {
     if (!message) return;
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
     if (socket && socket.readyState === WebSocket.OPEN) {
       const messageData = {
         type: "chat_message",
@@ -96,16 +142,6 @@ const MessageDetails = () => {
         time: getCurrentTime(),
       };
       socket.send(JSON.stringify(messageData));
-    //   dispatch(
-    //     sendMessage({
-    //       message: {
-    //         message,
-    //         from: userType,
-    //         to: "rider",
-    //         time: getCurrentTime(),
-    //       },
-    //     })
-    //   );
       setMessage("");
     }
   };
@@ -113,17 +149,26 @@ const MessageDetails = () => {
   return (
     <div className="max-w-[390px] w-[90%] mx-auto flex flex-col h-[85vh]">
       <div className="flex z-50 w-[90%] max-w-[390px] items-center py-6 mb-4 bg-[white] fixed">
-        <div className={`w-full message-header flex items-center justify-between`}>
-          <Link to={`/passenger/ride_ticket/${payRef}`} className="w-10 h-10 rounded-[10px] border p-2 flex gap-[10px] mt-4 bg-white ">
+        <div
+          className={`w-full message-header flex items-center justify-between`}
+        >
+          <Link
+            to={`/passenger/ride_ticket/${payRef}`}
+            className="w-10 h-10 rounded-[10px] border p-2 flex gap-[10px] mt-4 bg-white "
+          >
             <img src={arrowLeft} alt="" />
           </Link>
-          <div className={`poppins h-6 flex flex-col gap-1 font-semibold leading-6 text-lg text-[#121212]`}>
-            <p>Ikechukwu Nnamdi</p>
+          <div
+            className={`poppins h-6 flex flex-col gap-1 font-semibold leading-6 text-lg text-[#121212]`}
+          >
+            <p>{riderInfo?.name}</p>
             <div className="flex gap-2 items-center self-center">
               <p className="w-[62px] h-6 rounded-md p-1 flex items-center justify-center gap-2 bg-[#F8F1BA] text-[11.11px] text-[#1D1E1D] font-medium">
-                ABG123HJ
+                {riderInfo?.plateNo}
               </p>
-              <p className="text-[11.11px] font-normal">Toyota Corolla</p>
+              <p className="text-[11.11px] font-normal">
+                {riderInfo?.vehicleBrand}
+              </p>
             </div>
           </div>
           <div className="w-8 h-8 mt-4">
@@ -134,11 +179,26 @@ const MessageDetails = () => {
 
       <div className="flex flex-col gap-4 overflow-y-auto hide-scrollbar h-[100%] row">
         {messages?.map((userMessage, index) => (
-          <div key={index} className={`w-full flex flex-col ${userMessage.from !== userType ? "items-end" : "items-start"}`}>
-            <div className={`w-[151px] rounded-[20px] p-3 gap-[10px] ${userMessage.from !== userType ? "bg-[#f3f3f3] rounded-br-none" : "bg-[#F8F1BA] rounded-bl-none"}`}>
-              <p className="poppins text-[11.11px] leading-4 text-[#1d1d1d]">{userMessage.message}</p>
+          <div
+            key={index}
+            className={`w-full flex flex-col ${
+              userMessage.from !== userType ? "items-end" : "items-start"
+            }`}
+          >
+            <div
+              className={`w-[151px] rounded-[20px] p-3 gap-[10px] ${
+                userMessage.from !== userType
+                  ? "bg-[#f3f3f3] rounded-br-none"
+                  : "bg-[#F8F1BA] rounded-bl-none"
+              }`}
+            >
+              <p className="poppins text-[11.11px] leading-4 text-[#1d1d1d]">
+                {userMessage.message}
+              </p>
             </div>
-            <p className="poppins text-[#949494] leading-4 text-[10.26px]">{userMessage.time}</p>
+            <p className="poppins text-[#949494] leading-4 text-[10.26px]">
+              {userMessage.time}
+            </p>
           </div>
         ))}
         <div ref={messagesEndRef} />

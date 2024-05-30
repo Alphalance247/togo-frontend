@@ -35,7 +35,7 @@ const PaymentSuccessUI = ({paymentRef}) => {
         className="w-full mx-auto flex-col justify-center items-start gap-2 flex"
       >
         <button className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
-          View Ride details
+          View Ride ticket
         </button>
       </Link>
     </div>

@@ -72,7 +72,7 @@ const Ticket = () => {
                 <Link
                   to={`/passenger/ride_ticket/${ticket.user_order.reference}`}
                   key={ticket.id}
-                  className="flex flex-col w-full rounded-[10px] h-[130px] p-4 gap-5 bg-[#F3F3F3]"
+                  className="flex flex-col w-full rounded-2xl h-[130px] p-4 gap-5 bg-[#F3F3F3]"
                 >
                   <div className="w-full flex h-6 justify-between items-center">
                     <div className="flex items-center w-[94px] h-6 gap-4">

@@ -30,6 +30,37 @@ const RideTicket = () => {
     const date = parseISO(isoDateString);
     return format(date, "EEEE do MMMM, yyyy");
   };
+  
+  const initializeRiderChatToLocalStorage = (data) => {
+    // Retrieve existing rider chat data from local storage
+    const existingRiderChat = JSON.parse(localStorage.getItem("riderChat")) || {};
+
+    // Extract necessary data from the provided rider object
+    const riderId = data.rider.id;
+    const name = `${data.rider.first_name} ${data.rider.last_name}`;
+    const phoneNo = data.rider.phone_no;
+    const plateNo = data.vehicle.plate_no;
+    const vehicleBrand = data.vehicle.brand
+
+    // Initialize the rider chat object with the extracted data
+    const updatedRiderChat = {
+        ...existingRiderChat,
+        [riderId]: {
+            riderInfo: {
+                name,
+                phoneNo,
+                plateNo,
+                vehicleBrand
+            },
+            // Preserve existing messages if they exist, otherwise initialize as empty array
+            messages: existingRiderChat[riderId] ? existingRiderChat[riderId].messages : [],
+        }
+    };
+
+    // Set the updated rider chat object to local storage
+    localStorage.setItem("riderChat", JSON.stringify(updatedRiderChat));
+};
+
 
   useEffect(() => {
     const fetchTicket = async () => {
@@ -40,6 +71,7 @@ const RideTicket = () => {
           dispatch(toggleLoader(false));
           console.log(response.data);
           setTicket(response.data);
+          initializeRiderChatToLocalStorage(response.data)
 
           const formattedDate = formatDate(
             response.data.user_order.order_datetime
