@@ -22,6 +22,7 @@ const MessageDetails = () => {
   const messages = useSelector((state) => state.chat.messages);
   const dispatch = useDispatch();
   const messagesEndRef = useRef(null);
+  const socketRef = useRef(null);
 
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
@@ -72,41 +73,52 @@ const MessageDetails = () => {
   };
 
   const setupWebSocket = () => {
-    const newSocket = chatSocket(token, riderId);
+    if (
+      !socketRef.current ||
+      socketRef.current.readyState === WebSocket.CLOSED
+    ) {
+      const newSocket = chatSocket(token, riderId);
+      socketRef.current = newSocket;
 
-    newSocket.onopen = () => {
-      console.log("Connected to chat WebSocket server");
-    };
+      newSocket.onopen = () => {
+        console.log("Connected to chat WebSocket server");
+      };
 
-    newSocket.onmessage = (event) => {
-      const parsedMessage = JSON.parse(event.data);
-      if (parsedMessage.type === "chat_message") {
-        const { id, message, sender, time } = parsedMessage;
-        console.log("message: ", parsedMessage);
-        const newMessage = {
-          id,
-          message,
-          from: sender.user_type,
-          to: "passenger",
-          time,
-        };
-        dispatch(receiveMessage({ message: newMessage }));
-        saveRiderChatMessagesToLocalStorage(newMessage);
-      }
-    };
+      newSocket.onmessage = (event) => {
+        const parsedMessage = JSON.parse(event.data);
+        if (parsedMessage.type === "chat_message") {
+          const { id, message, sender, time } = parsedMessage;
+          console.log("message: ", parsedMessage);
+          const newMessage = {
+            id,
+            message,
+            from: sender.user_type,
+            to: "passenger",
+            time,
+          };
+          dispatch(receiveMessage({ message: newMessage }));
+          saveRiderChatMessagesToLocalStorage(newMessage);
+        }
+      };
 
-    newSocket.onerror = (error) => {
-      console.error("Chat WebSocket error:", error);
-    };
+      newSocket.onerror = (error) => {
+        console.error("Chat WebSocket error:", error);
+      };
 
-    newSocket.onclose = () => {
-      console.log("Disconnected from chat WebSocket server");
-    };
+      newSocket.onclose = () => {
+        console.log("Disconnected from chat WebSocket server");
+      };
 
-    setSocket(newSocket);
+      setSocket(newSocket);
+    }
 
     return () => {
-      newSocket.close();
+      if (
+        socketRef.current &&
+        socketRef.current.readyState === WebSocket.OPEN
+      ) {
+        socketRef.current.close();
+      }
     };
   };
 
@@ -172,7 +184,7 @@ const MessageDetails = () => {
             </div>
           </div>
           <div className="w-8 h-8 mt-4">
-            <img className="" src={makeACall} alt="" />
+            <a href={`tel:${riderInfo.phoneNo}`}><img className="" src={makeACall} alt="" /></a>
           </div>
         </div>
       </div>

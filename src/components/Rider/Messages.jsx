@@ -14,6 +14,7 @@ const Messages = () => {
   const dispatch = useDispatch();
 
   const initializePassengerChatsToLocalStorage = (data) => {
+    console.log(data)
     // Retrieve existing passenger chats from local storage
     const existingPassengerChats =
       JSON.parse(localStorage.getItem("passengerChats")) || {};
@@ -26,6 +27,7 @@ const Messages = () => {
       const existingPassengerData = existingPassengerChats[passengerId] || {
         passengerInfo: {
           name: `${passenger.chat_user.first_name} ${passenger.chat_user.last_name}`,
+          phoneNo: passenger.chat_user.phone_no,
         },
         messages: [],
       };
@@ -35,6 +37,7 @@ const Messages = () => {
         ...existingPassengerData,
         passengerInfo: {
           name: `${passenger.chat_user.first_name} ${passenger.chat_user.last_name}`,
+          phoneNo: passenger.chat_user.phone_no,
         },
         // Keep the existing messages
         messages: existingPassengerData.messages,

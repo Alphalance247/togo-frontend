@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useParams } from "react-router-dom";
-import { sendMessage, receiveMessage, setMessages } from "../../reducers/chatReducer";
+import {
+  sendMessage,
+  receiveMessage,
+  setMessages,
+} from "../../reducers/chatReducer";
 import makeACall from "../../../assets/makeACall.png";
 import sendMessageButton from "../../../assets/sendMessageButton.png";
 import { getCurrentTime } from "../../utils";
@@ -18,70 +22,89 @@ const MessagePassenger = () => {
   const [localMessages, setLocalMessages] = useState([]);
   const dispatch = useDispatch();
   const messagesEndRef = useRef(null);
+  const socketRef = useRef(null);
   const [passengerName, setPassengerName] = useState("");
+  const [passengerPhoneNo, setPassengerPhoneNo] = useState("");
 
   const loadMessagesFromLocalStorage = () => {
-    const storedData = JSON.parse(localStorage.getItem('passengerChats')) || {};
-    const passengerData = storedData[passengerId] || { passengerInfo: { name: '' }, messages: [] };
+    const storedData = JSON.parse(localStorage.getItem("passengerChats")) || {};
+    const passengerData = storedData[passengerId] || {
+      passengerInfo: { name: "" },
+      messages: [],
+    };
     setPassengerName(passengerData.passengerInfo.name);
+    setPassengerPhoneNo(passengerData.passengerInfo.phoneNo);
     setLocalMessages(passengerData.messages);
     dispatch(setMessages({ messages: passengerData.messages }));
   };
 
   const saveMessagesToLocalStorage = (messages) => {
-    const storedData = JSON.parse(localStorage.getItem('passengerChats')) || {};
-    const passengerInfo = storedData[passengerId]?.passengerInfo || { name: '' };
+    const storedData = JSON.parse(localStorage.getItem("passengerChats")) || {};
+    const passengerInfo = storedData[passengerId]?.passengerInfo || {
+      name: "",
+    };
     storedData[passengerId] = {
       passengerInfo,
       messages,
     };
-    localStorage.setItem('passengerChats', JSON.stringify(storedData));
+    localStorage.setItem("passengerChats", JSON.stringify(storedData));
   };
 
   const setupWebSocket = () => {
-    const socket = chatSocket(token, passengerId);
+    if (
+      !socketRef.current ||
+      socketRef.current.readyState === WebSocket.CLOSED
+    ) {
+      const socket = chatSocket(token, passengerId);
+      socketRef.current = socket;
 
-    socket.onopen = () => {
-      console.log("Connected to chat WebSocket server");
-    };
+      socket.onopen = () => {
+        console.log("Connected to chat WebSocket server");
+      };
 
-    socket.onmessage = (event) => {
-      const parsedMessage = JSON.parse(event.data);
-      if (parsedMessage.type === "chat_message") {
-        const { id, message, sender, time } = parsedMessage;
-        const newMessage = {
-          id,
-          message,
-          from: sender.user_type,
-          to: "rider",
-          time,
-        };
-        dispatch(receiveMessage({ message: newMessage }));
-        setLocalMessages((prevMessages) => {
-          const updatedMessages = [...prevMessages];
-          if (!updatedMessages.some(msg => msg.id === newMessage.id)) {
-            updatedMessages.push(newMessage);
-            saveMessagesToLocalStorage(updatedMessages);
-          }
-          return updatedMessages;
-        });
+      socket.onmessage = (event) => {
+        const parsedMessage = JSON.parse(event.data);
+        console.log(parsedMessage);
+        if (parsedMessage.type === "chat_message") {
+          const { id, message, sender, time } = parsedMessage;
+          const newMessage = {
+            id,
+            message,
+            from: sender.user_type,
+            to: "rider",
+            time,
+          };
+          dispatch(receiveMessage({ message: newMessage }));
+          setLocalMessages((prevMessages) => {
+            const updatedMessages = [...prevMessages];
+            if (!updatedMessages.some((msg) => msg.id === newMessage.id)) {
+              updatedMessages.push(newMessage);
+              saveMessagesToLocalStorage(updatedMessages);
+            }
+            return updatedMessages;
+          });
+        }
+      };
+
+      socket.onerror = (error) => {
+        console.error("Chat WebSocket error:", error);
+      };
+
+      socket.onclose = () => {
+        console.log("Disconnected from chat WebSocket server");
+      };
+
+      setSocket(socket);
+    }
+
+    return () => {
+      if (
+        socketRef.current &&
+        socketRef.current.readyState === WebSocket.OPEN
+      ) {
+        socketRef.current.close();
       }
     };
-
-    socket.onerror = (error) => {
-      console.error("Chat WebSocket error:", error);
-    };
-
-    socket.onclose = () => {
-      console.log("Disconnected from chat WebSocket server");
-    };
-
-    setSocket(socket);
-
-    if (socket.readyState === 1)
-      return () => {
-        socket.close();
-      };
   };
 
   useEffect(() => {
@@ -124,7 +147,7 @@ const MessagePassenger = () => {
       <div className="flex z-50 w-[90%] max-w-[390px] items-center justify-between pt-6 bg-[white] fixed">
         <NavigateBack currentRoute={passengerName} previousRoute={"inbox"} />
         <div className="w-8 h-8 mt-2">
-          <img className="w-[50px]" src={makeACall} alt="" />
+          <a href={`tel:${passengerPhoneNo}`}><img className="w-[50px]" src={makeACall} alt="" /></a>
         </div>
       </div>
 

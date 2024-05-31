@@ -30,37 +30,39 @@ const RideTicket = () => {
     const date = parseISO(isoDateString);
     return format(date, "EEEE do MMMM, yyyy");
   };
-  
+
   const initializeRiderChatToLocalStorage = (data) => {
     // Retrieve existing rider chat data from local storage
-    const existingRiderChat = JSON.parse(localStorage.getItem("riderChat")) || {};
+    const existingRiderChat =
+      JSON.parse(localStorage.getItem("riderChat")) || {};
 
     // Extract necessary data from the provided rider object
     const riderId = data.rider.id;
     const name = `${data.rider.first_name} ${data.rider.last_name}`;
     const phoneNo = data.rider.phone_no;
     const plateNo = data.vehicle.plate_no;
-    const vehicleBrand = data.vehicle.brand
+    const vehicleBrand = data.vehicle.brand;
 
     // Initialize the rider chat object with the extracted data
     const updatedRiderChat = {
-        ...existingRiderChat,
-        [riderId]: {
-            riderInfo: {
-                name,
-                phoneNo,
-                plateNo,
-                vehicleBrand
-            },
-            // Preserve existing messages if they exist, otherwise initialize as empty array
-            messages: existingRiderChat[riderId] ? existingRiderChat[riderId].messages : [],
-        }
+      ...existingRiderChat,
+      [riderId]: {
+        riderInfo: {
+          name,
+          phoneNo,
+          plateNo,
+          vehicleBrand,
+        },
+        // Preserve existing messages if they exist, otherwise initialize as empty array
+        messages: existingRiderChat[riderId]
+          ? existingRiderChat[riderId].messages
+          : [],
+      },
     };
 
     // Set the updated rider chat object to local storage
     localStorage.setItem("riderChat", JSON.stringify(updatedRiderChat));
-};
-
+  };
 
   useEffect(() => {
     const fetchTicket = async () => {
@@ -71,7 +73,7 @@ const RideTicket = () => {
           dispatch(toggleLoader(false));
           console.log(response.data);
           setTicket(response.data);
-          initializeRiderChatToLocalStorage(response.data)
+          initializeRiderChatToLocalStorage(response.data);
 
           const formattedDate = formatDate(
             response.data.user_order.order_datetime
@@ -87,15 +89,15 @@ const RideTicket = () => {
     fetchTicket();
   }, []);
 
-  const handleMessageClickWhenRideCompleted = () => {
+  const handleClickWhenRideCompleted = () => {
     dispatch(
       newNotification({
         message: "Ride has been completed",
-        extraMessage: 'Kindly send report for any issues',
+        extraMessage: "Kindly send report for any issues",
         type: "error",
       })
     );
-  }
+  };
   return (
     <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-full mt-4 text-white">
@@ -121,20 +123,23 @@ const RideTicket = () => {
               </p>
             </div>
           </div>
-          <div className="flex gap-2 items-start ml-4">
-            {ticket?.user_order.rider_order_status !== "Completed" ? (
+          {ticket?.user_order.rider_order_status !== "Completed" ? (
+            <div className="flex gap-2 items-start ml-4">
               <Link
                 to={`/passenger/message_rider/?pay_ref=${ref}&rider_id=${ticket?.rider.id}`}
               >
                 <img src={message} className="w-10 h-10" alt="" />
               </Link>
-            ) : (
-              <div onClick={handleMessageClickWhenRideCompleted}>
+              <a href={`tel:${ticket?.rider.phone_no}`}><img src={call} className="w-10 h-10" alt="" /></a>
+            </div>
+          ) : (
+            <div className="flex gap-2 items-start ml-4">
+              <div onClick={handleClickWhenRideCompleted}>
                 <img src={message} className="w-10 h-10" alt="" />
               </div>
-            )}
-            <img src={call} className="w-10 h-10" alt="" />
-          </div>
+              <img  onClick={handleClickWhenRideCompleted} src={call} className="w-10 h-10" alt="" />
+            </div>
+          )}
         </div>
       </div>
 
