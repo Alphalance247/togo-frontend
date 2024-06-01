@@ -77,14 +77,14 @@ const MessageDetails = () => {
       !socketRef.current ||
       socketRef.current.readyState === WebSocket.CLOSED
     ) {
-      const newSocket = chatSocket(token, riderId);
-      socketRef.current = newSocket;
+      const socket = chatSocket(token, riderId);
+      socketRef.current = socket;
 
-      newSocket.onopen = () => {
+      socket.onopen = () => {
         console.log("Connected to chat WebSocket server");
       };
 
-      newSocket.onmessage = (event) => {
+      socket.onmessage = (event) => {
         const parsedMessage = JSON.parse(event.data);
         if (parsedMessage.type === "chat_message") {
           const { id, message, sender, time } = parsedMessage;
@@ -101,15 +101,15 @@ const MessageDetails = () => {
         }
       };
 
-      newSocket.onerror = (error) => {
+      socket.onerror = (error) => {
         console.error("Chat WebSocket error:", error);
       };
 
-      newSocket.onclose = () => {
+      socket.onclose = () => {
         console.log("Disconnected from chat WebSocket server");
       };
 
-      setSocket(newSocket);
+      setSocket(socket);
     }
 
     return () => {
