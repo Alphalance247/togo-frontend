@@ -41,7 +41,7 @@ import PassengerPayment from './components/passenger/Payment';
 import Promotion from './components/passenger/Promotion';
 import ProceedToPay from './components/passenger/ProceedToPay';
 import LargeSizedNotification from './components/common/LargeSizedNotification';
-import PaymentNotification from './components/Rider/PaymentNotification';
+import RiderNotification from './components/Rider/RiderNotification';
 import TripNotification from './components/passenger/TripNotification';
 import ConfirmPaymentStatus from './components/passenger/ConfirmPaymentStatus';
 import RideTicket from './components/passenger/RideTicket';
@@ -70,7 +70,7 @@ function App() {
         <Notification />
         <LargeSizedNotification />
         <TripNotification />
-        <PaymentNotification />
+        <RiderNotification />
       </div>
       <Routes>
         <Route path="/" element={<OnBoarding />} />
