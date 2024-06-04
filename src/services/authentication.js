@@ -8,7 +8,7 @@ let baseUrl;
 if (process.env.ENV === 'production') {
     baseUrl = productionBaseUrl
 } else {
-    baseUrl = devBaseUrl
+    baseUrl = devBaseUrl 
 }
 
 export const passengerSignup = async credentials => {
