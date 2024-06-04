@@ -1,5 +1,15 @@
 import axios from 'axios' 
-const baseUrl = 'https://togo-backend-2e254d713f2f.herokuapp.com/api/account'
+
+const devBaseUrl = 'https://togo-backend-2e254d713f2f.herokuapp.com/api/account';
+const productionBaseUrl = 'https://togo-backend-live-pro-81ce286b131c.herokuapp.com/api/account';
+
+let baseUrl;
+
+if (process.env.ENV === 'production') {
+    baseUrl = productionBaseUrl
+} else {
+    baseUrl = devBaseUrl
+}
 
 export const passengerSignup = async credentials => {
   const response = await axios.post(`${baseUrl}/passenger/register/`, credentials)
