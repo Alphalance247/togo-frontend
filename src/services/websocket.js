@@ -3,12 +3,13 @@ import { w3cwebsocket as W3CWebSocket } from "websocket";
 const devBaseUrl = 'wss://togo-backend-2e254d713f2f.herokuapp.com'
 const productionBaseUrl = 'wss://togo-backend-live-pro-81ce286b131c.herokuapp.com'
 const danieldevBaseUrl = 'wss://viable-special-puma.ngrok-free.app/'
+
 let baseUrl;
 
-if (process.env.ENV === 'production') {
-    baseUrl = productionBaseUrl
-} else {
+if (process.env.ENV === 'dev') {
     baseUrl = devBaseUrl
+} else {
+    baseUrl = productionBaseUrl 
 }
 
 export const passengerSocket = (token) => {

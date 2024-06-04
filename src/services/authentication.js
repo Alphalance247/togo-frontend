@@ -5,10 +5,10 @@ const productionBaseUrl = 'https://togo-backend-live-pro-81ce286b131c.herokuapp.
 
 let baseUrl;
 
-if (process.env.ENV === 'production') {
-    baseUrl = productionBaseUrl
+if (process.env.ENV === 'dev') {
+    baseUrl = devBaseUrl
 } else {
-    baseUrl = devBaseUrl 
+    baseUrl = productionBaseUrl 
 }
 
 export const passengerSignup = async credentials => {
