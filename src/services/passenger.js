@@ -1,5 +1,15 @@
 import axios from 'axios';
-const baseUrl = 'https://togo-backend-2e254d713f2f.herokuapp.com/api';
+const devBaseUrl = 'https://togo-backend-2e254d713f2f.herokuapp.com/api';
+const productionBaseUrl = 'https://togo-backend-live-pro-81ce286b131c.herokuapp.com';
+
+let baseUrl;
+
+if (process.env.NODE_ENV === 'production') {
+    baseUrl = productionBaseUrl
+} else {
+    baseUrl = devBaseUrl
+}
+
 
 export const searchWhereTo = async (token, query) => {
   const config = {
