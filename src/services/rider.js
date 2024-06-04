@@ -4,7 +4,7 @@ const productionBaseUrl = 'https://togo-backend-live-pro-81ce286b131c.herokuapp.
 
 let baseUrl;
 
-if (process.env.NODE_ENV === 'production') {
+if (process.env.ENV === 'production') {
     baseUrl = productionBaseUrl
 } else {
     baseUrl = devBaseUrl
