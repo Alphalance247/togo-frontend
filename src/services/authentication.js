@@ -1,7 +1,7 @@
 import axios from 'axios' 
 
-const devBaseUrl = 'https://togo-backend-2e254d713f2f.herokuapp.com/api/account';
-const productionBaseUrl = 'https://togo-backend-live-pro-81ce286b131c.herokuapp.com/api/account';
+const devBaseUrl = 'https://togo-backend-development-app.azurewebsites.net/api/account';
+const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net/api/account';
 
 let baseUrl;
 
