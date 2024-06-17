@@ -5,7 +5,7 @@ const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net
 
 let baseUrl;
 
-if (process.env.ENV === 'dev') {
+if (import.meta.env.DEV || process.env.ENV === 'dev') {
     baseUrl = devBaseUrl
 } else {
     baseUrl = productionBaseUrl 
