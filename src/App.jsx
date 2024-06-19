@@ -54,7 +54,7 @@ import Support from "./components/passenger/Support";
 function App() {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
-  
+
   if (window.localStorage.getItem("TogoUserData")) {
     const { token, user } = JSON.parse(
       window.localStorage.getItem("TogoUserData")
@@ -337,6 +337,11 @@ function App() {
               <RiderRoutes previousRoute={"home"} />
             </ProtectedRoute>
           }
+        />
+
+        <Route
+          path="*"
+          element={<NotFound />}
         />
       </Routes>
     </div>
