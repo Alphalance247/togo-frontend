@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import FirstPage from '../common/FirstPage';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { useNavigate } from 'react-router-dom';
 import 'swiper/css';
 import Image1 from '../../../assets/Image1.png';
 import Image2 from '../../../assets/Image2.png';
@@ -12,7 +13,7 @@ import Frame3 from '../../../assets/Frame 22.png';
 
 const OnBoardingOne = () => {
   return (
-    <div className="flex flex-col w-[90%] max-w-[390px]  mx-auto p-3">
+    <div className="flex flex-col w-[90%] max-w-[390px] mx-auto p-3">
       <div className="h-[10rem] w-full custom-bg mt-[5rem] relative">
         <img
           className="absolute top-[-1.5rem] ss:top-[-4rem]"
@@ -20,8 +21,8 @@ const OnBoardingOne = () => {
           alt=""
         />
       </div>
-      <div className=" w-full flex items-center justify-start p-7">
-        <p className="typo text-[.95rem] leading-[16px]  xs:text-[.85rem]">
+      <div className="w-full flex items-center justify-start p-7">
+        <p className="typo text-[.95rem] leading-[16px] xs:text-[.85rem]">
           Your online rider passenger booking, ticketing platform to save you
           time waiting at the Bus stop
         </p>
@@ -32,18 +33,19 @@ const OnBoardingOne = () => {
     </div>
   );
 };
+
 const OnBoardingTwo = () => {
   return (
-    <div className="flex flex-col w-[90%] max-w-[390px]  mx-auto p-3">
-      <div className="h-[10rem] w-full  mt-[4rem] mb-[1rem] relative">
+    <div className="flex flex-col w-[90%] max-w-[390px] mx-auto p-3">
+      <div className="h-[10rem] w-full mt-[4rem] mb-[1rem] relative">
         <img
           className="absolute top-[-1.5rem] ss:top-[-4rem]"
           src={Image2}
           alt=""
         />
       </div>
-      <div className=" w-full flex items-center justify-start p-7">
-        <p className="typo text-[.95rem] leading-[16px]  xs:text-[.85rem]">
+      <div className="w-full flex items-center justify-start p-7">
+        <p className="typo text-[.95rem] leading-[16px] xs:text-[.85rem]">
           As a rider either private or public, get all needed passengers. Book a
           ride on the go in 1 minute with you.
         </p>
@@ -54,18 +56,19 @@ const OnBoardingTwo = () => {
     </div>
   );
 };
+
 const OnBoardingThree = () => {
   return (
-    <div className="flex flex-col w-[90%] max-w-[390px]  mx-auto p-3">
-      <div className="h-[10rem] w-full  mt-[4rem] mb-[1rem] relative">
+    <div className="flex flex-col w-[90%] max-w-[390px] mx-auto p-3">
+      <div className="h-[10rem] w-full mt-[4rem] mb-[1rem] relative">
         <img
           className="absolute top-[-4rem] ss:top-[-6.5rem]"
           src={Image3}
           alt=""
         />
       </div>
-      <div className=" w-full flex items-center justify-start p-7">
-        <p className="typo text-[.95rem] leading-[16px]  xs:text-[.85rem]">
+      <div className="w-full flex items-center justify-start p-7">
+        <p className="typo text-[.95rem] leading-[16px] xs:text-[.85rem]">
           As a passenger, book a ride, Get your ticket with a rider on same
           route as you to move faster.
         </p>
@@ -79,12 +82,11 @@ const OnBoardingThree = () => {
 
 const OnBoarding = () => {
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     // Simulate loading delay with setTimeout
     const timeout = setTimeout(() => {
       setLoading(false);
-    }, 5000);
+    }, 3000);
 
     return () => clearTimeout(timeout); // Cleanup on unmount
   }, []);
@@ -95,6 +97,23 @@ const OnBoarding = () => {
 export default OnBoarding;
 
 const SwipeableComponent = () => {
+  const navigate = useNavigate();
+  const hasVisitedRef = useRef(false);
+
+  useEffect(() => {
+    if (hasVisitedRef.current) {
+      return;
+    }
+    hasVisitedRef.current = true;
+
+    const visited = localStorage.getItem('visitedToGo');
+    if (visited) {
+      navigate('/signin');
+    } else {
+      localStorage.setItem('visitedToGo', 'true');
+    }
+  }, [navigate]);
+
   return (
     <>
       <div className="carousel">
@@ -136,7 +155,7 @@ const SwipeableComponent = () => {
           Have an account?{' '}
           <Link
             to="/signin"
-            className=" text-black font-bold xs:text-[.85rem]"
+            className="text-black font-bold xs:text-[.85rem]"
             href="#"
           >
             Sign in
