@@ -126,7 +126,7 @@ const RideTicket = () => {
           {ticket?.user_order.rider_order_status !== "Completed" ? (
             <div className="flex gap-2 items-start ml-4">
               <Link
-                to={`/passenger/message_rider/?pay_ref=${ref}&rider_id=${ticket?.rider.id}`}
+                to={`/passenger/inbox/message/?pay_ref=${ref}&rider_id=${ticket?.rider.id}`}
               >
                 <img src={message} className="w-10 h-10" alt="" />
               </Link>

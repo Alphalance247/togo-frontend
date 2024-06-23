@@ -512,7 +512,7 @@ const Rider = () => {
                 </label>
 
                 <input
-                  type="number"
+                  type="text"
                   value={phoneNum}
                   onChange={({ target }) => {
                     setPhoneNum(target.value);
@@ -631,17 +631,17 @@ const Rider = () => {
                   }}
                   className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex"
                 >
-                  <button className="w-full mx-auto mt-[2rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
+                  <button className="w-full mx-auto mt-[1.5rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
                     Continue
                   </button>
                 </div>
               </div>
             </form>
           </div>
-          <div className="flex items-center justify-center my-3">
+          <div className="flex items-center justify-center my-3 -mt-4">
             <p className="typo">
               Have an account?{" "}
-              <Link to="/signin" className=" text-black font-bold">
+              <Link to="/signin" className=" text-black font-bold underline">
                 Sign in
               </Link>
             </p>
@@ -828,10 +828,10 @@ const Rider = () => {
               </div>
             </form>
           </div>
-          <div className="flex items-center justify-center my-3">
+          <div className="flex items-center justify-center my-3 -mt-4">
             <p className="typo">
               Have an account?{" "}
-              <Link to="/signin" className=" text-black font-bold">
+              <Link to="/signin" className=" text-black font-bold underline">
                 Sign in
               </Link>
             </p>
@@ -888,7 +888,7 @@ const Rider = () => {
                     setVehicleType(target.value);
                   }}
                 >
-                  <option disabled selected value="">
+                  <option disabled value="">
                     Select vehicle type
                   </option>
                   <option value="Car">Car</option>
@@ -1145,10 +1145,10 @@ const Rider = () => {
               />
             )}
           </div>
-          <div className="flex items-center justify-center my-3">
+          <div className="flex items-center justify-center my-3 -mt-4">
             <p className="typo">
               Have an account?{" "}
-              <Link to="/signin" className=" text-black font-bold">
+              <Link to="/signin" className=" text-black font-bold underline">
                 Sign in
               </Link>
             </p>

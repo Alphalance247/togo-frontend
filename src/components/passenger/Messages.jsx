@@ -86,7 +86,7 @@ const Messages = () => {
       {connecteUsers.length > 0 ? (
         connecteUsers?.map((message) => (
           <Link
-            to={`/rider/inbox/message/${message.chat_user.id}`}
+            to={`/passenger/inbox/message/${message.chat_user.id}`}
             key={message.chat_user.id}
             className="w-full h-[72px] rounded-[10px] p-4 pr-6 flex justify-between bg-[#F3F3F3]"
           >

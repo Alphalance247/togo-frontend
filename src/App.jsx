@@ -4,8 +4,8 @@ import Loader from "./components/common/Loader";
 // Components (Routes)
 import OnBoarding from "./components/auth/OnBoarding";
 import SignIn from "./components/auth/SignIn";
-import PassengerSignup from "./components/auth/Passenger";
-import RiderSignup from "./components/auth/Rider";
+import PassengerSignup from "./components/auth/PassengerSignup";
+import RiderSignup from "./components/auth/RiderSignup";
 import PassengerVerification from "./components/auth/PassengerVerification";
 import RiderVerification from "./components/auth/RiderVerification";
 import ForgetPassword from "./components/auth/ForgetPassword";
@@ -163,7 +163,7 @@ function App() {
           }
         />
         <Route
-          path="/passenger/message_rider"
+          path="/passenger/inbox/message"
           element={
             <ProtectedRoute role="passenger">
               <MessageRider />

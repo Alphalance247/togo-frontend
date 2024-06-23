@@ -131,7 +131,7 @@ const Home = () => {
           </Link>
         </div>
 
-        <div className="flex justify-center items-center gap-3 mt-4">
+        <div className="flex flex-row-revere justify-center items-center gap-3 mt-4">
           <div className="map w-[50%] ns:w-[180px] h-36 rounded-[20px] bg-[#E8E9E8] relative">
             <p className=" h-[32px] absolute top-[48px] xs:left-[14px] left-[23px] xs:text-[11.11px] text-[11.8px] leading-4 text-[#525252] ">
               Travelled Distance
@@ -145,9 +145,17 @@ const Home = () => {
               animate={{ scale: [1, 1.1, 1] }} // Scale animation
               transition={{ duration: 0.6, repeat: Infinity }} // Animation duration and loop
             >
-              {/* <div className="bg-black w-16 h-16 rounded-full"> */}
-              <img src={Avatar} alt="" />
-              {/* </div> */}
+              <div className="border-[#E8E9E8] border-[1px] border-opacity-20 flex justify-center items-center w-20 h-20 rounded-full">
+                <div className="border-[#E8E9E8] border-[1px] border-opacity-50 flex justify-center items-center w-16 h-16 rounded-full">
+                  <div className="border-[#E8E9E8] border-[1px] border-opacity-80 flex justify-center items-center w-12 h-12 rounded-full">
+                    <img
+                      className="w-10 h-10 rounded-full object-cover"
+                      src={profilePic}
+                      alt=""
+                    />
+                  </div>
+                </div>
+              </div>
             </motion.div>
             <p className="text-center text-white font-semibold text-[11.11px] font-['Poppins'] leading-none mt-[1rem]">
               Nearby Search
