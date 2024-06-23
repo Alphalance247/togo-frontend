@@ -15,6 +15,7 @@ import PassengerHome from "./components/passenger/Home";
 import PassengerOrder from "./components/passenger/Order";
 import PassengerTicket from "./components/passenger/Ticket";
 import PassengerSettings from "./components/passenger/Settings";
+import PassengerInbox from './components/passenger/Inbox';
 import RiderHome from "./components/Rider/Home";
 import RiderOrder from "./components/Rider/Orders";
 import RiderInbox from "./components/Rider/Inbox";
@@ -126,6 +127,14 @@ function App() {
           element={
             <ProtectedRoute role="passenger">
               <PassengerSettings />
+            </ProtectedRoute>
+          }
+        />
+         <Route
+          path="/passenger/inbox"
+          element={
+            <ProtectedRoute role={"passenger"}>
+              <PassengerInbox />
             </ProtectedRoute>
           }
         />
