@@ -7,6 +7,7 @@ import { useDispatch } from 'react-redux';
 import { newNotification } from '../../reducers/notificationReducer.js';
 import { passengerSignup } from '../../services/authentication.js';
 import { toggleLoader } from '../../reducers/loaderReducer.js';
+import { trackEvent } from '../../metaPixel.js';
 
 const Passenger = () => {
   const navigate = useNavigate();
@@ -121,6 +122,7 @@ const Passenger = () => {
           })
         );
         navigate(`/signup/passenger/verification/${userId}`);
+        trackEvent('ButtonClick', { buttonName: 'Passenger Signup' });
         // setNotification({ message: 'Registration successful', type: 'success' });
       } else {
         // Request was successful but registration failed for some reason

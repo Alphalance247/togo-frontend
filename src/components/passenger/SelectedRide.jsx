@@ -10,7 +10,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { newNotification } from "../../reducers/notificationReducer";
 import { confirmOrder } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
-
+import { trackEvent } from "../../metaPixel";
 const SelectedRide = () => {
   const trips = useSelector((state) => state.trips);
   const { token, user } = useSelector((state) => state.user);
@@ -69,6 +69,7 @@ const SelectedRide = () => {
       if (response.status === 201) {
         dispatch(toggleLoader(false));
         navigate("/passenger/home");
+        trackEvent('ButtonClick', { buttonName: 'Confirm order' });
         dispatch(
           newNotification({
             message: "Order confirmed!",

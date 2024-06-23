@@ -16,6 +16,7 @@ import { riderSignup } from "../../services/authentication.js";
 import TimePicker from "../common/TimePicker.jsx";
 import arrowDown from "../../../assets/rider-arrow-down.png";
 import { toggleLoader } from "../../reducers/loaderReducer.js";
+import { trackEvent } from "../../metaPixel.js";
 
 const Rider = () => {
   const navigate = useNavigate();
@@ -302,6 +303,7 @@ const Rider = () => {
           })
         );
         navigate(`/signup/rider/verification/${userId}`);
+        trackEvent('ButtonClick', { buttonName: 'Rider Signup' });
       } else {
         // Request was successful but registration failed for some reason
         // setNotification({ message: 'Registration failed', type: 'error' });

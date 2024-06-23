@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { newNotification } from "../../reducers/notificationReducer";
 import { paymentMethod } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
+import { trackEvent } from "../../metaPixel";
 
 const Payment = () => {
   const { tripId } = useParams();
@@ -50,6 +51,7 @@ const Payment = () => {
             type: "success",
           })
         );
+        trackEvent('ButtonClick', { buttonName: 'Redirected to payment page' });
         window.location.href = response.data.data.authorization_url;
       }
     } catch (error) {
