@@ -75,12 +75,12 @@ const Ticket = () => {
                   className="flex flex-col w-full rounded-2xl h-[130px] p-4 gap-5 bg-[#F3F3F3]"
                 >
                   <div className="w-full flex h-6 justify-between items-center">
-                    <div className="flex items-center w-[94px] h-6 gap-4">
+                    <div className="flex items-center h-6 gap-4">
                       <p className="poppins font-bold text-[13.33px] leading-4 text-[#1d1e1d]">
                         {ticket.vehicle.type}
                       </p>
-                      <div className="bg-[#f8f18a] w-[53px] h-6 rounded-[5px] p-1 flex justify-center items-center">
-                        <p className="poppins font-bold text-[9.26px] text-[#1d1e1d]">
+                      <div className="bg-[#f8f18a] h-6 w-fit rounded-[5px] p-1 flex justify-center items-center">
+                        <p className="poppins font-bold w-fit text-[9.26px] text-[#1d1e1d]">
                           {ticket.vehicle.plate_no}
                         </p>
                       </div>

@@ -1,0 +1,27 @@
+import axios from "axios";
+const devBaseUrl = "https://togo-backend-development-app.azurewebsites.net";
+const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net';
+
+let baseUrl;
+
+if (import.meta.env.DEV || process.env.ENV === 'dev') {
+    baseUrl = devBaseUrl
+} else {
+    baseUrl = productionBaseUrl 
+}
+
+export const getChatConnectedUsers = async (token) => {
+    const config = {
+      headers: { Authorization: `Bearer ${token}` },
+    };
+    const response = await axios.get(`${baseUrl}/chat/conntected-users-list/`, config);
+    return response;
+};
+
+export const getRoomChats = async (token, id) => {
+    const config = {
+        headers: { Authorization: `Bearer ${token}` },
+      };
+      const response = await axios.get(`${baseUrl}/chat/room-user-chats/${id}/`, config);
+      return response;
+}

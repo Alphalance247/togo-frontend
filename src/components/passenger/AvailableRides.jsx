@@ -34,7 +34,7 @@ const AvailableRides = () => {
               <div className="w-full h-[6rem] flex gap-[12px] justify-around items-center px-3 xs:px-1">
                 <div className="flex gap-5 items-center">
                   <img
-                    className="w-12 h-12 object-cover rounded-full"
+                    className="w-12 h-12 object-cover object-center rounded-full"
                     src={trip.rider.user_picture}
                   />
 

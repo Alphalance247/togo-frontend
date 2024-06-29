@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { newNotification } from "../../reducers/notificationReducer";
-import { getChatConnectedUsers } from "../../services/rider";
+import { getChatConnectedUsers } from "../../services/chat";
 import EmptyPage from "../common/EmptyPage";
 
 const Messages = () => {
@@ -92,7 +92,7 @@ const Messages = () => {
           >
             <div className="w-[174px] h-10 flex gap-4">
               <img
-                className="w-10 h-10 rounded-full object-cover"
+                className="w-10 h-10 rounded-full object-cover object-center"
                 src={message.chat_user.user_picture}
                 alt=""
               />

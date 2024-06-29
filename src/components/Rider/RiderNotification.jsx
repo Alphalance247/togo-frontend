@@ -97,14 +97,16 @@ const riderNotification = () => {
         return;
       }
 
-      if (orderInfo) {
-        const { orderMessage, picture } = JSON.parse(orderInfo);
-        setMessage(orderMessage);
-        setPicture(picture);
-        setIsVisible(true);
-        setNotificationType("order");
-        return;
-      }
+    
+    }
+
+    if (orderInfo) {
+      const { orderMessage, picture } = JSON.parse(orderInfo);
+      setMessage(orderMessage);
+      setPicture(picture);
+      setIsVisible(true);
+      setNotificationType("order");
+      return;
     }
 
     return setupWebSocket();
@@ -130,7 +132,7 @@ const riderNotification = () => {
       <div className="w-[90%] max-w-[390px] fixed top-4 poppins h-[151px] rounded-[30px] border border-[#25BC73] py-6 px-[22px] bg-[#eafff5] mx-auto flex flex-col justify-between z-[200]">
         <div className="flex gap-4 h-10 items-center">
           {picture && (
-            <img src={picture} className="w-10 h-10 rounded-full bg-cover" />
+            <img src={picture} className="w-10 h-10 rounded-full object-cover object-center" />
           )}
           <p className="text-[14.75px]">{message}</p>
         </div>

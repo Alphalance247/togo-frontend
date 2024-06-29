@@ -149,7 +149,7 @@ const Home = () => {
                 <div className="border-[#E8E9E8] border-[1px] border-opacity-50 flex justify-center items-center w-16 h-16 rounded-full">
                   <div className="border-[#E8E9E8] border-[1px] border-opacity-80 flex justify-center items-center w-12 h-12 rounded-full">
                     <img
-                      className="w-10 h-10 rounded-full object-cover"
+                      className="w-10 h-10 rounded-full object-cover object-center"
                       src={profilePic}
                       alt=""
                     />

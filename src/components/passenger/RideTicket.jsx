@@ -101,13 +101,13 @@ const RideTicket = () => {
   return (
     <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-full mt-4 text-white">
-        <NavigateBack currentRoute="Ride Ticket" previousRoute={`tickets`} />
+        <NavigateBack currentRoute="Ride Ticket" previousRoute={`home`} />
       </div>
       <div className="w-full flex">
         <div className="flex gap-4 pt-12 px-4">
           <img
             src={ticket?.rider.user_picture}
-            className="w-12 h-12 object-cover rounded-full"
+            className="w-12 h-12 object-cover object-center rounded-full"
             alt=""
           />
           <div className="flex flex-col gap-1">
@@ -118,7 +118,7 @@ const RideTicket = () => {
               <p className="text-[13.33px] text-white">
                 {ticket?.vehicle.brand}
               </p>
-              <p className="w-[62px] h-6 rounded-md p-1 flex justify-center items-center gap-2 bg-[#F8F1BA] text-[10.11px] text-[#1D1E1D] font-semibold">
+              <p className="w-fit h-6 rounded-md p-1 flex justify-center items-center gap-2 bg-[#F8F1BA] text-[10.11px] text-[#1D1E1D] font-semibold">
                 {ticket?.vehicle.plate_no}
               </p>
             </div>
@@ -176,7 +176,7 @@ const RideTicket = () => {
               <div className="w-[45px] pl-4 flex">
                 <img
                   src={ticket?.user_order.passenger.user_picture}
-                  className="w-8 h-8 rounded-full -ml-4 object-cover"
+                  className="w-8 h-8 rounded-full -ml-4 object-cover object-center"
                   alt=""
                 />
               </div>

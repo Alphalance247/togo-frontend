@@ -1,7 +1,7 @@
 // MessageDetails.jsx
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import {
   sendMessage,
   receiveMessage,
@@ -27,8 +27,13 @@ const MessageDetails = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
 
+
   const payRef = queryParams.get("pay_ref");
-  const riderId = queryParams.get("rider_id");
+  const queryRiderId = queryParams.get("rider_id");
+  const {id} = useParams();
+  const riderId = queryRiderId || id
+  console.log('riderId', riderId)
+  
 
   const [riderInfo, setRiderInfo] = useState({});
 
@@ -43,34 +48,34 @@ const MessageDetails = () => {
     }
   };
 
-  const saveRiderChatMessagesToLocalStorage = (newMessage) => {
-    // Retrieve existing rider chat data from local storage
-    const riderChatData = JSON.parse(localStorage.getItem("riderChat")) || {};
+  // const saveRiderChatMessagesToLocalStorage = (newMessage) => {
+  //   // Retrieve existing rider chat data from local storage
+  //   const riderChatData = JSON.parse(localStorage.getItem("riderChat")) || {};
 
-    // Retrieve existing messages for the specified riderId, or initialize as an empty array
-    const existingMessages = riderChatData[riderId]?.messages || [];
+  //   // Retrieve existing messages for the specified riderId, or initialize as an empty array
+  //   const existingMessages = riderChatData[riderId]?.messages || [];
 
-    // Check if the new message id already exists in the existing messages
-    const isMessageIdExists = existingMessages.some(
-      (msg) => msg.id === newMessage.id
-    );
+  //   // Check if the new message id already exists in the existing messages
+  //   const isMessageIdExists = existingMessages.some(
+  //     (msg) => msg.id === newMessage.id
+  //   );
 
-    // If the message id already exists, do not add it to the existing messages
-    if (isMessageIdExists) {
-      return;
-    }
-    // Merge the new message with existing messages for the rider
-    const updatedMessages = [...existingMessages, newMessage];
+  //   // If the message id already exists, do not add it to the existing messages
+  //   if (isMessageIdExists) {
+  //     return;
+  //   }
+  //   // Merge the new message with existing messages for the rider
+  //   const updatedMessages = [...existingMessages, newMessage];
 
-    // Update rider chat data with the updated messages for the specified riderId
-    riderChatData[riderId] = {
-      ...riderChatData[riderId],
-      messages: updatedMessages,
-    };
+  //   // Update rider chat data with the updated messages for the specified riderId
+  //   riderChatData[riderId] = {
+  //     ...riderChatData[riderId],
+  //     messages: updatedMessages,
+  //   };
 
-    // Set the updated rider chat data back to local storage
-    localStorage.setItem("riderChat", JSON.stringify(riderChatData));
-  };
+  //   // Set the updated rider chat data back to local storage
+  //   localStorage.setItem("riderChat", JSON.stringify(riderChatData));
+  // };
 
   const setupWebSocket = () => {
     if (
@@ -97,7 +102,7 @@ const MessageDetails = () => {
             time,
           };
           dispatch(receiveMessage({ message: newMessage }));
-          saveRiderChatMessagesToLocalStorage(newMessage);
+          // saveRiderChatMessagesToLocalStorage(newMessage);
         }
       };
 
@@ -175,7 +180,7 @@ const MessageDetails = () => {
           >
             <p>{riderInfo?.name}</p>
             <div className="flex gap-2 items-center self-center">
-              <p className="w-[62px] h-6 rounded-md p-1 flex items-center justify-center gap-2 bg-[#F8F1BA] text-[11.11px] text-[#1D1E1D] font-medium">
+              <p className="w-fit h-6 rounded-md p-1 flex items-center justify-center gap-2 bg-[#F8F1BA] text-[11.11px] text-[#1D1E1D] font-medium">
                 {riderInfo?.plateNo}
               </p>
               <p className="text-[11.11px] font-normal">

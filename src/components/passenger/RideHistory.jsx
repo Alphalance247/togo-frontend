@@ -53,7 +53,7 @@ const RideHistory = () => {
           >
             <div className="self-start flex gap-4">
               <img
-                className="w-12 h-12 rounded-full object-cover"
+                className="w-12 h-12 rounded-full object-cover object-center"
                 src={lastTicket?.rider?.user_picture}
               />
               <div className="flex flex-col gap-2">
@@ -94,7 +94,7 @@ const RideHistory = () => {
                 N {lastTicket?.user_order?.rider_price}
               </h1>
               <img
-                className="h-12 w-12 rounded-md object-cover"
+                className="h-12 w-12 rounded-md object-cover object-center"
                 src={lastTicket?.vehicle?.car_pic}
               />
             </div>

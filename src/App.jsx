@@ -163,7 +163,15 @@ function App() {
           }
         />
         <Route
-          path="/passenger/inbox/message"
+          path="/passenger/inbox/message/:id"
+          element={
+            <ProtectedRoute role="passenger">
+              <MessageRider />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/inbox/message/*"
           element={
             <ProtectedRoute role="passenger">
               <MessageRider />
