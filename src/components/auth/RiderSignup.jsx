@@ -303,7 +303,7 @@ const Rider = () => {
           })
         );
         navigate(`/signup/rider/verification/${userId}`);
-        trackEvent('ButtonClick', { buttonName: 'Rider Signup' });
+        trackEvent("ButtonClick", { buttonName: "Rider Signup" });
       } else {
         // Request was successful but registration failed for some reason
         // setNotification({ message: 'Registration failed', type: 'error' });
@@ -311,13 +311,31 @@ const Rider = () => {
     } catch (error) {
       dispatch(toggleLoader(false));
       if (error.response) {
-        dispatch(
-          newNotification({
-            message: "Something went wrong!",
-            extraMessage: "Please try again or send report",
-            type: "error",
-          })
-        );
+        console.log(error.response);
+        if (error.response.data?.phone_no)
+          dispatch(
+            newNotification({
+              message: "Phone number already exists.",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
+        else if (error.response.data?.email)
+          dispatch(
+            newNotification({
+              message: "Email already exists.",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
+        else
+          dispatch(
+            newNotification({
+              message: "Something went wrong!",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
         console.error("Error response data:", error.response.data);
       } else if (error.request) {
         if (error.message === "Network Error") {
