@@ -291,9 +291,8 @@ const Rider = () => {
 
       const response = await riderSignup(formData);
 
-      const userId = response.data?.user_id;
 
-      if (response.status === 201 && userId) {
+      if (response.status === 201) {
         dispatch(toggleLoader(false));
         dispatch(
           newNotification({

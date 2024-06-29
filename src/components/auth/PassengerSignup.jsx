@@ -102,9 +102,8 @@ const Passenger = () => {
       formData.append('user_picture', selectedFile);
 
       const response = await passengerSignup(formData);
-      const userId = response.data?.user_id;
 
-      if (response.status === 201 && userId) {
+      if (response.status === 201) {
         dispatch(toggleLoader(false));
         // Registration successful
         setEmail('');
