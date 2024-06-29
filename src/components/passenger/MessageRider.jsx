@@ -12,6 +12,7 @@ import makeACall from "../../../assets/makeACall.png";
 import sendMessageButton from "../../../assets/sendMessageButton.png";
 import { getCurrentTime } from "../../utils";
 import { chatSocket } from "../../services/websocket";
+import { getRoomChats } from "../../services/chat";
 
 const MessageDetails = () => {
   const { token } = useSelector((state) => state.user);
@@ -27,24 +28,33 @@ const MessageDetails = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
 
-
   const payRef = queryParams.get("pay_ref");
   const queryRiderId = queryParams.get("rider_id");
-  const {id} = useParams();
-  const riderId = queryRiderId || id
-  console.log('riderId', riderId)
-  
+  const roomId = queryParams.get("room_id");
+  const { id } = useParams();
+  const riderId = queryRiderId || id;
+  console.log("riderId", riderId);
 
   const [riderInfo, setRiderInfo] = useState({});
 
-  const loadRiderChatMessagesFromLocalStorage = () => {
-    // Retrieve existing rider chat data from local storage
+  const loadRiderInfoFromLocalStorage = () => {
+    // Retrieve existing rider data from local storage
     const riderChatData = JSON.parse(localStorage.getItem("riderChat")) || {};
     if (riderChatData[riderId]) {
       setRiderInfo(riderChatData[riderId].riderInfo || {});
-      dispatch(
-        setMessages({ messages: riderChatData[riderId]?.messages || [] })
-      );
+    }
+  };
+
+  const LoadMessagesFromDB = async () => {
+    try {
+      const response = await getRoomChats(token, roomId);
+      console.log(response.data);
+      if (response.status === 200) {
+        dispatch(setMessages({ messages: response.data }));
+        // setLocalMessages(response.data);
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -92,16 +102,15 @@ const MessageDetails = () => {
       socket.onmessage = (event) => {
         const parsedMessage = JSON.parse(event.data);
         if (parsedMessage.type === "chat_message") {
-          const { id, message, sender, time } = parsedMessage;
-          console.log("message: ", parsedMessage);
-          const newMessage = {
-            id,
-            message,
-            from: sender.user_type,
-            to: "passenger",
-            time,
-          };
-          dispatch(receiveMessage({ message: newMessage }));
+          // const { id, message, sender, time } = parsedMessage;
+          // const newMessage = {
+          //   id,
+          //   message,
+          //   from: sender.user_type,
+          //   to: "passenger",
+          //   time,
+          // };
+          dispatch(receiveMessage({ message: parsedMessage }));
           // saveRiderChatMessagesToLocalStorage(newMessage);
         }
       };
@@ -128,7 +137,8 @@ const MessageDetails = () => {
   };
 
   useEffect(() => {
-    loadRiderChatMessagesFromLocalStorage();
+    loadRiderInfoFromLocalStorage();
+    LoadMessagesFromDB();
     const cleanup = setupWebSocket();
 
     return () => {
@@ -170,7 +180,7 @@ const MessageDetails = () => {
           className={`w-full message-header flex items-center justify-between`}
         >
           <Link
-            to={payRef ? `/passenger/ride_ticket/${payRef}` : '/passenger/home'}
+            to={payRef ? `/passenger/ride_ticket/${payRef}` : "/passenger/home"}
             className="w-10 h-10 rounded-[10px] border p-2 flex gap-[10px] mt-4 bg-white "
           >
             <img src={arrowLeft} alt="" />
@@ -189,7 +199,9 @@ const MessageDetails = () => {
             </div>
           </div>
           <div className="w-8 h-8 mt-4">
-            <a href={`tel:${riderInfo.phoneNo}`}><img className="" src={makeACall} alt="" /></a>
+            <a href={`tel:${riderInfo.phoneNo}`}>
+              <img className="" src={makeACall} alt="" />
+            </a>
           </div>
         </div>
       </div>
@@ -199,12 +211,14 @@ const MessageDetails = () => {
           <div
             key={index}
             className={`w-full flex flex-col ${
-              userMessage.from !== userType ? "items-end" : "items-start"
+              userMessage?.sender?.user_type !== "passenger"
+                ? "items-end"
+                : "items-start"
             }`}
           >
             <div
               className={`w-[151px] rounded-[20px] p-3 gap-[10px] ${
-                userMessage.from !== userType
+                userMessage?.sender?.user_type !== "passenger"
                   ? "bg-[#f3f3f3] rounded-br-none"
                   : "bg-[#F8F1BA] rounded-bl-none"
               }`}

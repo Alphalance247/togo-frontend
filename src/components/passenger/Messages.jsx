@@ -84,36 +84,36 @@ const Messages = () => {
   return (
     <div className="w-full min-h-[77vh] flex flex-col gap-3">
       {connecteUsers.length > 0 ? (
-        connecteUsers?.map((message) => (
+        connecteUsers?.map((chat) => (
           <Link
-            to={`/passenger/inbox/message/${message.chat_user.id}`}
-            key={message.chat_user.id}
+            to={`/passenger/inbox/message/${chat.chat_user.id}/?room_id=${chat.id}`}
+            key={chat.chat_user.id}
             className="w-full h-[72px] rounded-[10px] p-4 pr-6 flex justify-between bg-[#F3F3F3]"
           >
             <div className="w-[174px] h-10 flex gap-4">
               <img
                 className="w-10 h-10 rounded-full object-cover object-center"
-                src={message.chat_user.user_picture}
+                src={chat.chat_user.user_picture}
                 alt=""
               />
               <div className="w-[118px] h-[36px] flex flex-col gap-1">
                 <p className="poppins w-[203px] h-[60px] leading-4 font-semibold text-[13.11px] text-[#1D1E1D]">
-                  {message.chat_user.first_name} {message.chat_user.last_name}
+                  {chat.chat_user.first_name} {chat.chat_user.last_name}
                 </p>
                 <p className="poppins w-full h-4 text-[13.11px] leading-4 text-[#949494]">
-                  {message?.last_message?.slice(0, 10)}
+                  {chat?.last_message?.slice(0, 10)}
                 </p>
               </div>
             </div>
 
             <div className=" h-10 flex flex-col gap-1 items-end">
-              {Number(message.num_waiting_messages) > 0 && (
+              {Number(chat.num_waiting_messages) > 0 && (
                 <p className="w-5 h-5 rounded-full py-[2px] px-[7px] bg-[#1D1E1D] text-white poppins text-[9.5px] leading-4">
-                  {message.num_waiting_messages}
+                  {chat.num_waiting_messages}
                 </p>
               )}
               <p className="w-fit h-4 poppins text-[9.26px] leading-4 text-[#121212] ">
-                {message.last_message_time}
+                {chat.last_message_time}
               </p>
             </div>
           </Link>

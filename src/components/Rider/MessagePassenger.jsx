@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import {
   sendMessage,
   receiveMessage,
@@ -11,6 +11,7 @@ import sendMessageButton from "../../../assets/sendMessageButton.png";
 import { getCurrentTime } from "../../utils";
 import NavigateBack from "./NavigateBack";
 import { chatSocket } from "../../services/websocket";
+import { getRoomChats } from "../../services/chat";
 
 const MessagePassenger = () => {
   const { token } = useSelector((state) => state.user);
@@ -26,7 +27,13 @@ const MessagePassenger = () => {
   const [passengerName, setPassengerName] = useState("");
   const [passengerPhoneNo, setPassengerPhoneNo] = useState("");
 
-  const loadMessagesFromLocalStorage = () => {
+  function useQuery() {
+    return new URLSearchParams(useLocation().search);
+  }
+  const query = useQuery();
+  const roomId = query.get("room_id");
+
+  const loadPassengerDataFromLocalStorage = () => {
     const storedData = JSON.parse(localStorage.getItem("passengerChats")) || {};
     const passengerData = storedData[passengerId] || {
       passengerInfo: { name: "" },
@@ -34,21 +41,34 @@ const MessagePassenger = () => {
     };
     setPassengerName(passengerData.passengerInfo.name);
     setPassengerPhoneNo(passengerData.passengerInfo.phoneNo);
-    setLocalMessages(passengerData.messages);
-    dispatch(setMessages({ messages: passengerData.messages }));
+    // setLocalMessages(passengerData.messages);
+    // dispatch(setMessages({ messages: passengerData.messages }));
   };
 
-  const saveMessagesToLocalStorage = (messages) => {
-    const storedData = JSON.parse(localStorage.getItem("passengerChats")) || {};
-    const passengerInfo = storedData[passengerId]?.passengerInfo || {
-      name: "",
-    };
-    storedData[passengerId] = {
-      passengerInfo,
-      messages,
-    };
-    localStorage.setItem("passengerChats", JSON.stringify(storedData));
+  const LoadMessagesFromDB = async () => {
+    try {
+      const response = await getRoomChats(token, roomId);
+      console.log(response.data);
+      if (response.status === 200) {
+        dispatch(setMessages({ messages: response.data }));
+        setLocalMessages(response.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
   };
+
+  // const saveMessagesToLocalStorage = (messages) => {
+  //   const storedData = JSON.parse(localStorage.getItem("passengerChats")) || {};
+  //   const passengerInfo = storedData[passengerId]?.passengerInfo || {
+  //     name: "",
+  //   };
+  //   storedData[passengerId] = {
+  //     passengerInfo,
+  //     messages,
+  //   };
+  //   localStorage.setItem("passengerChats", JSON.stringify(storedData));
+  // };
 
   const setupWebSocket = () => {
     if (
@@ -66,20 +86,20 @@ const MessagePassenger = () => {
         const parsedMessage = JSON.parse(event.data);
         console.log(parsedMessage);
         if (parsedMessage.type === "chat_message") {
-          const { id, message, sender, time } = parsedMessage;
-          const newMessage = {
-            id,
-            message,
-            from: sender.user_type,
-            to: "rider",
-            time,
-          };
-          dispatch(receiveMessage({ message: newMessage }));
+          // const { id, message, sender, time } = parsedMessage;
+          // const newMessage = {
+          //   id,
+          //   message,
+          //   from: sender.user_type,
+          //   to: "rider",
+          //   time,
+          // };
+          dispatch(receiveMessage({ message: parsedMessage }));
           setLocalMessages((prevMessages) => {
             const updatedMessages = [...prevMessages];
-            if (!updatedMessages.some((msg) => msg.id === newMessage.id)) {
-              updatedMessages.push(newMessage);
-              saveMessagesToLocalStorage(updatedMessages);
+            if (!updatedMessages.some((msg) => msg.id === parsedMessage.id)) {
+              updatedMessages.push(parsedMessage);
+              // saveMessagesToLocalStorage(updatedMessages);
             }
             return updatedMessages;
           });
@@ -108,7 +128,8 @@ const MessagePassenger = () => {
   };
 
   useEffect(() => {
-    loadMessagesFromLocalStorage();
+    loadPassengerDataFromLocalStorage();
+    LoadMessagesFromDB();
     const cleanup = setupWebSocket();
 
     return () => {
@@ -147,7 +168,9 @@ const MessagePassenger = () => {
       <div className="flex z-50 w-[90%] max-w-[390px] items-center justify-between pt-6 bg-[white] fixed">
         <NavigateBack currentRoute={passengerName} previousRoute={"inbox"} />
         <div className="w-8 h-8 mt-2">
-          <a href={`tel:${passengerPhoneNo}`}><img className="w-[50px]" src={makeACall} alt="" /></a>
+          <a href={`tel:${passengerPhoneNo}`}>
+            <img className="w-[50px]" src={makeACall} alt="" />
+          </a>
         </div>
       </div>
 
@@ -156,12 +179,12 @@ const MessagePassenger = () => {
           <div
             key={index}
             className={`w-full flex flex-col ${
-              userMessage.from !== userType ? "items-end" : "items-start"
+              userMessage?.sender?.user_type !== 'rider' ? "items-end" : "items-start"
             }`}
           >
             <div
               className={`w-[151px] rounded-[20px] p-3 gap-[10px] ${
-                userMessage.from !== userType
+                userMessage?.sender?.user_type !== 'rider'
                   ? "bg-[#f3f3f3] rounded-br-none"
                   : "bg-[#F8F1BA] rounded-bl-none"
               }`}

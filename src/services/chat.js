@@ -18,10 +18,10 @@ export const getChatConnectedUsers = async (token) => {
     return response;
 };
 
-export const getRoomChats = async (token, id) => {
+export const getRoomChats = async (token, roomId) => {
     const config = {
         headers: { Authorization: `Bearer ${token}` },
       };
-      const response = await axios.get(`${baseUrl}/chat/room-user-chats/${id}/`, config);
+      const response = await axios.get(`${baseUrl}/chat/room-user-chats/${roomId}/`, config);
       return response;
 }
