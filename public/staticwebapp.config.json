@@ -11,5 +11,12 @@
             "rewrite": "/index.html",
             "statusCode": 200
         }
-    }
+    },
+    "redirects": [
+        {
+            "route": "/(.*)",
+            "redirect": "https://togomobility.com/$1",
+            "statusCode": 301
+        }
+    ]
 }
