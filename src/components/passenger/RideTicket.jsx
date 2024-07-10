@@ -34,7 +34,7 @@ const RideTicket = () => {
   const initializeRiderChatToLocalStorage = (data) => {
     // Retrieve existing rider chat data from local storage
     const existingRiderChat =
-      JSON.parse(localStorage.getItem("riderChat")) || {};
+      JSON.parse(localStorage.getItem("riderChatData")) || {};
 
     // Extract necessary data from the provided rider object
     const riderId = data.rider.id;
@@ -53,15 +53,11 @@ const RideTicket = () => {
           plateNo,
           vehicleBrand,
         },
-        // Preserve existing messages if they exist, otherwise initialize as empty array
-        messages: existingRiderChat[riderId]
-          ? existingRiderChat[riderId].messages
-          : [],
       },
     };
 
     // Set the updated rider chat object to local storage
-    localStorage.setItem("riderChat", JSON.stringify(updatedRiderChat));
+    localStorage.setItem("riderChatData", JSON.stringify(updatedRiderChat));
   };
 
   useEffect(() => {

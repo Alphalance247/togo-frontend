@@ -83,10 +83,14 @@ export const useHttpErrorInterceptor = () => {
 };
 
 const token = JSON.parse(window.localStorage.getItem("TogoUserData"))?.token;
-// console.log(`token is `,token === 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzEyNTg1ODc4LCJpYXQiOjE3MTI0OTk0NzgsImp0aSI6IjhkMjFkOTExZmYxYTQyYjE5NWNlMWViMDg2ZmI0NDFkIiwidXNlcl9pZCI6ImhheWF0c2NvZGVzKzI1QGdtYWlsLmNvbSJ9.gYmVnMg0t4C9jyjQgvq-uThmAWiHRspd0p4o5P8r4aU')
 
 export const config = {
   headers: { Authorization: `Bearer ${token}` },
 };
 
-
+export const truncateString = (str) => {
+  if (str.length > 90) {
+      return str.substring(0, 87) + '...';
+  }
+  return str;
+}

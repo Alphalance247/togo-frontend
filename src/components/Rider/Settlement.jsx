@@ -24,7 +24,7 @@ const Settlement = () => {
         dispatch(toggleLoader(true))
         const response = await getAccountDetails(token);
         if (response.status === 200) {
-        const bankCode = (response.data.bank_code).toString();
+        const bankCode = (response.data.bank_code)?.toString();
         console.log(typeof(bankCode));
           dispatch(toggleLoader(false));
           setSelectedBank({

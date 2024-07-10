@@ -50,6 +50,7 @@ import MessageRider from "./components/passenger/MessageRider";
 import PaymentSettings from "./components/passenger/PaymentSettings";
 import PassengerTrips from "./components/passenger/Trips";
 import Support from "./components/passenger/Support";
+import MessageNotification from "./components/common/MessageNotification";
 // import { useEffect } from "react";
 
 function App() {
@@ -71,6 +72,7 @@ function App() {
         <LargeSizedNotification />
         <TripNotification />
         <RiderNotification />
+        <MessageNotification />
       </div>
       <Routes>
         <Route path="/" element={<OnBoarding />} />

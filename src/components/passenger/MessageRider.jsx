@@ -39,7 +39,7 @@ const MessageDetails = () => {
 
   const loadRiderInfoFromLocalStorage = () => {
     // Retrieve existing rider data from local storage
-    const riderChatData = JSON.parse(localStorage.getItem("riderChat")) || {};
+    const riderChatData = JSON.parse(localStorage.getItem("riderChatData")) || {};
     if (riderChatData[riderId]) {
       setRiderInfo(riderChatData[riderId].riderInfo || {});
     }
@@ -180,7 +180,7 @@ const MessageDetails = () => {
           className={`w-full message-header flex items-center justify-between`}
         >
           <Link
-            to={payRef ? `/passenger/ride_ticket/${payRef}` : "/passenger/home"}
+            to={payRef ? `/passenger/ride_ticket/${payRef}` : "/passenger/inbox"}
             className="w-10 h-10 rounded-[10px] border p-2 flex gap-[10px] mt-4 bg-white "
           >
             <img src={arrowLeft} alt="" />

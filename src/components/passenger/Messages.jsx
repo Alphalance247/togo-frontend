@@ -13,43 +13,44 @@ const Messages = () => {
   const [connecteUsers, setConnectedUsers] = useState([]);
   const dispatch = useDispatch();
 
-  const initializePassengerChatsToLocalStorage = (data) => {
+  const initializeRiderChatDataToLocalStorage = (data) => {
     console.log(data)
     // Retrieve existing passenger chats from local storage
-    const existingPassengerChats =
-      JSON.parse(localStorage.getItem("passengerChats")) || {};
+    const existingRiderChatData =
+      JSON.parse(localStorage.getItem("riderChatData")) || {};
 
     // Reduce the new data array to add or update the passenger chats
-    const updatedPassengerChats = data.reduce((acc, passenger) => {
-      const passengerId = passenger.chat_user.id;
+    const updatedRiderChatData = data.reduce((acc, rider) => {
+      const riderId = rider.chat_user.id;
 
-      // Check if there are existing messages for this passengerId
-      const existingPassengerData = existingPassengerChats[passengerId] || {
-        passengerInfo: {
-          name: `${passenger.chat_user.first_name} ${passenger.chat_user.last_name}`,
-          phoneNo: passenger.chat_user.phone_no,
+      // Check if there are existing messages for this riderId
+      const existingRiderData = existingRiderChatData[riderId] || {
+        riderInfo: {
+          name: `${rider.chat_user.first_name} ${rider.chat_user.last_name}`,
+          phoneNo: rider.chat_user.phone_no,
+          plateNo: rider.chat_user.vehicle.plate_no,
+          vehicleBrand: rider.chat_user.vehicle.vehicle_brand
         },
-        messages: [],
       };
 
-      // Update or add the passenger data without clearing existing messages
-      acc[passengerId] = {
-        ...existingPassengerData,
-        passengerInfo: {
-          name: `${passenger.chat_user.first_name} ${passenger.chat_user.last_name}`,
-          phoneNo: passenger.chat_user.phone_no,
+      // Update or add the rider data without clearing existing messages
+      acc[riderId] = {
+        ...existingRiderData,
+        riderInfo: {
+          name: `${rider.chat_user.first_name} ${rider.chat_user.last_name}`,
+          phoneNo: rider.chat_user.phone_no,
+          plateNo: rider.chat_user.vehicle.plate_no,
+          vehicleBrand: rider.chat_user.vehicle.brand
         },
-        // Keep the existing messages
-        messages: existingPassengerData.messages,
       };
 
       return acc;
-    }, existingPassengerChats);
+    }, existingRiderChatData);
 
     // Set the updated passenger chats back to local storage
     localStorage.setItem(
-      "passengerChats",
-      JSON.stringify(updatedPassengerChats)
+      "riderChatData",
+      JSON.stringify(updatedRiderChatData)
     );
   };
 
@@ -63,7 +64,7 @@ const Messages = () => {
           const data = response.data;
           // console.log(data);
           setConnectedUsers(data);
-          initializePassengerChatsToLocalStorage(data);
+          initializeRiderChatDataToLocalStorage(data);
         }
       } catch (error) {
         console.log(error);
