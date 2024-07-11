@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { IoEyeOutline } from "react-icons/io5";
 import Upload from "../../../assets/gallery-import.png";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { newNotification } from "../../reducers/notificationReducer.js";
-import { passengerSignup } from "../../services/authentication.js";
+import {
+  passengerSignup,
+  validateReferralCode,
+} from "../../services/authentication.js";
 import { toggleLoader } from "../../reducers/loaderReducer.js";
 import { trackEvent } from "../../metaPixel.js";
 
@@ -20,6 +23,8 @@ const Passenger = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showConfirmPassword, setConfirmShowPassword] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [referralCode, setReferralCode] = useState("");
+  const [success, setSuccess] = useState({ referralCode: "" });
   const [errors, setErrors] = useState({
     firstName: "",
     lastName: "",
@@ -28,6 +33,7 @@ const Passenger = () => {
     selectedFile: "",
     password: "",
     confirmPassword: "",
+    referralCode: "",
   });
   const dispatch = useDispatch();
 
@@ -82,8 +88,6 @@ const Passenger = () => {
       validationErrors.confirmPassword = "Passwords do not match";
     }
 
-    setErrors(validationErrors);
-
     if (Object.keys(validationErrors).length !== 0) {
       return;
     }
@@ -100,6 +104,7 @@ const Passenger = () => {
       formData.append("last_name", lastName);
       formData.append("phone_no", phoneNum);
       formData.append("user_picture", selectedFile);
+      if (referralCode) formData.append("referral_code", referralCode);
 
       const response = await passengerSignup(formData);
       const userId = response.data?.user_id;
@@ -215,6 +220,38 @@ const Passenger = () => {
 
   const handleChooseFile = () => {
     document.getElementById("fileInput").click();
+  };
+
+  const hanldeValidateReferralCode = async () => {
+    if (referralCode) {
+      try {
+        const response = await validateReferralCode({
+          referral_code: referralCode,
+        });
+        if (response.status === 200) {
+          console.log(response.data);
+          setSuccess((prevSuccess) => {
+            return { ...prevSuccess, referralCode: "Valid referral code!" };
+          });
+          setErrors((previousErrors) => {
+            return { ...previousErrors, referralCode: "" };
+          });
+        }
+      } catch (error) {
+        console.error("error: ", error);
+        if (error.response) {
+          setErrors((previousErrors) => {
+            return {
+              ...previousErrors,
+              referralCode: error.response.data.error,
+            };
+          });
+          setSuccess((prevSuccess) => {
+            return { ...prevSuccess, referralCode: "" };
+          });
+        }
+      }
+    }
   };
 
   return (
@@ -413,6 +450,31 @@ const Passenger = () => {
               {errors.confirmPassword && (
                 <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
                   {errors.confirmPassword}
+                </div>
+              )}
+            </div>
+
+            <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+              <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                Referral Code (optional)
+              </label>
+              <input
+                value={referralCode}
+                onChange={({ target }) => {
+                  setReferralCode(target.value);
+                  hanldeValidateReferralCode();
+                }}
+                className="input-email w-[100%] p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                placeholder="Enter Code"
+              />
+              {errors.referralCode && (
+                <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
+                  {errors.referralCode}
+                </div>
+              )}
+              {success.referralCode && (
+                <div className="text-green-500 text-sm font-normal font-['Poppins'] leading-none">
+                  {success.referralCode}
                 </div>
               )}
             </div>
