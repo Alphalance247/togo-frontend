@@ -176,7 +176,7 @@ const Rider = () => {
     setSchedule(scheduleArray);
   };
 
-  const [step, setStep] = useState(3);
+  const [step, setStep] = useState(1);
 
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
