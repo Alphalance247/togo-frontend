@@ -179,15 +179,6 @@ const Policy = () => {
           control.
         </p>
 
-        <h2 className="text-2xl font-bold mb-2">7. Children's Privacy</h2>
-        <p className="mb-4">
-          To-Go is not intended for children under the age of 13. We do not
-          knowingly collect personal information from children under 13. If we
-          become aware that we have collected personal information from a child
-          under 13, we will delete such information promptly excluding parental
-          control.
-        </p>
-
         <h2 className="text-2xl font-bold mb-2">
           8. Changes to This Privacy Policy
         </h2>
