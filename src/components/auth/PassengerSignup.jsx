@@ -222,11 +222,12 @@ const Passenger = () => {
     document.getElementById("fileInput").click();
   };
 
-  const hanldeValidateReferralCode = async () => {
+  const hanldeValidateReferralCode = async (target) => {
+    setReferralCode(target.value);
     if (referralCode) {
       try {
         const response = await validateReferralCode({
-          referral_code: referralCode,
+          referral_code: target.value,
         });
         if (response.status === 200) {
           console.log(response.data);
@@ -461,8 +462,7 @@ const Passenger = () => {
               <input
                 value={referralCode}
                 onChange={({ target }) => {
-                  setReferralCode(target.value);
-                  hanldeValidateReferralCode();
+                  hanldeValidateReferralCode(target);
                 }}
                 className="input-email w-[100%] p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
                 placeholder="Enter Code"
