@@ -1,7 +1,7 @@
 import { w3cwebsocket as W3CWebSocket } from "websocket";
 
-const devBaseUrl = 'wss://togo-backend-development-app.azurewebsites.net'
-const productionBaseUrl = 'wss://togo-backend-production-app.azurewebsites.net'
+const devBaseUrl = 'https://togo-development-app-pu5sj.ondigitalocean.app';
+const productionBaseUrl = 'https://togo-production-app-yp86g.ondigitalocean.app';
 // const danieldevBaseUrl = 'wss://viable-special-puma.ngrok-free.app/'
 
 let baseUrl;

@@ -1,6 +1,7 @@
 import axios from "axios";
-const devBaseUrl = "https://togo-backend-development-app.azurewebsites.net";
-const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net';
+
+const devBaseUrl = 'https://togo-development-app-pu5sj.ondigitalocean.app/api';
+const productionBaseUrl = 'https://togo-production-app-yp86g.ondigitalocean.app';
 
 let baseUrl;
 
