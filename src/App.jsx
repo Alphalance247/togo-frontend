@@ -15,7 +15,7 @@ import PassengerHome from "./components/passenger/Home";
 import PassengerOrder from "./components/passenger/Order";
 import PassengerTicket from "./components/passenger/Ticket";
 import PassengerSettings from "./components/passenger/Settings";
-import PassengerInbox from './components/passenger/Inbox';
+import PassengerInbox from "./components/passenger/Inbox";
 import RiderHome from "./components/Rider/Home";
 import RiderOrder from "./components/Rider/Orders";
 import RiderInbox from "./components/Rider/Inbox";
@@ -51,6 +51,7 @@ import PaymentSettings from "./components/passenger/PaymentSettings";
 import PassengerTrips from "./components/passenger/Trips";
 import Support from "./components/passenger/Support";
 import MessageNotification from "./components/common/MessageNotification";
+import Policy from "./components/common/Policy";
 // import { useEffect } from "react";
 
 function App() {
@@ -132,7 +133,7 @@ function App() {
             </ProtectedRoute>
           }
         />
-         <Route
+        <Route
           path="/passenger/inbox"
           element={
             <ProtectedRoute role={"passenger"}>
@@ -358,10 +359,9 @@ function App() {
           }
         />
 
-        <Route
-          path="*"
-          element={<NotFound />}
-        />
+        <Route path="/privacy-policy" element={<Policy />} />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );
