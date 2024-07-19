@@ -13,7 +13,7 @@ import Frame3 from '../../../assets/Frame 22.png';
 
 const OnBoardingOne = () => {
   return (
-    <div className="flex flex-col w-[90%] max-w-[390px] mx-auto p-3">
+    <div className="flex flex-col w-[90%] max-w-[390px] mx-auto p-3 poppins">
       <div className="h-[10rem] w-full custom-bg mt-[5rem] relative">
         <img
           className="absolute top-[-1.5rem] ss:top-[-4rem]"
@@ -21,10 +21,11 @@ const OnBoardingOne = () => {
           alt=""
         />
       </div>
-      <div className="w-full flex items-center justify-start p-7">
+      <div className="w-full flex flex-col items-center justify-start p-7 gap-2">
+        <h2 className='self-start font-bold'>From Bus Stops To Destination</h2>
         <p className="typo text-[.95rem] leading-[16px] xs:text-[.85rem]">
-          Your online rider passenger booking, ticketing platform to save you
-          time waiting at the Bus stop
+        As A Passenger, You can book rides from your bus stop to your destinations with
+        transparent pricing based on your stop locations.
         </p>
       </div>
       <div className="h-[3rem] mb-5 ml-8 flex items-center justify-start">
@@ -44,10 +45,11 @@ const OnBoardingTwo = () => {
           alt=""
         />
       </div>
-      <div className="w-full flex items-center justify-start p-7">
+      <div className="w-full flex flex-col items-center justify-start p-7 gap-2">
+        <h2 className='self-start font-bold'>Ride, Deliver, and Earn More!🚚📈</h2>
         <p className="typo text-[.95rem] leading-[16px] xs:text-[.85rem]">
-          As a rider either private or public, get all needed passengers. Book a
-          ride on the go in 1 minute with you.
+        As A Rider, either private or public, you can earn at no cost, no excess commission and
+        get all the passengers you need in 1 minute in your region.
         </p>
       </div>
       <div className="h-[3rem] mb-5 ml-8 flex items-center justify-start">
@@ -67,10 +69,11 @@ const OnBoardingThree = () => {
           alt=""
         />
       </div>
-      <div className="w-full flex items-center justify-start p-7">
+      <div className="w-full flex flex-col items-center justify-start p-7 gap-2">
+        <h2 className='self-start font-bold'>Get Ready To Go, Anywhere You Want.</h2>
         <p className="typo text-[.95rem] leading-[16px] xs:text-[.85rem]">
-          As a passenger, book a ride, Get your ticket with a rider on same
-          route as you to move faster.
+        As a passenger, you can book a ride from anywhere you are, to anywhere you want
+        with riders going the same route as you to move faster.
         </p>
       </div>
       <div className="h-[3rem] mb-5 ml-8 flex items-center justify-start">
