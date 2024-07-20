@@ -9,7 +9,7 @@ let baseUrl;
 if (import.meta.env.DEV || process.env.ENV === 'dev') {
     baseUrl = devBaseUrl
 } else {
-    baseUrl = productionBaseUrl 
+    baseUrl = productionBaseUrl
 }
 
 export const passengerSignup = async credentials => {
