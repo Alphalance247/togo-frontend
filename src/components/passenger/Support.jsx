@@ -1,22 +1,11 @@
-import EmptyPage from "../common/EmptyPage";
 import NavigateBack from "../common/NavigateBack";
-import { Link } from "react-router-dom";
-import NavBar from "./NavBar";
-import messageProfilePic1 from "../../../assets/message-profile-pic-2.png";
-import editIcon from "../../../assets/rider-edit-icon.png";
 import email from '../../../assets/emailSupportIcon.png';
 import arrowRight from "../../../assets/rider-arrow-right.png";
 import facebook from '../../../assets/facebookSupportIcon.png';
 import instagram from '../../../assets/instagramSupportIcon.png';
 import twitter from '../../../assets/twitterSupportIcon.png';
 import linkedin from '../../../assets/linkedinSupportIcon.png';
-import mapIcon from "../../../assets/rider-map.png";
-import locationIcon from "../../../assets/rider-location.png";
-import cardIcon from "../../../assets/rider-card.png";
-import logoutIcon from "../../../assets/rider-logout.png";
-import clockIcon from "../../../assets/rider-clock-grey.png";
-import infoCircle from "../../../assets/rider-info-circle.png";
-import { useNavigate } from "react-router-dom";
+
 const Support = () => {
   return (
     <div className="max-w-[390px] h-screen w-full mx-auto mt-4 mb-2">
@@ -88,7 +77,6 @@ const Support = () => {
               <img className="w-4 h-4" src={arrowRight} alt="" />
             </div>
           </a>
-          
 
         </div>
       </div>

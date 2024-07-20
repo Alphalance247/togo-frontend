@@ -49,7 +49,8 @@ import RideTicket from "./components/passenger/RideTicket";
 import MessageRider from "./components/passenger/MessageRider";
 import PaymentSettings from "./components/passenger/PaymentSettings";
 import PassengerTrips from "./components/passenger/Trips";
-import Support from "./components/passenger/Support";
+import PassengerSupport from "./components/passenger/Support";
+import RiderSupport from "./components/Rider/Support";
 import MessageNotification from "./components/common/MessageNotification";
 import Policy from "./components/common/Policy";
 // import { useEffect } from "react";
@@ -193,7 +194,7 @@ function App() {
           path="/passenger/settings/support"
           element={
             <ProtectedRoute role="passenger">
-              <Support />
+              <PassengerSupport />
             </ProtectedRoute>
           }
         />
@@ -315,6 +316,14 @@ function App() {
           element={
             <ProtectedRoute role={"rider"}>
               <RiderBusStops />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/rider/settings/support"
+          element={
+            <ProtectedRoute role={"rider"}>
+              <RiderSupport />
             </ProtectedRoute>
           }
         />
