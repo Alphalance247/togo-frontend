@@ -80,6 +80,20 @@ export const confirmPickup = async (token, tripId) => {
   return response;
 }
 
+export const confirmRideStatus = async (token, tripId, status) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}`},
+  };
+
+  const data = {
+    passenger_order_status: status,
+  }
+
+  const response = await axios.put(`${baseUrl}/passenger/order-status/${tripId}/`, data, config);
+  return response;
+}
+
+
 export const getRideTicket = (token, paymentRef) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },

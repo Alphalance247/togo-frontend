@@ -48,6 +48,7 @@ const riderNotification = () => {
         setIsVisible(true);
       }
       if (parsedMessage.type === "notify.rider.order") {
+        console.log('order made')
         setNotificationType("order");
         const {
           message,
@@ -82,6 +83,7 @@ const riderNotification = () => {
   };
 
   const initializeNotification = () => {
+    console.log('userType: ', userType)
     if (userType !== "rider") return;
 
     const storedPaymentInfo = localStorage.getItem("paymentInfo");
