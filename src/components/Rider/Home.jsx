@@ -122,6 +122,14 @@ const Home = () => {
             })
           );
           navigate("/rider/routes");
+        }  else if (error.response?.status === 403) {
+          dispatch(
+            newNotification({
+              message: "Add payment details to go online!",
+              type: "warning",
+            })
+          );
+          navigate("/rider/settings/settlement");
         } else if (
           error.response.data?.messages[0].message !==
           "Token is invalid or expired"
