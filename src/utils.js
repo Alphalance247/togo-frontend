@@ -88,3 +88,5 @@ const token = JSON.parse(window.localStorage.getItem("TogoUserData"))?.token;
 export const config = {
   headers: { Authorization: `Bearer ${token}` },
 };
+
+export const getCurrentYear = () => new Date().getFullYear();

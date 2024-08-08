@@ -4,6 +4,9 @@ import apple from './apple-store.svg'
 import frame1 from './frame-1.png'
 import frame2 from './frame-2.png'
 import frame3 from './mockup.png'
+import youtube from './youtube.svg'
+import linkedin from './linkedin.svg'
+import twitter from './twitter.svg'
 
 export {
     hero,
@@ -11,5 +14,8 @@ export {
     apple,
     frame1,
     frame2,
-    frame3
+    frame3,
+    youtube,
+    linkedin,
+    twitter
 }
