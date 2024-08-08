@@ -1,4 +1,4 @@
-import { frame1, google, apple } from '../../../../assets';
+import { hero, google, apple } from '../../../../assets';
 import { Link } from 'react-router-dom';
 
 const CustomiseRide = () => {
@@ -18,7 +18,7 @@ const CustomiseRide = () => {
                 </div>
             </div>
             <img
-                src={frame1}
+                src={hero}
                 className=""
                 alt="Dark Logo"
             />

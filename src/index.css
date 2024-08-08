@@ -4,6 +4,24 @@
 @tailwind components;
 @tailwind utilities;
 
+
+.custom-button::before{
+  content: "";
+  background-color:#fff;
+  position: absolute;
+  width: 0;
+  height: 100%;
+  left: 0;
+  top: 0;
+  transition:width 0.5s;
+  border-radius: 0.5rem;
+  z-index: -1;
+}
+.custom-button:hover::before{
+  width: 100%;
+  border: 1px solid #0A0B0A;
+}
+
 .logo-container {
   height: 100vh;
   display: flex;
