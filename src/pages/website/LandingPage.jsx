@@ -2,7 +2,7 @@ import { CustomiseRide, Footer, ForBusiness, Header, Hero, MainLayout, TogoApp }
 
 const LandingPage = () => {
   return (
-    <>
+    <div className='max-w-screen-lg mx-auto'>
       <MainLayout>
         <Header />
         <Hero />
@@ -11,7 +11,7 @@ const LandingPage = () => {
         <TogoApp />
       </MainLayout>
       <Footer />
-    </>
+    </div>
   )
 }
 
