@@ -3,9 +3,9 @@ import StoresBtn from "./StoresBtn";
 
 const Hero = () => {
   return (
-    <section className="md:flex gap-20 md:items-center min-h-dvh mb-40">
+    <section className="md:flex gap-20 md:items-center mb-20 md:mb-40">
       <div className="md:w-1/2 space-y-8">
-        <h1 className="text-6xl font-semibold">
+        <h1 className="text-4xl md:text-6xl font-semibold">
           Get Ready To Go, From Anywhere You Are, To Anywhere You Want
         </h1>
         <p>

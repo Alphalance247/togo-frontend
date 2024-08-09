@@ -1,7 +1,17 @@
 import darklogo from "../../../../assets/dark-logo.svg";
 import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 
 const Header = () => {
+  // State to manage the navbar's visibility
+  const [nav, setNav] = useState(false);
+
+  // Toggle function to handle the navbar's display
+  const handleNav = () => {
+    setNav(!nav);
+  };
+
   return (
     <header className="flex items-center space-x-20 my-10">
       <img src={darklogo} className="" alt="Dark Logo" />

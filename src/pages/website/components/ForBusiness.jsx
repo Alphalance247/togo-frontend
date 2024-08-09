@@ -5,7 +5,7 @@ const ForBusiness = () => {
   return (
     <section className="md:flex gap-20 md:items-center md:mb-80">
       <div className="md:w-1/2 space-y-8">
-        <h1 className="text-5xl font-semibold">
+        <h1 className="text-3xl md:text-5xl font-semibold">
           To Go For Business, Earn Via Ride-Sharing in Nigerian Cities With To
           Go.
         </h1>
