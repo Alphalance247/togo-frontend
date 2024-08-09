@@ -48,7 +48,7 @@ const ProceedToPay = () => {
     <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-[90%] flex">
         <div className="flex gap-4 pt-12 pl-4">
-          <img src={trip?.rider?.user_picture} className="w-12 h-12 rounded-full" alt="" />
+          <img src={trip?.rider?.user_picture} className="w-12 h-12 rounded-full object-cover object-center" alt="" />
           <div className="flex flex-col justify-between">
             <p className="text-white font-semibold w-fit text-[15.33px]">
               {trip?.rider?.first_name} {trip?.rider?.last_name}
@@ -73,7 +73,7 @@ const ProceedToPay = () => {
               <p className="font-bold text-[19.2px] poppins">N {price}</p>
               <div className="flex gap-2 items-center">
                 <p className="text-[13.33px] text-[#1D1E1D]">{trip?.vehicle?.brand}</p>
-                <p className="w-[62px] h-6 rounded-md p-1 flex items-start gap-2 bg-[#F8F1BA] text-[11.11px] text-[#1D1E1D] font-semibold">
+                <p className="w-fit h-6 rounded-md p-1 flex items-start gap-2 bg-[#F8F1BA] text-[11.11px] text-[#1D1E1D] font-semibold">
                   {trip?.vehicle?.plate_no}
                 </p>
               </div>
@@ -83,7 +83,7 @@ const ProceedToPay = () => {
               <div className="w-[88px] pl-4 flex">
                 {
                   trip?.other_user_orders?.map((order) => (
-                    <img key={order.id} src={order.passenger.user_picture} className="w-8 h-8 rounded-full -ml-4" alt="" />
+                    <img key={order.id} src={order.passenger.user_picture} className="w-8 h-8 rounded-full object-cover object-center -ml-4" alt="" />
                   ))
                 }
               </div>

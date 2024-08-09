@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import arrowLeft from '../../../assets/rider-arrow-left.png';
 
-const NavigateBack = ({ currentRoute, previousRoute, currentRouteWidth }) => {
+const NavigateBack = ({ currentRoute, previousRoute, currentRouteWidth, inbox }) => {
   return (
     <div
       className={
@@ -13,12 +13,12 @@ const NavigateBack = ({ currentRoute, previousRoute, currentRouteWidth }) => {
     >
       <Link
         to={`/passenger/${previousRoute}`}
-        className="w-10 h-10 rounded-[10px] border p-2 flex gap-[10px] mt-4 ml-4 bg-white "
+        className={`w-10 h-10 rounded-[10px] border p-2 flex gap-[10px] mt-4 ${!inbox && 'ml-4'}  bg-white`}
       >
         <img src={arrowLeft} alt="" />
       </Link>
       <p
-        className={`poppins w-[${currentRouteWidth}] h-6 mt-4 ml-4 font-semibold leading-6 text-lg text-[#121212]`}
+        className={`poppins w-[${currentRouteWidth}] h-6 mt-4 ml-4 font-semibold leading-6 text-lg `}
       >
         {currentRoute}
       </p>

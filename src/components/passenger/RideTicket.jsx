@@ -16,6 +16,8 @@ import { toggleLoader } from "../../reducers/loaderReducer";
 import { getRideTicket } from "../../services/passenger";
 // import Ticket from "./Ticket";
 import { format, parseISO } from "date-fns";
+import NavigateBack from "../common/NavigateBack";
+import { newNotification } from "../../reducers/notificationReducer";
 
 const RideTicket = () => {
   const { ref } = useParams();
@@ -24,24 +26,39 @@ const RideTicket = () => {
   const [ticket, setTicket] = useState(null);
   const [orderDate, setOrderDate] = useState(null);
 
-  // const isoDateString = ticket?.user_order.order_datetime;
-
-  // // Parse the ISO date string
-  // if (isoDateString) {
-  //   const date = parseISO(isoDateString);
-
-  // // Format the date
-  // const formattedDate = format(date, "EEEE do MMMM, yyyy");
-  // }
-
   const formatDate = (isoDateString) => {
     const date = parseISO(isoDateString);
     return format(date, "EEEE do MMMM, yyyy");
   };
 
-  // Example usage
-  const isoDateString = "2024-05-24T09:13:30.952733+01:00";
-  console.log(formatDate(isoDateString)); // Output: Friday 24th May, 2024
+  const initializeRiderChatToLocalStorage = (data) => {
+    // Retrieve existing rider chat data from local storage
+    const existingRiderChat =
+      JSON.parse(localStorage.getItem("riderChatData")) || {};
+
+    // Extract necessary data from the provided rider object
+    const riderId = data.rider.id;
+    const name = `${data.rider.first_name} ${data.rider.last_name}`;
+    const phoneNo = data.rider.phone_no;
+    const plateNo = data.vehicle.plate_no;
+    const vehicleBrand = data.vehicle.brand;
+
+    // Initialize the rider chat object with the extracted data
+    const updatedRiderChat = {
+      ...existingRiderChat,
+      [riderId]: {
+        riderInfo: {
+          name,
+          phoneNo,
+          plateNo,
+          vehicleBrand,
+        },
+      },
+    };
+
+    // Set the updated rider chat object to local storage
+    localStorage.setItem("riderChatData", JSON.stringify(updatedRiderChat));
+  };
 
   useEffect(() => {
     const fetchTicket = async () => {
@@ -52,6 +69,7 @@ const RideTicket = () => {
           dispatch(toggleLoader(false));
           console.log(response.data);
           setTicket(response.data);
+          initializeRiderChatToLocalStorage(response.data);
 
           const formattedDate = formatDate(
             response.data.user_order.order_datetime
@@ -66,13 +84,26 @@ const RideTicket = () => {
 
     fetchTicket();
   }, []);
+
+  const handleClickWhenRideCompleted = () => {
+    dispatch(
+      newNotification({
+        message: "Ride has been completed",
+        extraMessage: "Kindly send report for any issues",
+        type: "error",
+      })
+    );
+  };
   return (
     <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
+      <div className="w-full mt-4 text-white">
+        <NavigateBack currentRoute="Ride Ticket" previousRoute={`home`} />
+      </div>
       <div className="w-full flex">
         <div className="flex gap-4 pt-12 px-4">
           <img
             src={ticket?.rider.user_picture}
-            className="w-12 h-12 object-cover rounded-full"
+            className="w-12 h-12 object-cover object-center rounded-full"
             alt=""
           />
           <div className="flex flex-col gap-1">
@@ -83,15 +114,28 @@ const RideTicket = () => {
               <p className="text-[13.33px] text-white">
                 {ticket?.vehicle.brand}
               </p>
-              <p className="w-[62px] h-6 rounded-md p-1 flex justify-center items-center gap-2 bg-[#F8F1BA] text-[10.11px] text-[#1D1E1D] font-semibold">
+              <p className="w-fit h-6 rounded-md p-1 flex justify-center items-center gap-2 bg-[#F8F1BA] text-[10.11px] text-[#1D1E1D] font-semibold">
                 {ticket?.vehicle.plate_no}
               </p>
             </div>
           </div>
-          <div className="flex gap-2 items-start ml-4">
-            <img src={message} className="w-10 h-10" alt="" />
-            <img src={call} className="w-10 h-10" alt="" />
-          </div>
+          {ticket?.user_order.rider_order_status !== "Completed" ? (
+            <div className="flex gap-2 items-start ml-4">
+              <Link
+                to={`/passenger/inbox/message/?pay_ref=${ref}&rider_id=${ticket?.rider.id}`}
+              >
+                <img src={message} className="w-10 h-10" alt="" />
+              </Link>
+              <a href={`tel:${ticket?.rider.phone_no}`}><img src={call} className="w-10 h-10" alt="" /></a>
+            </div>
+          ) : (
+            <div className="flex gap-2 items-start ml-4">
+              <div onClick={handleClickWhenRideCompleted}>
+                <img src={message} className="w-10 h-10" alt="" />
+              </div>
+              <img  onClick={handleClickWhenRideCompleted} src={call} className="w-10 h-10" alt="" />
+            </div>
+          )}
         </div>
       </div>
 
@@ -126,11 +170,11 @@ const RideTicket = () => {
 
             <div className="flex items-center">
               <div className="w-[45px] pl-4 flex">
-              <img
-                    src={ticket?.user_order.passenger.user_picture}
-                    className="w-8 h-8 rounded-full -ml-4 object-cover"
-                    alt=""
-              />
+                <img
+                  src={ticket?.user_order.passenger.user_picture}
+                  className="w-8 h-8 rounded-full -ml-4 object-cover object-center"
+                  alt=""
+                />
               </div>
               <p className="poppins text-[11.5px]">
                 You and {ticket?.seats_taken} other passengers
@@ -157,9 +201,9 @@ const RideTicket = () => {
             </div>
           </div>
 
-          <button className="w-full poppins mt-8 rounded-[10px] py-3 h-12 bg-[#1d1e1d] text-white mx-auto">
+          {/* <button className="w-full poppins mt-8 rounded-[10px] py-3 h-12 bg-[#1d1e1d] text-white mx-auto">
             Share Receipt
-          </button>
+          </button> */}
         </div>
       </div>
     </div>

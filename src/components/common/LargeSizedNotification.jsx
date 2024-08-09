@@ -5,6 +5,7 @@ import { w3cwebsocket as W3CWebSocket } from "websocket";
 import greenCheck from "../../../assets/greenCheckIcon.png";
 import NotificationErrorIcon from "../../../assets/notification-error-icon.png";
 import { passengerSocket } from "../../services/websocket";
+import { trackEvent } from "../../metaPixel";
 
 const LargeSizedNotification = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -96,6 +97,7 @@ const LargeSizedNotification = () => {
     // Clear the local storage rideInfo
     localStorage.removeItem("rideInfo");
     setIsVisible(false);
+    trackEvent('ButtonClick', { buttonName: 'Proceed to pay' });
   };
 
   const getStyle = () => {

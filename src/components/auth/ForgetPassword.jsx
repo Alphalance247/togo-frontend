@@ -10,7 +10,7 @@ const ForgetPassword = () => {
   const [email, setEmail] = useState('');
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const handleSendLink = async () => {
+  const handleSendCode = async () => {
     try {
       // Create a form with all the neccessary fields
       const formData = new FormData();
@@ -111,7 +111,7 @@ const ForgetPassword = () => {
       <div className="flex justify-center items-center">
         <div className="max-w-[390px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex ns:max-w-[410px]">
           <div className="ml-[1.6rem] text-stone-900 text-sm font-normal font-['Poppins'] leading-none xs:text-[0.75rem]">
-            A link would be sent to your registered email
+            A code would be sent to your registered email
           </div>
           <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
             <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
@@ -127,7 +127,7 @@ const ForgetPassword = () => {
           </div>
           <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
             <button
-              onClick={handleSendLink}
+              onClick={handleSendCode}
               className="w-full mx-auto mt-[2rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
             >
               Send Code

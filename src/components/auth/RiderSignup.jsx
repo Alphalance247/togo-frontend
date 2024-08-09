@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { IoEyeOutline } from "react-icons/io5";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { IoIosArrowBack } from "react-icons/io";
 import Upload from "../../../assets/gallery-import.png";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -12,10 +13,14 @@ import {
   isValidPhoneNumber,
   isValidSeatCapactity,
 } from "../../utils.js";
-import { riderSignup } from "../../services/authentication.js";
+import {
+  riderSignup,
+  validateReferralCode,
+} from "../../services/authentication.js";
 import TimePicker from "../common/TimePicker.jsx";
 import arrowDown from "../../../assets/rider-arrow-down.png";
 import { toggleLoader } from "../../reducers/loaderReducer.js";
+import { trackEvent } from "../../metaPixel.js";
 
 const Rider = () => {
   const navigate = useNavigate();
@@ -66,6 +71,10 @@ const Rider = () => {
   });
 
   const [clickedTimeValue, setClickedTimeValue] = useState("");
+  const [referralCode, setReferralCode] = useState("");
+  const [errors, setErrors] = useState({});
+  const [success, setSuccess] = useState({ referralCode: "" });
+  const dispatch = useDispatch();
 
   const handleSaveTime = () => {
     updateShowModal(false);
@@ -95,9 +104,6 @@ const Rider = () => {
     setClickedTimeValue(clickedTimeString);
     setShowModal(true);
   };
-
-  const [errors, setErrors] = useState({});
-  const dispatch = useDispatch();
 
   const handleAllDaysClick = () => {
     const isToggled = !isClickedDays.allDaysToggled;
@@ -138,6 +144,7 @@ const Rider = () => {
   const handleChooseFile = () => {
     document.getElementById("fileInput").click();
   };
+
   const handleChooseFile2 = () => {
     document.getElementById("fileInput2").click();
   };
@@ -174,13 +181,16 @@ const Rider = () => {
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
   };
+
   const handleConfirmPasswordChange = (e) => {
     setConfirmPassword(e.target.value);
   };
+
   const togglePasswordVisibility = (e) => {
     e.preventDefault();
     setShowPassword((prevShowPassword) => !prevShowPassword);
   };
+
   const toggleShowPasswordVisibility = (e) => {
     e.preventDefault();
     setConfirmShowPassword((prevShowPassword) => !prevShowPassword);
@@ -279,6 +289,7 @@ const Rider = () => {
       formData.append("route_to", routeTo);
       formData.append("bus_stop", busStop);
       formData.append("plate_no", vehiclePlate);
+      if (referralCode) formData.append("referral_code", referralCode);
       formData.append(
         "schedule",
         JSON.stringify({
@@ -292,7 +303,7 @@ const Rider = () => {
 
       const userId = response.data?.user_id;
 
-      if (response.status === 201 && userId) {
+      if (response.status === 201) {
         dispatch(toggleLoader(false));
         dispatch(
           newNotification({
@@ -302,6 +313,7 @@ const Rider = () => {
           })
         );
         navigate(`/signup/rider/verification/${userId}`);
+        trackEvent("ButtonClick", { buttonName: "Rider Signup" });
       } else {
         // Request was successful but registration failed for some reason
         // setNotification({ message: 'Registration failed', type: 'error' });
@@ -309,13 +321,31 @@ const Rider = () => {
     } catch (error) {
       dispatch(toggleLoader(false));
       if (error.response) {
-        dispatch(
-          newNotification({
-            message: "Something went wrong!",
-            extraMessage: "Please try again or send report",
-            type: "error",
-          })
-        );
+        console.log(error.response);
+        if (error.response.data?.phone_no)
+          dispatch(
+            newNotification({
+              message: "Phone number already exists.",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
+        else if (error.response.data?.email)
+          dispatch(
+            newNotification({
+              message: "Email already exists.",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
+        else
+          dispatch(
+            newNotification({
+              message: "Something went wrong!",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
         console.error("Error response data:", error.response.data);
       } else if (error.request) {
         if (error.message === "Network Error") {
@@ -405,6 +435,40 @@ const Rider = () => {
       return initialStyle + "mt-[0.5rem] mb-3";
     } else if (errorLength === 0) {
       return initialStyle + "mt-[0.5rem]";
+    }
+  };
+
+  const hanldeValidateReferralCode = async (target) => {
+    setReferralCode(target.value);
+    if (referralCode) {
+      try {
+        const response = await validateReferralCode({
+          referral_code: target.value,
+        });
+        if (response.status === 200) {
+          console.log(response.data);
+          setSuccess((prevSuccess) => {
+            return { ...prevSuccess, referralCode: "Valid referral code!" };
+          });
+          setErrors((previousErrors) => {
+            return { ...previousErrors, referralCode: "" };
+          });
+        }
+      } catch (error) {
+        console.error("error: ", error);
+        if (error.response) {
+          setErrors((previousErrors) => {
+            return {
+              ...previousErrors,
+              referralCode: error.response.data.error,
+            };
+          });
+
+          setSuccess((prevSuccess) => {
+            return { ...prevSuccess, referralCode: "" };
+          });
+        }
+      }
     }
   };
 
@@ -510,7 +574,7 @@ const Rider = () => {
                 </label>
 
                 <input
-                  type="number"
+                  type="text"
                   value={phoneNum}
                   onChange={({ target }) => {
                     setPhoneNum(target.value);
@@ -627,19 +691,21 @@ const Rider = () => {
                     e.preventDefault();
                     validateFirstPageFields();
                   }}
-                  className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex"
+                  className="w-[90%] mx-auto justify-start items-center gap-2 flex *"
                 >
-                  <button className="w-full mx-auto mt-[2rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
+  
+                  <button className="w-full mx-auto mt-[1.5rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
                     Continue
                   </button>
+
                 </div>
               </div>
             </form>
           </div>
-          <div className="flex items-center justify-center my-3">
+          <div className="flex items-center justify-center my-3 -mt-4">
             <p className="typo">
               Have an account?{" "}
-              <Link to="/signin" className=" text-black font-bold">
+              <Link to="/signin" className=" text-black font-bold underline">
                 Sign in
               </Link>
             </p>
@@ -728,7 +794,7 @@ const Rider = () => {
                   onChange={({ target }) => {
                     setBusStop(target.value);
                   }}
-                  placeholder="River Bus stop"
+                  placeholder="Input your final destination"
                 />
                 {errors.busStop && (
                   <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
@@ -813,7 +879,7 @@ const Rider = () => {
                 )}
               </div>
 
-              <div
+              {/* <div
                 onClick={(e) => {
                   e.preventDefault();
                   validateSecondPageFields();
@@ -823,13 +889,31 @@ const Rider = () => {
                 <button className="w-full mx-auto mt-[2rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
                   Continue
                 </button>
+              </div> */}
+
+              <div className="w-[90%] justify-between items-center gap-2 flex mt-[1.5rem] mx-auto">
+                  
+                  <div onClick={() => setStep(step - 1)} className="flex cursor-pointer gap-2 items-center poppins text-stone-900 font-bold">
+                    <IoIosArrowBack size={30} />
+                    <p>Back</p>
+                  </div>
+
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      validateSecondPageFields();
+                    }}
+                    className="w-[60%] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
+                  >
+                    Continue
+                  </button>
               </div>
             </form>
           </div>
-          <div className="flex items-center justify-center my-3">
+          <div className="flex items-center justify-center my-3 -mt-4">
             <p className="typo">
               Have an account?{" "}
-              <Link to="/signin" className=" text-black font-bold">
+              <Link to="/signin" className=" text-black font-bold underline">
                 Sign in
               </Link>
             </p>
@@ -886,7 +970,7 @@ const Rider = () => {
                     setVehicleType(target.value);
                   }}
                 >
-                  <option disabled selected value="">
+                  <option disabled value="">
                     Select vehicle type
                   </option>
                   <option value="Car">Car</option>
@@ -1121,7 +1205,30 @@ const Rider = () => {
                   </div>
                 </div>
               </div>
-              <div
+              <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+                <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                  Referral Code (optional)
+                </label>
+                <input
+                  value={referralCode}
+                  onChange={({ target }) => {
+                    hanldeValidateReferralCode(target);
+                  }}
+                  className="input-email w-[100%] p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                  placeholder="Enter Code"
+                />
+                {errors.referralCode && (
+                  <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
+                    {errors.referralCode}
+                  </div>
+                )}
+                {success.referralCode && (
+                  <div className="text-green-500 text-sm font-normal font-['Poppins'] leading-none">
+                    {success.referralCode}
+                  </div>
+                )}
+              </div>
+              {/* <div
                 // to="/signup/verification"
                 onClick={(e) => {
                   e.preventDefault();
@@ -1132,7 +1239,24 @@ const Rider = () => {
                 <button className="w-full mx-auto mt-[2rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
                   Sign Up
                 </button>
-              </div>
+              </div> */}
+              <div className="w-[90%] justify-between items-center gap-2 flex mt-[1.5rem] mx-auto">
+                  
+                  <div onClick={() => setStep(step - 1)} className="flex cursor-pointer gap-2 items-center poppins text-stone-900 font-bold">
+                    <IoIosArrowBack size={30} />
+                    <p>Back</p>
+                  </div>
+
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      validateLastPageFields();
+                    }}
+                    className="w-[60%] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
+                  >
+                    Signup
+                  </button>
+                </div>
             </form>
             {showModal && (
               <TimePicker
@@ -1143,10 +1267,10 @@ const Rider = () => {
               />
             )}
           </div>
-          <div className="flex items-center justify-center my-3">
+          <div className="flex items-center justify-center my-3 -mt-4">
             <p className="typo">
               Have an account?{" "}
-              <Link to="/signin" className=" text-black font-bold">
+              <Link to="/signin" className=" text-black font-bold underline">
                 Sign in
               </Link>
             </p>

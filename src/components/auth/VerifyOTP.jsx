@@ -5,49 +5,10 @@ import { useDispatch } from "react-redux";
 import { newNotification } from "../../reducers/notificationReducer";
 import { verifyOTP } from "../../services/authentication";
 import { toggleLoader } from "../../reducers/loaderReducer";
+import OtpInput from "react-otp-input";
 
 const VerifyOTP = () => {
-  const [verificationCode, setVerificationCode] = useState([
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-  ]);
-  const inputRefs = useRef([]);
-
-  const handleInputChange = (e, index) => {
-    const value = e.target.value;
-    if (isValidPositiveNumber(value)) {
-      setVerificationCode((prevVerificationCode) => {
-        const newVerificationCode = [...prevVerificationCode];
-        newVerificationCode[index] = value;
-        return newVerificationCode;
-      });
-      if (value.length === 1 && index < inputRefs.current.length - 1) {
-        inputRefs.current[index + 1].focus();
-      }
-    }
-  };
-
-  const handlePaste = (e) => {
-    const pastedData = e.clipboardData.getData("Text");
-    const pastedValues = pastedData
-      .split("")
-      .filter((char) => !isNaN(char) && char !== " ")
-      .slice(0, 6);
-    if (pastedValues.length > 0) {
-      setVerificationCode(pastedValues);
-      if (inputRefs.current.length > 0) {
-        inputRefs.current[inputRefs.current.length - 1].focus();
-      }
-    }
-  };
-
-  const isValidPositiveNumber = (value) => {
-    return !isNaN(value) && parseInt(value) >= 0;
-  };
+  const [otp, setOtp] = useState("");
 
   const dispatch = useDispatch();
 
@@ -62,13 +23,13 @@ const VerifyOTP = () => {
   const handleOtpVerification = async () => {
     try {
       dispatch(toggleLoader(true));
-      const otp = verificationCode.join("");
+      // const otp = verificationCode.join("");
 
       const formData = new FormData();
       formData.append("otp", otp);
       formData.append("user_id", userId);
 
-      const response = await verifyOTP(formData)
+      const response = await verifyOTP(formData);
       const token = response.data?.token;
 
       if (response.status === 201 && token) {
@@ -143,7 +104,6 @@ const VerifyOTP = () => {
     }
   };
 
-
   const Countdown = ({ initialCount }) => {
     const [count, setCount] = useState(initialCount);
 
@@ -172,26 +132,30 @@ const VerifyOTP = () => {
 
   return (
     <>
-       
       <div className="flex justify-center items-center mt-[1.5rem]  mb-[2rem] text-neutral-900 text-xl font-bold font-['Poppins'] leading-normal">
         Verification
       </div>
       <div className=" flex justify-center text-neutral-900 text-sm font-normal font-['Poppins'] leading-normal mx-auto mb-4">
         Enter the verification code sent to your Email Below{" "}
       </div>
-      <div className="mt-[2rem] mb-[2.5rem] h-10 gap-5 flex justify-center items-center">
-        {verificationCode.map((code, index) => (
-          <input
-            key={index}
-            type="number"
-            value={code}
-            onChange={(e) => handleInputChange(e, index)}
-            onPaste={handlePaste}
-            className="w-10 h-10 relative bg-zinc-100 rounded-[10px] text-center font-bold no-spinner text-lg"
-            min="0"
-            ref={(ref) => inputRefs.current.push(ref)}
-          />
-        ))}
+      <div className="">
+        <OtpInput
+          value={otp}
+          onChange={setOtp}
+          numInputs={6}
+          inputStyle={{
+            width: "40px",
+            height: "40px",
+            backgroundColor: "#F3F3F3",
+            borderRadius: "10px",
+            textAlign: "center",
+            fontWeight: "bold",
+            fontSize: "18px",
+            border: "none",
+          }}
+          containerStyle="mt-[2rem] mb-[2.5rem] h-10 gap-5 flex justify-center items-center"
+          renderInput={(props) => <input {...props} />}
+        />
       </div>
       <div className="text-center mb-[4rem]">
         {" "}

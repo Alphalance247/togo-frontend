@@ -1,32 +1,39 @@
-import { useState } from 'react';
-import { FaRegEyeSlash } from 'react-icons/fa';
-import { IoEyeOutline } from 'react-icons/io5';
-import Upload from '../../../assets/gallery-import.png';
-import { Link, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { newNotification } from '../../reducers/notificationReducer.js';
-import { passengerSignup } from '../../services/authentication.js';
-import { toggleLoader } from '../../reducers/loaderReducer.js';
+import { useState, useCallback } from "react";
+import { FaRegEyeSlash } from "react-icons/fa";
+import { IoEyeOutline } from "react-icons/io5";
+import Upload from "../../../assets/gallery-import.png";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { newNotification } from "../../reducers/notificationReducer.js";
+import {
+  passengerSignup,
+  validateReferralCode,
+} from "../../services/authentication.js";
+import { toggleLoader } from "../../reducers/loaderReducer.js";
+import { trackEvent } from "../../metaPixel.js";
 
 const Passenger = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [phoneNum, setPhoneNum] = useState('');
+  const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [phoneNum, setPhoneNum] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [showConfirmPassword, setConfirmShowPassword] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [referralCode, setReferralCode] = useState("");
+  const [success, setSuccess] = useState({ referralCode: "" });
   const [errors, setErrors] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phoneNum: '',
-    selectedFile: '',
-    password: '',
-    confirmPassword: '',
+    firstName: "",
+    lastName: "",
+    email: "",
+    phoneNum: "",
+    selectedFile: "",
+    password: "",
+    confirmPassword: "",
+    referralCode: "",
   });
   const dispatch = useDispatch();
 
@@ -42,7 +49,7 @@ const Passenger = () => {
 
   const isValidPassword = (password) => {
     const passwordRegex =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W)[A-Za-z\d\W]{8,}$/;
     return passwordRegex.test(password);
   };
 
@@ -51,37 +58,35 @@ const Passenger = () => {
 
     const validationErrors = {};
     if (!firstName) {
-      validationErrors.firstName = 'First name is required';
+      validationErrors.firstName = "First name is required";
     }
     if (!lastName) {
-      validationErrors.lastName = 'Last name is required';
+      validationErrors.lastName = "Last name is required";
     }
     if (!email) {
-      validationErrors.email = 'Email is required';
+      validationErrors.email = "Email is required";
     } else if (!isValidEmail(email)) {
-      validationErrors.email = 'Invalid email format';
+      validationErrors.email = "Invalid email format";
     }
     if (!phoneNum) {
-      validationErrors.phoneNum = 'Phone number is required';
+      validationErrors.phoneNum = "Phone number is required";
     } else if (!isValidPhoneNumber(phoneNum)) {
-      validationErrors.phoneNum = 'Invalid phone number';
+      validationErrors.phoneNum = "Invalid phone number";
     }
     if (!selectedFile) {
-      validationErrors.selectedFile = 'Please add a profile picture';
+      validationErrors.selectedFile = "Please add a profile picture";
     }
     if (!password) {
-      validationErrors.password = 'Password is required';
+      validationErrors.password = "Password is required";
     } else if (!isValidPassword(password)) {
       validationErrors.password =
-        'Password must contain a capital letter, a small letter, a digit, and a special character';
+        "Password must contain a capital letter, a small letter, a digit, and a special character";
     }
     if (!confirmPassword) {
-      validationErrors.confirmPassword = 'Confirm Password is required';
+      validationErrors.confirmPassword = "Confirm Password is required";
     } else if (confirmPassword !== password) {
-      validationErrors.confirmPassword = 'Passwords do not match';
+      validationErrors.confirmPassword = "Passwords do not match";
     }
-
-    setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length !== 0) {
       return;
@@ -93,34 +98,36 @@ const Passenger = () => {
       dispatch(toggleLoader(true));
       // Create a form with all the neccessary fields
       const formData = new FormData();
-      formData.append('email', email);
-      formData.append('password', password);
-      formData.append('first_name', firstName);
-      formData.append('last_name', lastName);
-      formData.append('phone_no', phoneNum);
-      formData.append('user_picture', selectedFile);
+      formData.append("email", email);
+      formData.append("password", password);
+      formData.append("first_name", firstName);
+      formData.append("last_name", lastName);
+      formData.append("phone_no", phoneNum);
+      formData.append("user_picture", selectedFile);
+      if (referralCode) formData.append("referral_code", referralCode);
 
       const response = await passengerSignup(formData);
       const userId = response.data?.user_id;
 
-      if (response.status === 201 && userId) {
+      if (response.status === 201) {
         dispatch(toggleLoader(false));
         // Registration successful
-        setEmail('');
-        setFirstName('');
-        setLastName('');
-        setPhoneNum('');
-        setPassword('');
-        setConfirmPassword('');
+        setEmail("");
+        setFirstName("");
+        setLastName("");
+        setPhoneNum("");
+        setPassword("");
+        setConfirmPassword("");
         setSelectedFile(null);
         dispatch(
           newNotification({
-            message: 'Registration Success!',
-            extraMessage: '',
-            type: 'success',
+            message: "Registration Success!",
+            extraMessage: "",
+            type: "success",
           })
         );
         navigate(`/signup/passenger/verification/${userId}`);
+        trackEvent("ButtonClick", { buttonName: "Passenger Signup" });
         // setNotification({ message: 'Registration successful', type: 'success' });
       } else {
         // Request was successful but registration failed for some reason
@@ -129,44 +136,62 @@ const Passenger = () => {
     } catch (error) {
       dispatch(toggleLoader(false));
       if (error.response) {
-        dispatch(
-          newNotification({
-            message: 'Something went wrong!',
-            extraMessage: 'Please try again or send report',
-            type: 'error',
-          })
-        );
-        console.error('Error response data:', error.response.data);
-      } else if (error.request) {
-        if (error.message === 'Network Error') {
+        console.log(error.response);
+        if (error.response.data?.phone_no)
           dispatch(
             newNotification({
-              message: 'Network error!',
-              extraMessage: 'Please Check your internet connection',
-              type: 'warning',
+              message: "Phone number already exists.",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
+        else if (error.response.data?.email)
+          dispatch(
+            newNotification({
+              message: "Email already exists.",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
+        else
+          dispatch(
+            newNotification({
+              message: "Something went wrong!",
+              extraMessage: "Please try again or send report",
+              type: "error",
+            })
+          );
+        console.error("Error response data:", error.response.data);
+      } else if (error.request) {
+        if (error.message === "Network Error") {
+          dispatch(
+            newNotification({
+              message: "Network error!",
+              extraMessage: "Please Check your internet connection",
+              type: "warning",
             })
           );
           console.error(
-            'Network Error: Please check your internet connection.'
+            "Network Error: Please check your internet connection."
           );
         } else {
-          console.error('Request made but no response received:', error);
+          console.error("Request made but no response received:", error);
           dispatch(
             newNotification({
-              message: 'Something went wrong!',
-              extraMessage: 'Please try again or send report',
-              type: 'error',
+              message: "Something went wrong!",
+              extraMessage: "Please try again or send report",
+              type: "error",
             })
           );
         }
       } else {
         // Something happened in setting up the request that triggered an Error
-        console.error('Error setting up the request:', error.message);
+        console.error("Error setting up the request:", error.message);
         dispatch(
           newNotification({
-            message: 'Something went wrong!',
-            extraMessage: 'Please try again or send report',
-            type: 'error',
+            message: "Something went wrong!",
+            extraMessage: "Please try again or send report",
+            type: "error",
           })
         );
       }
@@ -194,7 +219,40 @@ const Passenger = () => {
   };
 
   const handleChooseFile = () => {
-    document.getElementById('fileInput').click();
+    document.getElementById("fileInput").click();
+  };
+
+  const hanldeValidateReferralCode = async (target) => {
+    setReferralCode(target.value);
+    if (referralCode) {
+      try {
+        const response = await validateReferralCode({
+          referral_code: target.value,
+        });
+        if (response.status === 200) {
+          console.log(response.data);
+          setSuccess((prevSuccess) => {
+            return { ...prevSuccess, referralCode: "Valid referral code!" };
+          });
+          setErrors((previousErrors) => {
+            return { ...previousErrors, referralCode: "" };
+          });
+        }
+      } catch (error) {
+        console.error("error: ", error);
+        if (error.response) {
+          setErrors((previousErrors) => {
+            return {
+              ...previousErrors,
+              referralCode: error.response.data.error,
+            };
+          });
+          setSuccess((prevSuccess) => {
+            return { ...prevSuccess, referralCode: "" };
+          });
+        }
+      }
+    }
   };
 
   return (
@@ -202,7 +260,7 @@ const Passenger = () => {
       <div>
         <div className="flex flex-col justify-center items-center mt-[1.5rem] mb-[1.5rem]">
           <div className="text-neutral-900 text-xl font-bold font-['Poppins'] leading-normal xs:text-[1.05rem] ">
-            Create an Account{' '}
+            Create an Account{" "}
           </div>
           <div className="w-40 h-8 flex justify-between bg-zinc-100 rounded-[40px] xs:w-[7rem]">
             <div className="bg-zinc-100 w-[50%] flex justify-center items-center rounded-[20px]">
@@ -344,11 +402,11 @@ const Passenger = () => {
             </div>
             <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
               <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
-                Password{' '}
+                Password{" "}
               </label>
               <div className="relative w-[100%] ">
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type={showPassword ? "text" : "password"}
                   value={password}
                   id="password"
                   name="password"
@@ -371,11 +429,11 @@ const Passenger = () => {
             </div>
             <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
               <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
-                Confirm Password{' '}
+                Confirm Password{" "}
               </label>
               <div className="relative w-full">
                 <input
-                  type={showConfirmPassword ? 'text' : 'password'}
+                  type={showConfirmPassword ? "text" : "password"}
                   value={confirmPassword}
                   id="confirm-password"
                   name="confirm-password"
@@ -398,6 +456,30 @@ const Passenger = () => {
             </div>
 
             <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+              <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                Referral Code (optional)
+              </label>
+              <input
+                value={referralCode}
+                onChange={({ target }) => {
+                  hanldeValidateReferralCode(target);
+                }}
+                className="input-email w-[100%] p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                placeholder="Enter Code"
+              />
+              {errors.referralCode && (
+                <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
+                  {errors.referralCode}
+                </div>
+              )}
+              {success.referralCode && (
+                <div className="text-green-500 text-sm font-normal font-['Poppins'] leading-none">
+                  {success.referralCode}
+                </div>
+              )}
+            </div>
+
+            <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
               <button
                 type="Submit"
                 className="w-full mx-auto mt-[2rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
@@ -407,14 +489,14 @@ const Passenger = () => {
             </div>
           </form>
         </div>
-        <div className="flex items-center justify-center my-3">
-            <p className="typo">
-              Have an account?{" "}
-              <Link to="/signin" className=" text-black font-bold">
-                Sign in
-              </Link>
-            </p>
-          </div>
+        <div className="flex items-center justify-center my-3 -mt-4">
+          <p className="typo">
+            Have an account?{" "}
+            <Link to="/signin" className=" text-black font-bold underline">
+              Sign in
+            </Link>
+          </p>
+        </div>
       </div>
     </>
   );

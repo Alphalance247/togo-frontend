@@ -24,10 +24,12 @@ const Settlement = () => {
         dispatch(toggleLoader(true))
         const response = await getAccountDetails(token);
         if (response.status === 200) {
+        const bankCode = (response.data.bank_code)?.toString();
+        console.log(typeof(bankCode));
           dispatch(toggleLoader(false));
           setSelectedBank({
             name: response.data.bank_name,
-            code: response.data.bank_code,
+            code: bankCode,
           });
           setAccountNumber(response.data.account_number);
           setAccountName(response.data.account_name);
@@ -52,13 +54,11 @@ const Settlement = () => {
       const formData = new FormData();
       formData.append("bank_code", selectedBank.code);
       formData.append("account_number", accountNumber);
+      const bankCode = selectedBank.code;
+      console.log(bankCode)
       const response = await postAccountDetails(token, formData);
       if (response.status === 201) {
         dispatch(toggleLoader(false));
-        setSelectedBank({
-          name: response.data.bank_name,
-          code: response.data.bank_code,
-        });
         setAccountNumber(response.data.account_number);
         setAccountName(response.data.account_name);
         dispatch(
@@ -142,6 +142,7 @@ const Settlement = () => {
             placeholder="Hayatudeen Abdulrahman"
             className="w-full h-10 bg-[#f3f3f3] rounded-[10px] p-3 outline-none"
             type="text"
+            readOnly
             value={accountName}
           />
         </label>

@@ -14,7 +14,7 @@ const NavBar = ({currentRoute}) => {
       <div className="w-[90%] sm:gap-[42px] sm:justify-start py-[12px] flex  justify-between items-center bg-white">
           <Link to={"/passenger/home"}><img className="w-[53]" src={ currentRoute === "home" ? HomeDark : HomeLight} alt="" /></Link>
           <Link to={"/passenger/order"}><img className="w-[53]" src={currentRoute === "order" ? OrderDark : OrderLight} alt="" /></Link>
-          <Link to={"/passenger/ticket"}><img className="w-[53]" src={currentRoute === "ticket" ? TicketDark : TicketLight} alt="" /></Link>
+          <Link to={"/passenger/tickets"}><img className="w-[53]" src={currentRoute === "ticket" ? TicketDark : TicketLight} alt="" /></Link>
           <Link to={"/passenger/settings"}><img className="w-[53]" src={currentRoute === "settings" ? SettingsDark :SettingsLight} alt="" /></Link>
       </div>
     </div>

@@ -1,6 +1,6 @@
 // Libraries
-import { Route, Routes } from 'react-router-dom';
-import Loader from './components/common/Loader';
+import { Route, Routes } from "react-router-dom";
+import Loader from "./components/common/Loader";
 // Components (Routes)
 import LandingPage from './pages/website/LandingPage'
 import OnBoarding from './components/auth/OnBoarding';
@@ -52,10 +52,9 @@ function App() {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
 
-
-  if (window.localStorage.getItem('TogoUserData')) {
+  if (window.localStorage.getItem("TogoUserData")) {
     const { token, user } = JSON.parse(
-      window.localStorage.getItem('TogoUserData')
+      window.localStorage.getItem("TogoUserData")
     );
     dispatch(updateUser({ token, user }));
   }
@@ -67,7 +66,8 @@ function App() {
         <Notification />
         <LargeSizedNotification />
         <TripNotification />
-        <PaymentNotification />
+        <RiderNotification />
+        <MessageNotification />
       </div>
       <Routes>
         <Route path="/" element={<LandingPage />} />
@@ -76,46 +76,11 @@ function App() {
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup/passenger" element={<PassengerSignup />} />
         <Route path="/signup/rider" element={<RiderSignup />} />
+
         <Route
           path="/signup/passenger/verification/:userId"
           element={<PassengerVerification />}
         />
-        <Route
-          path="/passenger/payment/:tripId"
-          element={<PassengerPayment />}
-        />
-        <Route
-          path="/passenger/settings/payment"
-          element={<PassengerPayment />}
-        />
-         <Route
-          path="/passenger/settings/profile"
-          element={
-              <EditProfile role={true} />
-          }
-        />
-         <Route
-          path="/passenger/settings/promotion"
-          element={
-              <Promotion />
-          }
-        />
-
-         <Route
-          path="/passenger/confirm_payment_status"
-          element={
-              <ConfirmPaymentStatus />
-          }
-        />
-
-         <Route
-          path="/passenger/ride_ticket/:ref"
-          element={
-              <RideTicket />
-          }
-        />
-
-
 
         <Route
           path="/signup/rider/verification/:userId"
@@ -130,28 +95,156 @@ function App() {
           path="/reset_password/:userId/:token"
           element={<ChangePassword />}
         />
-        <Route path="/passenger/home" element={<PassengerHome />} />
-        <Route path="/passenger/order" element={<PassengerOrder />} />
-        <Route path="/passenger/ticket" element={<PassengerTicket />} />
-        <Route path="/passenger/settings" element={<PassengerSettings />} />
-        <Route path="/passenger/available_rides" element={<AvailableRides />} />
+
+        <Route
+          path="/passenger/home"
+          element={
+            <ProtectedRoute role="passenger">
+              <PassengerHome />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/order"
+          element={
+            <ProtectedRoute role="passenger">
+              <PassengerOrder />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/tickets"
+          element={
+            <ProtectedRoute role="passenger">
+              <PassengerTicket />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/settings"
+          element={
+            <ProtectedRoute role="passenger">
+              <PassengerSettings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/inbox"
+          element={
+            <ProtectedRoute role={"passenger"}>
+              <PassengerInbox />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/available_rides"
+          element={
+            <ProtectedRoute role="passenger">
+              <AvailableRides />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/passenger/available_rides/:userId"
-          element={<SelectedRide />}
+          element={
+            <ProtectedRoute role="passenger">
+              <SelectedRide />
+            </ProtectedRoute>
+          }
         />
         <Route
           path="/passenger/proceed_to_pay/:tripId"
-          element={<ProceedToPay />}
+          element={
+            <ProtectedRoute role="passenger">
+              <ProceedToPay />
+            </ProtectedRoute>
+          }
         />
         <Route
-          path="/notification"
-          element={<LargeSizedNotification />}
+          path="/passenger/inbox/message/:id"
+          element={
+            <ProtectedRoute role="passenger">
+              <MessageRider />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/inbox/message/*"
+          element={
+            <ProtectedRoute role="passenger">
+              <MessageRider />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/settings/trips"
+          element={
+            <ProtectedRoute role="passenger">
+              <PassengerTrips />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/settings/support"
+          element={
+            <ProtectedRoute role="passenger">
+              <PassengerSupport />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/payment/:tripId"
+          element={
+            <ProtectedRoute role="passenger">
+              <PassengerPayment />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/settings/payment"
+          element={
+            <ProtectedRoute role="passenger">
+              <PaymentSettings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/settings/profile"
+          element={
+            <ProtectedRoute role="passenger">
+              <EditProfile role={true} />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/settings/promotion"
+          element={
+            <ProtectedRoute role="passenger">
+              <Promotion />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/confirm_payment_status"
+          element={
+            <ProtectedRoute role="passenger">
+              <ConfirmPaymentStatus />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/ride_ticket/:ref"
+          element={
+            <ProtectedRoute role="passenger">
+              <RideTicket />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/rider/home"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderHome />
             </ProtectedRoute>
           }
@@ -159,7 +252,7 @@ function App() {
         <Route
           path="/rider/orders"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderOrder />
             </ProtectedRoute>
           }
@@ -167,7 +260,7 @@ function App() {
         <Route
           path="/rider/rides"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderRides />
             </ProtectedRoute>
           }
@@ -175,7 +268,7 @@ function App() {
         <Route
           path="/rider/settings"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderSettings />
             </ProtectedRoute>
           }
@@ -183,7 +276,7 @@ function App() {
         <Route
           path="/rider/settings/profile"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <EditProfile />
             </ProtectedRoute>
           }
@@ -191,7 +284,7 @@ function App() {
         <Route
           path="/rider/settings/vehicle"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderVehicle />
             </ProtectedRoute>
           }
@@ -199,7 +292,7 @@ function App() {
         <Route
           path="/rider/settings/settlement"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderSettlement />
             </ProtectedRoute>
           }
@@ -207,7 +300,7 @@ function App() {
         <Route
           path="/rider/settings/routes"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderRoutesSettings />
             </ProtectedRoute>
           }
@@ -215,15 +308,23 @@ function App() {
         <Route
           path="/rider/settings/bus-stops"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderBusStops />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/rider/settings/support"
+          element={
+            <ProtectedRoute role={"rider"}>
+              <RiderSupport />
             </ProtectedRoute>
           }
         />
         <Route
           path="/rider/settings/trips"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderTrips />
             </ProtectedRoute>
           }
@@ -231,15 +332,15 @@ function App() {
         <Route
           path="/rider/inbox"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderInbox />
             </ProtectedRoute>
           }
         />
         <Route
-          path="/rider/inbox/message/:userId"
+          path="/rider/inbox/message/:passengerId"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderMessageDetails />
             </ProtectedRoute>
           }
@@ -247,7 +348,7 @@ function App() {
         <Route
           path="/rider/inbox/call/:userId"
           element={
-            <ProtectedRoute role={'rider'}>
+            <ProtectedRoute role={"rider"}>
               <RiderMakeACall />
             </ProtectedRoute>
           }
@@ -255,11 +356,15 @@ function App() {
         <Route
           path="/rider/routes"
           element={
-            // <ProtectedRoute role={'rider'}>
-            <RiderRoutes previousRoute={'home'} />
-            // </ProtectedRoute>
+            <ProtectedRoute role={"rider"}>
+              <RiderRoutes previousRoute={"home"} />
+            </ProtectedRoute>
           }
         />
+
+        <Route path="/privacy-policy" element={<Policy />} />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import NavBar from "./NavBar";
 import Rectangle1 from "../../../assets/Rectangle-1.png";
+import Rectangle2 from "../../../assets/fast-forward.png";
 import goldCoinNaira from "../../../assets/gold-coin-naira-icon.png";
 import carIcon from "../../../assets/rider-car.png";
 import clockIcon from "../../../assets/rider-clock.png";
@@ -49,13 +50,13 @@ const Home = () => {
         dispatch(toggleLoader(false));
         console.log(response.data?.status);
         if (response.data?.status === "true") {
-          dispatch(
-            newNotification({
-              message: "Online!",
-              extraMessage: "You can now receive orders",
-              type: "success",
-            })
-          );
+          // dispatch(
+          //   newNotification({
+          //     message: "Online!",
+          //     extraMessage: "You can now receive orders",
+          //     type: "success",
+          //   })
+          // );
           const userData = JSON.parse(
             window.localStorage.getItem("TogoUserData")
           );
@@ -77,13 +78,13 @@ const Home = () => {
             JSON.stringify(updatedUserData)
           );
         } else if (response.data?.status === "false") {
-          dispatch(
-            newNotification({
-              message: "Offline!",
-              extraMessage: "You will no longer receive orders",
-              type: "warning",
-            })
-          );
+          // dispatch(
+          //   newNotification({
+          //     message: "Offline!",
+          //     extraMessage: "You will no longer receive orders",
+          //     type: "warning",
+          //   })
+          // );
           const userData = JSON.parse(
             window.localStorage.getItem("TogoUserData")
           );
@@ -121,6 +122,14 @@ const Home = () => {
             })
           );
           navigate("/rider/routes");
+        }  else if (error.response?.status === 403) {
+          dispatch(
+            newNotification({
+              message: "Add payment details to go online!",
+              type: "warning",
+            })
+          );
+          navigate("/rider/settings/settlement");
         } else if (
           error.response.data?.messages[0].message !==
           "Token is invalid or expired"
@@ -182,12 +191,12 @@ const Home = () => {
           onClick={handleGoOnline}
           className={
             onlineStatus === "False"
-              ? "flex justify-around w-full h-[72px] bg-[#e8e9e8] rounded-[20px] cursor-pointer"
-              : "flex justify-around flex-row-reverse w-full h-[72px] bg-[#e8e9e8] rounded-[20px] cursor-pointer"
+              ? "flex justify-around w-full h-[72px] bg-[#e8e9e8] text-black font-bold  rounded-[20px] cursor-pointer"
+              : "flex justify-around flex-row-reverse w-full h-[72px] bg-[#cdfbe4] font-bold text-black rounded-[20px] cursor-pointer"
           }
         >
           <div className="flex gap-[5px] mt-4 w-[99px] h-10">
-            {[1, 2, 3, 4].map((el) => {
+           {onlineStatus === "False" && ([1, 2, 3, 4].map((el) => {
               return (
                 <div key={el} className="w-[21px] h-10">
                   <img
@@ -200,10 +209,25 @@ const Home = () => {
                   />
                 </div>
               );
-            })}
+            }))}
+            {onlineStatus === "True" && ([1, 2, 3].map((el) => {
+              return (
+                <div key={el} className="w-[21px] h-10">
+                  <img
+                    className={
+                      onlineStatus === "True"
+                        ? "rotate-180 absolute transition-all duration-200 ease-in w-12"
+                        : "transition-all duration-200 ease-out"
+                    }
+                    src={Rectangle2}
+                  />
+                </div>
+              );
+            }))}
+
           </div>
 
-          <p className="go-online w-[95px] h-6 mt-6 font-semibold leading-6 text-black text-lg">
+          <p className="go-online w-[95px] h-6 mt-6 font-semibold leading-6 text-lg">
             {onlineStatus === "False" ? "Go Online" : "Go Offline"}
           </p>
         </div>
@@ -259,8 +283,8 @@ const Home = () => {
               Confirmation
               <br /> Rate
             </p>
-            <p className="w-[47px] h-8 absolute top-[77px] xs:left-[14px] left-[23px] font-bold xs:text-[20px] text-[23.04px] leading-8 text-black">
-              {tripDetails?.confirmation_rate}%
+            <p className="w-[47px] text-wrap absolute top-[77px] xs:left-[14px] left-[23px] font-bold xs:text-[20px] text-[23.04px] leading-8 text-black">
+              {(Number(tripDetails?.confirmation_rate)).toFixed(2)}%
             </p>
           </div>
         </div>

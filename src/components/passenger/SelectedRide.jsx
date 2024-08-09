@@ -10,7 +10,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { newNotification } from "../../reducers/notificationReducer";
 import { confirmOrder } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
-
+import { trackEvent } from "../../metaPixel";
 const SelectedRide = () => {
   const trips = useSelector((state) => state.trips);
   const { token, user } = useSelector((state) => state.user);
@@ -69,6 +69,7 @@ const SelectedRide = () => {
       if (response.status === 201) {
         dispatch(toggleLoader(false));
         navigate("/passenger/home");
+        trackEvent('ButtonClick', { buttonName: 'Confirm order' });
         dispatch(
           newNotification({
             message: "Order confirmed!",
@@ -98,7 +99,7 @@ const SelectedRide = () => {
           currentRouteWidth="46px"
         />
         <div className="mt-[2rem] mb-[3rem] ml-6 gap-4 flex items-center">
-          <img className="w-12 h-12 rounded-full object-cover" src={selectedRider?.rider.user_picture} />
+          <img className="w-12 h-12 rounded-full object-cover object-center" src={selectedRider?.rider.user_picture} />
           <div className="flex flex-col gap-2 items-start justify-start">
             <h2 className="text-white text-[11.11px] font-semibold font-['Poppins'] leading-none">
               {selectedRider?.rider.first_name} {selectedRider.rider.last_name}
@@ -137,7 +138,7 @@ const SelectedRide = () => {
           <div className="flex gap-3 ml-6 mt-[1.2rem] items-center">
             <div className="flex gap-[-3rem] items-center">
               <img
-                className="w-[2rem] h-[2rem] rounded-full object-cover"
+                className="w-[2rem] h-[2rem] rounded-full object-cover object-center"
                 src={user?.user_picture}
               />
             </div>

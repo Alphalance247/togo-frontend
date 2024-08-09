@@ -48,6 +48,25 @@
   flex-shrink: 0;
 }
 
+.row::before {
+  content: "";
+  flex: 0 0 400px;
+  visibility: hidden;
+}
+
+.hide-scrollbar {
+  /* For webkit browsers (Chrome, Safari) */
+  overflow: auto;
+  -ms-overflow-style: none;  /* Internet Explorer and Edge */
+  scrollbar-width: none;     /* Firefox */
+
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
+
+}
+
 .custom-bg {
   display: flex;
   justify-content: center;
@@ -307,6 +326,18 @@ input:checked+.slider:before {
   scrollbar-width: thin;
   scrollbar-color: #ccc #f4f4f4;
 }
+/* 
+@media screen and (max-width: 410px){
+  .message-header {
+    width: 92%;
+  }
+}
+
+@media screen and (max-width: 380px){
+  .message-header {
+    width: 90%;
+  }
+} */
 
 
 

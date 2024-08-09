@@ -5,6 +5,7 @@ import editIcon from "../../../assets/rider-edit-icon.png";
 import carIcon from "../../../assets/rider-car-gray.png";
 import arrowRight from "../../../assets/rider-arrow-right.png";
 import moneyIcon from "../../../assets/rider-money.png";
+import cardIcon from "../../../assets/rider-card.png";
 import mapIcon from "../../../assets/rider-map.png";
 import locationIcon from "../../../assets/rider-location.png";
 // import cardIcon from "../../../assets/rider-card.png";
@@ -27,7 +28,7 @@ const Settings = () => {
       <p className="poppins font-bold w-fit left-6 text-[20px] text-[#121212] ">
         Settings
       </p>
-      <div className="w-full h-[496px] flex flex-col gap-8">
+      <div className="w-full flex flex-col gap-8">
         <div className="w-full h-16 flex justify-between">
           <div className="w-fit h-16 flex gap-3">
             <img className="w-16 h-16 object-cover object-center rounded-full" src={user.user_picture} alt="" />
@@ -101,6 +102,17 @@ const Settings = () => {
                 <img className="w-5 h-5" src={clockIcon} alt="" />
                 <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
                   Trips
+                </p>
+              </div>
+              <img className="w-5 h-5" src={arrowRight} alt="" />
+            </div>
+          </Link>
+          <Link to="/rider/settings/support">
+            <div className="w-full h-8 pr-2 flex justify-between items-center">
+              <div className="w-fit p-2 flex gap-4 items-center">
+                <img className="w-5 h-5" src={cardIcon} alt="" />
+                <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
+                  Support
                 </p>
               </div>
               <img className="w-5 h-5" src={arrowRight} alt="" />

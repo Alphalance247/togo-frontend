@@ -17,7 +17,7 @@ const AvailableRides = () => {
     <>
       {trips.length > 0 ? (
         <div className="max-w-[390px] w-[90%] mx-auto">
-          <div className="-ml-4">
+          <div className="-ml-2">
             <NavigateBack
               currentRoute=""
               previousRoute={"home"}
@@ -29,12 +29,12 @@ const AvailableRides = () => {
             <Link
               to={`/passenger/available_rides/${trip.id}`}
               key={trip.id}
-              className="flex w-full justify-center items-center mt-[1rem] -ml-3 overflow-y-auto"
+              className="flex w-full justify-center items-center mt-[1rem] overflow-y-auto"
             >
-              <div className="w-full h-[6rem] flex gap-[12px] items-center px-3 xs:px-1">
+              <div className="w-full h-[6rem] flex gap-[12px] justify-around items-center px-3 xs:px-1">
                 <div className="flex gap-5 items-center">
                   <img
-                    className="w-12 h-12 object-cover rounded-full"
+                    className="w-12 h-12 object-cover object-center rounded-full"
                     src={trip.rider.user_picture}
                   />
 
@@ -68,14 +68,14 @@ const AvailableRides = () => {
                     <div className=" flex justify-between items-center gap-2">
                       <div className="flex items-center gap-2">
                         <img className="w-3 h-3" src={Contact} alt="" />
-                        <h1 className="text-neutral-400 text-[8.33px] w-fit font-normal font-['Poppins'] leading-none">
+                        <h1 className="text-neutral-400 text-[7px] w-fit font-normal font-['Poppins'] leading-none">
                           {trip.seats_available} Seats Available
                         </h1>
                       </div>
                       <div className="flex items-center gap-2">
                         <img className="w-[6px] h-[6px]" src={Dot} alt="" />
-                        <p className="text-neutral-400 text-[8.33px] font-normal font-['Poppins'] leading-none">
-                          {trip.rider_route.trip_duration} away
+                        <p className="text-neutral-400 text-[7px] font-normal font-['Poppins'] leading-none">
+                          ~{trip.rider_route.trip_duration}
                         </p>
                       </div>
                     </div>

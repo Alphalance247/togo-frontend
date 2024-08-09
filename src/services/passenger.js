@@ -1,5 +1,16 @@
 import axios from 'axios';
-const baseUrl = 'https://togo-backend-2e254d713f2f.herokuapp.com/api';
+
+const devBaseUrl = 'https://togo-backend-development-app.azurewebsites.net/api';
+const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net/api';
+
+let baseUrl;
+
+if (import.meta.env.DEV || process.env.ENV === 'dev') {
+    baseUrl = devBaseUrl
+} else {
+    baseUrl = productionBaseUrl 
+}
+
 
 export const searchWhereTo = async (token, query) => {
   const config = {
@@ -69,10 +80,32 @@ export const confirmPickup = async (token, tripId) => {
   return response;
 }
 
+export const confirmRideStatus = async (token, tripId, status) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}`},
+  };
+
+  const data = {
+    passenger_order_status: status,
+  }
+
+  const response = await axios.put(`${baseUrl}/passenger/order-status/${tripId}/`, data, config);
+  return response;
+}
+
+
 export const getRideTicket = (token, paymentRef) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
   const response = axios.get(`${baseUrl}/passenger/receipt/${paymentRef}/`, config);
+  return response;
+}
+
+export const getTickets = (token) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = axios.get(`${baseUrl}/passenger/tickets/`, config);
   return response;
 }
