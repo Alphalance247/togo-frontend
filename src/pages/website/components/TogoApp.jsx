@@ -1,29 +1,26 @@
-import { frame3, google, apple } from '../../../../assets';
-import { Link } from 'react-router-dom';
+import { frame3 } from "../../../../assets";
+import StoresBtn from "./StoresBtn";
 
 const TogoApp = () => {
-    return (
-        <section className="flex">
-            <div>
-                <h1>Get Ready To Go, From Anywhere You Are, To Anywhere You Want</h1>
-                <p>With To-Go, you can effortlessly book rides at your bus stop with exact prices to your destination. Choose your driver, no geo-location billing, enjoy
-                    and experience happiness.</p>
-                <div>
-                    <Link className="bg-gray-900">
-                        <img src={google} alt="" />
-                    </Link>
-                    <Link className="bg-gray-900">
-                        <img src={apple} alt="" />
-                    </Link>
-                </div>
-            </div>
-            <img
-                src={frame3}
-                className=""
-                alt="Dark Logo"
-            />
-        </section>
-    )
-}
+  return (
+    <section className="md:flex px-12 md:items-center my-40 bg-[#F2F2F2] md:max-h-[450px] rounded-3xl">
+      <div className="md:w-1/2 space-y-8 pt-12 md:pt-0">
+        <h1 className="text-5xl font-semibold">
+          Ride and Businesses Got Easier With To Go On The App
+        </h1>
+        <StoresBtn />
+      </div>
+      <div className="mt-10 md:-mb-28 self-end">
+        <img
+          src={frame3}
+          width={500}
+          height={500}
+          className="w-full"
+          alt="Mockup Image"
+        />
+      </div>
+    </section>
+  );
+};
 
-export default TogoApp
+export default TogoApp;

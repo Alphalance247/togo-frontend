@@ -7,11 +7,11 @@ import TogoApp from "./TogoApp";
 import Footer from "./Footer";
 
 export {
-    Header,
-    Hero,
-    MainLayout,
-    CustomiseRide,
-    ForBusiness,
-    TogoApp,
-    Footer
-}
+  Header,
+  Hero,
+  MainLayout,
+  CustomiseRide,
+  ForBusiness,
+  TogoApp,
+  Footer,
+};

@@ -1,29 +1,34 @@
-import { frame2, google, apple } from '../../../../assets';
-import { Link } from 'react-router-dom';
+import { frame2 } from "../../../../assets";
+import StoresBtn from "./StoresBtn";
 
 const ForBusiness = () => {
-    return (
-        <section className="flex">
-            <div>
-                <h1>Get Ready To Go, From Anywhere You Are, To Anywhere You Want</h1>
-                <p>With To-Go, you can effortlessly book rides at your bus stop with exact prices to your destination. Choose your driver, no geo-location billing, enjoy
-                    and experience happiness.</p>
-                <div>
-                    <Link className="bg-gray-900">
-                        <img src={google} alt="" />
-                    </Link>
-                    <Link className="bg-gray-900">
-                        <img src={apple} alt="" />
-                    </Link>
-                </div>
-            </div>
-            <img
-                src={frame2}
-                className=""
-                alt="Dark Logo"
-            />
-        </section>
-    )
-}
+  return (
+    <section className="md:flex gap-20 md:items-center md:mb-80">
+      <div className="md:w-1/2 space-y-8">
+        <h1 className="text-5xl font-semibold">
+          To Go For Business, Earn Via Ride-Sharing in Nigerian Cities With To
+          Go.
+        </h1>
+        <p>
+          From Lagos to Maiduguri, boost your earnings with To-Go! Partner with
+          event organizers for special promotions, ensure safe rides for
+          students, offer corporate travel solutions, and promote eco-friendly
+          transportation. Universities, NGOs, and businesses can benefit by
+          facilitating logistics and generating revenue.
+        </p>
+        <StoresBtn />
+      </div>
+      <div className="mt-10 md:mt-0">
+        <img
+          src={frame2}
+          width={500}
+          height={500}
+          className="w-full"
+          alt="Ride Sharing Image"
+        />
+      </div>
+    </section>
+  );
+};
 
-export default ForBusiness
+export default ForBusiness;

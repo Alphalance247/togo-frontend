@@ -1,29 +1,32 @@
-import { hero, google, apple } from '../../../../assets';
-import { Link } from 'react-router-dom';
+import { frame1 } from "../../../../assets";
+import StoresBtn from "./StoresBtn";
 
 const CustomiseRide = () => {
-    return (
-        <section className="flex">
-            <div>
-                <h1>Get Ready To Go, From Anywhere You Are, To Anywhere You Want</h1>
-                <p>With To-Go, you can effortlessly book rides at your bus stop with exact prices to your destination. Choose your driver, no geo-location billing, enjoy
-                    and experience happiness.</p>
-                <div>
-                    <Link className="bg-gray-900">
-                        <img src={google} alt="" />
-                    </Link>
-                    <Link className="bg-gray-900">
-                        <img src={apple} alt="" />
-                    </Link>
-                </div>
-            </div>
-            <img
-                src={hero}
-                className=""
-                alt="Dark Logo"
-            />
-        </section>
-    )
-}
+  return (
+    <section className="md:flex gap-20 md:items-center mb-40 flex-row-reverse">
+      <div className="md:w-1/2 space-y-8">
+        <h2 className="text-5xl font-semibold">
+          Customise Ride Booking, Provide Ride Services, Earn More Money.
+        </h2>
+        <p>
+          Choose your preferred route, final destination and select bus stops
+          along your route for a personalised travel experience. Earn more by
+          picking up passengers at different bus stops, reduce wait times and
+          increased convenience for every passenger.
+        </p>
+        <StoresBtn />
+      </div>
+      <div className="mt-10 md:mt-0">
+        <img
+          src={frame1}
+          width={500}
+          height={500}
+          className="w-full"
+          alt="Ride Booking Image"
+        />
+      </div>
+    </section>
+  );
+};
 
-export default CustomiseRide
+export default CustomiseRide;
