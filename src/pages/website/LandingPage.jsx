@@ -1,12 +1,4 @@
-import {
-  CustomiseRide,
-  Footer,
-  ForBusiness,
-  Header,
-  Hero,
-  MainLayout,
-  TogoApp,
-} from "./components";
+import { CustomiseRide, Footer, ForBusiness, Header, Hero, MainLayout, TogoApp } from './components'
 
 const LandingPage = () => {
   return (
@@ -20,7 +12,7 @@ const LandingPage = () => {
       </MainLayout>
       <Footer />
     </>
-  );
-};
+  )
+}
 
-export default LandingPage;
+export default LandingPage

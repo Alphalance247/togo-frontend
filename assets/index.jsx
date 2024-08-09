@@ -7,6 +7,7 @@ import frame3 from './mockup.png'
 import youtube from './youtube.svg'
 import linkedin from './linkedin.svg'
 import twitter from './twitter.svg'
+import mockup from './mockup-bg.png'
 
 export {
     hero,
@@ -17,5 +18,6 @@ export {
     frame3,
     youtube,
     linkedin,
-    twitter
+    twitter,
+    mockup
 }

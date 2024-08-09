@@ -20,7 +20,7 @@ const Footer = () => {
               <img src={linkedin} className="h-6" alt="LinkedIn Logo" />
             </Link>
           </div>
-          <p>© {getCurrentYear} To-Go Mobility</p>
+          <p>© {getCurrentYear()} To-Go Mobility</p>
         </div>
 
         <div className="mb-4 space-y-8">
