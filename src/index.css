@@ -4,6 +4,37 @@
 @tailwind components;
 @tailwind utilities;
 
+
+.custom-button::before {
+  content: "";
+  background-color: #fff;
+  position: absolute;
+  width: 0;
+  height: 100%;
+  left: 0;
+  top: 0;
+  transition: width 0.5s;
+  border-radius: 0.5rem;
+  z-index: -1;
+}
+
+.custom-button:hover::before {
+  width: 100%;
+  border: 1px solid #0A0B0A;
+}
+
+.custom-button:hover img {
+  filter: invert(100%);
+}
+
+.mockup {
+  background: rgb(242, 242, 242);
+  background: -moz-linear-gradient(90deg, rgba(242, 242, 242, 1) 0%, rgba(194, 194, 194, 1) 100%);
+  background: -webkit-linear-gradient(90deg, rgba(242, 242, 242, 1) 0%, rgba(194, 194, 194, 1) 100%);
+  background: linear-gradient(90deg, rgba(242, 242, 242, 1) 0%, rgba(194, 194, 194, 1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#f2f2f2", endColorstr="#c2c2c2", GradientType=1);
+}
+
 .logo-container {
   height: 100vh;
   display: flex;
@@ -45,6 +76,7 @@
   background-size: 90%;
   background-position: center;
 }
+
 .custom {
   display: flex;
   justify-content: center;
@@ -61,11 +93,16 @@
   font-style: normal;
   font-weight: 500;
 }
+
 .break {
-  max-height: 3em; /* Set the maximum height */
-  overflow: hidden; /* Hide the overflow */
-  text-overflow: ellipsis; /* Display ellipsis for overflow text */
-  line-height: 1.5; /* Set line height for better readability */
+  max-height: 3em;
+  /* Set the maximum height */
+  overflow: hidden;
+  /* Hide the overflow */
+  text-overflow: ellipsis;
+  /* Display ellipsis for overflow text */
+  line-height: 1.5;
+  /* Set line height for better readability */
   white-space: nowrap;
 }
 
@@ -78,6 +115,7 @@
   line-height: 1.5rem;
   width: 100%;
 }
+
 .btn {
   margin: auto;
   display: flex;
@@ -121,6 +159,7 @@
 .icon {
   @apply w-8 h-8 flex justify-center items-center bg-gray-100 rounded-lg;
 }
+
 button {
   outline: none;
 }
@@ -128,6 +167,7 @@ button {
 .icon {
   margin-right: 8px;
 }
+
 .custom-select {
   @apply grow shrink basis-0 opacity-50 text-black text-sm font-normal font-['Poppins'] leading-none;
 }
@@ -172,15 +212,15 @@ button {
   transition: 0.4s;
 }
 
-input:checked + .slider {
+input:checked+.slider {
   background-color: #2196f3;
 }
 
-input:focus + .slider {
+input:focus+.slider {
   box-shadow: 0 0 1px #2196f3;
 }
 
-input:checked + .slider:before {
+input:checked+.slider:before {
   -webkit-transform: translateX(15px);
   -ms-transform: translateX(26px);
   transform: translateX(15px);
@@ -198,6 +238,7 @@ input:checked + .slider:before {
 .inputwrapper {
   position: relative;
 }
+
 .inputwrapper::after {
   @apply text-neutral-900 text-sm font-normal font-['Poppins'] leading-none;
   content: attr(data-required);
@@ -207,9 +248,11 @@ input:checked + .slider:before {
   font-size: 15px;
   transform: translateY(-50%);
 }
+
 .visible {
   display: block;
 }
+
 .hidden {
   display: none;
 }
@@ -220,23 +263,28 @@ input:checked + .slider:before {
   background-position: center;
   background-repeat: no-repeat;
 }
+
 .map {
   background-image: url('/assets/passenger-map.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
+
 .black {
   @apply text-zinc-300;
 }
+
 .black:hover,
 .black:focus,
 .black:active {
   @apply text-stone-900;
 }
+
 .clicked {
   @apply w-[100px] h-[88px] relative bg-gray-200 rounded-[10px] border border-stone-900;
 }
+
 .unclicked {
   @apply w-[100px] h-[88px] relative bg-gray-200 rounded-[10px];
 }
@@ -351,5 +399,3 @@ input:checked + .slider:before {
 
 
 /* Time Picker */
-
-

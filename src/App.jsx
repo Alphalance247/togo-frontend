@@ -2,6 +2,7 @@
 import { Route, Routes } from "react-router-dom";
 import Loader from "./components/common/Loader";
 // Components (Routes)
+import LandingPage from './pages/website/LandingPage'
 import OnBoarding from "./components/auth/OnBoarding";
 import SignIn from "./components/auth/SignIn";
 import PassengerSignup from "./components/auth/PassengerSignup";
@@ -77,7 +78,8 @@ function App() {
         <MessageNotification />
       </div>
       <Routes>
-        <Route path="/" element={<OnBoarding />} />
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/onboarding" element={<OnBoarding />} />
         <Route path="/404" element={<NotFound />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup/passenger" element={<PassengerSignup />} />

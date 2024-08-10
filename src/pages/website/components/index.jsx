@@ -1,0 +1,17 @@
+import MainLayout from "./MainLayout";
+import Header from "./Header";
+import Hero from "./Hero";
+import CustomiseRide from "./CustomiseRide";
+import ForBusiness from "./ForBusiness";
+import TogoApp from "./TogoApp";
+import Footer from "./Footer";
+
+export {
+  Header,
+  Hero,
+  MainLayout,
+  CustomiseRide,
+  ForBusiness,
+  TogoApp,
+  Footer,
+};

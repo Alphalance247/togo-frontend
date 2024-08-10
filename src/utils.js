@@ -88,9 +88,11 @@ export const config = {
   headers: { Authorization: `Bearer ${token}` },
 };
 
+export const getCurrentYear = () => new Date().getFullYear();
+
 export const truncateString = (str) => {
   if (str.length > 90) {
       return str.substring(0, 87) + '...';
   }
   return str;
-}
+};
