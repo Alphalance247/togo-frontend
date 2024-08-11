@@ -78,8 +78,8 @@ function App() {
         <MessageNotification />
       </div>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/onboarding" element={<OnBoarding />} />
+        <Route path="/explore" element={<LandingPage />} />
+        <Route path="/" element={<OnBoarding />} />
         <Route path="/404" element={<NotFound />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup/passenger" element={<PassengerSignup />} />
