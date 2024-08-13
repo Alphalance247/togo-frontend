@@ -3,7 +3,7 @@ import StoresBtn from "./StoresBtn";
 
 const CustomiseRide = () => {
   return (
-    <section className="md:flex gap-20 md:items-center mb-20 md:mb-40 flex-row-reverse">
+    <section id="ride" className="md:flex gap-20 md:items-center mb-20 md:mb-40 flex-row-reverse">
       <div className="md:w-1/2 space-y-8">
         <h2 className="text-3xl md:text-5xl font-semibold">
           Customise Ride Booking, Provide Ride Services, Earn More Money.

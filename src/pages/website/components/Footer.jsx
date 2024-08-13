@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import logo from "../../../../assets/light-logo.svg";
 import { getCurrentYear } from "../../../utils";
-import { youtube, twitter, linkedin } from "../../../../assets";
+import { youtube, twitter, linkedin, facebook } from "../../../../assets";
 
 const Footer = () => {
   return (
@@ -10,15 +10,15 @@ const Footer = () => {
         <div className="flex flex-col justify-between gap-5 col-span-2">
           <img src={logo} alt="Light Logo" width={280} />
           <div className="flex gap-14 md:mt-28 md:mb-10">
-            <Link to="/youtube" title="YouTube">
-              <img src={youtube} className="h-6" alt="YouTube Logo" />
-            </Link>
-            <Link to="/twitter" title="Twitter">
+            <a href="https://www.facebook.com/Togoride" title="Facebook">
+              <img src={facebook} className="h-7 w-8" alt="Facebook Logo" />
+            </a>
+            <a href="https://x.com/togo188079" title="Twitter">
               <img src={twitter} className="h-6" alt="Twitter Logo" />
-            </Link>
-            <Link to="/linkedin" title="LinkedIn">
+            </a>
+            <a href="https://www.linkedin.com/company/togo-mobility" title="LinkedIn">
               <img src={linkedin} className="h-6" alt="LinkedIn Logo" />
-            </Link>
+            </a>
           </div>
           <p>© {getCurrentYear()} To-Go Mobility</p>
         </div>
@@ -27,31 +27,31 @@ const Footer = () => {
           <h2 className="text-lg font-semibold">Product</h2>
           <ul className="space-y-8">
             <li>
-              <Link
-                to="/ride"
+              <a
+                href="#ride"
                 title="Ride with Us"
                 className="text-gray-400 hover:text-white"
               >
                 Ride
-              </Link>
+              </a>
             </li>
             <li>
-              <Link
-                to="/drive-earn"
+              <a
+                href="#drive-and-earn"
                 title="Drive & Earn with Us"
                 className="text-gray-400 hover:text-white"
               >
                 Drive & Earn
-              </Link>
+              </a>
             </li>
             <li>
-              <Link
-                to="/updates"
+              <a
+                href="#"
                 title="Latest Updates"
                 className="text-gray-400 hover:text-white"
               >
                 Updates
-              </Link>
+              </a>
             </li>
           </ul>
         </div>
@@ -60,40 +60,40 @@ const Footer = () => {
           <h2 className="text-lg font-semibold">About Us</h2>
           <ul className="mt-2 space-y-8">
             <li>
-              <Link
-                to="/about"
+              <a
+                href="#about"
                 title="Learn About Us"
                 className="text-gray-400 hover:text-white"
               >
                 About
-              </Link>
+              </a>
             </li>
             <li>
-              <Link
-                to="/address"
+              <a
+                href="#"
                 title="Our Address"
                 className="text-gray-400 hover:text-white"
               >
                 Address
-              </Link>
+              </a>
             </li>
             <li>
               <Link
-                to="/terms"
-                title="Terms and Conditions"
+                to="/privacy-policy"
+                title="Privacy Policy"
                 className="text-gray-400 hover:text-white"
               >
-                Terms and Condition
+                Privacy Policy
               </Link>
             </li>
             <li>
-              <Link
-                to="/support"
+              <a
+                href="#"
                 title="Customer Support & FAQ"
                 className="text-gray-400 hover:text-white"
               >
                 Customer Support & FAQ
-              </Link>
+              </a>
             </li>
           </ul>
         </div>

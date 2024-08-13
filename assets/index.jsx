@@ -8,6 +8,8 @@ import youtube from './youtube.svg'
 import linkedin from './linkedin.svg'
 import twitter from './twitter.svg'
 import mockup from './mockup-bg.png'
+import web from './chrome-web-app.svg'
+import facebook from './facebook.svg'
 
 export {
     hero,
@@ -19,5 +21,7 @@ export {
     youtube,
     linkedin,
     twitter,
-    mockup
+    mockup,
+    web,
+    facebook
 }

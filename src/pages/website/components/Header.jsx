@@ -41,34 +41,34 @@ const Header = () => {
       <nav className="md:flex w-4/5 justify-between hidden">
         <ul className="flex gap-8 items-center">
           <li>
-            <NavLink
-              to="/ride"
+            <a
+            href="#ride"
               className={({ isActive }) =>
                 isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
               }
             >
               Ride
-            </NavLink>
+            </a>
           </li>
           <li>
-            <NavLink
-              to="/drive-and-earn"
+            <a
+            href="#drive-and-earn"
               className={({ isActive }) =>
                 isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
               }
             >
               Drive & Earn
-            </NavLink>
+            </a>
           </li>
           <li>
-            <NavLink
-              to="/about"
+            <a
+              href="#about"
               className={({ isActive }) =>
                 isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
               }
             >
               About
-            </NavLink>
+            </a>
           </li>
         </ul>
         <div className="flex gap-8 items-center">
