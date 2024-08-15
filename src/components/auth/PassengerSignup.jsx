@@ -87,7 +87,7 @@ const Passenger = () => {
     } else if (confirmPassword !== password) {
       validationErrors.confirmPassword = "Passwords do not match";
     }
-
+    setErrors(validationErrors);
     if (Object.keys(validationErrors).length !== 0) {
       return;
     }
