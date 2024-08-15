@@ -1,4 +1,4 @@
-import EmptyPage from "../common/EmptyPage";
+import EmptyPage from "../../components/EmptyPage";
 import AvatarMan from "../../../assets/Ellipse 2.png";
 import Car from "../../../assets/smallcar.png";
 import { useSelector, useDispatch } from "react-redux";

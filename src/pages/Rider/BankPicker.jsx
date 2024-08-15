@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect } from "react";
 import { getBanks } from "../../services/payment";
-import EmptyPage from "../common/EmptyPage";
+import EmptyPage from "../../components/EmptyPage";
 
 
 const BankPicker = ({ updateShowModal, selectedBank, setSelectedBank }) => {

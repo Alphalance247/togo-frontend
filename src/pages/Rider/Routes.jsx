@@ -5,7 +5,7 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import arrowDown from "../../../assets/rider-arrow-down.png";
 // import { useState } from "react";
 import { useEffect, useState, useRef } from "react";
-import TimePicker from "../common/TimePicker";
+import TimePicker from "../../components/TimePicker.jsx";
 import { getRouteDetails, updateRouteDetails } from "../../services/rider";
 import { newNotification } from "../../reducers/notificationReducer";
 import { useSelector, useDispatch } from "react-redux";

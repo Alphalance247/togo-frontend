@@ -1,5 +1,5 @@
-import EmptyPage from "../common/EmptyPage";
-import NavigateBack from "../common/NavigateBack";
+import EmptyPage from "../../components/EmptyPage";
+import NavigateBack from "../../components/NavigateBack";
 const Promotion = () => {
   return (
     <div className="max-w-[390px] h-screen w-full mx-auto mt-4 mb-2">

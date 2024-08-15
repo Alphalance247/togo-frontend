@@ -1,62 +1,73 @@
 // Libraries
 import { Route, Routes } from "react-router-dom";
-import Loader from "./components/common/Loader";
-// Components (Routes)
-import LandingPage from './pages/website/LandingPage'
-import OnBoarding from "./components/auth/OnBoarding";
-import SignIn from "./components/auth/SignIn";
-import PassengerSignup from "./components/auth/PassengerSignup";
-import RiderSignup from "./components/auth/RiderSignup";
-import PassengerVerification from "./components/auth/PassengerVerification";
-import RiderVerification from "./components/auth/RiderVerification";
-import ForgetPassword from "./components/auth/ForgetPassword";
-import ChangePassword from "./components/auth/ChangePassword";
-import ProtectedRoute from "./components/auth/ProtectedRoute";
-import PassengerHome from "./components/passenger/Home";
-import PassengerOrder from "./components/passenger/Order";
-import PassengerTicket from "./components/passenger/Ticket";
-import PassengerSettings from "./components/passenger/Settings";
-import PassengerInbox from "./components/passenger/Inbox";
-import RiderHome from "./components/Rider/Home";
-import RiderOrder from "./components/Rider/Orders";
-import RiderInbox from "./components/Rider/Inbox";
-import RiderMessageDetails from "./components/Rider/MessagePassenger";
-import RiderMakeACall from "./components/Rider/MakeACall";
-import RiderRoutes from "./components/Rider/Routes";
-import RiderRides from "./components/Rider/Rides";
-import RiderSettings from "./components/Rider/Settings";
-import EditProfile from "./components/common/EditProfile";
-import RiderVehicle from "./components/Rider/Vehicle";
-import RiderSettlement from "./components/Rider/Settlement";
-import RiderRoutesSettings from "./components/Rider/RoutesSettings";
-import RiderBusStops from "./components/Rider/BusStops";
-import RiderTrips from "./components/Rider/Trips";
-import Notification from "./components/common/Notification";
+import Loader from "./components/Loader";
 import { useDispatch } from "react-redux";
 import { updateUser } from "./reducers/userReducer";
 import { useHttpErrorInterceptor } from "./utils";
-import VerifyOTP from "./components/auth/VerifyOTP";
-import AvailableRides from "./components/passenger/AvailableRides";
-import SelectedRide from "./components/passenger/SelectedRide";
-import NotFound from "./components/common/NotFound";
-import PassengerPayment from "./components/passenger/Payment";
-import Promotion from "./components/passenger/Promotion";
-import ProceedToPay from "./components/passenger/ProceedToPay";
-import LargeSizedNotification from "./components/common/LargeSizedNotification";
-import RiderNotification from "./components/Rider/RiderNotification";
-import TripNotification from "./components/passenger/TripNotification";
-import ConfirmPaymentStatus from "./components/passenger/ConfirmPaymentStatus";
-import RideTicket from "./components/passenger/RideTicket";
-import MessageRider from "./components/passenger/MessageRider";
-import PaymentSettings from "./components/passenger/PaymentSettings";
-import PassengerTrips from "./components/passenger/Trips";
-import PassengerSupport from "./components/passenger/Support";
-import RiderSupport from "./components/Rider/Support";
-import MessageNotification from "./components/common/MessageNotification";
-import Policy from "./components/common/Policy";
-// import { useEffect } from "react";
 
-function App() {
+/* Pages (Routes) */
+
+// Landing Page
+import LandingPage from './pages/website/LandingPage'
+
+//Onboarding/Authentication Screens
+import OnBoarding from "./pages/auth/OnBoarding";
+import SignIn from "./pages/auth/SignIn";
+import PassengerSignup from "./pages/auth/PassengerSignup";
+import RiderSignup from "./pages/auth/RiderSignup";
+import PassengerVerification from "./pages/auth/PassengerVerification";
+import ForgetPassword from "./pages/auth/ForgetPassword";
+import ChangePassword from "./pages/auth/ChangePassword";
+import ProtectedRoute from "./pages/auth/ProtectedRoute";
+import RiderVerification from "./pages/auth/RiderVerification";
+import VerifyOTP from "./pages/auth/VerifyOTP";
+
+// Passenger Screens
+import PassengerHome from "./pages/passenger/Home";
+import PassengerOrder from "./pages/passenger/Order";
+import PassengerTicket from "./pages/passenger/Ticket";
+import PassengerSettings from "./pages/passenger/Settings";
+import PassengerInbox from "./pages/passenger/Inbox";
+import AvailableRides from "./pages/passenger/AvailableRides";
+import SelectedRide from "./pages/passenger/SelectedRide";
+import PassengerPayment from "./pages/passenger/Payment";
+import Promotion from "./pages/passenger/Promotion";
+import ProceedToPay from "./pages/passenger/ProceedToPay";
+import TripNotification from "./pages/passenger/TripNotification";
+import ConfirmPaymentStatus from "./pages/passenger/ConfirmPaymentStatus";
+import RideTicket from "./pages/passenger/RideTicket";
+import MessageRider from "./pages/passenger/MessageRider";
+import PaymentSettings from "./pages/passenger/PaymentSettings";
+import PassengerTrips from "./pages/passenger/Trips";
+import PassengerSupport from "./pages/passenger/Support";
+
+// Rider Screens
+import RiderHome from "./pages/Rider/Home";
+import RiderOrder from "./pages/Rider/Orders";
+import RiderInbox from "./pages/Rider/Inbox";
+import RiderMessageDetails from "./pages/Rider/MessagePassenger";
+import RiderMakeACall from "./pages/Rider/MakeACall";
+import RiderRoutes from "./pages/Rider/Routes";
+import RiderRides from "./pages/Rider/Rides";
+import RiderSettings from "./pages/Rider/Settings";
+import RiderVehicle from "./pages/Rider/Vehicle";
+import RiderSettlement from "./pages/Rider/Settlement";
+import RiderRoutesSettings from "./pages/Rider/RoutesSettings";
+import RiderBusStops from "./pages/Rider/BusStops";
+import RiderTrips from "./pages/Rider/Trips";
+import RiderNotification from "./pages/Rider/RiderNotification";
+import RiderSupport from "./pages/Rider/Support";
+
+
+
+import EditProfile from "./pages/common/EditProfile";
+import Notification from "./components/Notification";
+import NotFound from "./pages/common/NotFound";
+import LargeSizedNotification from "./components/LargeSizedNotification";
+import MessageNotification from "./components/MessageNotification";
+import Policy from "./pages/website/components/Policy";
+
+const App = () => {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
 

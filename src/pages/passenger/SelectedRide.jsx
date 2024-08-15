@@ -1,4 +1,4 @@
-import NavigateBack from "../common/NavigateBack";
+import NavigateBack from "../../components/NavigateBack";
 import Avatar2 from "../../../assets/Ellipse 2.png";
 import Star from "../../../assets/star2.svg";
 import Car from "../../../assets/Motor-car.png";

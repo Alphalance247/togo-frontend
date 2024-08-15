@@ -17,7 +17,7 @@ import {
   riderSignup,
   validateReferralCode,
 } from "../../services/authentication.js";
-import TimePicker from "../common/TimePicker.jsx";
+import TimePicker from "../../components/TimePicker.jsx";
 import arrowDown from "../../../assets/rider-arrow-down.png";
 import { toggleLoader } from "../../reducers/loaderReducer.js";
 import { trackEvent } from "../../metaPixel.js";

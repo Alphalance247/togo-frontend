@@ -2,7 +2,7 @@ import Card from "../../../assets/card.svg";
 import Tag from "../../../assets/tag.svg";
 import UserCard from "../../../assets/Frame 200.png";
 import Money from "../../../assets/money.svg";
-import NavigateBack from "../common/NavigateBack";
+import NavigateBack from "../../components/NavigateBack";
 import { useLocation, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { newNotification } from "../../reducers/notificationReducer";

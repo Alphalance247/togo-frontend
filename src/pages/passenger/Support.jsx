@@ -1,4 +1,4 @@
-import NavigateBack from "../common/NavigateBack";
+import NavigateBack from "../../components/NavigateBack";
 import email from '../../../assets/emailSupportIcon.png';
 import arrowRight from "../../../assets/rider-arrow-right.png";
 import facebook from '../../../assets/facebookSupportIcon.png';

@@ -1,5 +1,5 @@
 import NavBar from "./NavBar";
-import EmptyPage from "../common/EmptyPage";
+import EmptyPage from "../../components/EmptyPage";
 import Line from "../../../assets/line_with_motor.png";
 import { useEffect, useState } from "react";
 import { getTickets } from "../../services/passenger";

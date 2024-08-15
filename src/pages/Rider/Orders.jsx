@@ -7,7 +7,7 @@ import moneyOutline from "../../../assets/rider-money.png";
 import fromHereToThere from "../../../assets/from-here-to-there.png";
 import { addOrders, removeOrder } from "../../reducers/ordersReducer";
 import { acceptOrder, getRiderOrders } from "../../services/rider";
-import EmptyPage from "../common/EmptyPage";
+import EmptyPage from "../../components/EmptyPage";
 import { toggleLoader } from "../../reducers/loaderReducer";
 
 const Orders = () => {

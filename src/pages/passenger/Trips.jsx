@@ -1,11 +1,11 @@
-import EmptyPage from "../common/EmptyPage";
-import NavigateBack from "../common/NavigateBack";
-const PaymentSettings = () => {
+import EmptyPage from "../../components/EmptyPage";
+import NavigateBack from "../../components/NavigateBack";
+const Trips = () => {
   return (
     <div className="max-w-[390px] h-screen w-full mx-auto mt-4 mb-2">
       <div className="w-full">
         <NavigateBack
-          currentRoute="Payment Method"
+          currentRoute="Trips"
           previousRoute={`settings`}
         />
       </div>
@@ -16,4 +16,4 @@ const PaymentSettings = () => {
   );
 };
 
-export default PaymentSettings;
+export default Trips;

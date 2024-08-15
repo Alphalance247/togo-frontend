@@ -16,7 +16,7 @@ import { toggleLoader } from "../../reducers/loaderReducer";
 import { getRideTicket } from "../../services/passenger";
 // import Ticket from "./Ticket";
 import { format, parseISO } from "date-fns";
-import NavigateBack from "../common/NavigateBack";
+import NavigateBack from "../../components/NavigateBack";
 import { newNotification } from "../../reducers/notificationReducer";
 
 const RideTicket = () => {

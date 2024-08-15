@@ -3,7 +3,7 @@ import { useState, useRef  } from 'react';
 import greenCallIcon from '../../../assets/greenCallIcon.png'
 import redCallIcon from '../../../assets/redCallIcon.png'
 import grayCallIcon from '../../../assets/grayCallIcon.png'
-import EmptyPage from '../common/EmptyPage';
+import EmptyPage from '../../components/EmptyPage';
 
 const Calls = ({activeTab, handleMessagesClick}) => {
   const swiperRef = useRef(null);

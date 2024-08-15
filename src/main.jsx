@@ -15,7 +15,6 @@ import ridesReducer from "./reducers/ridesReducer.js";
 import landmarksReducer from './reducers/landmarksReducer.js';
 import loaderReducer from './reducers/loaderReducer.js';
 import chatReducer from './reducers/chatReducer.js';
-// import FirstPage from './components/FirstPage.jsx';
 
 const store = configureStore({
   reducer: {

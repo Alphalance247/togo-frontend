@@ -5,7 +5,8 @@ import { Link } from "react-router-dom";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { newNotification } from "../../reducers/notificationReducer";
 import { getChatConnectedUsers } from "../../services/chat";
-import EmptyPage from "../common/EmptyPage";
+import EmptyPage from "../../components/EmptyPage";
+
 
 const Messages = () => {
   const messages = useSelector((state) => state.messages);

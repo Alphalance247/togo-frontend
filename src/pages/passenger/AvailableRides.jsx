@@ -6,7 +6,7 @@ import Cars from "../../../assets/Motor-car.png";
 import AvatarMan from "../../../assets/Ellipse 2.png";
 import Car from "../../../assets/smallcar.png";
 import { useSelector } from "react-redux";
-import NavigateBack from "../common/NavigateBack";
+import NavigateBack from "../../components/NavigateBack";
 import { Link, useNavigate } from "react-router-dom";
 // import SelectedRide from './SelectedRide';
 

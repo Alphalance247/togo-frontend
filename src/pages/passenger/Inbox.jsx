@@ -3,7 +3,7 @@ import searchIcon from '../../../assets/rider-search-normal.png';
 import Messages from './Messages';
 import Calls from './Calls';
 import { useState } from 'react';
-import NavigateBack from '../common/NavigateBack';
+import NavigateBack from '../../components/NavigateBack';
 
 const Inbox = () => {
   const [messagesActive, setMessagesActive] = useState(true);

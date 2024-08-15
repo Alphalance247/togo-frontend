@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addRides, updateRides, removeRides } from "../../reducers/ridesReducer";
 import { newNotification } from "../../reducers/notificationReducer";
 import { getRiderRides, updateRideStatus, } from "../../services/rider";
-import EmptyPage from "../common/EmptyPage";
+import EmptyPage from "../../components/EmptyPage";
 import { toggleLoader } from "../../reducers/loaderReducer";
 
 const RideStatus = ({ updateShowStatus, rideId }) => {
