@@ -1,10 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import NotificationCancelIcon from "../../../assets/notification-cancel-icon.png";
-import NotificationCheckIcon from "../../../assets/notification-check-icon.png";
-import NotificationErrorIcon from "../../../assets/notification-error-icon.png";
-import { newNotification } from "../../reducers/notificationReducer";
+import NotificationCancelIcon from "../../assets/notification-cancel-icon.png";
+import NotificationCheckIcon from "../../assets/notification-check-icon.png";
+import NotificationErrorIcon from "../../assets/notification-error-icon.png";
+import { newNotification } from "../reducers/notificationReducer";
 
 const Notification = () => {
   const [isVisible, setIsVisible] = useState(false);

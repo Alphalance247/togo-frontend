@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import riderPic from "../../../assets/message-profile-pic-3.png";
+// import riderPic from "../../assets/message-profile-pic-3.png";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import { w3cwebsocket as W3CWebSocket } from "websocket";
-import { passengerSocket, riderSocket } from "../../services/websocket";
-import { toggleLoader } from "../../reducers/loaderReducer";
-import { truncateString } from "../../utils";
+// import { w3cwebsocket as W3CWebSocket } from "websocket";
+import { passengerSocket, riderSocket } from "../services/websocket";
+// import { toggleLoader } from "../reducers/loaderReducer";
+import { truncateString } from "../utils";
 
 // import { newTripNotification } from "../../reducers/tripNotification.reducer";
 

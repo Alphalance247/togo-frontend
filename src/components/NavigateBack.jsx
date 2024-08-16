@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { Link } from 'react-router-dom';
-import arrowLeft from '../../../assets/rider-arrow-left.png';
+import arrowLeft from '../../assets/rider-arrow-left.png';
 
 const NavigateBack = ({ currentRoute, previousRoute, currentRouteWidth, inbox }) => {
   return (
