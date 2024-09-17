@@ -57,8 +57,21 @@ import RiderBusStops from "./pages/Rider/BusStops";
 import RiderTrips from "./pages/Rider/Trips";
 import RiderNotification from "./pages/Rider/RiderNotification";
 import RiderSupport from "./pages/Rider/Support";
+// import RevenueChart from "./pages/dashboard/Revenue";
+
+// administration page
+import Tope from "./pages/admin/auth/signin";
+import ForgotPassword from "./pages/admin/auth/ForgotPassword";
+import ResetPassword from "./pages/admin/auth/ResetPassword";
+import ResentLink from "./pages/admin/auth/ResentLink";
 
 
+// Dashbord page
+import Dashboard from "./pages/dashboard/Dashboard";
+import Sidebar from "./pages/dashboard/sidebar";
+import RevenueChart from "./pages/dashboard/Revenue";
+import TopBar from "./pages/dashboard/topbar";
+import DashboardCard from "./pages/dashboard/dashbordCard";
 
 import EditProfile from "./pages/common/EditProfile";
 import Notification from "./components/Notification";
@@ -87,6 +100,18 @@ const App = () => {
         <TripNotification />
         <RiderNotification />
         <MessageNotification />
+      
+        {/* <Tope /> */}
+        {/* < ForgotPassword/> */}
+        {/* <ResetPassword/> */}
+        {/* < ResentLink/> */}
+        {/* <Dashboard/> */}
+        {/* <Sidebar/> */}
+        {/* < TopBar /> */}
+        {/* < DashboardCard/> */}
+        {/* <RevenueChart/> */}
+
+
       </div>
       <Routes>
         <Route path="/explore" element={<LandingPage />} />
