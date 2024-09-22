@@ -67,3 +67,14 @@ export const validateReferralCode = async credentials => {
   const response = await axios.post(`${baseUrl}/validate-referral-code/`, credentials)
   return response
 }
+
+export const deleteAccount = async (token) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const data = {
+    reason_for_deletion: ''
+  }
+  const response = await axios.post(`${baseUrl}/account/user/request-account-delete/`, data, config)
+  return response
+}

@@ -15,14 +15,47 @@ import clockIcon from "../../../assets/rider-clock-grey.png";
 import {useNavigate} from 'react-router-dom'
 import {useDispatch, useSelector} from 'react-redux'
 import { signout } from "../../utils";
+import { deleteAccount } from "../../services/authentication";
+import { toggleLoader } from "../../reducers/loaderReducer";
+import { newNotification } from "../../reducers/notificationReducer";
+import { PiTrashSimpleBold } from "react-icons/pi";
+import DeleteAccountPromptModal from "../passenger/components/DeleteAccountPromptModal";
+import { useState } from "react";
 
 const Settings = () => {
+  const [showDeleteAccountModal, setShowDeleteAccountModal] = useState(false);
+
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const {user} = useSelector(state => state.user)
+  const {user, token} = useSelector(state => state.user)
   const handleLogout = () => {
     signout(navigate, dispatch);
   }
+
+  const handleShowDeleteAccountModal = (bool) => {
+    setShowDeleteAccountModal(bool);
+  };
+  const handleDeleteAccount = async () => {
+    try {
+      dispatch(toggleLoader(true));
+      const response = await deleteAccount(token);
+      if (response.status === 201) {
+        dispatch(toggleLoader(false));
+        signout(navigate, dispatch, "Account deleted!");
+      }
+    } catch (error) {
+      console.error("Something went wrong", error);
+      dispatch(toggleLoader(false));
+      dispatch(
+        newNotification({
+          message: "Something went wrong!",
+          extraMessage: "Please try again or send report",
+          type: "error",
+        })
+      );
+    }
+  };
   return (
     <div className="max-w-[390px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
       <p className="poppins font-bold w-fit left-6 text-[20px] text-[#121212] ">
@@ -118,24 +151,7 @@ const Settings = () => {
               <img className="w-5 h-5" src={arrowRight} alt="" />
             </div>
           </Link>
-          {/* <div className="w-full h-8 pr-2 flex justify-between items-center">
-            <div className="w-fit p-2 flex gap-4 items-center">
-              <img className="w-5 h-5" src={cardIcon} alt="" />
-              <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
-                Support
-              </p>
-            </div>
-            <img className="w-5 h-5" src={arrowRight} alt="" />
-          </div> */}
-          {/* <div className="w-full h-8 pr-2 flex justify-between items-center">
-            <div className="w-fit p-2 flex gap-4 items-center">
-              <img className="w-5 h-5" src={infoCircle} alt="" />
-              <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
-                About
-              </p>
-            </div>
-            <img className="w-5 h-5" src={arrowRight} alt="" />
-          </div> */}
+        
           <div onClick={handleLogout} className="w-full h-8 cursor-pointer pr-2 flex justify-between items-center">
             <div className="w-fit p-2 flex gap-4 items-center">
               <img className="w-5 h-5" src={logoutIcon} alt="" />
@@ -144,11 +160,30 @@ const Settings = () => {
               </p>
             </div>
           </div>
+
+          <div
+            onClick={() => handleShowDeleteAccountModal(true)}
+            className="w-full h-8 cursor-pointer pr-2 flex justify-between items-center"
+          >
+            <div className="w-fit p-2 flex gap-4 items-center">
+              {/* <img className="w-5 h-5" src={logoutIcon} alt="" /> */}
+              <PiTrashSimpleBold size={20} color="red" />
+              <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
+                Delete Account
+              </p>
+            </div>
+          </div>
         </div>
       </div>
       <div className="w-full mb-24">
         <NavBar currentRoute={"settings"} />
       </div>
+      {showDeleteAccountModal && (
+        <DeleteAccountPromptModal
+          handleShowDeleteAccountModal={handleShowDeleteAccountModal}
+          handleDeleteAccount={handleDeleteAccount}
+        />
+      )}
     </div>
   );
 };
