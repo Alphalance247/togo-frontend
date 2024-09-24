@@ -1,7 +1,7 @@
 import React from 'react';
-import Sidebar from './sidebar';
+import Sidebar from './Sidebar';
 import TopBar from './topbar';
-import DashboardCard from './dashbordCard';
+import DashboardCard from './DashbordCard';
 import UserAnalyticsTable from './UserAnalystic';
 import Permission from './Permission';
 import PromptCart from './promptCard';
@@ -23,13 +23,14 @@ function Dashboard() {
     <div className="flex h-[900px] w-screen bg-gray-100">
       <Sidebar />
       <div className="flex-1 flex flex-col">
-        <TopBar />
-        <div className="p-1 grid grid-cols-4 gap-6 mb-4 ">
-          {/* <Permission/> */}
-          <UserAnalyticsTable/>
-          {/* < PromptCart/> */}
-          {/* <Activity/> */}
-          {/* <DashboardCard title="Total Rides" value="42,365" percentageChange={1.2}>
+        
+        <div className="p-1 grid grid-cols-4 gap-6 mb-4 mr-4">
+           <Permission/> 
+           {/*< UserAnalyticsTable/>*/}
+           {/*<Dashboard/>*/}
+           {/*< PromptCart/>*/}  
+             {/*<Activity/>*/}
+           {/*<DashboardCard title="Total Rides" value="42,365" percentageChange={1.2}>
             <LineChart width={220} height={70} data={data}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" hide />

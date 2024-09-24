@@ -59,19 +59,19 @@ import RiderNotification from "./pages/Rider/RiderNotification";
 import RiderSupport from "./pages/Rider/Support";
 // import RevenueChart from "./pages/dashboard/Revenue";
 
-// administration page
-import Tope from "./pages/admin/auth/signin";
-import ForgotPassword from "./pages/admin/auth/ForgotPassword";
-import ResetPassword from "./pages/admin/auth/ResetPassword";
-import ResentLink from "./pages/admin/auth/ResentLink";
+// Admin Auth page
+import AdminSignin from "./pages/admin/auth/AdminSignin";
+import AdminForgotPassword from "./pages/admin/auth/AdminForgotPassword";
+import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
+import AdminResentLink from "./pages/admin/auth/AdminResentLink";
 
 
-// Dashbord page
-import Dashboard from "./pages/dashboard/Dashboard";
-import Sidebar from "./pages/dashboard/sidebar";
-import RevenueChart from "./pages/dashboard/Revenue";
-import TopBar from "./pages/dashboard/topbar";
-import DashboardCard from "./pages/dashboard/dashbordCard";
+// Admin Dashbord page
+import Dashboard from "./pages/admin/dashboard/Dashboard";
+import Sidebar from "./pages/admin/dashboard/sidebar";
+import RevenueChart from "./pages/admin/dashboard/Revenue";
+import TopBar from "./pages/admin/dashboard/topbar";
+import DashboardCard from "./pages/admin/dashboard/DashbordCard";
 
 import EditProfile from "./pages/common/EditProfile";
 import Notification from "./components/Notification";
@@ -79,6 +79,8 @@ import NotFound from "./pages/common/NotFound";
 import LargeSizedNotification from "./components/LargeSizedNotification";
 import MessageNotification from "./components/MessageNotification";
 import Policy from "./pages/website/components/Policy";
+import Permission from "./pages/admin/dashboard/Permission";
+import PromptCart from "./pages/admin/dashboard/promptCard";
 
 const App = () => {
   useHttpErrorInterceptor();
@@ -101,11 +103,11 @@ const App = () => {
         <RiderNotification />
         <MessageNotification />
       
-        {/* <Tope /> */}
+     
         {/* < ForgotPassword/> */}
         {/* <ResetPassword/> */}
-        {/* < ResentLink/> */}
-        {/* <Dashboard/> */}
+           {/* < Dashboard/>*/} 
+        
         {/* <Sidebar/> */}
         {/* < TopBar /> */}
         {/* < DashboardCard/> */}
@@ -120,6 +122,18 @@ const App = () => {
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup/passenger" element={<PassengerSignup />} />
         <Route path="/signup/rider" element={<RiderSignup />} />
+
+        <Route path="/admin/signin" element={<AdminSignin />} />
+        <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />
+        <Route path="/admin/reset-password" element={<AdminResetPassword />} />
+        <Route path="/admin/resend-link" element={<AdminResentLink />} />
+
+        <Route path="/admin/dashboard" element={<Dashboard />} />
+        <Route path="/admin/dashboard-card" element={<DashboardCard />} />
+        <Route path="/admin/permission" element={<Permission />} />
+        <Route path="/admin/prompt-card" element={<PromptCart />} />
+
+
 
         <Route
           path="/signup/passenger/verification/:userId"

@@ -1,31 +1,37 @@
 import React from 'react';
 import { FaDownload } from 'react-icons/fa';
+import TopBar from './topbar';
 
-function Activity() {
+function Notification() {
   return (
-    <div className="p-8 bg-white w-[1100px] h-[780px] poppins text-[13.33px]">
+    <div >
+             <TopBar
+              pageTitle="Activity"
+              pageSubtitle="Set Up Automated and Scheduled Notifications"
+            />
+    <div className="p-8 bg-white w-[980px] h-[780px] poppins text-[11.33px]">
       {/* Top Filters and Download */}
       <div className="flex justify-between items-center mb-4">
         <div className="flex space-x-4">
           <input
             type="text"
             placeholder="Search activity..."
-            className="border border-gray-300 p-2 rounded-lg w-64"
+            className="border border-gray-300 p-2 rounded-lg w-60"
           />
           <input
             type="text"
             placeholder="DD/MM/YYYY"
-            className="border border-gray-300 p-2 rounded-lg w-36"
+            className="border border-gray-300 p-2 rounded-lg w-30"
           />
           <input
             type="text"
             placeholder="DD/MM/YYYY"
-            className="border border-gray-300 p-2 rounded-lg w-36"
+            className="border border-gray-300 p-2 rounded-lg w-30"
           />
-          <select className="border border-gray-300 p-2 rounded-lg w-36">
+          <select className="border border-gray-300 p-2 rounded-lg w-30">
             <option value="All">All</option>
           </select>
-          <select className="border border-gray-300 p-2 rounded-lg w-36">
+          <select className="border border-gray-300 p-2 rounded-lg w-30">
             <option value="Action Type">Action Type</option>
           </select>
         </div>
@@ -194,7 +200,8 @@ function Activity() {
         <div className="text-gray-600">1902 results</div>
       </div>
     </div>
+    </div>
   );
 }
 
-export default Activity;
+export default Notification;

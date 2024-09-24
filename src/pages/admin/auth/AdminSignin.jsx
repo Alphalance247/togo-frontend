@@ -2,6 +2,7 @@ import React from 'react';
 import Layer from "../../../../assets/Layer.png";
 import Supporting from '../../../../assets/supporting.svg';
 import Eye from '../../../../assets/eye-slash.png';
+import { Link } from 'react-router-dom'; 
 
 function SignIn() {
   return (
@@ -43,7 +44,7 @@ function SignIn() {
                   />
                 </div>
               </div>
-              <div className='flex justify-end text-sm font-medium'>Forgot Password?</div>
+              <Link to={"/admin/forgot-password"} className='flex justify-end text-sm font-medium'>Forgot Password?</Link>
               <div>
                 <button 
                   className="mt-4 p-2 bg-black text-white rounded-[10px] hover:bg-black w-full" 

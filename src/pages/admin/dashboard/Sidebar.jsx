@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaTachometerAlt, FaUsers, FaChartLine, FaDollarSign, FaCogs, FaFileAlt } from 'react-icons/fa';
 import { MdSecurity } from 'react-icons/md';
-import Layer from '../../../assets/layer.png'
+import Layer from '../../../../assets/layer.png'
 
 function Sidebar() {
   const menuItems = [

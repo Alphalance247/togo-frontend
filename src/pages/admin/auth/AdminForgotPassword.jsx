@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Supporting1 from '../../../../assets/supporting2.svg';
-import ResentLink from './ResentLink';
+import ResentLink from './AdminResentLink';
+
 
 function ForgotPassword() {
   const [showResentLink, setShowResentLink] = useState(false);

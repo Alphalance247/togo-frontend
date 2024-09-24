@@ -1,6 +1,7 @@
 import React from 'react';
-import Search from '../../../assets/search-normal.png';
-import Funnel from '../../../assets/Funnel.png';
+import Search from '../../../../assets/search-normal.png';
+import Funnel from '../../../../assets/Funnel.png';
+import TopBar from './topbar';
 
 function UserAnalyticsTable() {
   const users = [
@@ -20,8 +21,12 @@ function UserAnalyticsTable() {
   ];
 
   return (
-    <div className='w-full m-2 poppins'>
-      <table className="min-w-full bg-white rounded-[11px]">
+    <div className='w-full m-2 poppins '>
+      <TopBar
+        pageTitle="User Analytics"
+        pageSubtitle="Comprehensive Insights into User Behaviour and Engagement Metrics"
+      />
+      <table className="min-w-full bg-white rounded-[11px] w-[1000px]">
         <thead>
           <tr className="w-full bg-white text-gray-600 uppercase text-sm leading-normal">
             <th colSpan="8" className="py-3 px-6 text-left">
@@ -41,7 +46,7 @@ function UserAnalyticsTable() {
               </div>
             </th>
           </tr>
-          <tr className="w-full text-gray-600 uppercase text-[11.11px] leading-normal">
+          <tr className="w-full text-gray-300 uppercase text-[8.11px] leading-normal">
             <th className="py-3 px-6 text-left whitespace-nowrap">Name</th>
             <th className="py-3 px-6 text-left whitespace-nowrap">Contact</th>
             <th className="py-3 px-6 text-left whitespace-nowrap">Location</th>
@@ -52,7 +57,7 @@ function UserAnalyticsTable() {
             <th className="py-3 px-6 text-left whitespace-nowrap">User Status</th>
           </tr>
         </thead>
-        <tbody className="text-gray-600 text-[11.26px] font-light">
+        <tbody className="text-gray-600 text-[10.26px] font-light">
           {users.map((user, index) => (
             <tr key={index} className="border-b border-gray-200 hover:bg-gray-100">
               <td className="py-2 px-4 text-left whitespace-nowrap">{user.name}</td>
