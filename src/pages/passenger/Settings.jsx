@@ -41,18 +41,45 @@ const Settings = () => {
       const response = await deleteAccount(token);
       if (response.status === 201) {
         dispatch(toggleLoader(false));
-        signout(navigate, dispatch, "Account deleted!");
+        setShowDeleteAccountModal(false);
+        dispatch(
+          newNotification({
+            message: "Account delete request",
+            extraMessage: "Your account will be deleted in 31 days",
+            type: "warning",
+          })
+        );
       }
     } catch (error) {
       console.error("Something went wrong", error);
       dispatch(toggleLoader(false));
-      dispatch(
-        newNotification({
-          message: "Something went wrong!",
-          extraMessage: "Please try again or send report",
-          type: "error",
-        })
-      );
+      if (error.response) {
+        console.log(
+          error.response.data.error ===
+            "You have already requested account deletion."
+        );
+        if (
+          error.response.data.error ===
+          "You have already requested account deletion."
+        ) {
+          setShowDeleteAccountModal(false);
+          dispatch(
+            newNotification({
+              message: "Account delete request",
+              extraMessage: "You already requested to delete your account",
+              type: "warning",
+            })
+          );
+        }
+      } else {
+        dispatch(
+          newNotification({
+            message: "Something went wrong!",
+            extraMessage: "Please try again or send report",
+            type: "error",
+          })
+        );
+      }
     }
   };
 
