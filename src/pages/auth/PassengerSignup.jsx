@@ -11,6 +11,9 @@ import {
 } from "../../services/authentication.js";
 import { toggleLoader } from "../../reducers/loaderReducer.js";
 import { trackEvent } from "../../metaPixel.js";
+import arrowDown from "../../../assets/rider-arrow-down.png";
+import { FaArrowRightLong } from "react-icons/fa6";
+
 
 const Passenger = () => {
   const navigate = useNavigate();
@@ -363,6 +366,59 @@ const Passenger = () => {
                 </div>
               )}
             </div>
+
+            <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+                <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                  Location
+                </label>
+                <div className="flex justify-center items-center gap-[1.2rem]">
+                  <div
+                    onClick={() => {
+                      // handlePickTime(startTime, "startTime");
+                    }}
+                    className="inputwrapper relative"
+                  >
+                    <input
+                      id="demoTextBox"
+                      type="text"
+                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      // value={startTime}
+                      placeholder="Select state"
+                      readOnly={true}
+                    />
+                    <img
+                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      src={arrowDown}
+                      alt=""
+                    />
+                  </div>
+                  <FaArrowRightLong className="w-6 h-6 text-zinc-300" />
+                  <div
+                    onClick={() => {
+                      // handlePickTime(endTime, "endTime");
+                    }}
+                    className="inputwrapper relative"
+                  >
+                    <input
+                      // id="demoTextBox"
+                      type="text"
+                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      // value={endTime}
+                      placeholder="Select LGA"
+                      // onChange={(e) => setEndTime(e.target.value)}
+                      readOnly={true}
+                    />
+
+                    <img
+                      // onClick={() => updateShowModal(true)}
+                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      src={arrowDown}
+                      alt=""
+                    />
+                  </div>
+                </div>
+              </div>
+
             <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
               <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                 Profile Picture

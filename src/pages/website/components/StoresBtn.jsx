@@ -8,7 +8,7 @@ const StoresBtn = () => {
         <img src={google} alt="google icon" />
         <span className="flex flex-col">
           <span className="text-xs whitespace-nowrap">Download</span>
-          <span className="whitespace-nowrap">Android APK</span>
+          <span className="whitespace-nowrap">From Playstore</span>
         </span>
       </Link>
       <Link to={'/'} className="bg-gray-900 flex gap-3 p-3 text-white w-full sm:w-auto rounded-lg z-10 hover:bg-gray-800 hover:text-gray-950 hover:bg-blend-darken hover:font-semibold custom-button relative">
