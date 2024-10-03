@@ -214,9 +214,9 @@ const Rider = () => {
     } else if (!isValidPhoneNumber(phoneNum)) {
       validationErrors.phoneNum = "Invalid phone number";
     }
-    if (!profilePic) {
-      validationErrors.profilePic = "Please add a profile picture";
-    }
+    // if (!profilePic) {
+    //   validationErrors.profilePic = "Please add a profile picture";
+    // }
 
     if (!password) {
       validationErrors.password = "Password is required";
@@ -279,7 +279,7 @@ const Rider = () => {
       formData.append("first_name", firstName);
       formData.append("last_name", lastName);
       formData.append("phone_no", phoneNum);
-      formData.append("user_picture", profilePic);
+      // formData.append("user_picture", profilePic);
       formData.append("type", vehicleType);
       formData.append("brand", vehicleBrand);
       formData.append("seat_cap", seatCapacity);
@@ -590,7 +590,7 @@ const Rider = () => {
                 )}
               </div>
 
-              <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+              {/* <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Profile Picture
                 </label>
@@ -626,7 +626,7 @@ const Rider = () => {
                     {errors.profilePic}
                   </div>
                 )}
-              </div>
+              </div> */}
 
               <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
