@@ -76,9 +76,9 @@ const Passenger = () => {
     } else if (!isValidPhoneNumber(phoneNum)) {
       validationErrors.phoneNum = "Invalid phone number";
     }
-    // if (!selectedFile) {
-    //   validationErrors.selectedFile = "Please add a profile picture";
-    // }
+    if (!selectedFile) {
+      validationErrors.selectedFile = "Please add a profile picture";
+    }
     if (!password) {
       validationErrors.password = "Password is required";
     } else if (!isValidPassword(password)) {
@@ -106,7 +106,7 @@ const Passenger = () => {
       formData.append("first_name", firstName);
       formData.append("last_name", lastName);
       formData.append("phone_no", phoneNum);
-      // formData.append("user_picture", selectedFile);
+      formData.append("user_picture", selectedFile);
       if (referralCode) formData.append("referral_code", referralCode);
 
       const response = await passengerSignup(formData);
@@ -419,7 +419,7 @@ const Passenger = () => {
                 </div>
               </div> */}
 
-            {/* <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+            <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
               <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                 Profile Picture
               </label>
@@ -455,7 +455,7 @@ const Passenger = () => {
                   {errors.selectedFile}
                 </div>
               )}
-            </div> */}
+            </div>
             <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
               <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                 Password{" "}
