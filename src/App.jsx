@@ -8,7 +8,7 @@ import { useHttpErrorInterceptor } from "./utils";
 /* Pages (Routes) */
 
 // Landing Page
-import LandingPage from './pages/website/LandingPage'
+import LandingPage from "./pages/website/LandingPage";
 
 //Onboarding/Authentication Screens
 import OnBoarding from "./pages/auth/OnBoarding";
@@ -58,8 +58,6 @@ import RiderTrips from "./pages/Rider/Trips";
 import RiderNotification from "./pages/Rider/RiderNotification";
 import RiderSupport from "./pages/Rider/Support";
 
-
-
 import EditProfile from "./pages/common/EditProfile";
 import Notification from "./components/Notification";
 import NotFound from "./pages/common/NotFound";
@@ -67,9 +65,11 @@ import LargeSizedNotification from "./components/LargeSizedNotification";
 import MessageNotification from "./components/MessageNotification";
 import Policy from "./pages/website/components/Policy";
 
+
 const App = () => {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
+
 
   if (window.localStorage.getItem("TogoUserData")) {
     const { token, user } = JSON.parse(
@@ -387,6 +387,6 @@ const App = () => {
       </Routes>
     </div>
   );
-}
+};
 
 export default App;

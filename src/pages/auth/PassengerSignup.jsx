@@ -13,10 +13,20 @@ import { toggleLoader } from "../../reducers/loaderReducer.js";
 import { trackEvent } from "../../metaPixel.js";
 import arrowDown from "../../../assets/rider-arrow-down.png";
 import { FaArrowRightLong } from "react-icons/fa6";
+import StatePicker from "../common/StatePicker.jsx";
+import LGAPicker from "../common/LGAPicker.jsx";
 
 
 const Passenger = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const [selectedState, setSelectedState] = useState('')
+  const [showStatesModal, setShowStatesModal] = useState(false);
+
+  const [selectedLGA, setSelectedLGA] = useState('')
+  const [showLGAModal, setShowLGAModal] = useState(false);
+
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -38,18 +48,23 @@ const Passenger = () => {
     confirmPassword: "",
     referralCode: "",
   });
-  const dispatch = useDispatch();
 
+
+  const updateShowStatesModal = (value) => {
+    setShowStatesModal(value);
+  };
+
+  const updateShowLGAModal = (value) => {
+    setShowLGAModal(value);
+  };
   const isValidEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
-
   const isValidPhoneNumber = (phoneNumber) => {
     const phoneRegex = /^\+?\d{1,3}([\s-]?\d+)+$/;
     return phoneRegex.test(phoneNumber);
   };
-
   const isValidPassword = (password) => {
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W)[A-Za-z\d\W]{8,}$/;
@@ -75,6 +90,9 @@ const Passenger = () => {
       validationErrors.phoneNum = "Phone number is required";
     } else if (!isValidPhoneNumber(phoneNum)) {
       validationErrors.phoneNum = "Invalid phone number";
+    }
+    if (!selectedState || !selectedLGA) {
+      validationErrors.location = "State and LGA is required";
     }
     if (!selectedFile) {
       validationErrors.selectedFile = "Please add a profile picture";
@@ -106,6 +124,8 @@ const Passenger = () => {
       formData.append("first_name", firstName);
       formData.append("last_name", lastName);
       formData.append("phone_no", phoneNum);
+      formData.append("state", selectedState);
+      formData.append("lga", selectedLGA);
       formData.append("user_picture", selectedFile);
       if (referralCode) formData.append("referral_code", referralCode);
 
@@ -367,22 +387,20 @@ const Passenger = () => {
               )}
             </div>
 
-            {/* <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+            <div  className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Location
                 </label>
                 <div className="flex justify-center items-center gap-[1.2rem]">
                   <div
-                    onClick={() => {
-                      // handlePickTime(startTime, "startTime");
-                    }}
+                   onClick={() => setShowStatesModal(true)}
                     className="inputwrapper relative"
                   >
                     <input
                       id="demoTextBox"
                       type="text"
                       className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
-                      // value={startTime}
+                      value={selectedState}
                       placeholder="Select state"
                       readOnly={true}
                     />
@@ -394,18 +412,15 @@ const Passenger = () => {
                   </div>
                   <FaArrowRightLong className="w-6 h-6 text-zinc-300" />
                   <div
-                    onClick={() => {
-                      // handlePickTime(endTime, "endTime");
-                    }}
+                    onClick={() => selectedState && setShowLGAModal(true)}
                     className="inputwrapper relative"
                   >
                     <input
                       // id="demoTextBox"
                       type="text"
                       className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
-                      // value={endTime}
+                      value={selectedLGA}
                       placeholder="Select LGA"
-                      // onChange={(e) => setEndTime(e.target.value)}
                       readOnly={true}
                     />
 
@@ -417,7 +432,12 @@ const Passenger = () => {
                     />
                   </div>
                 </div>
-              </div> */}
+                {errors.location && (
+                <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
+                  {errors.location}
+                </div>
+              )}
+              </div>
 
             <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
               <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
@@ -553,6 +573,22 @@ const Passenger = () => {
             </Link>
           </p>
         </div>
+        {showStatesModal && (
+        <StatePicker
+          updateShowStatesModal={updateShowStatesModal}
+          selectedState={selectedState}
+          setSelectedState={setSelectedState}
+          setSelectedLGA={setSelectedLGA}
+        />
+      )}
+      {showLGAModal && (
+        <LGAPicker
+          updateShowLGAModal={updateShowLGAModal}
+          selectedState={selectedState}
+          selectedLGA={selectedLGA}
+          setSelectedLGA={setSelectedLGA}
+        />
+      )}
       </div>
     </>
   );
