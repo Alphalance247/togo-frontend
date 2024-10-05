@@ -233,7 +233,7 @@ const Rider = () => {
       validationErrors.phoneNum = "Invalid phone number";
     }
     if (!selectedState || !selectedLGA) {
-      validationErrors.location = "State and LGA is required";
+      validationErrors.location = "State and LGA are required";
     } 
     if (!profilePic) {
       validationErrors.profilePic = "Please add a profile picture";
