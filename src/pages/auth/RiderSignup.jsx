@@ -21,9 +21,18 @@ import TimePicker from "../../components/TimePicker.jsx";
 import arrowDown from "../../../assets/rider-arrow-down.png";
 import { toggleLoader } from "../../reducers/loaderReducer.js";
 import { trackEvent } from "../../metaPixel.js";
+import StatePicker from "../common/StatePicker.jsx";
+import LGAPicker from "../common/LGAPicker.jsx";
 
 const Rider = () => {
   const navigate = useNavigate();
+
+  const [selectedState, setSelectedState] = useState('')
+  const [showStatesModal, setShowStatesModal] = useState(false);
+
+  const [selectedLGA, setSelectedLGA] = useState('')
+  const [showLGAModal, setShowLGAModal] = useState(false);
+
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -60,8 +69,17 @@ const Rider = () => {
   const [showModal, setShowModal] = useState(false);
   const [startTime, setStartTime] = useState("09:00 AM");
   const [endTime, setEndTime] = useState("04:00 PM");
+
   const updateShowModal = (value) => {
     setShowModal(value);
+  };
+
+  const updateShowStatesModal = (value) => {
+    setShowStatesModal(value);
+  };
+
+  const updateShowLGAModal = (value) => {
+    setShowLGAModal(value);
   };
 
   const [pickerValue, setPickerValue] = useState({
@@ -214,6 +232,9 @@ const Rider = () => {
     } else if (!isValidPhoneNumber(phoneNum)) {
       validationErrors.phoneNum = "Invalid phone number";
     }
+    if (!selectedState || !selectedLGA) {
+      validationErrors.location = "State and LGA are required";
+    } 
     if (!profilePic) {
       validationErrors.profilePic = "Please add a profile picture";
     }
@@ -279,6 +300,8 @@ const Rider = () => {
       formData.append("first_name", firstName);
       formData.append("last_name", lastName);
       formData.append("phone_no", phoneNum);
+      formData.append("state", selectedState);
+      formData.append("lga", selectedLGA);
       formData.append("user_picture", profilePic);
       formData.append("type", vehicleType);
       formData.append("brand", vehicleBrand);
@@ -590,6 +613,58 @@ const Rider = () => {
                 )}
               </div>
 
+              <div  className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+                <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
+                  Location
+                </label>
+                <div className="flex justify-center items-center gap-[1.2rem]">
+                  <div
+                   onClick={() => setShowStatesModal(true)}
+                    className="inputwrapper relative"
+                  >
+                    <input
+                      id="demoTextBox"
+                      type="text"
+                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      value={selectedState}
+                      placeholder="Select state"
+                      readOnly={true}
+                    />
+                    <img
+                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      src={arrowDown}
+                      alt=""
+                    />
+                  </div>
+                  <FaArrowRightLong className="w-6 h-6 text-zinc-300" />
+                  <div
+                    onClick={() => selectedState && setShowLGAModal(true)}
+                    className="inputwrapper relative"
+                  >
+                    <input
+                      // id="demoTextBox"
+                      type="text"
+                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      value={selectedLGA}
+                      placeholder="Select LGA"
+                      readOnly={true}
+                    />
+
+                    <img
+                      // onClick={() => updateShowModal(true)}
+                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      src={arrowDown}
+                      alt=""
+                    />
+                  </div>
+                </div>
+                {errors.location && (
+                <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
+                  {errors.location}
+                </div>
+              )}
+              </div>
+
               <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Profile Picture
@@ -693,11 +768,9 @@ const Rider = () => {
                   }}
                   className="w-[90%] mx-auto justify-start items-center gap-2 flex *"
                 >
-  
                   <button className="w-full mx-auto mt-[1.5rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
                     Continue
                   </button>
-
                 </div>
               </div>
             </form>
@@ -710,6 +783,22 @@ const Rider = () => {
               </Link>
             </p>
           </div>
+          {showStatesModal && (
+            <StatePicker
+              updateShowStatesModal={updateShowStatesModal}
+              selectedState={selectedState}
+              setSelectedState={setSelectedState}
+              setSelectedLGA={setSelectedLGA}
+            />
+          )}
+          {showLGAModal && (
+            <LGAPicker
+              updateShowLGAModal={updateShowLGAModal}
+              selectedState={selectedState}
+              selectedLGA={selectedLGA}
+              setSelectedLGA={setSelectedLGA}
+            />
+          )}
         </div>
       )}
 
@@ -892,21 +981,23 @@ const Rider = () => {
               </div> */}
 
               <div className="w-[90%] justify-between items-center gap-2 flex mt-[1.5rem] mx-auto">
-                  
-                  <div onClick={() => setStep(step - 1)} className="flex cursor-pointer gap-2 items-center poppins text-stone-900 font-bold">
-                    <IoIosArrowBack size={30} />
-                    <p>Back</p>
-                  </div>
+                <div
+                  onClick={() => setStep(step - 1)}
+                  className="flex cursor-pointer gap-2 items-center poppins text-stone-900 font-bold"
+                >
+                  <IoIosArrowBack size={30} />
+                  <p>Back</p>
+                </div>
 
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      validateSecondPageFields();
-                    }}
-                    className="w-[60%] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
-                  >
-                    Continue
-                  </button>
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    validateSecondPageFields();
+                  }}
+                  className="w-[60%] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
+                >
+                  Continue
+                </button>
               </div>
             </form>
           </div>
@@ -1241,22 +1332,24 @@ const Rider = () => {
                 </button>
               </div> */}
               <div className="w-[90%] justify-between items-center gap-2 flex mt-[1.5rem] mx-auto">
-                  
-                  <div onClick={() => setStep(step - 1)} className="flex cursor-pointer gap-2 items-center poppins text-stone-900 font-bold">
-                    <IoIosArrowBack size={30} />
-                    <p>Back</p>
-                  </div>
-
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      validateLastPageFields();
-                    }}
-                    className="w-[60%] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
-                  >
-                    Signup
-                  </button>
+                <div
+                  onClick={() => setStep(step - 1)}
+                  className="flex cursor-pointer gap-2 items-center poppins text-stone-900 font-bold"
+                >
+                  <IoIosArrowBack size={30} />
+                  <p>Back</p>
                 </div>
+
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    validateLastPageFields();
+                  }}
+                  className="w-[60%] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
+                >
+                  Signup
+                </button>
+              </div>
             </form>
             {showModal && (
               <TimePicker

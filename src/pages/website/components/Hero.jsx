@@ -9,9 +9,8 @@ const Hero = () => {
           Get Ready To Go, From Anywhere You Are, To Anywhere You Want
         </h1>
         <p>
-          With To-Go, you can effortlessly book rides at your bus stop with
-          exact prices to your destination. Choose your driver, no geo-location
-          billing, enjoy and experience happiness.
+          Book rides from your bus stop at exact prices to your destination with
+          a driver of your choice.
         </p>
         <StoresBtn />
       </div>

@@ -3,16 +3,17 @@ import StoresBtn from "./StoresBtn";
 
 const CustomiseRide = () => {
   return (
-    <section id="ride" className="md:flex gap-20 md:items-center mb-20 md:mb-40 flex-row-reverse">
+    <section
+      id="ride"
+      className="md:flex gap-20 md:items-center mb-20 md:mb-40 flex-row-reverse"
+    >
       <div className="md:w-1/2 space-y-8">
         <h2 className="text-3xl md:text-5xl font-semibold">
-          Customise Ride Booking, Provide Ride Services, Earn More Money.
+          Offer Ride Services, Earn More Every Day With a Variety of Vehicles!
         </h2>
         <p>
-          Choose your preferred route, final destination and select bus stops
-          along your route for a personalised travel experience. Earn more by
-          picking up passengers at different bus stops, reduce wait times and
-          increased convenience for every passenger.
+          Choose your route, set different bus stops, prices and destinations to
+          make rides for passengers to be more convenient.
         </p>
         <StoresBtn />
       </div>

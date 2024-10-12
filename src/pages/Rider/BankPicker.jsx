@@ -14,7 +14,6 @@ const BankPicker = ({ updateShowModal, selectedBank, setSelectedBank }) => {
       setBanks(response.data.data);
     };
     fetchBanksData();
-
    
   }, []);
 

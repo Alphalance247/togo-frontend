@@ -8,7 +8,7 @@ import { useHttpErrorInterceptor } from "./utils";
 /* Pages (Routes) */
 
 // Landing Page
-import LandingPage from './pages/website/LandingPage'
+import LandingPage from "./pages/website/LandingPage";
 
 //Onboarding/Authentication Screens
 import OnBoarding from "./pages/auth/OnBoarding";
@@ -68,9 +68,8 @@ import AdminResentLink from "./pages/admin/auth/AdminResentLink";
 
 // Admin Dashbord page
 import Dashboard from "./pages/admin/dashboard/Dashboard";
-import Sidebar from "./pages/admin/dashboard/sidebar";
-import RevenueChart from "./pages/admin/dashboard/Revenue";
-import TopBar from "./pages/admin/dashboard/topbar";
+import Permission from "./pages/admin/dashboard/Permission";
+import PromptCart from "./pages/admin/dashboard/promptCard";
 import DashboardCard from "./pages/admin/dashboard/DashbordCard";
 
 import EditProfile from "./pages/common/EditProfile";
@@ -79,12 +78,12 @@ import NotFound from "./pages/common/NotFound";
 import LargeSizedNotification from "./components/LargeSizedNotification";
 import MessageNotification from "./components/MessageNotification";
 import Policy from "./pages/website/components/Policy";
-import Permission from "./pages/admin/dashboard/Permission";
-import PromptCart from "./pages/admin/dashboard/promptCard";
+
 
 const App = () => {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
+
 
   if (window.localStorage.getItem("TogoUserData")) {
     const { token, user } = JSON.parse(
@@ -96,7 +95,7 @@ const App = () => {
   return (
     <div className="overflow-x-hidden">
       <Loader />
-      <div className="w-full flex justify-center">
+      <div className="flex justify-center w-full">
         <Notification />
         <LargeSizedNotification />
         <TripNotification />
@@ -426,6 +425,6 @@ const App = () => {
       </Routes>
     </div>
   );
-}
+};
 
 export default App;

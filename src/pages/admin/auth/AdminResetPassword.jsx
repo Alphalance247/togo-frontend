@@ -1,68 +1,93 @@
-import React from 'react';
-import Supporting1 from '../../../../assets/supporting1.svg';
-import Eye from '../../../../assets/eye-slash.png';
-
+import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { resetAuthImage } from '@assets';
+import { FaRegEyeSlash } from 'react-icons/fa';
+import { IoEyeOutline } from 'react-icons/io5';
+import { resetPasswordSchema } from '@/schemas/admin/authSchema';
 
 function ResetPassword() {
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    resolver: yupResolver(resetPasswordSchema),
+  });
+
+  const onSubmit = (data) => {
+    console.log('Form Data:', data);
+    // Implement your password reset logic here
+  };
+
   return (
-    <div className='h-[1200px] w-[1024px]'>
-      <main className='flex justify-center items-center h-[600px] w-[1020px] my-[150px]'>
+    <div className='w-full h-full'>
+      <main className='flex items-center justify-center min-h-screen px-4 md:px-0'>
         <div 
-          className="justify-center w-[400px] py-24 px-8 h-[560px] rounded-[10px_0px_0px_10px] m-5 mr-0" 
-          style={{ 
-            boxShadow: '-4px 4px 20px 0px rgba(177, 177, 177, 0.2), 0px -4px 20px 0px rgba(177, 177, 177, 0.2)' 
+          className="w-full max-w-md px-8 py-12 bg-white rounded-lg shadow-lg"
+          style={{
+            boxShadow: '-4px 4px 20px rgba(177, 177, 177, 0.2), 0px -4px 20px rgba(177, 177, 177, 0.2)',
           }}
         >
           <div>
-            <div className='text-3xl font-bold'>Reset your password</div>
-            <div className='mt-2 text-lg pb-6'>Enter your new password below.</div>
-          </div>
-          
-          <div className="flex flex-col mt-5">
-            <label htmlFor="new-password" className="text-sm font-medium">New Password</label>
-            <div className="relative flex items-center">
-              <input 
-                type="password" 
-                id="new-password" 
-                placeholder="Enter Password" 
-                className="mt-1 p-2 pr-10 border rounded-[10px] bg-[rgba(243,243,243,1)] w-full" 
-              />
-              <img 
-                src={Eye} 
-                alt="" 
-                className="absolute right-3" 
-              />
-            </div>
+            <h2 className='text-2xl font-bold text-center md:text-3xl'>Reset your password</h2>
+            <p className='mt-2 text-center text-gray-600'>Enter your new password below.</p>
           </div>
 
-          <div className="flex flex-col mt-5">
-            <label htmlFor="confirm-password" className="text-sm font-medium">Confirm Password</label>
-            <div className="relative flex items-center">
-              <input 
-                type="password" 
-                id="confirm-password" 
-                placeholder="Re-enter Password" 
-                className="mt-1 p-2 pr-10 border rounded-[10px] bg-[rgba(243,243,243,1)] w-full" 
-              />
-              <img 
-                src={Eye} 
-                alt="" 
-                className="absolute right-3" 
-              />
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+            {/* New Password */}
+            <div>
+              <label htmlFor="new-password" className="text-sm font-medium">New Password</label>
+              <div className="relative">
+                <input
+                  type={showNewPassword ? "text" : "password"}
+                  id="new-password"
+                  className={`mt-1 p-2 pr-10 w-full border rounded-lg ${errors.newPassword ? 'border-red-500' : 'border-gray-300'}`}
+                  {...register('newPassword')}
+                  placeholder="Enter new password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowNewPassword(!showNewPassword)}
+                  className="absolute transform -translate-y-1/2 right-3 top-1/2"
+                >
+                  {showNewPassword ? <FaRegEyeSlash /> : <IoEyeOutline />}
+                </button>
+                {errors.newPassword && <p className="text-sm text-red-500">{errors.newPassword.message}</p>}
+              </div>
             </div>
-          </div>
-          
-          <div>
-            <button 
-              className="mt-10 p-3 text-xl bg-black text-white rounded-[10px] w-full" 
-            >
+
+            {/* Confirm Password */}
+            <div>
+              <label htmlFor="confirm-password" className="text-sm font-medium">Confirm Password</label>
+              <div className="relative">
+                <input
+                  type={showConfirmPassword ? "text" : "password"}
+                  id="confirm-password"
+                  className={`mt-1 p-2 pr-10 w-full border rounded-lg ${errors.confirmPassword ? 'border-red-500' : 'border-gray-300'}`}
+                  {...register('confirmPassword')}
+                  placeholder="Re-enter password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute transform -translate-y-1/2 right-3 top-1/2"
+                >
+                  {showConfirmPassword ? <FaRegEyeSlash /> : <IoEyeOutline />}
+                </button>
+                {errors.confirmPassword && <p className="text-sm text-red-500">{errors.confirmPassword.message}</p>}
+              </div>
+            </div>
+
+            {/* Submit Button */}
+            <button type="submit" className="w-full p-3 mt-4 text-white bg-black rounded-lg hover:bg-gray-900">
               Reset Password
             </button>
-          </div>
+          </form>
         </div>
-        
-        <div>
-          <img src={Supporting1} alt="" />
+
+        {/* Image Section */}
+        <div className="hidden ml-6 md:flex">
+          <img src={resetAuthImage} alt="Supporting visual" className="max-h-full" />
         </div>
       </main>
     </div>

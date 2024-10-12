@@ -18,6 +18,7 @@ import { useNavigate } from "react-router-dom";
 import { newNotification } from "../../reducers/notificationReducer";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { wordMatches } from "../../utils";
+import {radioCheckedIcon, radioUnCheckedIcon} from '../../../assets'
 
 const Order = () => {
   const [isClickedRides, setIsClickedRides] = useState([
@@ -40,6 +41,7 @@ const Order = () => {
   const navigate = useNavigate();
   const [searchLoader, setSearchLoader] = useState(false);
   const [selectedPriceRange, setSelectedPriceRange] = useState("");
+  const [selectedPriceRangeIndex, setSelectedPriceRangeIndex] = useState("");
   const fixedPriceRanges = [
     "100 - 500",
     "550 - 1000",
@@ -156,10 +158,10 @@ const Order = () => {
 
   const handleSelectedPrice = (id) => {
     const priceRangeSelected = fixedPriceRanges.find(
-      (price, index) => index === id
+      (_price, index) => index === id
     );
     setSelectedPriceRange(priceRangeSelected);
-    setIsPriceRangeClicked(false);
+    setSelectedPriceRangeIndex(id)
   };
 
   return (
@@ -358,42 +360,32 @@ const Order = () => {
         </div>
         <div className="flex flex-col gap-4 relative">
           <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
-            Price Range
+            Transportation Fare
           </p>
 
-          <div
-            onClick={handleSelectPrice}
-            className="w-full mx-auto cursor-pointer h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center"
-          >
-            <p
-              className={`text-black ${
-                !selectedPriceRange && "text-opacity-50"
-              }`}
-            >
-              {selectedPriceRange ? selectedPriceRange : "Select price range"}
-            </p>
-            <img
-              className={`${isPriceRangeClicked && "transform rotate-180"}`}
-              src={arrowDown}
-              alt=""
-            />
-          </div>
-          {isPriceRangeClicked && (
-            <div className="absolute poppins top-[5.5rem] left-0 z-50 text-black text-opacity-70 p-4 h-[200px] text-lg text-left flex flex-col gap-4 w-full rounded-lg overflow-y-auto bg-zinc-100">
-              {fixedPriceRanges.map((priceRange, index) => (
+          <div className="flex flex-col gap-4">
+            {
+              fixedPriceRanges.map((priceRange, index) => (
+                <div
+                onClick={() => handleSelectedPrice(index)}
+                key={index}
+                className="w-[259px] cursor-pointer h-10 p-4 bg-zinc-100 rounded-xl flex gap-4 items-center"
+              >
+                <img src={ selectedPriceRangeIndex === index ? radioCheckedIcon : radioUnCheckedIcon} alt="" />
                 <p
-                  className="cursor-pointer"
-                  onClick={() => handleSelectedPrice(index)}
-                  key={index}
+                  className={`text-black`}
                 >
                   {priceRange}
                 </p>
+                    
+              </div>
               ))}
-            </div>
-          )}
+          </div>
+
+    
         </div>
 
-        <div className="w-full mx-auto justify-center items-start gap-2 mt-8 flex">
+        <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
           <button
             onClick={handleSearchTrips}
             className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal"

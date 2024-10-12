@@ -1,46 +1,70 @@
 import React, { useState } from 'react';
-import Supporting1 from '../../../../assets/supporting2.svg';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { forgotAuthImage } from '@assets';
 import ResentLink from './AdminResentLink';
-
+import { ForgetPasswordSchema } from '@/schemas/admin/authSchema';
 
 function ForgotPassword() {
   const [showResentLink, setShowResentLink] = useState(false);
 
+  // Form setup with react-hook-form and yup for validation
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(ForgetPasswordSchema),
+  });
+
+  // Form submit handler
+  const onSubmit = (data) => {
+    console.log(data); 
+    setShowResentLink(true);
+  };
+
   return (
-    <div className='relative h-[1200px] w-[1024px] '>
-      <main className='flex justify-center align-middle h-[600px] w-[1020px] my-[150px]'>
+    <div className='relative flex flex-col items-center justify-center min-h-screen p-4 md:p-10'>
+      <main className='flex flex-col md:flex-row justify-center items-center align-middle w-full md:w-[1020px]'>
         <div
-          className="justify-center w-[400px] py-24 px-8 h-[560px] rounded-[10px_0px_0px_10px] m-5 mr-0"
-          style={{ 
-            boxShadow: '-4px 4px 20px 0px rgba(177, 177, 177, 0.2), 0px -4px 20px 0px rgba(177, 177, 177, 0.2)' 
-          }}
+          className="bg-white flex flex-col justify-center h-full w-full md:w-[400px] py-12 px-8 md:h-[560px] rounded-t-lg md:rounded-l-lg shadow-md"
+          style={{ boxShadow: '-4px 4px 20px 0px rgba(177, 177, 177, 0.2)' }}
         >
           <div>
-            <div className='text-3xl font-bold'>Forgot your password?</div>
-            <div className='mt-2 text-lg pb-6'>
+            <h2 className='text-2xl font-bold md:text-3xl'>Forgot your password?</h2>
+            <p className='pb-6 mt-2 text-md md:text-lg'>
               Enter the email address associated with your account. We will send you a link to reset your password.
+            </p>
+          </div>
+          
+          {/* Form starts here */}
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="flex flex-col">
+              <label htmlFor="email" className="text-sm font-medium">Email:</label>
+              <input 
+                type="email" 
+                id="email" 
+                placeholder="name@example.com" 
+                {...register('email')}
+                className={`mt-1 p-2 border rounded-[10px] bg-[rgba(243,243,243,1)] focus:outline-none focus:ring-2 ${
+                  errors.email ? 'border-red-500' : ''
+                }`}
+              />
+              {errors.email && <span className="mt-1 text-sm text-red-500">{errors.email.message}</span>}
             </div>
-          </div>
-          <div className="flex flex-col mt-5">
-            <label htmlFor="email" className="text-sm font-medium">Email:</label>
-            <input 
-              type="email" 
-              id="email" 
-              placeholder="name@example.com" 
-              className="mt-1 p-2 border rounded-[10px] bg-[rgba(243,243,243,1)]" 
-            />
-          </div>
-          <div>
+
             <button 
-              className="mt-10 p-3 text-xl bg-black text-white rounded-[10px] hover:bg-black w-full"
-              onClick={() => setShowResentLink(true)} // Show the popup
+              type="submit"
+              className="mt-10 p-3 text-lg bg-black text-white rounded-[10px] hover:bg-gray-900 w-full"
             >
               Send Reset Link
             </button>
-          </div>
+          </form>
         </div>
-        <div>
-          <img src={Supporting1} alt="" />
+
+        {/* Supporting image section */}
+        <div className="items-center justify-center hidden mt-5 ml-5 md:flex md:mt-0">
+          <img src={forgotAuthImage} alt="Supporting visual" className="h-auto max-w-full" />
         </div>
       </main>
 

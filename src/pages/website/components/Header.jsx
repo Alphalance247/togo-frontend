@@ -67,7 +67,7 @@ const Header = () => {
                 isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
               }
             >
-              About
+              About To-Go
             </a>
           </li>
         </ul>
