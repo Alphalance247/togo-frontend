@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaDownload } from 'react-icons/fa';
-import TopBar from './topbar';
+import TopBar from './Topbar';
 
 function Activity() {
   return (

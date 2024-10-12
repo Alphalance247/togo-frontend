@@ -1,6 +1,6 @@
 import React from 'react';
-import ImageSrc from '../../../../assets/Ellipse 2.png'; // Ensure this path is correct
-import TopBar from './topbar';
+import ImageSrc from '../../../../assets/Ellipse2.png'; // Ensure this path is correct
+import TopBar from './components/Topbar';
 
 function Permission() {
     const roles = [
@@ -29,23 +29,23 @@ function Permission() {
             />
             <div className="w-full w-[900px] h-[780px] p-4 poppins bg-white">
                 <div className="flex">
-                    <aside className="w-44 bg-white border-r border-gray-200 p-5">
+                    <aside className="p-5 bg-white border-r border-gray-200 w-44">
                         <div className="p-3">Role</div>
                         <ul className="space-y-8 text-[13.33px]">
                             {roles.map((role, index) => (
                                 <li key={index} className="cursor-pointer">{role}</li>
                             ))}
-                            <li className="cursor-pointer text-yellow-500">Add role</li>
+                            <li className="text-yellow-500 cursor-pointer">Add role</li>
                         </ul>
                     </aside>
                     <main className="flex-1 p-8 bg-white">
                         <div className="flex justify-between mb-6">
-                            <div className="whitespace-nowrap text-xl font-semibold">Product Management Personnel</div>
-                            <button className="bg-black py-3 px-6 text-white rounded-lg">Invite</button>
+                            <div className="text-xl font-semibold whitespace-nowrap">Product Management Personnel</div>
+                            <button className="px-6 py-3 text-white bg-black rounded-lg">Invite</button>
                         </div>
                         <div className="grid grid-cols-4 gap-6 mb-8">
                             {profiles.map((profile, index) => (
-                                <div key={index} className="flex items-center gap-2 border border-gray-300 p-4 rounded-lg">
+                                <div key={index} className="flex items-center gap-2 p-4 border border-gray-300 rounded-lg">
                                     <img 
                                         src={ImageSrc} 
                                         alt="Profile" 
@@ -74,7 +74,7 @@ function Permission() {
                                 </ul>
                             </div>
                             <div className="w-[48%]">
-                                <h3 className="text-lg font-semibold mb-4">No access</h3>
+                                <h3 className="mb-4 text-lg font-semibold">No access</h3>
                                 <ul className="list-none space-y-2 text-[13.13px]">
                                     <li>Assign and manage user roles and permissions</li>
                                     <li><hr /></li>

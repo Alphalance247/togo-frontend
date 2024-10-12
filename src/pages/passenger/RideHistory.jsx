@@ -1,5 +1,5 @@
 import EmptyPage from "../../components/EmptyPage";
-import AvatarMan from "../../../assets/Ellipse 2.png";
+import AvatarMan from "../../../assets/Ellipse2.png";
 import Car from "../../../assets/smallcar.png";
 import { useSelector, useDispatch } from "react-redux";
 import { toggleLoader } from "../../reducers/loaderReducer";
@@ -51,9 +51,9 @@ const RideHistory = () => {
             to={`/passenger/ride_ticket/${lastTicket?.user_order?.reference}`}
             className="w-full h-[112px] flex bg-zinc-100 p-4 rounded-[20px] justify-between items-start px-3 xs:px-1"
           >
-            <div className="self-start flex gap-4">
+            <div className="flex self-start gap-4">
               <img
-                className="w-12 h-12 rounded-full object-cover object-center"
+                className="object-cover object-center w-12 h-12 rounded-full"
                 src={lastTicket?.rider?.user_picture}
               />
               <div className="flex flex-col gap-2">
@@ -94,7 +94,7 @@ const RideHistory = () => {
                 N {lastTicket?.user_order?.rider_price}
               </h1>
               <img
-                className="h-12 w-12 rounded-md object-cover object-center"
+                className="object-cover object-center w-12 h-12 rounded-md"
                 src={lastTicket?.vehicle?.car_pic}
               />
             </div>

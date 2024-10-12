@@ -1,7 +1,7 @@
 import React from 'react';
 import Search from '../../../../assets/search-normal.png';
 import Funnel from '../../../../assets/Funnel.png';
-import TopBar from './topbar';
+import TopBar from './Topbar';
 
 function UserAnalyticsTable() {
   const users = [

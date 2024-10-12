@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { forgotAuthImage } from '@assets';
-import ResentLink from './AdminResentLink';
+import ResentLink from './components/AdminResentLink';
 import { ForgetPasswordSchema } from '@/schemas/admin/authSchema';
 
 function ForgotPassword() {

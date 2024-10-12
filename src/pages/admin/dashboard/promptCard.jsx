@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaPen, FaTrash } from 'react-icons/fa';
-import TopBar from './topbar';
+import TopBar from './components/Topbar';
 
 function PromptCart() {
     return (

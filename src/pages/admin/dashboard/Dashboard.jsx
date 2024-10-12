@@ -1,84 +1,102 @@
-import React from 'react';
-import Sidebar from './Sidebar';
-import TopBar from './topbar';
-import DashboardCard from './DashbordCard';
-import UserAnalyticsTable from './UserAnalystic';
-import Permission from './Permission';
-import PromptCart from './promptCard';
-import Activity from './Activity';
-import { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip } from 'recharts';
+import React from "react";
+import { Link } from "react-router-dom";
+import { Layout, DashboardCard } from "./components";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
 function Dashboard() {
-  const data = [
-    { "name": "Page A", "uv": 4000, "pv": 2400, "amt": 2400 },
-    { "name": "Page B", "uv": 3000, "pv": 1398, "amt": 2210 },
-    { "name": "Page C", "uv": 2000, "pv": 9800, "amt": 2290 },
-    { "name": "Page D", "uv": 2780, "pv": 3908, "amt": 2000 },
-    { "name": "Page E", "uv": 1890, "pv": 4800, "amt": 2181 },
-    { "name": "Page F", "uv": 2390, "pv": 3800, "amt": 2500 },
-    { "name": "Page G", "uv": 3490, "pv": 4300, "amt": 2100 }
+  const cards = [
+    {
+      title: "Total Rides",
+      value: "42,365",
+      percentageChange: 1.2,
+      link: "/rides",
+      lineColor: "#8a7d14",
+      chartData: [
+        { name: "Page A", uv: 4000, pv: 2400, amt: 2400 },
+        { name: "Page B", uv: 8000, pv: 1800, amt: 2200 },
+        { name: "Page C", uv: 2000, pv: 5000, amt: 2900 },
+        { name: "Page D", uv: 1000, pv: 10000, amt: 3500 },
+        { name: "Page E", uv: 12000, pv: 400, amt: 3800 },
+        { name: "Page F", uv: 3000, pv: 7000, amt: 2700 },
+        { name: "Page G", uv: 6000, pv: 4000, amt: 3100 },
+      ],
+    },
+    {
+      title: "Active Users",
+      value: "34,988",
+      percentageChange: 3.5,
+      link: "/active-users",
+      lineColor: "#82ca9d",
+      chartData: [
+        { name: "Page A", uv: 3000, pv: 1500, amt: 2400 },
+        { name: "Page B", uv: 9000, pv: 2300, amt: 2700 },
+        { name: "Page C", uv: 1000, pv: 8000, amt: 3200 },
+        { name: "Page D", uv: 12000, pv: 500, amt: 2800 },
+        { name: "Page E", uv: 8000, pv: 4000, amt: 3100 },
+        { name: "Page F", uv: 2500, pv: 6500, amt: 2700 },
+        { name: "Page G", uv: 7000, pv: 3000, amt: 2500 },
+      ],
+    },
+    {
+      title: "Ride Bookings",
+      value: "65,009",
+      percentageChange: -3.2,
+      link: "/bookings",
+      lineColor: "#ff7300",
+      chartData: [
+        { name: "Page A", uv: 6000, pv: 4000, amt: 3000 },
+        { name: "Page B", uv: 300, pv: 5000, amt: 2500 },
+        { name: "Page C", uv: 8000, pv: 2000, amt: 3200 },
+        { name: "Page D", uv: 5000, pv: 7000, amt: 2700 },
+        { name: "Page E", uv: 12000, pv: 300, amt: 3500 },
+        { name: "Page F", uv: 7000, pv: 2000, amt: 2800 },
+        { name: "Page G", uv: 10000, pv: 400, amt: 3100 },
+      ],
+    },
+    {
+      title: "Total Revenue",
+      value: "234,098",
+      percentageChange: -3.1,
+      link: "/revenue",
+      lineColor: "#387908",
+      chartData: [
+        { name: "Page A", uv: 5000, pv: 8000, amt: 2900 },
+        { name: "Page B", uv: 12000, pv: 4000, amt: 3500 },
+        { name: "Page C", uv: 6000, pv: 5000, amt: 2800 },
+        { name: "Page D", uv: 1000, pv: 10000, amt: 3500 },
+        { name: "Page E", uv: 14000, pv: 1000, amt: 3200 },
+        { name: "Page F", uv: 5000, pv: 3000, amt: 2700 },
+        { name: "Page G", uv: 8000, pv: 7000, amt: 3000 },
+      ],
+    },
   ];
+  
 
   return (
-    <div className="flex h-[900px] w-screen bg-gray-100">
-      <Sidebar />
-      <div className="flex-1 flex flex-col">
-        
-        <div className="p-1 grid grid-cols-4 gap-6 mb-4 mr-4">
-           <Permission/> 
-           {/*< UserAnalyticsTable/>*/}
-           {/*<Dashboard/>*/}
-           {/*< PromptCart/>*/}  
-             {/*<Activity/>*/}
-           {/*<DashboardCard title="Total Rides" value="42,365" percentageChange={1.2}>
-            <LineChart width={220} height={70} data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" hide />
-              <YAxis hide />
-              <Tooltip />
-              <Line type="monotone" dataKey="pv" stroke="#8884d8" />
-              
-            </LineChart>
+    <Layout pageTitle="Dashboard" pageSubtitle="Overview and Insights of To-Go Metrics">
+      <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
+        {cards.map((card, index) => (
+          <DashboardCard
+            key={index}
+            title={card.title}
+            value={card.value}
+            percentageChange={card.percentageChange}
+          >
+            <ResponsiveContainer width="100%" height={70}>
+              <LineChart data={card.chartData}>
+                <XAxis dataKey="name" hide />
+                <YAxis hide />
+                <Tooltip />
+                <Line type="monotone" dataKey="pv" stroke={card.lineColor} />
+              </LineChart>
+            </ResponsiveContainer>
+            <Link to={card.link} className="block mt-2 text-sm text-gold-800 hover:underline">
+              See All
+            </Link>
           </DashboardCard>
-
-          <DashboardCard title="Active Users" value="34,988" percentageChange={3.5}>
-            <LineChart width={220} height={70} data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" hide />
-              <YAxis hide />
-              <Tooltip />
-              <Line type="monotone" dataKey="pv" stroke="#8884d8" />
-              
-            </LineChart>
-          </DashboardCard>
-
-          <DashboardCard title="Ride Bookings" value="65,009" percentageChange={-3.2}>
-            <LineChart width={220} height={70} data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" hide />
-              <YAxis hide />
-              <Tooltip />
-              <Line type="monotone" dataKey="pv" stroke="#8884d8" />
-            
-            </LineChart>
-          </DashboardCard>
-
-          <DashboardCard title="Total Revenue" value="234,098" percentageChange={-3.1}>
-            <LineChart width={220} height={70} data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" hide />
-              <YAxis hide />
-              <Tooltip />
-              <Line type="monotone" dataKey="pv" stroke="#8884d8" />
-            
-            </LineChart>
-          </DashboardCard> */}
-        </div>
-        <div className="p-6">
-        
-        </div>
+        ))}
       </div>
-    </div>
+    </Layout>
   );
 }
 

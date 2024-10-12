@@ -69,7 +69,6 @@ import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
 import Dashboard from "./pages/admin/dashboard/Dashboard";
 import Permission from "./pages/admin/dashboard/Permission";
 import PromptCart from "./pages/admin/dashboard/promptCard";
-import DashboardCard from "./pages/admin/dashboard/DashbordCard";
 
 import EditProfile from "./pages/common/EditProfile";
 import Notification from "./components/Notification";
@@ -126,8 +125,7 @@ const App = () => {
         <Route path="/admin/reset-password" element={<AdminResetPassword />} />
 
         <Route path="/admin/dashboard" element={<Dashboard />} />
-        <Route path="/admin/dashboard-card" element={<DashboardCard />} />
-        <Route path="/admin/permission" element={<Permission />} />
+        <Route path="/admin/permissions" element={<Permission />} />
         <Route path="/admin/prompt-card" element={<PromptCart />} />
 
 

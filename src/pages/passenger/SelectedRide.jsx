@@ -1,5 +1,5 @@
 import NavigateBack from "../../components/NavigateBack";
-import Avatar2 from "../../../assets/Ellipse 2.png";
+import Avatar2 from "../../../assets/Ellipse2.png";
 import Star from "../../../assets/star2.svg";
 import Car from "../../../assets/Motor-car.png";
 import blackCheckBox from "../../../assets/black-checkbox.png";
@@ -99,8 +99,8 @@ const SelectedRide = () => {
           currentRouteWidth="46px"
         />
         <div className="mt-[2rem] mb-[3rem] ml-6 gap-4 flex items-center">
-          <img className="w-12 h-12 rounded-full object-cover object-center" src={selectedRider?.rider.user_picture} />
-          <div className="flex flex-col gap-2 items-start justify-start">
+          <img className="object-cover object-center w-12 h-12 rounded-full" src={selectedRider?.rider.user_picture} />
+          <div className="flex flex-col items-start justify-start gap-2">
             <h2 className="text-white text-[11.11px] font-semibold font-['Poppins'] leading-none">
               {selectedRider?.rider.first_name} {selectedRider.rider.last_name}
             </h2>
@@ -126,7 +126,7 @@ const SelectedRide = () => {
             <h1 className="font-[700] text-[19px] font-['Poppins'] leading-normal">
               N{selectedRider.rider_route.rider_price}
             </h1>
-            <div className="flex gap-3 items-center">
+            <div className="flex items-center gap-3">
               <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                 {selectedRider.vehicle.brand}
               </p>
@@ -164,7 +164,7 @@ const SelectedRide = () => {
                       }}
                       className="cursor-pointer h-10 w-full rounded-[10px] p-3 bg-[#f3f3f3] flex justify-between"
                     >
-                      <div className="flex gap-2 items-center justify-center">
+                      <div className="flex items-center justify-center gap-2">
                         <img
                           src={isClicked[index] ? blackCheckBox : lightCheckBox}
                           alt="Checkbox"
