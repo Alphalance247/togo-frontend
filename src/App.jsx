@@ -63,7 +63,6 @@ import RiderSupport from "./pages/Rider/Support";
 import AdminSignin from "./pages/admin/auth/AdminSignin";
 import AdminForgotPassword from "./pages/admin/auth/AdminForgotPassword";
 import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
-import AdminResentLink from "./pages/admin/auth/AdminResentLink";
 
 
 // Admin Dashbord page
@@ -125,7 +124,6 @@ const App = () => {
         <Route path="/admin/signin" element={<AdminSignin />} />
         <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />
         <Route path="/admin/reset-password" element={<AdminResetPassword />} />
-        <Route path="/admin/resend-link" element={<AdminResentLink />} />
 
         <Route path="/admin/dashboard" element={<Dashboard />} />
         <Route path="/admin/dashboard-card" element={<DashboardCard />} />
