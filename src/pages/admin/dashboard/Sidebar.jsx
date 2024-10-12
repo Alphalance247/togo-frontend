@@ -18,9 +18,9 @@ function Sidebar() {
   return (
     <aside className="w-64 min-h-screen p-5 bg-gray-100">
       {/* Sidebar Header with Logo */}
-      <div className="h-full p-4 bg-white rounded-lg shadow-lg">
-        <div className="flex justify-center mb-6">
-          <img src={logo} alt="Company Logo" className="w-32" />
+      <div className="h-full px-4 py-10 bg-white rounded-lg shadow-lg">
+        <div className="mb-6">
+          <img src={logo} alt="Company Logo" />
         </div>
 
         {/* Navigation Menu */}
