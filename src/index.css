@@ -8,6 +8,7 @@
 
 .custom-button::before {
   content: "";
+  color: #8a7c1421;
   background-color: #fff;
   position: absolute;
   width: 0;

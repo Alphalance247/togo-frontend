@@ -1,7 +1,6 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { Layout, DashboardCard } from "./components";
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { Layout, RevenueChart } from "./components";
+import { Card } from "./components";
 
 function Dashboard() {
   const cards = [
@@ -70,32 +69,26 @@ function Dashboard() {
       ],
     },
   ];
-  
 
   return (
-    <Layout pageTitle="Dashboard" pageSubtitle="Overview and Insights of To-Go Metrics">
+    <Layout
+      pageTitle="Dashboard"
+      pageSubtitle="Overview and Insights of To-Go Metrics"
+    >
       <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
         {cards.map((card, index) => (
-          <DashboardCard
+          <Card
             key={index}
             title={card.title}
             value={card.value}
             percentageChange={card.percentageChange}
-          >
-            <ResponsiveContainer width="100%" height={70}>
-              <LineChart data={card.chartData}>
-                <XAxis dataKey="name" hide />
-                <YAxis hide />
-                <Tooltip />
-                <Line type="monotone" dataKey="pv" stroke={card.lineColor} />
-              </LineChart>
-            </ResponsiveContainer>
-            <Link to={card.link} className="block mt-2 text-sm text-gold-800 hover:underline">
-              See All
-            </Link>
-          </DashboardCard>
+            chartData={card.chartData}
+            link={card.link}
+            lineColor={card.lineColor}
+          />
         ))}
       </div>
+      <RevenueChart />
     </Layout>
   );
 }

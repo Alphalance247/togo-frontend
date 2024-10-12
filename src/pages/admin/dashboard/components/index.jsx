@@ -1,6 +1,7 @@
-import DashboardCard from "./DashboardCard";
+import Card from "./DashboardCard";
 import Layout from "./Layout";
 import Sidebar from "./Sidebar";
 import TopBar from "./Topbar";
+import RevenueChart from "./RevenueChart";
 
-export { DashboardCard, Layout, Sidebar, TopBar };
+export { Card, Layout, Sidebar, TopBar, RevenueChart };
