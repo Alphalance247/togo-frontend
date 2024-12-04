@@ -17,6 +17,7 @@ export default {
           800: 'hsla(53, 75%, 31%, 1)',
           900: 'hsla(53, 75%, 24%, 1)',
         },
+        secondary: 'rgba(234, 210, 33, 1)'
       },
     },
     screens: {

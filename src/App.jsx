@@ -8,7 +8,7 @@ import { useHttpErrorInterceptor } from "./utils";
 /* Pages (Routes) */
 
 // Landing Page
-import LandingPage from "./pages/website/LandingPage";
+import { Passengers, Events, DriveAndEarn, Tour } from "./pages/website";
 
 //Onboarding/Authentication Screens
 import OnBoarding from "./pages/auth/OnBoarding";
@@ -64,7 +64,6 @@ import AdminSignin from "./pages/admin/auth/AdminSignin";
 import AdminForgotPassword from "./pages/admin/auth/AdminForgotPassword";
 import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
 
-
 // Admin Dashbord page
 import Dashboard from "./pages/admin/dashboard/Dashboard";
 import Permission from "./pages/admin/dashboard/Permission";
@@ -77,11 +76,9 @@ import LargeSizedNotification from "./components/LargeSizedNotification";
 import MessageNotification from "./components/MessageNotification";
 import Policy from "./pages/website/components/Policy";
 
-
 const App = () => {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
-
 
   if (window.localStorage.getItem("TogoUserData")) {
     const { token, user } = JSON.parse(
@@ -99,21 +96,21 @@ const App = () => {
         <TripNotification />
         <RiderNotification />
         <MessageNotification />
-      
-     
+
         {/* < ForgotPassword/> */}
         {/* <ResetPassword/> */}
-           {/* < Dashboard/>*/} 
-        
+        {/* < Dashboard/>*/}
+
         {/* <Sidebar/> */}
         {/* < TopBar /> */}
         {/* < DashboardCard/> */}
         {/* <RevenueChart/> */}
-
-
       </div>
       <Routes>
-        <Route path="/explore" element={<LandingPage />} />
+        <Route path="/explore" element={<Events />} />
+        <Route path="/passengers" element={<Passengers />} />
+        <Route path="/tour" element={<Tour />} />
+        <Route path="/drive-and-earn" element={<DriveAndEarn />} />
         <Route path="/" element={<OnBoarding />} />
         <Route path="/404" element={<NotFound />} />
         <Route path="/signin" element={<SignIn />} />
@@ -121,14 +118,15 @@ const App = () => {
         <Route path="/signup/rider" element={<RiderSignup />} />
 
         <Route path="/admin/signin" element={<AdminSignin />} />
-        <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />
+        <Route
+          path="/admin/forgot-password"
+          element={<AdminForgotPassword />}
+        />
         <Route path="/admin/reset-password" element={<AdminResetPassword />} />
 
         <Route path="/admin/dashboard" element={<Dashboard />} />
         <Route path="/admin/permissions" element={<Permission />} />
         <Route path="/admin/prompt-card" element={<PromptCart />} />
-
-
 
         <Route
           path="/signup/passenger/verification/:userId"
