@@ -36,10 +36,10 @@ import React from "react";
 import BlurFade from "./magicui/blur-fade";
 
 
-const Hero = ({ head, paragraph, buttonsComponent, image }) => {
+const Hero = ({ head, paragraph, buttonsComponent, image, className }) => {
   return (
     <BlurFade>
-      <section className="gap-10 mb-20 md:flex md:items-center md:mb-40">
+      <section className={`gap-10 mb-20 md:flex md:items-center md:mb-40 ${className && "md:flex-row-reverse"}`}>
         <div className="space-y-8 md:basis-1/2">
           <h1 className="text-4xl font-semibold md:text-6xl">{head}</h1>
           <p className="text-xl">{paragraph}</p>

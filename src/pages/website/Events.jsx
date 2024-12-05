@@ -2,8 +2,21 @@ import React from "react";
 import { Footer, Hero, MainLayout } from "./components";
 import { AboutHero } from "../../../assets";
 import ArrowButton from "./components/ArrowButton";
+import { AnimatedText } from "./components/magicui";
 
 const Events = () => {
+
+  const textList = [
+    'Conferences',
+    'Trade Shows',
+    'Weddings',
+    'Corporate Meetings',
+    'Tours',
+    'Art Exhibitions',
+    'Festivals',
+    'Tech Events',
+  ];
+
   return (
     <div className="max-w-screen-lg mx-auto">
       <MainLayout>
@@ -11,7 +24,7 @@ const Events = () => {
           head={
             <>
               <span className="block">A Seamless Rides for Every Event -</span>
-              <span className="block text-secondary">Conferences</span>
+              <AnimatedText textList={textList} interval={3000} />
               <span className="block">In Nigeria</span>
             </>
           }

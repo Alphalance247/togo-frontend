@@ -1,10 +1,10 @@
 import { frame2 } from "../../../../assets";
-import BlurFade from "./magicui/blur-fade";
+import SlideFade from "./magicui/slide-fade";
 import StoresBtn from "./StoresBtn";
 
 const ForBusiness = () => {
   return (
-    <BlurFade delay={1.5}>
+    <SlideFade direction="left">
       <section
         id="drive-and-earn"
         className="gap-20 md:flex md:items-center md:mb-80"
@@ -30,7 +30,7 @@ const ForBusiness = () => {
           />
         </div>
       </section>
-    </BlurFade>
+    </SlideFade>
   );
 };
 

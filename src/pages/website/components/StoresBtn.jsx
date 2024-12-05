@@ -30,7 +30,7 @@ const StoresBtn = ({ event }) => {
       </div>
       <Link
         to={"/"}
-        className="z-10 group flex hover:bg-secondary hover:text-white items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg sm:w-[72%] hover:bg-blend-darken"
+        className="z-10 group flex hover:bg-secondary hover:text-white items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg md:w-[72%] hover:bg-blend-darken"
       >
         <span className="text-xl whitespace-nowrap">Get the Web App</span>
         <img src={ArrowIcon} className="w-10 h-10 group-hover:invert" alt="chrome icon" />

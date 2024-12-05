@@ -1,13 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
-interface BlurFadeProps {
-  children: React.ReactNode;
-  delay?: number;
-  inView?: boolean;
-}
-
-const BlurFade: React.FC<BlurFadeProps> = ({ children, delay = 0, inView = true }) => {
+const BlurFade = ({ children, delay = 0, inView = true }) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {

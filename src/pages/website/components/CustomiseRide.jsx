@@ -1,10 +1,11 @@
 import { frame1 } from "../../../../assets";
 import BlurFade from "./magicui/blur-fade";
+import SlideFade from "./magicui/slide-fade";
 import StoresBtn from "./StoresBtn";
 
 const CustomiseRide = () => {
   return (
-    <BlurFade delay={0.6}>
+    <SlideFade>
       <section
         id="ride"
         className="flex-row-reverse gap-20 mb-20 md:flex md:items-center md:mb-40"
@@ -29,7 +30,7 @@ const CustomiseRide = () => {
           />
         </div>
       </section>
-    </BlurFade>
+    </SlideFade>
   );
 };
 

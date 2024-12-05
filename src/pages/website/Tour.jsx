@@ -14,8 +14,7 @@ const Tour = () => {
               <span className="block">Made Accessible With Tour By To-Go.</span>
             </>
           }
-          paragraph="With To Go, you get assured reliable ride services for your events. From concerts to hangouts, we connect eveent attendees to their destinations with ease, convenience, and affordability."
-          buttonsComponent={<ArrowButton title="Register  Event, Get Rides" />}
+          paragraph="Effortlessly book your rides and stay in eco-friendly modular apartments, tailored for the modern tourist, traveler, explorer and you."
           image={{
             src: TourHero,
             alt: "Hero Image",

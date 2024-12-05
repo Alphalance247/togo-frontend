@@ -20,6 +20,8 @@ import ArrowIcon from "./arrow-icon.png";
 import AboutHero from "./about-hero.png";
 import EarnHero from "./earn-hero.png";
 import TourHero from "./tour-hero.png";
+import AutomobileHero from "./AutomobileHero.png"
+import VehicleHero from "./VehicleHero.png"
 
 export {
   hero,
@@ -44,4 +46,6 @@ export {
   AboutHero,
   EarnHero,
   TourHero,
+  AutomobileHero,
+  VehicleHero
 };
