@@ -57,6 +57,18 @@ import RiderBusStops from "./pages/Rider/BusStops";
 import RiderTrips from "./pages/Rider/Trips";
 import RiderNotification from "./pages/Rider/RiderNotification";
 import RiderSupport from "./pages/Rider/Support";
+// import RevenueChart from "./pages/dashboard/Revenue";
+
+// Admin Auth page
+import AdminSignin from "./pages/admin/auth/AdminSignin";
+import AdminForgotPassword from "./pages/admin/auth/AdminForgotPassword";
+import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
+
+
+// Admin Dashbord page
+import Dashboard from "./pages/admin/dashboard/Dashboard";
+import Permission from "./pages/admin/dashboard/Permission";
+import PromptCart from "./pages/admin/dashboard/promptCard";
 
 import EditProfile from "./pages/common/EditProfile";
 import Notification from "./components/Notification";
@@ -81,12 +93,24 @@ const App = () => {
   return (
     <div className="overflow-x-hidden">
       <Loader />
-      <div className="w-full flex justify-center">
+      <div className="flex justify-center w-full">
         <Notification />
         <LargeSizedNotification />
         <TripNotification />
         <RiderNotification />
         <MessageNotification />
+      
+     
+        {/* < ForgotPassword/> */}
+        {/* <ResetPassword/> */}
+           {/* < Dashboard/>*/} 
+        
+        {/* <Sidebar/> */}
+        {/* < TopBar /> */}
+        {/* < DashboardCard/> */}
+        {/* <RevenueChart/> */}
+
+
       </div>
       <Routes>
         <Route path="/explore" element={<LandingPage />} />
@@ -95,6 +119,16 @@ const App = () => {
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup/passenger" element={<PassengerSignup />} />
         <Route path="/signup/rider" element={<RiderSignup />} />
+
+        <Route path="/admin/signin" element={<AdminSignin />} />
+        <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />
+        <Route path="/admin/reset-password" element={<AdminResetPassword />} />
+
+        <Route path="/admin/dashboard" element={<Dashboard />} />
+        <Route path="/admin/permissions" element={<Permission />} />
+        <Route path="/admin/prompt-card" element={<PromptCart />} />
+
+
 
         <Route
           path="/signup/passenger/verification/:userId"

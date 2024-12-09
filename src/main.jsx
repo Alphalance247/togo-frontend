@@ -16,6 +16,7 @@ import landmarksReducer from './reducers/landmarksReducer.js';
 import loaderReducer from './reducers/loaderReducer.js';
 import chatReducer from './reducers/chatReducer.js';
 
+
 const store = configureStore({
   reducer: {
     messages: messagesReducer,

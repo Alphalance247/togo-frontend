@@ -1,9 +1,9 @@
 import Star from "../../../assets/star.svg";
-import Avatar2 from "../../../assets/Ellipse 2.png";
+import Avatar2 from "../../../assets/Ellipse2.png";
 import Contact from "../../../assets/profile-2user.svg";
 import Dot from "../../../assets/Ellipse 3.svg";
 import Cars from "../../../assets/Motor-car.png";
-import AvatarMan from "../../../assets/Ellipse 2.png";
+import AvatarMan from "../../../assets/Ellipse2.png";
 import Car from "../../../assets/smallcar.png";
 import { useSelector } from "react-redux";
 import NavigateBack from "../../components/NavigateBack";
@@ -32,19 +32,19 @@ const AvailableRides = () => {
               className="flex w-full justify-center items-center mt-[1rem] overflow-y-auto"
             >
               <div className="w-full h-[6rem] flex gap-[12px] justify-around items-center px-3 xs:px-1">
-                <div className="flex gap-5 items-center">
+                <div className="flex items-center gap-5">
                   <img
-                    className="w-12 h-12 object-cover object-center rounded-full"
+                    className="object-cover object-center w-12 h-12 rounded-full"
                     src={trip.rider.user_picture}
                   />
 
-                  <div className="flex flex-col justify-center items-start gap-3 ">
-                    <div className="flex flex-col justify-between items-start gap-2">
+                  <div className="flex flex-col items-start justify-center gap-3 ">
+                    <div className="flex flex-col items-start justify-between gap-2">
                       <div className="flex items-center gap-4 ">
                         <h2 className="text-stone-900 text-[11.11px] font-semibold font-['Poppins'] leading-none">
                           {trip.rider.first_name}
                         </h2>
-                        <div className="flex justify-center items-center gap-1">
+                        <div className="flex items-center justify-center gap-1">
                           <img
                             className="w-3 h-3 mt-[-2px]"
                             src={Star}
@@ -65,7 +65,7 @@ const AvailableRides = () => {
                       </div>
                     </div>
 
-                    <div className=" flex justify-between items-center gap-2">
+                    <div className="flex items-center justify-between gap-2 ">
                       <div className="flex items-center gap-2">
                         <img className="w-3 h-3" src={Contact} alt="" />
                         <h1 className="text-neutral-400 text-[7px] w-fit font-normal font-['Poppins'] leading-none">
@@ -97,7 +97,7 @@ const AvailableRides = () => {
         </div>
       ) : (
         <div className="max-w-[390px] w-full mx-auto">
-          <div className="flex justify-center items-center h-screen">
+          <div className="flex items-center justify-center h-screen">
             <p className='className="poppins w-full max-w-[390px] absolute top-1/2 h-6 font-medium xxsm:text-[16px] text-[20px] leading-6 text-gray-400 text-center"'>
               There are currently no riders Available
             </p>

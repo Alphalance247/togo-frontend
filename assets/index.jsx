@@ -12,6 +12,10 @@ import web from './chrome-web-app.svg'
 import facebook from './facebook.svg'
 import radioCheckedIcon from './system-uicons_radio-on.png'
 import radioUnCheckedIcon from './system-uicons_radio-off.png'
+import loginImage from './login-bg.webp'
+import resetAuthImage from './reset-bg.webp'
+import forgotAuthImage from './forget-bg.webp'
+import logo from './Layer.png'
 
 export {
     hero,
@@ -27,5 +31,9 @@ export {
     web,
     facebook,
     radioCheckedIcon,
-    radioUnCheckedIcon
+    radioUnCheckedIcon,
+    logo,
+    loginImage,
+    resetAuthImage,
+    forgotAuthImage
 }

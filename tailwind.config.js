@@ -8,15 +8,25 @@ export default {
       fontFamily: {
         poppins: ['Poppins', 'sans-serif'],
       },
+
+      colors: {
+        gold: {
+          100: 'hsla(53, 75%, 24%, 0.2)',
+          200: 'hsla(52, 83%, 93%, 1)',
+          300: 'hsla(53, 82%, 85%, 1)',
+          800: 'hsla(53, 75%, 31%, 1)',
+          900: 'hsla(53, 75%, 24%, 1)',
+        },
+      },
     },
     screens: {
 
       // => @media (max-width: 380px) { ... }
       xs: { max: "380px" },
-      
+
       ssm: { max: "360px" },
 
-      xxsm: {max: "340px"},
+      xxsm: { max: "340px" },
 
       ss: "390px",
       // => @media (min-width: 390px) { ... }
