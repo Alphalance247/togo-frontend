@@ -1,6 +1,7 @@
 import React from 'react';
 import ImageSrc from '../../../../assets/Ellipse2.png'; // Ensure this path is correct
 import TopBar from './components/Topbar';
+import { Layout } from './components';
 
 function Permission() {
     const roles = [
@@ -23,11 +24,11 @@ function Permission() {
 
     return (
         <div>
-            <TopBar
+            <Layout
                 pageTitle="Permission"
                 pageSubtitle="Set Up Automated and Scheduled Notifications"
-            />
-            <div className="w-full w-[900px] h-[780px] p-4 poppins bg-white">
+            >
+            {/* <div className="w-full h-[780px] p-4 poppins bg-white">
                 <div className="flex">
                     <aside className="p-5 bg-white border-r border-gray-200 w-44">
                         <div className="p-3">Role</div>
@@ -96,7 +97,8 @@ function Permission() {
                         </div>
                     </main>
                 </div>
-            </div>
+            </div> */}
+            </Layout>
         </div>
     );
 }

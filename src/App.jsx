@@ -68,7 +68,8 @@ import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
 // Admin Dashbord page
 import Dashboard from "./pages/admin/dashboard/Dashboard";
 import Permission from "./pages/admin/dashboard/Permission";
-import PromptCart from "./pages/admin/dashboard/promptCard";
+import PromptCart from "./pages/admin/dashboard/PromptCards";
+import UserAnalytics from './pages/admin/dashboard/UserAnalytics'
 
 import EditProfile from "./pages/common/EditProfile";
 import Notification from "./components/Notification";
@@ -76,6 +77,12 @@ import NotFound from "./pages/common/NotFound";
 import LargeSizedNotification from "./components/LargeSizedNotification";
 import MessageNotification from "./components/MessageNotification";
 import Policy from "./pages/website/components/Policy";
+import FinancialAnalytics from "./pages/admin/dashboard/FinancialAnalytics";
+import DriverAnalytics from "./pages/admin/dashboard/DriverAnalytics";
+import OperationMetrics from "./pages/admin/dashboard/OperationMetrics";
+import Reports from "./pages/admin/dashboard/Reports";
+import PromptCards from "./pages/admin/dashboard/PromptCards";
+import EmailAds from "./pages/admin/dashboard/EmailAds";
 
 
 const App = () => {
@@ -126,9 +133,13 @@ const App = () => {
 
         <Route path="/admin/dashboard" element={<Dashboard />} />
         <Route path="/admin/permissions" element={<Permission />} />
-        <Route path="/admin/prompt-card" element={<PromptCart />} />
-
-
+        <Route path="/admin/user-analytics" element={<UserAnalytics />} />
+        <Route path="/admin/financial-analytics" element={<FinancialAnalytics />} />
+        <Route path="/admin/driver-analytics" element={<DriverAnalytics />} />
+        <Route path="/admin/operation-metrics" element={<OperationMetrics />} />
+        <Route path="/admin/reports" element={<Reports />} />
+        <Route path="/admin/prompt-cards" element={<PromptCards />} />
+        <Route path="/admin/email-ads" element={<EmailAds />} />
 
         <Route
           path="/signup/passenger/verification/:userId"

@@ -23,7 +23,7 @@ function SignIn() {
   };
 
   return (
-    <div>
+    <div className=''>
       <main className="flex flex-col items-center justify-center min-h-screen px-5 md:flex-row md:px-0">
         {/* Form Section */}
         <div 

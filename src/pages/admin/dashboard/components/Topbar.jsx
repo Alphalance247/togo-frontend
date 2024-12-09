@@ -39,5 +39,4 @@ function TopBar({ pageTitle, pageSubtitle }) {
     </div>
   );
 }
-
 export default TopBar;
