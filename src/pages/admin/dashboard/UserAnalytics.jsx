@@ -1,6 +1,7 @@
 import React from "react";
 import Search from "../../../../assets/search-normal.png";
 import Funnel from "../../../../assets/Funnel.png";
+import { CiSearch } from "react-icons/ci";
 // import TopBar from './Topbar';
 import { Layout } from "./components";
 
@@ -138,7 +139,7 @@ function UserAnalyticsTable() {
         <table className="min-w-full bg-white rounded-[11px] ">
           <thead>
             <tr className="w-full bg-white text-gray-600 text-sm leading-normal">
-              <th colSpan="8" className="py-3 px-6 text-left">
+              <th colSpan="8" className="py-3 px-4 text-left">
                 <div className="flex justify-between items-center">
                   <h2 className="text-lg font-semibold">List of Users</h2>
                   <div className="flex items-center">
@@ -146,13 +147,13 @@ function UserAnalyticsTable() {
                       View Growth & Retention Rate
                     </button>
                   </div>
-                  <div className="flex items-center gap-6">
-                    <select className="border bg-gray-200 border-gray-300 rounded-lg p-2 text-sm">
+                  <div className="flex items-center gap-5">
+                    <select className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10">
                       <option>Recent</option>
                       <option>Older</option>
                     </select>
                     <div>
-                      <img src={Search} alt="" />
+                    <CiSearch className="w-7 h-7 text-[#B1B1B1]" />
                     </div>
                     <div>
                       <img src={Funnel} alt="" />
@@ -162,24 +163,24 @@ function UserAnalyticsTable() {
               </th>
             </tr>
             <tr className="w-full text-gray-300 uppercase text-[8.11px] leading-normal">
-              <th className="py-3 px-6 text-left whitespace-nowrap">Name</th>
-              <th className="py-3 px-6 text-left whitespace-nowrap">Contact</th>
-              <th className="py-3 px-6 text-left whitespace-nowrap">
+              <th className="py-3 px-4 text-left whitespace-nowrap">Name</th>
+              <th className="py-3 px-4 text-left whitespace-nowrap">Contact</th>
+              <th className="py-3 px-4 text-left whitespace-nowrap">
                 Location
               </th>
-              <th className="py-3 px-6 text-left whitespace-nowrap">
+              <th className="py-3 px-4 text-left whitespace-nowrap">
                 Reg Date
               </th>
-              <th className="py-3 px-6 text-left whitespace-nowrap">
+              <th className="py-3 px-4 text-left whitespace-nowrap">
                 Last Login
               </th>
-              <th className="py-3 px-6 text-left whitespace-nowrap">
+              <th className="py-3 px-4 text-left whitespace-nowrap">
                 Total Sessions
               </th>
-              <th className="py-3 px-6 text-left whitespace-nowrap">
+              <th className="py-3 px-4 text-left whitespace-nowrap">
                 Total Bookings
               </th>
-              <th className="py-3 px-6 text-left whitespace-nowrap">
+              <th className="py-3 px-4 text-left whitespace-nowrap">
                 User Status
               </th>
             </tr>
@@ -227,7 +228,7 @@ function UserAnalyticsTable() {
           <tfoot>
             <tr>
               <td colSpan="8">
-                <div className="w-full flex justify-between items-center bg-white py-3 px-6">
+                <div className="w-full flex justify-between items-center bg-white py-3 px-4">
                   <button className="border border-gray-300 rounded-lg p-2 text-sm">
                     Scroll
                   </button>
