@@ -133,11 +133,11 @@ function UserAnalyticsTable() {
     <div className="w-full poppins ">
       <Layout
         pageTitle="User Analytics"
-        pageSubtitle="Comprehensive Insights into User Behaviour and Engagement Metrics"
+        pageSubtitle="Comprehensive Insights into User Behaviour"
       >
-        <table className="min-w-full bg-white rounded-[11px] w-[1000px]">
+        <table className="min-w-full bg-white rounded-[11px] ">
           <thead>
-            <tr className="w-full bg-white text-gray-600 uppercase text-sm leading-normal">
+            <tr className="w-full bg-white text-gray-600 text-sm leading-normal">
               <th colSpan="8" className="py-3 px-6 text-left">
                 <div className="flex justify-between items-center">
                   <h2 className="text-lg font-semibold">List of Users</h2>

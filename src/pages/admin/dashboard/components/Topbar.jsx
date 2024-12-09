@@ -16,17 +16,17 @@ function TopBar({ pageTitle, pageSubtitle }) {
       </div>
 
       <div className="flex items-center">
-        <div className="p-6 text-xs text-slate-500">Activity</div>
+        <button className="p-6 text-xs text-[#B9B9B9]">Activity</button>
         <div className="relative mr-4">
           <input
             type="text"
             placeholder="Enter keyword"
-            className="border border-gray-300 rounded-lg p-2 text-sm w-[400px]"
+            className="outline-none rounded-lg px-6 text-sm w-[400px] h-[50px] bg-[#E8E9E8]"
           />
           <img
             src={Search}
             alt="Search"
-            className="absolute w-4 h-4 transform -translate-y-1/2 right-2 top-1/2"
+            className="absolute w-5 h-5 right-3 top-1/3"
           />
         </div>
         <div className="flex items-center">
