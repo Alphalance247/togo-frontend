@@ -16,6 +16,9 @@ import loginImage from './login-bg.webp'
 import resetAuthImage from './reset-bg.webp'
 import forgotAuthImage from './forget-bg.webp'
 import logo from './Layer.png'
+import checkMarkIconGold from './checkMarkIconGold.png'
+import pieChartIconColored from './pieChartIconColored.png'
+import averageAvailabilityIcon from './rectangle399393.png'
 
 export {
     hero,
@@ -35,5 +38,8 @@ export {
     logo,
     loginImage,
     resetAuthImage,
-    forgotAuthImage
+    forgotAuthImage,
+    checkMarkIconGold,
+    pieChartIconColored,
+    averageAvailabilityIcon
 }

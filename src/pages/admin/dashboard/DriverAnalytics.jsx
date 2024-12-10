@@ -1,13 +1,20 @@
 import React from "react";
-import { Layout } from "./components";
+import { Layout, DriverOperationsCard } from "./components";
 const DriverAnalytics = () => {
   return (
     <div>
       {" "}
       <Layout
         pageTitle="Driver Analytics"
-        pageSubtitle="Gain Insights Into To-Go's Financial Performance"
-      ></Layout>
+        pageSubtitle="Comprehensive Insights into Driver Behaviour"
+      >
+        <main>
+          <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2">
+            <DriverOperationsCard />
+            <DriverOperationsCard />
+          </div>
+        </main>
+      </Layout>
     </div>
   );
 };

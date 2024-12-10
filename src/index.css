@@ -405,3 +405,10 @@ input:checked+.slider:before {
 input[type="password"]::-ms-reveal {
   display: none;
 }
+
+
+
+.driver-operations-bar-chart .recharts-wrapper {
+  margin-left: -34px;
+  margin-right: 0;
+}
