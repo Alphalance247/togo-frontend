@@ -70,7 +70,7 @@ const DriverOperationsCard = () => {
         </div>
       </div>
       <div className="mt-8 flex w-full">
-        <div className="w-[88%] driver-operations-bar-chart">
+        <div className="w-[88%] driver-analytics-chart">
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={sampleData} maxBarSize={16}>
               <XAxis
@@ -83,6 +83,7 @@ const DriverOperationsCard = () => {
                 axisLine={false}
                 tickLine={false}
                 tick={{ fontSize: 12, fill: "#695E0F", textAnchor: "end" }}
+                domain={[0, 100]}
               />
               <Tooltip content={CustomTooltip} />
               <Legend content={CustomLegend} />

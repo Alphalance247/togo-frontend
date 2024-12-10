@@ -1,5 +1,6 @@
 import React from "react";
 import { Layout, DriverOperationsCard } from "./components";
+import DriverEarningsCard from "./components/DriverEarningsCard";
 const DriverAnalytics = () => {
   return (
     <div>
@@ -11,7 +12,7 @@ const DriverAnalytics = () => {
         <main>
           <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2">
             <DriverOperationsCard />
-            <DriverOperationsCard />
+            <DriverEarningsCard />
           </div>
         </main>
       </Layout>
