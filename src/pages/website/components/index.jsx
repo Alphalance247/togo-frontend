@@ -4,6 +4,7 @@ import Hero from "./Hero";
 import CustomiseRide from "./CustomiseRide";
 import ForBusiness from "./ForBusiness";
 import TogoApp from "./TogoApp";
+import BlurFade from "./magicui/blur-fade"
 import Footer from "./Footer";
 
 export {
@@ -13,5 +14,6 @@ export {
   CustomiseRide,
   ForBusiness,
   TogoApp,
+  BlurFade,
   Footer,
 };
