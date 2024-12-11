@@ -1,6 +1,7 @@
 import React from "react";
 import { Layout, DriverOperationsCard } from "./components";
 import DriverEarningsCard from "./components/DriverEarningsCard";
+import ListOfDrivers from "./components/ListOfDrivers";
 const DriverAnalytics = () => {
   return (
     <div>
@@ -14,6 +15,7 @@ const DriverAnalytics = () => {
             <DriverOperationsCard />
             <DriverEarningsCard />
           </div>
+          <ListOfDrivers />
         </main>
       </Layout>
     </div>
