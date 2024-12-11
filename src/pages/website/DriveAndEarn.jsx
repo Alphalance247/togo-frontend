@@ -27,6 +27,7 @@ const DriveAndEarn = () => {
     <div className="max-w-screen-lg mx-auto">
       <MainLayout>
         <Hero
+          animateCircle
           head={
             <>
               <span className="block">Provide Rides To</span>
@@ -60,7 +61,7 @@ const DriveAndEarn = () => {
               src: VehicleHero,
               alt: "Hero Image",
             }}
-            className
+            className="md:flex-row-reverse"
           />
         </SlideFade>
         <SlideFade direction="left">
