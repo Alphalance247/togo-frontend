@@ -5,11 +5,11 @@ import Car from "@assets/carPlaceholder.png";
 import { distanceCoveredIcon } from "@assets";
 import { MdAccessTime } from "react-icons/md";
 import { FaCheckDouble } from "react-icons/fa6";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
-// import img from "next/img"
 
 export default function DriverProfileCard() {
+    const { driverId } = useParams();
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins grid grid-cols-2 md:grid-cols-4 gap-4">
       <div className="flex gap-8 col-span-1 md:col-span-2">
@@ -155,7 +155,7 @@ export default function DriverProfileCard() {
             <p className="text-[14.33px] text-[#695E0F] mt-[10px]">32k</p>
           </div>
           <p className="text-end text-[13.33px] mt-4 text-[#8C7E14] mr-3">
-            <Link to={"#"}>See all rides</Link>
+            <Link to={`/admin/driver-analytics/${driverId}/all-rides`}>See all rides</Link>
           </p>
         </div>
       </div>
