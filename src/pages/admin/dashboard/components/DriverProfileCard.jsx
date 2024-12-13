@@ -1,5 +1,4 @@
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { MapPin, Star } from "lucide-react";
 import Head from "@assets/Head-Square.png";
 import Car from "@assets/carPlaceholder.png";

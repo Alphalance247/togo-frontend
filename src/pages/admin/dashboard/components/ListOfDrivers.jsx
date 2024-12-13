@@ -159,7 +159,7 @@ const ListOfDrivers = () => {
     <div>
       <table className="min-w-full bg-white rounded-[11px] ">
         <thead>
-          <tr className="w-full bg-white text-gray-600 text-sm leading-normal">
+          <tr className="w-full text-gray-600 text-sm leading-normal">
             <th colSpan="8" className="py-3 px-4 text-left">
               <div className="flex justify-between items-center">
                 <div className="flex gap-4 items-end">

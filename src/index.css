@@ -6,6 +6,10 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+  font-family: 'Poppins', sans-serif; 
+}
+
 .custom-button::before {
   content: "";
   color: #8a7c1421;
@@ -290,6 +294,7 @@ input:checked+.slider:before {
 .unclicked {
   @apply w-[100px] h-[88px] relative bg-gray-200 rounded-[10px];
 }
+
 
 /* Rider Styles */
 .rider-welcome,
