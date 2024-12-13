@@ -19,6 +19,8 @@ import logo from './Layer.png'
 import checkMarkIconGold from './checkMarkIconGold.png'
 import pieChartIconColored from './pieChartIconColored.png'
 import averageAvailabilityIcon from './rectangle399393.png'
+import distanceCoveredIcon from './distance-covered.png'
+import timeActiveIcon from './time-active.png'
 
 export {
     hero,
@@ -41,5 +43,7 @@ export {
     forgotAuthImage,
     checkMarkIconGold,
     pieChartIconColored,
-    averageAvailabilityIcon
+    averageAvailabilityIcon,
+    distanceCoveredIcon,
+    timeActiveIcon
 }

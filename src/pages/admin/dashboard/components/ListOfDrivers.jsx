@@ -3,10 +3,14 @@ import React from "react";
 import Funnel from "@assets/Funnel.png";
 import { CiSearch } from "react-icons/ci";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 const ListOfDrivers = () => {
+  const navigate = useNavigate();
+
   const drivers = [
     {
+      id: 0,
       name: "Sodiq Adeshile-Cole",
       contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
       location: "Lagos",
@@ -18,6 +22,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 10,
     },
     {
+      id: 1,
       name: "Amarachie Eze",
       contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
       location: "Oyo",
@@ -29,6 +34,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 10,
     },
     {
+        id: 2,
       name: "Sodiq Adeshile-Cole",
       contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
       location: "Lagos",
@@ -40,6 +46,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 4,
     },
     {
+      id: 3,
       name: "Amarachie Eze",
       contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
       location: "Oyo",
@@ -51,6 +58,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 10,
     },
     {
+      id: 4,
       name: "Sodiq Adeshile-Cole",
       contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
       location: "Lagos",
@@ -62,6 +70,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 4,
     },
     {
+      id: 5,
       name: "Amarachie Eze",
       contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
       location: "Oyo",
@@ -73,6 +82,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 10,
     },
     {
+      id: 6,
       name: "Sodiq Adeshile-Cole",
       contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
       location: "Lagos",
@@ -84,6 +94,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 4,
     },
     {
+      id: 7,
       name: "Amarachie Eze",
       contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
       location: "Oyo",
@@ -95,6 +106,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 10,
     },
     {
+      id: 8,
       name: "Sodiq Adeshile-Cole",
       contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
       location: "Lagos",
@@ -106,6 +118,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 4,
     },
     {
+      id: 9,
       name: "Amarachie Eze",
       contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
       location: "Oyo",
@@ -117,6 +130,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 10,
     },
     {
+      id: 10,
       name: "Sodiq Adeshile-Cole",
       contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
       location: "Lagos",
@@ -128,6 +142,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 4,
     },
     {
+      id: 11,
       name: "Amarachie Eze",
       contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
       location: "Oyo",
@@ -139,6 +154,7 @@ const ListOfDrivers = () => {
       numberOfSeats: 10,
     },
   ];
+
   return (
     <div>
       <table className="min-w-full bg-white rounded-[11px] ">
@@ -194,10 +210,11 @@ const ListOfDrivers = () => {
           </tr>
         </thead>
         <tbody className="text-gray-600 text-[10.26px] font-light">
-          {drivers.map((driver, index) => (
+          {drivers.map((driver) => (
             <tr
-              key={index}
-              className="border-b border-gray-200 hover:bg-gray-100"
+              key={driver.id}
+              className="border-b border-gray-200 hover:bg-gray-100 cursor-pointer"
+              onClick={() => navigate(`/admin/driver-analytics/${driver.id}`)}
             >
               <td className="py-2 px-4 text-left whitespace-nowrap">
                 {driver.name}

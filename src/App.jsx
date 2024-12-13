@@ -83,6 +83,7 @@ import OperationMetrics from "./pages/admin/dashboard/OperationMetrics";
 import Reports from "./pages/admin/dashboard/Reports";
 import PromptCards from "./pages/admin/dashboard/PromptCards";
 import EmailAds from "./pages/admin/dashboard/EmailAds";
+import DriverProfile from "./pages/admin/dashboard/DriverProfile";
 
 
 const App = () => {
@@ -136,6 +137,7 @@ const App = () => {
         <Route path="/admin/user-analytics" element={<UserAnalytics />} />
         <Route path="/admin/financial-analytics" element={<FinancialAnalytics />} />
         <Route path="/admin/driver-analytics" element={<DriverAnalytics />} />
+        <Route path="/admin/driver-analytics/:driverId" element={<DriverProfile />} />
         <Route path="/admin/operation-metrics" element={<OperationMetrics />} />
         <Route path="/admin/reports" element={<Reports />} />
         <Route path="/admin/prompt-cards" element={<PromptCards />} />

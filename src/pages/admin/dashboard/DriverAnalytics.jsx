@@ -1,7 +1,5 @@
 import React from "react";
-import { Layout, DriverOperationsCard } from "./components";
-import DriverEarningsCard from "./components/DriverEarningsCard";
-import ListOfDrivers from "./components/ListOfDrivers";
+import { Layout, DriverOperationsCard, DriverEarningsCard, ListOfDrivers } from "./components";
 const DriverAnalytics = () => {
   return (
     <div>
