@@ -8,7 +8,6 @@ export default {
       fontFamily: {
         poppins: ['Poppins', 'sans-serif'],
       },
-
       colors: {
         gold: {
           100: 'hsla(53, 75%, 24%, 0.2)',
@@ -18,6 +17,9 @@ export default {
           900: 'hsla(53, 75%, 24%, 1)',
         },
         secondary: 'rgba(234, 210, 33, 1)'
+      },
+      animation: {
+        'spin-slow': 'spin 8s linear infinite',
       },
     },
     screens: {

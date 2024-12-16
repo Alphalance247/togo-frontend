@@ -11,7 +11,7 @@ const Header = () => {
   const links = [
     { to: "/passengers", label: "Passengers" },
     { to: "/drive-and-earn", label: "Drive & Earn" },
-    { to: "/explore", label: "To-Go - Event" },
+    { to: "/", label: "To-Go - Event" },
     { to: "/tour", label: "Tour By To-Go" },
   ];
 
