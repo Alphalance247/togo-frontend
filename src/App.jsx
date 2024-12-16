@@ -107,11 +107,11 @@ const App = () => {
         {/* <RevenueChart/> */}
       </div>
       <Routes>
-        <Route path="/explore" element={<Events />} />
+        <Route path="/" element={<Events />} />
         <Route path="/passengers" element={<Passengers />} />
         <Route path="/tour" element={<Tour />} />
         <Route path="/drive-and-earn" element={<DriveAndEarn />} />
-        <Route path="/" element={<OnBoarding />} />
+        <Route path="/onboarding" element={<OnBoarding />} />
         <Route path="/404" element={<NotFound />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup/passenger" element={<PassengerSignup />} />

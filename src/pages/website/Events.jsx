@@ -3,6 +3,7 @@ import { Footer, Hero, MainLayout } from "./components";
 import { AboutHero } from "../../../assets";
 import ArrowButton from "./components/ArrowButton";
 import { AnimatedText } from "./components/magicui";
+import {EventAttendees, EventLogistics} from "./components";
 
 const Events = () => {
 
@@ -21,6 +22,7 @@ const Events = () => {
     <div className="max-w-screen-lg mx-auto">
       <MainLayout>
         <Hero
+          animateCircle
           head={
             <>
               <span className="block">A Seamless Rides for Every Event -</span>
@@ -35,7 +37,9 @@ const Events = () => {
             alt: "Hero Image",
           }}
         />
+      <EventAttendees />
       </MainLayout>
+      <EventLogistics />
       <Footer />
     </div>
   );
