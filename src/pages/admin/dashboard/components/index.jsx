@@ -8,4 +8,5 @@ import DriverEarningsCard from "./DriverEarningsCard";
 import ListOfDrivers from "./ListOfDrivers";
 import DriverProfileCard from "./DriverProfileCard";
 import RevenueStreamsCard from "./RevenueStreamsCard";
-export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard  };
+import RegionalRevenueAnalysisCard from "./RegionalRevenueAnalysisCard";
+export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard, RegionalRevenueAnalysisCard  };

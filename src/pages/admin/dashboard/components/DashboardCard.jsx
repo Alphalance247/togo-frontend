@@ -23,8 +23,8 @@ function DashboardCard({ title, value, percentageChange, chartData, link, lineCo
           <XAxis dataKey="name" hide />
           <YAxis hide />
           <Tooltip />
-          <Line type="monotone" dataKey="pv" stroke={lineColor} />
-        </LineChart>
+          <Line type="monotone" dataKey="pv" stroke={lineColor} dot={false} />
+        </LineChart >
       </ResponsiveContainer>
       <Link
         to={link}

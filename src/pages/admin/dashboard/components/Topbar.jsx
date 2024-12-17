@@ -2,8 +2,11 @@ import React from 'react';
 import Head from '@assets/Ellipse2.png';
 import Notification from '@assets/notification.png';
 import Search from '@assets/search-normal.png';
+import { useSelector } from 'react-redux';
 
 function TopBar({ pageTitle, pageSubtitle }) {
+  const { user } = useSelector((state) => state.user);
+
   return (
     <div className="flex items-center justify-between poppins">
       <div>

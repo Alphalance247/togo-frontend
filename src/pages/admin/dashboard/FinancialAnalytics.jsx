@@ -1,6 +1,5 @@
 import React from "react";
-import { Layout } from "./components";
-import RevenueStreamsCard from "./components/RevenueStreamsCard";
+import { Layout, RevenueStreamsCard, RegionalRevenueAnalysisCard } from "./components";
 const FinancialAnalytics = () => {
   return (
     <div>
@@ -11,6 +10,7 @@ const FinancialAnalytics = () => {
          <main>
           <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2">
             <RevenueStreamsCard />
+            <RegionalRevenueAnalysisCard />
           </div>
         </main>
       </Layout>

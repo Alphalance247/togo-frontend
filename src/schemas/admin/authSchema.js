@@ -8,7 +8,7 @@ export const signInSchema = yup.object().shape({
   password: yup
     .string()
     .required('Password is required')
-    .min(6, 'Password must be at least 6 characters long'),
+    .min(4, 'Password must be at least 4 characters long'),
 });
 
 export const ForgetPasswordSchema = yup.object().shape({
