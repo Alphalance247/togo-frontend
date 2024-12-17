@@ -12,8 +12,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 
- const DatePicker = () => {
-  const [date, setDate] = React.useState()
+ const DatePicker = ({date, setDate}) => {
 
   return (
     <Popover>
@@ -21,12 +20,12 @@ import {
         <Button
           variant={"outline"}
           className={cn(
-            "w-[154px] justify-start text-left font-normal",
+            "w-[154px] justify-start text-left font-normal text-[10px]",
             !date && "text-muted-foreground"
           )}
         >
-          <CalendarIcon />
           {date ? format(date, "PPP") : <span>Pick a date</span>}
+          <CalendarIcon />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">

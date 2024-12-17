@@ -27,3 +27,25 @@ export const adminSignin = async (data) => {
     throw error;
   }
 };
+
+
+export const getDashboardData = async (token, view, startDate, dateCount) => {
+    try {
+      const response = await api.get("/dashboard", {
+        params: {
+          view,
+          start_date: startDate,
+          date_count: dateCount,
+        },
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+      });
+      return response.data;
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        throw new Error(error.response?.data?.message || "Failed to fetch dashboard data");
+      }
+      throw error;
+    }
+};

@@ -1,12 +1,28 @@
-import React from "react";
-import { Layout, RevenueChart } from "./components";
-import { Card } from "./components";
+import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getDashboardData } from "@/services/admin";
+import { format } from "date-fns";
+import { Card, Layout, RevenueChart } from "./components";
+import { useSelector, useDispatch } from "react-redux";
+import { newNotification } from "@/reducers/notificationReducer";
 
 function Dashboard() {
+  const [view, setView] = useState("daily");
+  const [startDate, setStartDate] = useState("2024-12-01");
+  const [dateCount, setDateCount] = useState(25);
+  const { token } = useSelector((state) => state.user);
+
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["dashboardData", view, startDate, dateCount],
+    queryFn: () =>
+      getDashboardData(token, view, format(startDate, "yyyy-MM-dd"), dateCount),
+  });
+  // if (error) return <div>{error.message}</div>;
+
   const cards = [
     {
       title: "Total Rides",
-      value: "42,365",
+      value: data?.total_rides_completed,
       percentageChange: 1.2,
       link: "/rides",
       lineColor: "#8a7d14",
@@ -22,7 +38,7 @@ function Dashboard() {
     },
     {
       title: "Active Users",
-      value: "34,988",
+      value: data?.total_active_users,
       percentageChange: 3.5,
       link: "/active-users",
       lineColor: "#82ca9d",
@@ -38,7 +54,7 @@ function Dashboard() {
     },
     {
       title: "Ride Bookings",
-      value: "65,009",
+      value: data?.total_ride_bookings,
       percentageChange: -3.2,
       link: "/bookings",
       lineColor: "#ff7300",
@@ -54,7 +70,7 @@ function Dashboard() {
     },
     {
       title: "Total Revenue",
-      value: "234,098",
+      value: `N${data?.total_revenue}`,
       percentageChange: -3.1,
       link: "/revenue",
       lineColor: "#387908",
@@ -70,9 +86,15 @@ function Dashboard() {
     },
   ];
 
+  const revenueChartData = {
+    startDate: data?.start_date,
+    endDate: data?.end_date,
+    earnings: data?.revenue_earned_overtime
+  }
+
   return (
     <Layout
-      pageTitle="Dashboard"
+      pageTitle="Dashboard" 
       pageSubtitle="Overview and Insights of To-Go Metrics"
     >
       <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
@@ -88,7 +110,16 @@ function Dashboard() {
           />
         ))}
       </div>
-      <RevenueChart />
+      <RevenueChart
+        view={view}
+        setView={setView}
+        isLoading={isLoading}
+        date={startDate}
+        setDate={setStartDate}
+        dateCount={dateCount}
+        setDateCount={setDateCount}
+        data={revenueChartData}
+      />
     </Layout>
   );
 }

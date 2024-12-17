@@ -27,7 +27,7 @@ function DashboardCard({ title, value, percentageChange, chartData, link, lineCo
         </LineChart >
       </ResponsiveContainer>
       <Link
-        to={link}
+        // to={link}
         className="block mt-2 text-sm text-gold-800 hover:underline"
       >
         See All
