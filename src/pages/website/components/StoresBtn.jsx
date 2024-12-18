@@ -18,7 +18,7 @@ const StoresBtn = () => {
           </span>
         </Link>
         <Link
-          to={"/"}
+          to={"https://apps.apple.com/us/app/to-go-mobility/id6680193427"}
           className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:bg-blend-darken hover:font-semibold custom-button"
         >
           <img src={apple} className="w-10 h-10" alt="chrome icon" />
@@ -29,7 +29,7 @@ const StoresBtn = () => {
         </Link>
       </div>
       <Link
-        to={"/onboarding"}
+        to={"/"}
         className="z-10 flex items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg group hover:bg-secondary hover:text-white hover:bg-blend-darken"
       >
         <span className="text-xl whitespace-nowrap">Get the Web App</span>
