@@ -53,7 +53,7 @@ export {
   EarnHero,
   TourHero,
   AutomobileHero,
-  VehicleHero
+  VehicleHero,
   checkMarkIconGold,
   pieChartIconColored,
   averageAvailabilityIcon,
