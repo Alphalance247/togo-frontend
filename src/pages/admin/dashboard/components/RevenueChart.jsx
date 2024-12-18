@@ -69,7 +69,7 @@ function RevenueChart({
   };
 
   return (
-    <div className="p-4 bg-white rounded-lg shadow-md min-h-[80vh]">
+    <div className="p-4 bg-white rounded-lg shadow-md min-h-[520px]">
       <div className="flex justify-between items-center">
         <div className="flex gap-4 items-end">
           <h2 className="font-semibold">Revenue Earned over time</h2>
@@ -77,6 +77,7 @@ function RevenueChart({
         <div className="flex items-center gap-1">
           <Button
             onClick={() => setView("daily")}
+            disabled={isLoading}
             className={
               view === "daily"
                 ? "bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]"
@@ -87,6 +88,7 @@ function RevenueChart({
           </Button>
           <Button
             onClick={() => setView("weekly")}
+            disabled={isLoading}
             className={
               view === "weekly"
                 ? "bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]"
@@ -97,6 +99,7 @@ function RevenueChart({
           </Button>
           <Button
             onClick={() => setView("monthly")}
+            disabled={isLoading}
             className={
               view === "monthly"
                 ? "bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]"
@@ -110,12 +113,13 @@ function RevenueChart({
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1">
             <p className="text-[#1D1E1D]">From</p>
-            <DatePicker date={date} setDate={setDate} />
+            <DatePicker date={date} setDate={setDate} isLoading={isLoading} />
           </div>
 
           <div className="flex items-center gap-2">
             <p className="text-[#1D1E1D]">Up to</p>
             <Input
+              disabled={isLoading}
               className="w-[49px] height-[44px] bg-[#f3f3f3]"
               placeholder="25"
               value={dateCount}
@@ -167,7 +171,7 @@ function RevenueChart({
                   tickFormatter={formatChartDate}
                 />
                 <YAxis
-                  domain={[0, 10000]}
+                  domain={[0, "data range"]}
                   axisLine={false}
                   tickLine={false}
                   tick={{ fontSize: 12, fill: "#1D1E1D", textAnchor: "end" }}

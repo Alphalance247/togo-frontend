@@ -12,13 +12,14 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 
- const DatePicker = ({date, setDate}) => {
+ const DatePicker = ({date, setDate, isLoading}) => {
 
   return (
     <Popover>
       <PopoverTrigger asChild>
         <Button
           variant={"outline"}
+          disabled={isLoading}
           className={cn(
             "w-[154px] justify-start text-left font-normal text-[10px]",
             !date && "text-muted-foreground"

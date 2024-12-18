@@ -5,6 +5,8 @@ import { format } from "date-fns";
 import { Card, Layout, RevenueChart } from "./components";
 import { useSelector, useDispatch } from "react-redux";
 import { newNotification } from "@/reducers/notificationReducer";
+import Skeleton from '@mui/material/Skeleton';
+
 
 function Dashboard() {
   const [view, setView] = useState("daily");
@@ -89,27 +91,44 @@ function Dashboard() {
   const revenueChartData = {
     startDate: data?.start_date,
     endDate: data?.end_date,
-    earnings: data?.revenue_earned_overtime
-  }
+    earnings: data?.revenue_earned_overtime,
+  };
 
   return (
     <Layout
-      pageTitle="Dashboard" 
+      pageTitle="Dashboard"
       pageSubtitle="Overview and Insights of To-Go Metrics"
     >
-      <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
-        {cards.map((card, index) => (
-          <Card
-            key={index}
-            title={card.title}
-            value={card.value}
-            percentageChange={card.percentageChange}
-            chartData={card.chartData}
-            link={card.link}
-            lineColor={card.lineColor}
-          />
-        ))}
-      </div>
+      {isLoading && (
+        <div>
+          {/* Display skeletons while loading */}
+          <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
+            {[...Array(4)].map((_, index) => (
+              <Skeleton
+                key={index}
+                variant="rounded"
+                height={200}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+      {!isLoading && (
+        <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
+          {cards.map((card, index) => (
+            <Card
+              key={index}
+              title={card.title}
+              value={card.value}
+              percentageChange={card.percentageChange}
+              chartData={card.chartData}
+              link={card.link}
+              lineColor={card.lineColor}
+            />
+          ))}
+        </div>
+      )}
+
       <RevenueChart
         view={view}
         setView={setView}
