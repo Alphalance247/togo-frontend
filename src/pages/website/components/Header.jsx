@@ -1,89 +1,64 @@
 import darklogo from "../../../../assets/dark-logo.svg";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import React, { useState } from "react";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
+import useDisclosure from "../../../hooks/useDisclosure";
+import { motion } from "framer-motion";
 
 const Header = () => {
-  // State to manage the navbar's visibility
-  const [nav, setNav] = useState(false);
+  const { isOpen, toggle, onClose } = useDisclosure();
 
-  // Toggle function to handle the navbar's display
-  const handleNav = () => {
-    setNav(!nav);
-  };
-
-  // Function to close the mobile menu when a link is clicked
-  const closeMenu = () => {
-    setNav(false);
-  };
+  const links = [
+    { to: "/explore", label: "Passengers" },
+    { to: "/drive-and-earn", label: "Drive & Earn" },
+    { to: "/togo-events", label: "To-Go - Event" },
+    { to: "/tour", label: "Tour By To-Go" },
+  ];
 
   return (
-    <header className="flex justify-between md:justify-start items-center space-x-20 my-10">
-      <img
-        src={darklogo}
-        className={nav ? "z-40 invert delay-300" : ""}
-        alt="Dark Logo"
-      />
+    <header className="flex items-center justify-between my-10 space-x-20 md:justify-start">
+      <img src={darklogo} className="z-40" alt="Dark Logo" />
       {/* Mobile Navigation Icon */}
       <div
-        onClick={handleNav}
-        aria-expanded={nav ? "true" : "false"}
+        onClick={toggle}
+        aria-expanded={isOpen ? "true" : "false"}
         aria-controls="mobile-menu"
-        className="block md:hidden cursor-pointer z-40"
+        className="z-40 block cursor-pointer md:hidden"
       >
-        {nav ? (
-          <AiOutlineClose size={20} className="text-white" />
-        ) : (
-          <AiOutlineMenu size={20} />
-        )}
+        {isOpen ? <AiOutlineClose size={20} /> : <AiOutlineMenu size={20} />}
       </div>
-
-      <nav className="md:flex w-4/5 justify-between hidden">
-        <ul className="flex gap-8 items-center">
-          <li>
-            <a
-            href="#ride"
-              className={({ isActive }) =>
-                isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
-              }
-            >
-              Ride
-            </a>
-          </li>
-          <li>
-            <a
-            href="#drive-and-earn"
-              className={({ isActive }) =>
-                isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
-              }
-            >
-              Drive & Earn
-            </a>
-          </li>
-          <li>
-            <a
-              href="#about"
-              className={({ isActive }) =>
-                isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
-              }
-            >
-              About To-Go
-            </a>
-          </li>
+      <nav className="justify-between hidden w-4/5 md:flex">
+        <ul className="flex items-center gap-8">
+          {links.map((link) => (
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                className={
+                  location.pathname === link.to
+                    ? "text-secondary font-medium"
+                    : "hover:text-gray-700"
+                }
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
         </ul>
-        <div className="flex gap-8 items-center">
+        <div className="flex items-center gap-8">
           <NavLink
             to="/signin"
-            className={({ isActive }) =>
-              isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
+            className={
+              location.pathname === "signin"
+                ? "text-secondary font-medium"
+                : "hover:text-gray-700"
             }
           >
             Sign In
           </NavLink>
           <NavLink
             to="/signup/passenger"
-            className={({ isActive }) =>
-              isActive
+            className={
+              location.pathname === "/signup/passenger"
                 ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg"
                 : "bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800"
             }
@@ -92,74 +67,58 @@ const Header = () => {
           </NavLink>
         </div>
       </nav>
-
       {/* Mobile Navigation Menu */}
-      <ul
+      <motion.ul
         id="mobile-menu"
-        className={
-          nav
-            ? "fixed flex flex-col gap-4 items-center text-white pt-32 z-30 md:hidden right-0 top-0 w-full h-full border-r border-r-gray-900 bg-gray-950 ease-in-out duration-500"
-            : "ease-in-out w-full duration-500 fixed top-[-100%] bottom-0 right-[-100%] rounded-none"
-        }
+        initial={{ x: "100%" }}
+        animate={{ x: isOpen ? 0 : "100%" }}
+        exit={{ x: "100%" }}
+        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        className="fixed top-0 right-0 z-30 flex flex-col w-full h-full gap-4 px-8 pt-32 bg-white border-r md:hidden border-r-gray-900"
       >
         {/* Mobile Navigation Items */}
-        <li>
-          <NavLink
-            to="/ride"
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
-            }
-          >
-            Ride
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/drive-and-earn"
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
-            }
-          >
-            Drive & Earn
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/about"
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
-            }
-          >
-            About
-          </NavLink>
-        </li>
-        <li>
+        {links.map((link) => (
+          <li key={link.to}>
+            <NavLink
+              to={link.to}
+              onClick={onClose}
+              className={
+               `text-lg text-start ${location.pathname === link.to
+                  ? "text-gray-900 font-bold text-lg"
+                  : "hover:text-gray-700"}`
+              }
+            >
+              {link.label}
+            </NavLink>
+          </li>
+        ))}
+        <li className="w-full mt-auto">
           <NavLink
             to="/signin"
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              isActive ? "text-gray-900 font-bold" : "hover:text-gray-700"
+            onClick={onClose}
+            className={
+              location.pathname === "signin"
+                ? "text-secondary font-medium"
+                : "hover:text-gray-700 w-full block text-center mx-auto max-w-lg"
             }
           >
             Sign In
           </NavLink>
         </li>
-        <li>
+        <li className="w-full mb-20">
           <NavLink
+            onClick={onClose}
             to="/signup/passenger"
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              isActive
-                ? "text-gray-900 font-bold" : "hover:text-gray-700"
+            className={
+              location.pathname === "/signup/passenger"
+                ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg"
+                : "bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800 w-full block text-center mx-auto max-w-lg"
             }
           >
             Sign Up
           </NavLink>
         </li>
-      </ul>
+      </motion.ul>
     </header>
   );
 };

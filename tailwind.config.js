@@ -20,6 +20,9 @@ export default {
   				'800': 'hsla(53, 75%, 31%, 1)',
   				'900': 'hsla(53, 75%, 24%, 1)'
   			},
+        animation: {
+        'spin-slow': 'spin 8s linear infinite',
+      },
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -83,6 +86,7 @@ export default {
   		md: '960px',
   		lg: '1440px'
   	}
+
   },
     plugins: [require("tailwindcss-animate")]
 };

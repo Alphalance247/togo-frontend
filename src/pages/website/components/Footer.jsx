@@ -1,105 +1,89 @@
 import { Link } from "react-router-dom";
 import logo from "../../../../assets/light-logo.svg";
 import { getCurrentYear } from "../../../utils";
-import { youtube, twitter, linkedin, facebook } from "../../../../assets";
+import {
+  AiOutlineFacebook,
+  AiOutlineInstagram,
+  AiOutlineLinkedin,
+  AiOutlineTwitter,
+} from "react-icons/ai";
 
-const Footer = () => {
-  return (
-    <footer className="text-white bg-gray-950 py-16 font-poppins">
-      <div className="w-11/12 mx-auto sm:grid grid-cols-4 space-y-12 sm:space-y-0 space-x-2">
-        <div className="flex flex-col justify-between gap-5 col-span-2">
-          <img src={logo} alt="Light Logo" width={280} />
-          <div className="flex gap-14 md:mt-28 md:mb-10">
-            <a href="https://www.facebook.com/Togoride" title="Facebook">
-              <img src={facebook} className="h-7 w-8" alt="Facebook Logo" />
-            </a>
-            <a href="https://x.com/togo188079" title="Twitter">
-              <img src={twitter} className="h-6" alt="Twitter Logo" />
-            </a>
-            <a href="https://www.linkedin.com/company/togo-mobility" title="LinkedIn">
-              <img src={linkedin} className="h-6" alt="LinkedIn Logo" />
-            </a>
-          </div>
-          <p>© {getCurrentYear()} To-Go Mobility</p>
+const socialMediaLinks = [
+  {
+    href: "https://www.instagram.com/togo_mobility",
+    title: "Instagram",
+    icon: <AiOutlineInstagram className="w-6 h-6" />,
+  },
+  {
+    href: "https://www.facebook.com/Togoride",
+    title: "Facebook",
+    icon: <AiOutlineFacebook className="w-6 h-6" />,
+  },
+  {
+    href: "https://x.com/togo188079",
+    title: "Twitter",
+    icon: <AiOutlineTwitter className="w-6 h-6" />,
+  },
+  {
+    href: "https://www.linkedin.com/company/togo-mobility",
+    title: "LinkedIn",
+    icon: <AiOutlineLinkedin className="w-6 h-6" />,
+  },
+];
+
+const footerLinks = [
+  { text: "Customer Support & FAQ", href: "#" },
+  { text: "About Us", href: "#" },
+  { text: "Terms and Condition", href: "#" },
+  { text: "Updates", href: "#" },
+];
+
+const Footer = () => (
+  <footer className="py-16 text-white bg-black font-poppins">
+    <div className="w-11/12 mx-auto">
+      <div className="flex items-center justify-between gap-8 mb-16 lg:flex-row">
+        <div className="max-w-xs space-y-6">
+          <img src={logo} alt="To-Go Logo" className="w-[180px]" />
+          <p className="leading-relaxed text-gray-300">
+            StreetAddress, SecondaryAddress(apartment, block), ZipCode, City, State, Country
+          </p>
         </div>
-
-        <div className="mb-4 space-y-8">
-          <h2 className="text-lg font-semibold">Product</h2>
-          <ul className="space-y-8">
-            <li>
-              <a
-                href="#ride"
-                title="Ride with Us"
-                className="text-gray-400 hover:text-white"
-              >
-                Ride
-              </a>
-            </li>
-            <li>
-              <a
-                href="#drive-and-earn"
-                title="Drive & Earn with Us"
-                className="text-gray-400 hover:text-white"
-              >
-                Drive & Earn
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                title="Latest Updates"
-                className="text-gray-400 hover:text-white"
-              >
-                Updates
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="mb-4 space-y-8">
-          <h2 className="text-lg font-semibold">About Us</h2>
-          <ul className="mt-2 space-y-8">
-            <li>
-              <a
-                href="#about"
-                title="Learn About Us"
-                className="text-gray-400 hover:text-white"
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                title="Our Address"
-                className="text-gray-400 hover:text-white"
-              >
-                Address
-              </a>
-            </li>
-            <li>
-              <Link
-                to="/privacy-policy"
-                title="Privacy Policy"
-                className="text-gray-400 hover:text-white"
-              >
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <a
-                href="#"
-                title="Customer Support & FAQ"
-                className="text-gray-400 hover:text-white"
-              >
-                Customer Support & FAQ
-              </a>
-            </li>
-          </ul>
+        <div className="flex flex-wrap gap-x-12 gap-y-6 lg:gap-x-24">
+          {footerLinks.map((link, index) => (
+            <Link
+              key={index}
+              to={link.href}
+              className={`${
+                link.text === "Terms and Condition"
+                  ? "text-white"
+                  : "text-gray-300"
+              } transition-colors hover:text-white`}
+            >
+              {link.text}
+            </Link>
+          ))}
         </div>
       </div>
-    </footer>
-  );
-};
+      <div className="w-full h-px mb-12 bg-gray-800" />
+      <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+        <p className="text-gray-400">© {getCurrentYear()} To-Go Mobility</p>
+        <div className="flex gap-6">
+          {socialMediaLinks.map((link, index) => (
+            <a
+              key={index}
+              href={link.href}
+              title={link.title}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white transition-colors hover:text-gray-300"
+            >
+              {link.icon}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
