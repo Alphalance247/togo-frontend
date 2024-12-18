@@ -1,3 +1,4 @@
+
 import hero from "./hero.png";
 import google from "./google-store.svg";
 import apple from "./apple-store.svg";
@@ -22,6 +23,11 @@ import EarnHero from "./earn-hero.png";
 import TourHero from "./tour-hero.png";
 import AutomobileHero from "./AutomobileHero.png"
 import VehicleHero from "./VehicleHero.png"
+import checkMarkIconGold from './checkMarkIconGold.png'
+import pieChartIconColored from './pieChartIconColored.png'
+import averageAvailabilityIcon from './rectangle399393.png'
+import distanceCoveredIcon from './distance-covered.png'
+import timeActiveIcon from './time-active.png'
 
 export {
   hero,
@@ -48,4 +54,9 @@ export {
   TourHero,
   AutomobileHero,
   VehicleHero
+  checkMarkIconGold,
+  pieChartIconColored,
+  averageAvailabilityIcon,
+  distanceCoveredIcon,
+  timeActiveIcon
 };

@@ -1,21 +1,23 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App.jsx';
-import { Provider } from 'react-redux';
-import { BrowserRouter as Router } from 'react-router-dom';
-import { configureStore } from '@reduxjs/toolkit';
-import './index.css';
-import messagesReducer from './reducers/messagesReducer.js';
-import notificationReducer from './reducers/notificationReducer.js';
-import tripNotificationReducer from './reducers/tripNotification.reducer.js';
-import userReducer from './reducers/userReducer.js';
-import ordersReducer from './reducers/ordersReducer.js';
-import tripsReducer from './reducers/tripsReducer.js';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App.jsx";
+import { Provider } from "react-redux";
+import { BrowserRouter as Router } from "react-router-dom";
+import { configureStore } from "@reduxjs/toolkit";
+import "./index.css";
+import messagesReducer from "./reducers/messagesReducer.js";
+import notificationReducer from "./reducers/notificationReducer.js";
+import tripNotificationReducer from "./reducers/tripNotification.reducer.js";
+import userReducer from "./reducers/userReducer.js";
+import ordersReducer from "./reducers/ordersReducer.js";
+import tripsReducer from "./reducers/tripsReducer.js";
 import ridesReducer from "./reducers/ridesReducer.js";
-import landmarksReducer from './reducers/landmarksReducer.js';
-import loaderReducer from './reducers/loaderReducer.js';
-import chatReducer from './reducers/chatReducer.js';
+import landmarksReducer from "./reducers/landmarksReducer.js";
+import loaderReducer from "./reducers/loaderReducer.js";
+import chatReducer from "./reducers/chatReducer.js";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+const queryClient = new QueryClient();
 
 const store = configureStore({
   reducer: {
@@ -32,12 +34,14 @@ const store = configureStore({
   },
 });
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Router>
-      <Provider store={store}>
-        <App />
-      </Provider>
+      <QueryClientProvider client={queryClient}>
+        <Provider store={store}>
+          <App />
+        </Provider>
+      </QueryClientProvider>
     </Router>
   </React.StrictMode>
 );

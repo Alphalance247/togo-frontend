@@ -4,18 +4,58 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { loginImage, logo } from '@assets';
 import { FaRegEyeSlash } from 'react-icons/fa';
 import { IoEyeOutline } from 'react-icons/io5';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { signInSchema } from '@/schemas/admin/authSchema';
+import { adminSignin } from '@/services/admin';
+import { useMutation } from '@tanstack/react-query';
+import { toggleLoader } from '@/reducers/loaderReducer.js';
+import { newNotification } from '@/reducers/notificationReducer';
+import { useDispatch } from 'react-redux';
+import { updateUser } from '@/reducers/userReducer';
+
 
 function SignIn() {
-  const { register, handleSubmit, formState: { errors }, setError } = useForm({
+  const dispatch = useDispatch();
+  const navigate = useNavigate()
+
+
+
+  const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: yupResolver(signInSchema)
   });
   const [passwordVisible, setPasswordVisible] = useState(false);
 
+  const loginMutation = useMutation({
+    mutationFn: adminSignin,
+    onMutate: async () => {
+      dispatch(toggleLoader(true));
+    },
+    onSuccess: (data) => {
+      dispatch(newNotification({
+        message: 'Login successful',
+        extraMessage: '',
+        type: 'success',
+      }));
+      window.localStorage.setItem(
+        "TogoUserData",
+        JSON.stringify(data)
+      );
+      dispatch(updateUser({ token: data.token, user: data.user }));
+      navigate('/admin/dashboard');
+    },
+    onError: (error) => {
+      dispatch(newNotification({
+        message: error.response?.data?.message || error.message,
+        type: 'error',
+      }));
+    },
+    onSettled: () => {
+      dispatch(toggleLoader(false));
+    },
+  });
+
   const onSubmit = (data) => {
-    console.log(data);
-    setError('email', { type: 'manual', message: 'Invalid email or password' });
+    loginMutation.mutate(data);
   };
 
   const togglePasswordVisibility = () => {
@@ -23,7 +63,7 @@ function SignIn() {
   };
 
   return (
-    <div>
+    <div className=''>
       <main className="flex flex-col items-center justify-center min-h-screen px-5 md:flex-row md:px-0">
         {/* Form Section */}
         <div 

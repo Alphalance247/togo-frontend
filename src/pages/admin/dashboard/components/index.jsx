@@ -3,5 +3,10 @@ import Layout from "./Layout";
 import Sidebar from "./Sidebar";
 import TopBar from "./Topbar";
 import RevenueChart from "./RevenueChart";
-
-export { Card, Layout, Sidebar, TopBar, RevenueChart };
+import DriverOperationsCard from "./DriverOperationsCard";
+import DriverEarningsCard from "./DriverEarningsCard";
+import ListOfDrivers from "./ListOfDrivers";
+import DriverProfileCard from "./DriverProfileCard";
+import RevenueStreamsCard from "./RevenueStreamsCard";
+import RegionalRevenueAnalysisCard from "./RegionalRevenueAnalysisCard";
+export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard, RegionalRevenueAnalysisCard  };
