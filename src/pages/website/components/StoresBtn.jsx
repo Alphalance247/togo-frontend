@@ -35,7 +35,7 @@ const StoresBtn = () => {
       <Link
         to="/"
         aria-label="Get the Web App"
-        className="z-10 flex items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg group hover:bg-secondary hover:text-white hover:bg-blend-darken"
+        className="z-10 flex items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg group hover:bg-gold-500 hover:text-white hover:bg-blend-darken"
       >
         <span className="text-xl whitespace-nowrap">Get the Web App</span>
         <img src={ArrowIcon} className="w-10 h-10 group-hover:invert" alt="Arrow icon" />

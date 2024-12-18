@@ -2,15 +2,23 @@ import React from "react";
 import { Footer, Hero, MainLayout } from "./components";
 import ArrowButton from "./components/ArrowButton";
 import { TourHero } from "../../../assets";
+import { AnimatedText } from "./components/magicui";
 
 const Tour = () => {
+const textList = [
+  "Tour",
+  "Conferences",
+  "Adventure",
+  "Modular Apartment",
+  "Shortlets"
+];
   return (
     <div className="max-w-screen-lg mx-auto">
       <MainLayout>
         <Hero
           head={
             <>
-              <span className="block text-secondary">Tour</span>
+              <AnimatedText textList={textList} interval={3000} />
               <span className="block">Made Accessible With Tour By To-Go.</span>
             </>
           }
