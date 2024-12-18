@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const AnimatedText = ({ textList, interval = 3000, color = 'text-secondary' }) => {
+const AnimatedText = ({ textList, interval = 3000, color = 'text-gold-500' }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
