@@ -74,7 +74,7 @@ const Header = () => {
         animate={{ x: isOpen ? 0 : "100%" }}
         exit={{ x: "100%" }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="fixed top-0 right-0 z-30 flex flex-col items-center w-full h-full gap-4 pt-32 bg-white border-r md:hidden border-r-gray-900"
+        className="fixed top-0 right-0 z-30 flex flex-col w-full h-full gap-4 px-8 pt-32 bg-white border-r md:hidden border-r-gray-900"
       >
         {/* Mobile Navigation Items */}
         {links.map((link) => (
@@ -83,36 +83,36 @@ const Header = () => {
               to={link.to}
               onClick={onClose}
               className={
-                location.pathname === link.to
-                  ? "text-gray-900 font-bold"
-                  : "hover:text-gray-700"
+               `text-lg text-start ${location.pathname === link.to
+                  ? "text-gray-900 font-bold text-lg"
+                  : "hover:text-gray-700"}`
               }
             >
               {link.label}
             </NavLink>
           </li>
         ))}
-        <li>
+        <li className="w-full mt-auto">
           <NavLink
             to="/signin"
             onClick={onClose}
             className={
               location.pathname === "signin"
                 ? "text-secondary font-medium"
-                : "hover:text-gray-700"
+                : "hover:text-gray-700 w-full block text-center mx-auto max-w-lg"
             }
           >
             Sign In
           </NavLink>
         </li>
-        <li>
+        <li className="w-full mb-20">
           <NavLink
             onClick={onClose}
             to="/signup/passenger"
             className={
               location.pathname === "/signup/passenger"
                 ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg"
-                : "bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800"
+                : "bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800 w-full block text-center mx-auto max-w-lg"
             }
           >
             Sign Up
