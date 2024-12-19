@@ -28,24 +28,52 @@ export const adminSignin = async (data) => {
   }
 };
 
-
 export const getDashboardData = async (token, view, startDate, dateCount) => {
-    try {
-      const response = await api.get("/dashboard", {
-        params: {
-          view,
-          start_date: startDate,
-          date_count: dateCount,
-        },
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-      });
-      return response.data;
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        throw new Error(error.response?.data?.message || "Failed to fetch dashboard data");
-      }
-      throw error;
+  try {
+    const response = await api.get("/dashboard", {
+      params: {
+        view,
+        start_date: startDate,
+        date_count: dateCount,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch dashboard data"
+      );
     }
+    throw error;
+  }
+};
+
+export const getUserAnalyticsData = async (token, order, query = null) => {
+  try {
+    const params = {
+      order,
+    };
+
+    if (query) {
+      params.search = query;
+    }
+
+    const response = await api.get("/user-analytics", {
+      params,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch dashboard data"
+      );
+    }
+    throw error;
+  }
 };

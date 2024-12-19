@@ -69,7 +69,7 @@ function RevenueChart({
   };
 
   return (
-    <div className="p-4 bg-white rounded-lg shadow-md min-h-[520px]">
+    <div className="p-4 bg-white rounded-lg shadow-md max-h-[80vh]">
       <div className="flex justify-between items-center">
         <div className="flex gap-4 items-end">
           <h2 className="font-semibold">Revenue Earned over time</h2>
@@ -191,7 +191,7 @@ function RevenueChart({
             </p>
           </div>
         ) : (
-          <div className="h-[430px] w-full flex items-center justify-center text-gray-500">
+          <div className="h-[500px] w-full flex items-center justify-center text-gray-500">
             <p>No data available</p>
           </div>
         ))}

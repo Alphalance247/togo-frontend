@@ -9,4 +9,5 @@ import ListOfDrivers from "./ListOfDrivers";
 import DriverProfileCard from "./DriverProfileCard";
 import RevenueStreamsCard from "./RevenueStreamsCard";
 import RegionalRevenueAnalysisCard from "./RegionalRevenueAnalysisCard";
-export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard, RegionalRevenueAnalysisCard  };
+import ScrollMenu from "./ScrollMenu"
+export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard, RegionalRevenueAnalysisCard, ScrollMenu  };
