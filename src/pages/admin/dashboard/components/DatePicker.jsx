@@ -21,7 +21,7 @@ import {
           variant={"outline"}
           disabled={isLoading}
           className={cn(
-            "w-[154px] justify-start text-left font-normal text-[10px]",
+            "w-[154px] justify-between text-left font-normal text-[10px]",
             !date && "text-muted-foreground"
           )}
         >
