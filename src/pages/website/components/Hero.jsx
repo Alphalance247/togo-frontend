@@ -28,7 +28,7 @@ const Hero = ({
             />
              {animateCircle && (
               <div className="absolute inset-0 m-auto w-[80%] h-[80%] animate-spin-slow">
-                <div className="absolute w-20 h-20 rounded-full bg-secondary" />
+                <div className="absolute w-20 h-20 rounded-full bg-gold-500" />
               </div>
             )}
           </div>

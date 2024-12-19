@@ -35,7 +35,7 @@ const Header = () => {
                 to={link.to}
                 className={
                   location.pathname === link.to
-                    ? "text-secondary font-medium"
+                    ? "text-gold-500 font-medium"
                     : "hover:text-gray-700"
                 }
               >
@@ -49,7 +49,7 @@ const Header = () => {
             to="/signin"
             className={
               location.pathname === "signin"
-                ? "text-secondary font-medium"
+                ? "text-gold-500 font-medium"
                 : "hover:text-gray-700"
             }
           >
@@ -98,7 +98,7 @@ const Header = () => {
             onClick={onClose}
             className={
               location.pathname === "signin"
-                ? "text-secondary font-medium"
+                ? "text-gold-500 font-medium"
                 : "hover:text-gray-700 w-full block text-center mx-auto max-w-lg"
             }
           >
