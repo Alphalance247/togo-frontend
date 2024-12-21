@@ -1,17 +1,18 @@
 import React from "react";
 import { Footer, Hero, MainLayout } from "./components";
-import ArrowButton from "./components/ArrowButton";
 import { TourHero } from "../../../assets";
 import { AnimatedText } from "./components/magicui";
+import { Benefits, CoreFeatures } from "./components";
+import { Link } from "react-router-dom";
 
 const Tour = () => {
-const textList = [
-  "Tour",
-  "Conferences",
-  "Adventure",
-  "Modular Apartment",
-  "Shortlets"
-];
+  const textList = [
+    "Tour",
+    "Adventure",
+    "Modular Apartment",
+    "Shortlets",
+    "ExploreFest",
+  ];
   return (
     <div className="max-w-screen-lg mx-auto">
       <MainLayout>
@@ -28,6 +29,18 @@ const textList = [
             alt: "Hero Image",
           }}
         />
+        <section className="container px-4 mx-auto text-center">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">
+            Explore, book, and stay - all in one platform.
+          </h1>
+        </section>
+        {/* <CoreFeatures />
+        <Benefits /> */}
+        <section className="container px-4 py-12 mx-auto text-center md:py-24">
+          <Link to="/register-events" className="px-8 py-4 text-lg font-semibold text-white transition-colors rounded-lg bg-zinc-900 hover:bg-zinc-800">
+            Register To Tour & Vibes Today
+          </Link>
+        </section>
       </MainLayout>
       <Footer />
     </div>

@@ -8,7 +8,13 @@ import { useHttpErrorInterceptor } from "./utils";
 /* Pages (Routes) */
 
 // Landing Page
-import { Passengers, Events, DriveAndEarn, Tour } from "./pages/website";
+import {
+  Passengers,
+  Events,
+  DriveAndEarn,
+  Tour,
+  EventRegistration,
+} from "./pages/website";
 
 //Onboarding/Authentication Screens
 import OnBoarding from "./pages/auth/OnBoarding";
@@ -67,7 +73,7 @@ import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
 // Admin Dashbord page
 import Dashboard from "./pages/admin/dashboard/Dashboard";
 import Permission from "./pages/admin/dashboard/Permission";
-import UserAnalytics from './pages/admin/dashboard/UserAnalytics'
+import UserAnalytics from "./pages/admin/dashboard/UserAnalytics";
 import FinancialAnalytics from "./pages/admin/dashboard/FinancialAnalytics";
 import DriverAnalytics from "./pages/admin/dashboard/DriverAnalytics";
 import OperationMetrics from "./pages/admin/dashboard/OperationMetrics";
@@ -121,6 +127,7 @@ const App = () => {
         <Route path="/tour" element={<Tour />} />
         <Route path="/drive-and-earn" element={<DriveAndEarn />} />
         <Route path="/" element={<OnBoarding />} />
+        <Route path="/register-events" element={<EventRegistration />} />
         <Route path="/404" element={<NotFound />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup/passenger" element={<PassengerSignup />} />
@@ -137,10 +144,19 @@ const App = () => {
         <Route path="/admin/permissions" element={<Permission />} />
 
         <Route path="/admin/user-analytics" element={<UserAnalytics />} />
-        <Route path="/admin/financial-analytics" element={<FinancialAnalytics />} />
+        <Route
+          path="/admin/financial-analytics"
+          element={<FinancialAnalytics />}
+        />
         <Route path="/admin/driver-analytics" element={<DriverAnalytics />} />
-        <Route path="/admin/driver-analytics/:driverId" element={<DriverProfile />} />
-        <Route path="/admin/driver-analytics/:driverId/all-rides" element={<AllRidesByDriver />} />
+        <Route
+          path="/admin/driver-analytics/:driverId"
+          element={<DriverProfile />}
+        />
+        <Route
+          path="/admin/driver-analytics/:driverId/all-rides"
+          element={<AllRidesByDriver />}
+        />
         <Route path="/admin/operation-metrics" element={<OperationMetrics />} />
         <Route path="/admin/reports" element={<Reports />} />
         <Route path="/admin/prompt-cards" element={<PromptCards />} />

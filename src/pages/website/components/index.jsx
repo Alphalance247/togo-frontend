@@ -8,6 +8,9 @@ import BlurFade from "./magicui/blur-fade";
 import EventAttendees from "./EventAttendees";
 import EventLogistics from "./EventLogistics";
 import Footer from "./Footer";
+import StoresBtn from "./StoresBtn";
+import Benefits from "./Benefits";
+import CoreFeatures from "./CoreFeatures";
 
 export {
   Header,
@@ -20,4 +23,7 @@ export {
   EventAttendees,
   EventLogistics,
   Footer,
+  StoresBtn,
+  Benefits,
+  CoreFeatures,
 };

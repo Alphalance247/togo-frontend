@@ -28,6 +28,7 @@ import pieChartIconColored from './pieChartIconColored.png'
 import averageAvailabilityIcon from './rectangle399393.png'
 import distanceCoveredIcon from './distance-covered.png'
 import timeActiveIcon from './time-active.png'
+import tourBenefits from './tour-benefits.png'
 
 export {
   hero,
@@ -58,5 +59,6 @@ export {
   pieChartIconColored,
   averageAvailabilityIcon,
   distanceCoveredIcon,
-  timeActiveIcon
+  timeActiveIcon,
+  tourBenefits
 };
