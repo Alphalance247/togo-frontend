@@ -1,4 +1,7 @@
 import axios from "axios";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import calendar from "dayjs/plugin/calendar";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { newNotification } from "./reducers/notificationReducer";
@@ -16,7 +19,7 @@ export const isValidPhoneNumber = (phoneNumber) => {
 
 export const isValidPassword = (password) => {
   const passwordRegex =
-  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W)[A-Za-z\d\W]{8,}$/
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W)[A-Za-z\d\W]{8,}$/;
   return passwordRegex.test(password);
 };
 
@@ -49,7 +52,11 @@ export const getCurrentTime = () => {
 export const signout = (navigate, dispatch, message = null) => {
   dispatch(
     newNotification({
-      message: !message ? "Logged out!" : (message === true ? "Session timeout!" : message),
+      message: !message
+        ? "Logged out!"
+        : message === true
+        ? "Session timeout!"
+        : message,
       extraMessage: !message ? "" : "Kindly signin again",
       type: "warning",
     })
@@ -92,7 +99,34 @@ export const getCurrentYear = () => new Date().getFullYear();
 
 export const truncateString = (str) => {
   if (str.length > 90) {
-      return str.substring(0, 87) + '...';
+    return str.substring(0, 87) + "...";
   }
   return str;
+};
+
+export const formatLastLogin = (timestamp) => {
+  dayjs.extend(relativeTime);
+  dayjs.extend(calendar);
+  if (!timestamp) return "Null";
+
+  const loginDate = dayjs(timestamp);
+  const now = dayjs();
+
+  // Check if same day
+  if (loginDate.isSame(now, "day")) {
+    return `Today at ${loginDate.format("h:mm A")}`;
+  }
+
+  // Check if yesterday
+  if (loginDate.isSame(now.subtract(1, "day"), "day")) {
+    return `Yesterday at ${loginDate.format("h:mm A")}`;
+  }
+
+  // Check if same week
+  if (loginDate.isSame(now, "week")) {
+    return `${loginDate.format("dddd")} at ${loginDate.format("h:mm A")}`;
+  }
+
+  // Default format for older dates
+  return `${loginDate.format("YYYY-MM-DD")} at ${loginDate.format("h:mm A")}`;
 };
