@@ -6,10 +6,9 @@ import { Layout, ScrollMenu } from "./components";
 import { useSelector } from "react-redux";
 import { getUserAnalyticsData } from "@/services/admin";
 import { Skeleton } from "@mui/material";
-import dayjs from "dayjs";
-import relativeTime from "dayjs/plugin/relativeTime";
-import calendar from "dayjs/plugin/calendar";
+
 import { SearchPopover } from "./components";
+import { formatLastLogin } from "@/utils";
 
 function UserAnalyticsTable() {
   const { token } = useSelector((state) => state.user);
@@ -48,33 +47,7 @@ function UserAnalyticsTable() {
     }
   };
 
-  dayjs.extend(relativeTime);
-  dayjs.extend(calendar);
-
-  const formatLastLogin = (timestamp) => {
-    if (!timestamp) return "Null";
-
-    const loginDate = dayjs(timestamp);
-    const now = dayjs();
-
-    // Check if same day
-    if (loginDate.isSame(now, "day")) {
-      return `Today at ${loginDate.format("h:mm A")}`;
-    }
-
-    // Check if yesterday
-    if (loginDate.isSame(now.subtract(1, "day"), "day")) {
-      return `Yesterday at ${loginDate.format("h:mm A")}`;
-    }
-
-    // Check if same week
-    if (loginDate.isSame(now, "week")) {
-      return `${loginDate.format("dddd")} at ${loginDate.format("h:mm A")}`;
-    }
-
-    // Default format for older dates
-    return `${loginDate.format("YYYY-MM-DD")} at ${loginDate.format("h:mm A")}`;
-  };
+ 
 
   return (
     <div className="w-full poppins ">
