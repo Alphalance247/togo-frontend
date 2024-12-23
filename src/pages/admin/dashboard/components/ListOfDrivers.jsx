@@ -277,7 +277,7 @@ const ListOfDrivers = () => {
                     {driver.vehicle?.type}
                   </td>
                   <td className="py-2 px-4 text-left w-[1%]">
-                    {driver.vehicle.seat_cap}
+                    {driver.vehicle?.seat_cap}
                   </td>
                   <td className="py-2 px-4 text-left w-[35%]">
                     {formatLastLogin(driver.last_login) || "Null"}
