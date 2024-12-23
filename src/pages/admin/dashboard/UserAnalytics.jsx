@@ -2,13 +2,15 @@ import React, { useState } from "react";
 import Funnel from "../../../../assets/Funnel.png";
 import { CiSearch } from "react-icons/ci";
 import { useQuery } from "@tanstack/react-query";
-import { Layout, ScrollMenu } from "./components";
+import { Layout, ScrollMenu, LoadingTableRows } from "./components";
 import { useSelector } from "react-redux";
 import { getUserAnalyticsData } from "@/services/admin";
 import { Skeleton } from "@mui/material";
 
 import { SearchPopover } from "./components";
 import { formatLastLogin } from "@/utils";
+import useScrollPagination from "@/hooks/usePagination";
+import EmptyTableRows from "./components/EmptyTableRows";
 
 function UserAnalyticsTable() {
   const { token } = useSelector((state) => state.user);
@@ -26,26 +28,7 @@ function UserAnalyticsTable() {
     users = data.results;
   }
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 12;
-
-  // Calculate pagination
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentUsers = users.slice(indexOfFirstItem, indexOfLastItem);
-  const totalPages = Math.ceil(users.length / itemsPerPage);
-
-  const handleNext = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage(currentPage + 1);
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-    }
-  };
+  const {currentItems, currentPage, totalPages, handleNext, handlePrevious} = useScrollPagination(users)
 
  
 
@@ -111,28 +94,13 @@ function UserAnalyticsTable() {
           </thead>
           {isLoading && (
             <tbody>
-              {[...Array(12)].map((_, index) => (
-                <tr key={index} className="border-b border-gray-200">
-                  <td colSpan="8" className="py-2 px-4">
-                    <div className="flex items-center justify-between gap-4">
-                      <Skeleton variant="text" width="10%" height={40} />{" "}
-                      <Skeleton variant="text" width="10%" height={40} />{" "}
-                      <Skeleton variant="text" width="10%" height={40} />{" "}
-                      <Skeleton variant="text" width="10%" height={40} />{" "}
-                      <Skeleton variant="text" width="10%" height={40} />{" "}
-                      <Skeleton variant="text" width="10%" height={40} />{" "}
-                      <Skeleton variant="text" width="10%" height={40} />{" "}
-                      <Skeleton variant="text" width="10%" height={40} />{" "}
-                    </div>
-                  </td>
-                </tr>
-              ))}
+             <LoadingTableRows />
             </tbody>
           )}
           {!isLoading && (
             <tbody className="text-gray-600 text-[10.26px] font-light relative">
-              {currentUsers.length > 0 ? (
-                currentUsers.map((user, index) => (
+              {currentItems.length > 0 ? (
+                currentItems.map((user, index) => (
                   <>
                     <tr
                       key={index}
@@ -184,16 +152,7 @@ function UserAnalyticsTable() {
                   </p>
                 </div>
               )}
-              {/* Empty placeholder rows */}
-              {currentUsers.length > 0 && [...Array(12 - currentUsers.length)].map((_, index) => (
-                <tr
-                  key={`empty-${index}`}
-                  className="border-b border-gray-200 h-[60px]" // Same height as data rows
-                >
-                  <td className="py-2 px-4 w-[30%]">&nbsp;</td>
-                  <td className="py-2 px-4 w-[20%]">&nbsp;</td>
-                </tr>
-              ))}
+              {currentItems.length > 0 && <EmptyTableRows totalItems={currentItems.length}/>}
             </tbody>
           )}
 

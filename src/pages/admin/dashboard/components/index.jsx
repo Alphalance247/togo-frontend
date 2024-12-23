@@ -11,4 +11,5 @@ import RevenueStreamsCard from "./RevenueStreamsCard";
 import RegionalRevenueAnalysisCard from "./RegionalRevenueAnalysisCard";
 import ScrollMenu from "./ScrollMenu";
 import SearchPopover from "./SearchPopover"
-export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard, RegionalRevenueAnalysisCard, ScrollMenu, SearchPopover  };
+import LoadingTableRows from "./LoadingTableRows"
+export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard, RegionalRevenueAnalysisCard, ScrollMenu, SearchPopover, LoadingTableRows };
