@@ -71,7 +71,26 @@ export const getUserAnalyticsData = async (token, order, query = null) => {
   } catch (error) {
     if (error instanceof AxiosError) {
       throw new Error(
-        error.response?.data?.message || "Failed to fetch dashboard data"
+        error.response?.data?.message || "Failed to fetch user-analytics data"
+      );
+    }
+    throw error;
+  }
+};
+
+
+export const getListOfDrivers = async (token) => {
+  try {
+    const response = await api.get("/drivers", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch drivers data"
       );
     }
     throw error;

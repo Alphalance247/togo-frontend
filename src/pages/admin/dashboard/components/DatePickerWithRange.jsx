@@ -29,11 +29,10 @@ export default function DatePickerWithRange({
             id="date"
             variant={"outline"}
             className={cn(
-              "w-[300px] justify-start text-left font-normal",
+              "w-[200px] justify-between text-left font-normal text-[10px]",
               !date && "text-muted-foreground"
             )}
           >
-            <CalendarIcon />
             {date?.from ? (
               date.to ? (
                 <>
@@ -46,6 +45,8 @@ export default function DatePickerWithRange({
             ) : (
               <span>Pick a date</span>
             )}
+            <CalendarIcon />
+
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">

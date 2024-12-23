@@ -4,156 +4,191 @@ import Funnel from "@assets/Funnel.png";
 import { CiSearch } from "react-icons/ci";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { getListOfDrivers } from "@/services/admin";
+import { useSelector } from "react-redux";
+import useScrollPagination from "@/hooks/usePagination";
+import ScrollMenu from "./ScrollMenu";
+import LoadingTableRows from "./LoadingTableRows";
+import EmptyTableRows from "./EmptyTableRows";
+import { formatLastLogin } from "@/utils";
 
 const ListOfDrivers = () => {
   const navigate = useNavigate();
+  const { token } = useSelector((state) => state.user);
 
-  const drivers = [
-    {
-      id: 0,
-      name: "Sodiq Adeshile-Cole",
-      contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
-      location: "Lagos",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Bus",
-      status: "Active",
-      numberOfSeats: 10,
-    },
-    {
-      id: 1,
-      name: "Amarachie Eze",
-      contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
-      location: "Oyo",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Bus",
-      status: "Inactive",
-      numberOfSeats: 10,
-    },
-    {
-        id: 2,
-      name: "Sodiq Adeshile-Cole",
-      contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
-      location: "Lagos",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Car",
-      status: "Active",
-      numberOfSeats: 4,
-    },
-    {
-      id: 3,
-      name: "Amarachie Eze",
-      contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
-      location: "Oyo",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Bus",
-      status: "Inactive",
-      numberOfSeats: 10,
-    },
-    {
-      id: 4,
-      name: "Sodiq Adeshile-Cole",
-      contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
-      location: "Lagos",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Car",
-      status: "Active",
-      numberOfSeats: 4,
-    },
-    {
-      id: 5,
-      name: "Amarachie Eze",
-      contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
-      location: "Oyo",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Bus",
-      status: "Inactive",
-      numberOfSeats: 10,
-    },
-    {
-      id: 6,
-      name: "Sodiq Adeshile-Cole",
-      contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
-      location: "Lagos",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Car",
-      status: "Active",
-      numberOfSeats: 4,
-    },
-    {
-      id: 7,
-      name: "Amarachie Eze",
-      contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
-      location: "Oyo",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Bus",
-      status: "Inactive",
-      numberOfSeats: 10,
-    },
-    {
-      id: 8,
-      name: "Sodiq Adeshile-Cole",
-      contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
-      location: "Lagos",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Car",
-      status: "Active",
-      numberOfSeats: 4,
-    },
-    {
-      id: 9,
-      name: "Amarachie Eze",
-      contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
-      location: "Oyo",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Bus",
-      status: "Inactive",
-      numberOfSeats: 10,
-    },
-    {
-      id: 10,
-      name: "Sodiq Adeshile-Cole",
-      contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
-      location: "Lagos",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Car",
-      status: "Active",
-      numberOfSeats: 4,
-    },
-    {
-      id: 11,
-      name: "Amarachie Eze",
-      contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
-      location: "Oyo",
-      regDate: { date: "12/12/2023", time: "02:30 AM" },
-      lastLogin: "Today at 02:30 AM",
-      totalSessions: 48,
-      vehicleType: "Bus",
-      status: "Inactive",
-      numberOfSeats: 10,
-    },
-  ];
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["driversData"],
+    queryFn: () => getListOfDrivers(token),
+  });
+
+  let drivers = [];
+
+  if (data) {
+    drivers = data.drivers;
+  }
+
+  // const drivers = [
+  //   {
+  //     id: 0,
+  //     name: "Sodiq Adeshile-Cole",
+  //     contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
+  //     location: "Lagos",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Bus",
+  //     status: "Active",
+  //     numberOfSeats: 10,
+  //   },
+  //   {
+  //     id: 1,
+  //     name: "Amarachie Eze",
+  //     contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
+  //     location: "Oyo",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Bus",
+  //     status: "Inactive",
+  //     numberOfSeats: 10,
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Sodiq Adeshile-Cole",
+  //     contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
+  //     location: "Lagos",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Car",
+  //     status: "Active",
+  //     numberOfSeats: 4,
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Amarachie Eze",
+  //     contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
+  //     location: "Oyo",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Bus",
+  //     status: "Inactive",
+  //     numberOfSeats: 10,
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Sodiq Adeshile-Cole",
+  //     contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
+  //     location: "Lagos",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Car",
+  //     status: "Active",
+  //     numberOfSeats: 4,
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "Amarachie Eze",
+  //     contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
+  //     location: "Oyo",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Bus",
+  //     status: "Inactive",
+  //     numberOfSeats: 10,
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Sodiq Adeshile-Cole",
+  //     contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
+  //     location: "Lagos",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Car",
+  //     status: "Active",
+  //     numberOfSeats: 4,
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "Amarachie Eze",
+  //     contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
+  //     location: "Oyo",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Bus",
+  //     status: "Inactive",
+  //     numberOfSeats: 10,
+  //   },
+  //   {
+  //     id: 8,
+  //     name: "Sodiq Adeshile-Cole",
+  //     contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
+  //     location: "Lagos",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Car",
+  //     status: "Active",
+  //     numberOfSeats: 4,
+  //   },
+  //   {
+  //     id: 9,
+  //     name: "Amarachie Eze",
+  //     contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
+  //     location: "Oyo",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Bus",
+  //     status: "Inactive",
+  //     numberOfSeats: 10,
+  //   },
+  //   {
+  //     id: 10,
+  //     name: "Sodiq Adeshile-Cole",
+  //     contact: { email: "sodiqades@gmail.com", phone: "+23423456789" },
+  //     location: "Lagos",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Car",
+  //     status: "Active",
+  //     numberOfSeats: 4,
+  //   },
+  //   {
+  //     id: 11,
+  //     name: "Amarachie Eze",
+  //     contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
+  //     location: "Oyo",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Bus",
+  //     status: "Inactive",
+  //     numberOfSeats: 10,
+  //   },
+  //   {
+  //     id: 12,
+  //     name: "Amarachie Eze",
+  //     contact: { email: "amarchieeze@gmail.com", phone: "+23498765432" },
+  //     location: "Oyo",
+  //     regDate: { date: "12/12/2023", time: "02:30 AM" },
+  //     lastLogin: "Today at 02:30 AM",
+  //     totalSessions: 48,
+  //     vehicleType: "Bus",
+  //     status: "Inactive",
+  //     numberOfSeats: 10,
+  //   },
+  // ];
+
+  const { currentItems, currentPage, totalPages, handleNext, handlePrevious } =
+    useScrollPagination(drivers);
 
   return (
     <div>
@@ -164,7 +199,7 @@ const ListOfDrivers = () => {
               <div className="flex justify-between items-center">
                 <div className="flex gap-4 items-end">
                   <h2 className="text-lg font-semibold">List of drivers</h2>
-                  <p className="text-green-400 text-[10px]">128 active</p>
+                  <p className="text-green-400 text-[10px]">{data && data.summary.active_drivers} active</p>
                 </div>
                 <div className="flex items-center gap-1">
                   <Button className="bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]">
@@ -198,69 +233,94 @@ const ListOfDrivers = () => {
               Vehicle Type
             </th>
             <th className="py-3 px-4 text-left whitespace-nowrap">
-              Number Of Seats
+              No. Of Seats
             </th>
             <th className="py-3 px-4 text-left whitespace-nowrap">
               Last Login
             </th>
-            <th className="py-3 px-4 text-left whitespace-nowrap">
+            {/* <th className="py-3 px-4 text-left whitespace-nowrap">
               Total Sessions
-            </th>
+            </th> */}
             <th className="py-3 px-4 text-left whitespace-nowrap">Status</th>
           </tr>
         </thead>
-        <tbody className="text-gray-600 text-[10.26px] font-light">
-          {drivers.map((driver) => (
-            <tr
-              key={driver.id}
-              className="border-b border-gray-200 hover:bg-gray-100 cursor-pointer"
-              onClick={() => navigate(`/admin/driver-analytics/${driver.id}`)}
-            >
-              <td className="py-2 px-4 text-left whitespace-nowrap">
-                {driver.name}
-              </td>
-              <td className="py-2 px-4 text-left whitespace-nowrap">
-                <div>{driver.contact.email}</div>
-                <div>{driver.contact.phone}</div>
-              </td>
-              <td className="py-2 px-4 text-left whitespace-nowrap">
-                {driver.location}
-              </td>
-              <td className="py-2 px-4 text-left whitespace-nowrap">
-                <div>{driver.regDate.date}</div>
-                <div>{driver.regDate.time}</div>
-              </td>
-              <td className="py-2 px-4 text-left whitespace-nowrap">
-                {driver.vehicleType}
-              </td>
-              <td className="py-2 px-4 text-left whitespace-nowrap">
-                {driver.numberOfSeats}
-              </td>
-              <td className="py-2 px-4 text-left whitespace-nowrap">
-                {driver.lastLogin}
-              </td>
-              <td className="py-2 px-4 text-left whitespace-nowrap">
-                {driver.totalSessions}
-              </td>
-              <td
-                className={`py-2 px-4 text-left ${
-                  driver.status === "Active" ? "text-green-500" : "text-red-500"
-                } whitespace-nowrap`}
-              >
-                {driver.status}
-              </td>
-            </tr>
-          ))}
-        </tbody>
+        {isLoading && (
+          <tbody>
+            <LoadingTableRows />
+          </tbody>
+        )}
+        {!isLoading && (
+          <tbody className="text-gray-600 text-[10.26px] font-light relative">
+            {currentItems.length > 0 ? (
+              currentItems.map((driver) => (
+                <tr
+                  key={driver.id}
+                  className="border-b border-gray-200 hover:bg-gray-100 cursor-pointer"
+                  onClick={() =>
+                    navigate(`/admin/driver-analytics/${driver.id}`)
+                  }
+                >
+                  <td className="py-2 px-4 text-left w-[30%]">
+                    {driver.first_name} {driver.last_name}
+                  </td>
+                  <td className="py-2 px-4 text-left w-[20%]">
+                    <div>{driver.email}</div>
+                    <div>{driver.phone_no}</div>
+                  </td>
+                  <td className="py-2 px-4 text-left w-[15%]">
+                    {driver.lga || "Null"}, {driver.state || "Null"}
+                  </td>
+                  <td className="py-2 px-4 text-left w-[3%]">
+                    <div>{driver.created_at}</div>
+                  </td>
+                  <td className="py-2 px-4 text-left w-[3%]">
+                    {driver.vehicle.type}
+                  </td>
+                  <td className="py-2 px-4 text-left w-[1%]">
+                    {driver.vehicle.seat_cap}
+                  </td>
+                  <td className="py-2 px-4 text-left w-[35%]">
+                    {formatLastLogin(driver.last_login) || "Null"}
+                  </td>
+                  {/* <td className="py-2 px-4 text-left w-[2%]">
+                    {driver.totalSessions}
+                  </td> */}
+                  <td
+                    className={`py-2 px-4 text-left w-[3%] ${
+                      driver.online_status === false
+                        ? "text-red-500"
+                        : "text-green-500"
+                    } `}
+                  >
+                    {driver.online_status === false ? "Inactive" : "Active"}
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <div className="absolute top-0 bottom-0 right-0 left-0 flex items-center justify-center text-gray-500">
+                <p className="text-[20px] text-center w-full font-normal">
+                  No data available
+                </p>
+              </div>
+            )}
+
+            {currentItems.length > 0 && (
+              <EmptyTableRows totalItems={currentItems.length} />
+            )}
+          </tbody>
+        )}
 
         <tfoot>
           <tr>
             <td colSpan="8">
               <div className="w-full flex justify-between items-center bg-white py-3 px-4">
-                <button className="border border-gray-300 rounded-lg p-2 text-sm">
-                  Scroll
-                </button>
-                <div className="text-right text-[11.11px]">1902 results</div>
+                <ScrollMenu
+                  onNext={handleNext}
+                  onPrevious={handlePrevious}
+                  canGoNext={currentPage < totalPages}
+                  canGoPrevious={currentPage > 1}
+                />
+                <div className="text-right text-[11.11px]">{data && data.summary.total_drivers} results</div>
               </div>
             </td>
           </tr>
