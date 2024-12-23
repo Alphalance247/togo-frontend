@@ -274,7 +274,7 @@ const ListOfDrivers = () => {
                     <div>{driver.created_at}</div>
                   </td>
                   <td className="py-2 px-4 text-left w-[3%]">
-                    {driver.vehicle.type}
+                    {driver.vehicle?.type}
                   </td>
                   <td className="py-2 px-4 text-left w-[1%]">
                     {driver.vehicle.seat_cap}
