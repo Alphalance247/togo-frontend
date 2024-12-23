@@ -34,8 +34,8 @@ const Tour = () => {
             Explore, book, and stay - all in one platform.
           </h1>
         </section>
-        {/* <CoreFeatures />
-        <Benefits /> */}
+        <CoreFeatures />
+        <Benefits />
         <section className="container px-4 py-12 mx-auto text-center md:py-24">
           <Link to="/register-events" className="px-8 py-4 text-lg font-semibold text-white transition-colors rounded-lg bg-zinc-900 hover:bg-zinc-800">
             Register To Tour & Vibes Today

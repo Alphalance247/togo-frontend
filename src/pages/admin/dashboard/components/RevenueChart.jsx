@@ -16,6 +16,7 @@ import { useNavigate } from "react-router-dom";
 import DatePicker from "./DatePicker";
 import Skeleton from "@mui/material/Skeleton";
 import { format } from "date-fns";
+import { debounce } from 'lodash';
 
 function RevenueChart({
   isLoading,
@@ -68,6 +69,8 @@ function RevenueChart({
     return null;
   };
 
+  
+
   return (
     <div className="p-4 bg-white rounded-lg shadow-md max-h-[80vh]">
       <div className="flex justify-between items-center">
@@ -119,11 +122,10 @@ function RevenueChart({
           <div className="flex items-center gap-2">
             <p className="text-[#1D1E1D]">Up to</p>
             <Input
-              disabled={isLoading}
               className="w-[49px] height-[44px] bg-[#f3f3f3]"
               placeholder="25"
               value={dateCount}
-              onChange={(e) => setDateCount(e.target.value)}
+              onChange={e => setDateCount(e.target.value)}
             />
             <p className="text-[#1D1E1D]">
               {view === "daily" && "days"}
