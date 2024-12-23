@@ -270,8 +270,8 @@ const ListOfDrivers = () => {
                   <td className="py-2 px-4 text-left w-[15%]">
                     {driver.lga || "Null"}, {driver.state || "Null"}
                   </td>
-                  <td className="py-2 px-4 text-left w-[3%]">
-                    <div>{driver.created_at}</div>
+                  <td className="py-2 px-4 text-left w-[11%]">
+                    <div>{driver.created_at.split("T")[0]}</div>
                   </td>
                   <td className="py-2 px-4 text-left w-[3%]">
                     {driver.vehicle?.type}
