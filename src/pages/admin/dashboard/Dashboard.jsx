@@ -26,7 +26,7 @@ function Dashboard() {
       title: "Total Rides",
       value: data?.total_rides_completed,
       percentageChange: 1.2,
-      link: "/rides",
+      link: "/admin/dashboard/rides",
       lineColor: "#8a7d14",
       chartData: [
         { name: "Page A", uv: 4000, pv: 2400, amt: 2400 },
