@@ -1,20 +1,15 @@
 import { Skeleton } from '@mui/material';
 
-const LoadingTableRows = ({ count = 12 }) => {
+const LoadingTableRows = ({ row = 12, column = 8, width= 10 }) => {
   return (
     <>
-      {[...Array(count)].map((_, index) => (
+      {[...Array(row)].map((_, index) => (
         <tr key={index} className="border-b border-gray-200">
           <td colSpan="8" className="py-2 px-4">
             <div className="flex items-center justify-between gap-4">
-              <Skeleton variant="text" width="10%" height={40} />
-              <Skeleton variant="text" width="10%" height={40} />
-              <Skeleton variant="text" width="10%" height={40} />
-              <Skeleton variant="text" width="10%" height={40} />
-              <Skeleton variant="text" width="10%" height={40} />
-              <Skeleton variant="text" width="10%" height={40} />
-              <Skeleton variant="text" width="10%" height={40} />
-              <Skeleton variant="text" width="10%" height={40} />
+            {[...Array(column)].map((_, index) => (
+              <Skeleton variant="text" width={`${width}%`} height={40} />
+            ))}
             </div>
           </td>
         </tr>

@@ -51,6 +51,32 @@ export const getDashboardData = async (token, view, startDate, dateCount) => {
   }
 };
 
+export const getTotalRidesData = async token => {
+  try {
+    // const params = {
+    //   order,
+    // };
+
+    // if (query) {
+    //   params.search = query;
+    // }
+
+    const response = await api.get("/dashboard/total-rides", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch user-analytics data"
+      );
+    }
+    throw error;
+  }
+};
+
 export const getUserAnalyticsData = async (token, order, query = null) => {
   try {
     const params = {

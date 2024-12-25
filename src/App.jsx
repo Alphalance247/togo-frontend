@@ -76,6 +76,7 @@ import PromptCards from "./pages/admin/dashboard/PromptCards";
 import EmailAds from "./pages/admin/dashboard/EmailAds";
 import DriverProfile from "./pages/admin/dashboard/DriverProfile";
 import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
+import TotalRides from "./pages/admin/dashboard/TotalRides";
 // import PromptCart from "./pages/admin/dashboard/PromptCards";
 
 import EditProfile from "./pages/common/EditProfile";
@@ -134,6 +135,7 @@ const App = () => {
         <Route path="/admin/reset-password" element={<AdminResetPassword />} />
 
         <Route path="/admin/dashboard" element={<Dashboard />} />
+        <Route path="/admin/dashboard/rides" element={<TotalRides />} />
         <Route path="/admin/permissions" element={<Permission />} />
 
         <Route path="/admin/user-analytics" element={<UserAnalytics />} />
