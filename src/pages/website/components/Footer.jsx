@@ -45,7 +45,7 @@ const Footer = () => (
         <div className="max-w-xs space-y-6">
           <img src={logo} alt="To-Go Logo" className="w-[180px]" />
           <p className="leading-relaxed text-gray-300">
-            StreetAddress, SecondaryAddress(apartment, block), ZipCode, City, State, Country
+            2, Seriki Street Off Odunsi Road Bariga Lagos, Nigeria
           </p>
         </div>
         <div className="flex flex-wrap gap-x-12 gap-y-6 lg:gap-x-24">
