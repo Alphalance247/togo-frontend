@@ -1,12 +1,13 @@
 import axios from "axios";
 
-const devBaseUrl = 'https://event-api-dev.example.com';
-const productionBaseUrl = 'https://event-api.example.com';
+const devBaseUrl = 'https://togo-backend-development-app.azurewebsites.net';
+const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net';
 
 let baseUrl;
 
 if (import.meta.env.DEV || process.env.ENV === 'dev') {
     baseUrl = devBaseUrl;
+    console.log({baseUrl})
 } else {
     baseUrl = productionBaseUrl;
 }
@@ -16,23 +17,7 @@ export const eventService = {
         const config = {
             headers: { 'Content-Type': 'multipart/form-data' },
         };
-        const response = await axios.post(`${baseUrl}/events/register/`, formData, config);
-        return response;
-    },
-
-    getStates: async (token) => {
-        const config = {
-            headers: { Authorization: `Bearer ${token}` },
-        };
-        const response = await axios.get(`${baseUrl}/locations/states/`, config);
-        return response;
-    },
-
-    getLGAs: async (token, state) => {
-        const config = {
-            headers: { Authorization: `Bearer ${token}` },
-        };
-        const response = await axios.get(`${baseUrl}/locations/lgas/${state}/`, config);
+        const response = await axios.post(`${baseUrl}/event/create/`, formData, config);
         return response;
     }
 };

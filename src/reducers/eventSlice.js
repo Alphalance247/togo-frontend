@@ -1,21 +1,20 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  organiserName: '',
-  eventName: '',
+  name_of_organiser: '',
+  name_of_event: '',
   email: '',
-  phoneNumber: '',
+  phone_number: '',
   state: '',
   lga: '',
-  eventType: '',
-  estimatedAttendees: '',
-  venueAddress: '',
-  eventDate: '',
-  eventBanner: null,
-  isAllDay: false,
-  selectedDays: [],
-  startTime: '12:00',
-  endTime: '12:00',
+  event_type: '',
+  estimated_number_of_attendees: '',
+  event_venue_address: '',
+  date_of_event: null,
+  schedule: false,
+  pick_a_day: [],
+  start_time: '00:00',
+  end_time: '12:00',
   currentScreen: 'second',
   firstStepCompleted: false
 };

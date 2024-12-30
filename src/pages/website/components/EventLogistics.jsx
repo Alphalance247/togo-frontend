@@ -3,6 +3,7 @@ import event_icon from "../../../../assets/event_icon.png";
 import pre_book_icon from "../../../../assets/pre_book_icon.png";
 import options_icon from "../../../../assets/options_icon.png";
 import calender_icon from "../../../../assets/calender_icon.png";
+import { Link } from "react-router-dom";
 
 const EventLogistics = () => {
   return (
@@ -16,7 +17,7 @@ const EventLogistics = () => {
         </h1>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4">
           <div className="flex flex-col items-start">
-             <img width={60} height={60} src={event_icon} alt="event_icon" />
+            <img width={60} height={60} src={event_icon} alt="event_icon" />
             <h2 className="mt-2 mb-1 text-lg font-bold">
               Effortless Event Registration
             </h2>
@@ -26,7 +27,12 @@ const EventLogistics = () => {
             </p>
           </div>
           <div className="flex flex-col items-start">
-             <img width={60} height={60} src={pre_book_icon} alt="pre_book_icon" />
+            <img
+              width={60}
+              height={60}
+              src={pre_book_icon}
+              alt="pre_book_icon"
+            />
             <h2 className="mt-2 mb-1 text-lg font-bold">
               Pre-Book Rides for Attendees
             </h2>
@@ -36,15 +42,22 @@ const EventLogistics = () => {
             </p>
           </div>
           <div className="flex flex-col items-start">
-             <img width={60} height={60} src={options_icon} alt="options_icon" />
-            <h2 className="mt-2 mb-1 text-lg font-bold">Reliable Ride Options</h2>
+            <img width={60} height={60} src={options_icon} alt="options_icon" />
+            <h2 className="mt-2 mb-1 text-lg font-bold">
+              Reliable Ride Options
+            </h2>
             <p className="text-gray-700">
               From bus stops to destinations, provide your attendees with
               vetted, timely, and secure rides tailored to their needs.
             </p>
           </div>
           <div className="flex flex-col items-start">
-             <img width={60} height={60} src={calender_icon} alt="calender_icon" />
+            <img
+              width={60}
+              height={60}
+              src={calender_icon}
+              alt="calender_icon"
+            />
             <h2 className="mt-2 mb-1 text-lg font-bold">
               Enhanced Event Experience
             </h2>
@@ -56,9 +69,12 @@ const EventLogistics = () => {
           </div>
         </div>
         <div className="mt-5">
-          <button className="relative px-6 py-3 font-semibold text-white bg-black rounded custom-button">
+          <Link
+            to={"/register-events"}
+            className="relative px-6 py-3 font-semibold text-white bg-black rounded custom-button"
+          >
             Register your event today
-          </button>
+          </Link>
         </div>
       </div>
     </div>
