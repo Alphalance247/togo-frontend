@@ -72,8 +72,8 @@ const Notification = () => {
       <div
         className={`w-[90%] max-w-[390px] fixed top-4 z-[250] py-2 pl-6 rounded-[20px] flex gap-28 border ${getStyle()}`}
       >
-        <div className={"flex h-8 gap-3"}>
-          <img className="w-6 h-6 self-center" src={getIcon()} />
+        <div className={"flex h-auto gap-3"}>
+          <img className="self-center w-6 h-6" src={getIcon()} />
           <div className={!extraMessage ? "flex gap-2 items-center": "flex flex-col gap-1 items-center"}>
             <div className={`poppins w-full font-semibold xxsm:text-[11.5px] text-[13.33px] leading-4 text-[#121212] break-words ${extraMessage && 'self-start '}`}>
               {message}
@@ -86,7 +86,7 @@ const Notification = () => {
           </div>
         </div>
         <img
-          className="w-8 h-8 xxsm:w-7 xxsm:h-7 self-center xxsm:self-start absolute right-4 xxsm:right-2 "
+          className="absolute self-center w-8 h-8 xxsm:w-7 xxsm:h-7 xxsm:self-start right-4 xxsm:right-2 "
           src={NotificationCancelIcon}
           onClick={closeNotification}
         />

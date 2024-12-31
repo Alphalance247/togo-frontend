@@ -1,8 +1,5 @@
 import React from "react";
-import event_icon from "../../../../assets/event_icon.png";
-import pre_book_icon from "../../../../assets/pre_book_icon.png";
-import options_icon from "../../../../assets/options_icon.png";
-import calender_icon from "../../../../assets/calender_icon.png";
+import { Link } from "react-router-dom";
 
 const EventLogistics = () => {
   // Event organizing content
@@ -52,9 +49,11 @@ const EventLogistics = () => {
           ))}
         </div>
         <div className="mt-8 md:mt-16">
-          <button className="relative block w-full px-6 py-3 font-semibold text-white bg-black  rounded-[10px] custom-button md:w-fit">
-            Register your event today
-          </button>
+          <Link to={"/register-events"}>
+            <button className="relative block w-full px-6 py-3 font-semibold text-white bg-black  rounded-[10px] custom-button md:w-fit">
+              Register your event today
+            </button>
+          </Link>
         </div>
       </div>
     </div>
