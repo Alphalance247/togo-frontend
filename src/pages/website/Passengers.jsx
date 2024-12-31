@@ -11,10 +11,7 @@ import StoresBtn from "./components/StoresBtn";
 import { AnimatedText } from "./components/magicui";
 
 const Passengers = () => {
-  const textList = [
-    'From Anywhere You Are',
-    'To Anywhere You Want',
-  ];
+  const textList = ["From Anywhere You Are", "To Anywhere You Want"];
   return (
     <div className="max-w-screen-lg mx-auto">
       <MainLayout>

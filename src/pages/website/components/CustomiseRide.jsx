@@ -11,6 +11,7 @@ const CustomiseRide = () => {
         paragraph="Choose your route, set different bus stops, prices and destinations
             to make rides for passengers to be more convenient."
         buttonsComponent={<StoresBtn />}
+        classNameHeading={false}
         image={{
           src: frame1,
           alt: "Ride Booking Image",
