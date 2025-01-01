@@ -41,14 +41,15 @@ const footerLinks = [
 const Footer = () => (
   <footer className="py-16 text-white bg-black font-poppins">
     <div className="w-11/12 mx-auto">
-      <div className="flex items-center justify-between gap-8 mb-16 lg:flex-row">
+      <div className="flex-col items-center justify-between gap-8 mb-16 md:flex-row md:flex md:gap-4 md:items-start">
         <div className="max-w-xs space-y-6">
           <img src={logo} alt="To-Go Logo" className="w-[180px]" />
-          <p className="leading-relaxed text-gray-300">
-            2, Seriki Street Off Odunsi Road Bariga Lagos, Nigeria
+          <p className="text-sm text-gray-300">
+            Street Address, SecondaryAddress(apartment, block), ZipCode, City,
+            State, Country
           </p>
         </div>
-        <div className="flex flex-wrap gap-x-12 gap-y-6 lg:gap-x-24">
+        <div className="flex flex-col gap-y-8 mt-9 pl-3 md:flex md:flex-row md:flex-wrap md:gap-x-6 md:pl-0 md:gap-y-6 lg:gap-x-24">
           {footerLinks.map((link, index) => (
             <Link
               key={index}
@@ -64,23 +65,25 @@ const Footer = () => (
           ))}
         </div>
       </div>
-      <div className="w-full h-px mb-12 bg-gray-800" />
+      <div className="w-full h-[1.2px] mb-12 bg-white" />
       <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-        <p className="text-gray-400">© {getCurrentYear()} To-Go Mobility</p>
-        <div className="flex gap-6">
+        <div className="flex justify-between gap-6">
           {socialMediaLinks.map((link, index) => (
-            <a
-              key={index}
-              href={link.href}
-              title={link.title}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white transition-colors hover:text-gray-300"
-            >
-              {link.icon}
-            </a>
+            <div>
+              <a
+                key={index}
+                href={link.href}
+                title={link.title}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white transition-colors hover:text-gray-300"
+              >
+                {link.icon}
+              </a>
+            </div>
           ))}
         </div>
+        <p className="text-gray-400">© {getCurrentYear()} To-Go Mobility</p>
       </div>
     </div>
   </footer>

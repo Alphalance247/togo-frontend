@@ -16,7 +16,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="flex items-center justify-between my-10 space-x-20 md:justify-start">
+    <header className="flex items-center justify-between my-10 space-x-20 md:justify-start xmd:mb-14">
       <img src={darklogo} className="z-40" alt="Dark Logo" />
       {/* Mobile Navigation Icon */}
       <div
@@ -28,7 +28,7 @@ const Header = () => {
         {isOpen ? <AiOutlineClose size={20} /> : <AiOutlineMenu size={20} />}
       </div>
       <nav className="justify-between hidden w-4/5 md:flex">
-        <ul className="flex items-center gap-8">
+        <ul className="flex items-center gap-8 md:gap-4 lg:gap-8 xmd:gap-10">
           {links.map((link) => (
             <li key={link.to}>
               <Link
@@ -36,7 +36,7 @@ const Header = () => {
                 className={
                   location.pathname === link.to
                     ? "text-gold-500 font-medium"
-                    : "hover:text-gray-700"
+                    : "hover:text-gray-700 md:text-[15px] xmd:text-xl"
                 }
               >
                 {link.label}
@@ -44,13 +44,13 @@ const Header = () => {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-8 md:gap-6 lg:gap-8">
           <NavLink
             to="/signin"
             className={
               location.pathname === "signin"
-                ? "text-gold-500 font-medium"
-                : "hover:text-gray-700"
+                ? "text-gold-500 font-medium "
+                : "hover:text-gray-700 xmd:text-[19.2px]"
             }
           >
             Sign In
@@ -59,8 +59,8 @@ const Header = () => {
             to="/signup/passenger"
             className={
               location.pathname === "/signup/passenger"
-                ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg"
-                : "bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800"
+                ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg "
+                : "bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800 xmd:text-[19.2px]"
             }
           >
             Sign Up
@@ -82,11 +82,11 @@ const Header = () => {
             <NavLink
               to={link.to}
               onClick={onClose}
-              className={
-               `text-lg text-start ${location.pathname === link.to
+              className={`text-lg text-start ${
+                location.pathname === link.to
                   ? "text-gray-900 font-bold text-lg"
-                  : "hover:text-gray-700"}`
-              }
+                  : "hover:text-gray-700"
+              }`}
             >
               {link.label}
             </NavLink>

@@ -12,11 +12,11 @@ const ForBusiness = () => {
             tourists and others, to generate more revenue providing different
             ride services."
         buttonsComponent={<StoresBtn />}
+        classNameHeading={false}
         image={{
           src: frame2,
           alt: "Ride Sharing Image",
         }}
-        className="md:flex-row-reverse"
       />
     </SlideFade>
   );

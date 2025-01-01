@@ -57,6 +57,7 @@ const DriveAndEarn = () => {
             }
             paragraph="No matter your state, city, or town in Nigeria, you can make as much money From bus parks to bus stops, embrace technology and stay ahead with To Go as the future of transport unfolds."
             buttonsComponent={<StoresBtn />}
+            classNameHeading={false}
             image={{
               src: VehicleHero,
               alt: "Hero Image",
@@ -69,6 +70,7 @@ const DriveAndEarn = () => {
             head="Businesses Is Made Simple with To-Go With Your Automobiles"
             paragraph="Whether you own a private car fleet company, manage bus parks, run campus shuttles, or drive your car, To Go makes it easy to offer rides and connect passengers from bus stops to destinations with ease and efficiency."
             buttonsComponent={<StoresBtn />}
+            classNameHeading={false}
             image={{
               src: AutomobileHero,
               alt: "Hero Image",
