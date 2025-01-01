@@ -4,7 +4,7 @@ import { TourHero } from "../../../assets";
 import { AnimatedText } from "./components/magicui";
 import { Benefits, CoreFeatures } from "./components";
 import { Link } from "react-router-dom";
-import ArrowButton from "./components/ArrowButton";
+import { ArrowIcon } from "../../../assets";
 
 const Tour = () => {
   const textList = [
@@ -25,7 +25,17 @@ const Tour = () => {
             </>
           }
           paragraph="Effortlessly book your rides and stay in eco-friendly modular apartments, tailored for the modern tourist, traveler, explorer and you."
-          buttonsComponent={<ArrowButton title="🎟️ Secure Your Experience Today" className="font-bold"/>}
+          buttonsComponent={
+            <Link
+              to={"/register-events"}
+              className="z-10 flex hover:bg-gold-500 hover:text-white items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg md:w-[90%] hover:bg-blend-darken"
+            >
+              <span className={`font-bold text-xl whitespace-nowrap`}>
+                🎟️ Secure Your Experience Today
+              </span>
+              <img src={ArrowIcon} className="w-10 h-10" alt="chrome icon" />
+            </Link>
+          }
           image={{
             src: TourHero,
             alt: "Hero Image",
@@ -41,7 +51,7 @@ const Tour = () => {
         <section className="container px-4 py-12 mx-auto text-center md:py-24">
           <Link
             to="/register-events"
-            className="px-5 py-4 block w-full text-base font-semibold text-white transition-colors rounded-lg bg-zinc-900 hover:bg-zinc-800 sm:px-8 sm:text-lg md:w-fit"
+            className="block w-full px-5 py-4 text-base font-semibold text-white transition-colors rounded-lg bg-zinc-900 hover:bg-zinc-800 sm:px-8 sm:text-lg md:w-fit"
           >
             Register To Tour & Vibes Today
           </Link>
