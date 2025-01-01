@@ -37,7 +37,10 @@ const Tour = () => {
         <CoreFeatures />
         <Benefits />
         <section className="container px-4 py-12 mx-auto text-center md:py-24">
-          <Link to="/register-events" className="px-8 py-4 text-lg font-semibold text-white transition-colors rounded-lg bg-zinc-900 hover:bg-zinc-800">
+          <Link
+            to="/register-events"
+            className="px-5 py-4 block w-full text-base font-semibold text-white transition-colors rounded-lg bg-zinc-900 hover:bg-zinc-800 sm:px-8 sm:text-lg md:w-fit"
+          >
             Register To Tour & Vibes Today
           </Link>
         </section>
