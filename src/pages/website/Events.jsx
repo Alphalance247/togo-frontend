@@ -29,7 +29,7 @@ const Events = () => {
               <span className="block">In Nigeria</span>
             </>
           }
-          paragraph="With To Go, you get assured reliable ride services for your events. From concerts to hangouts, we connect event attendees to their destinations with ease, convenience, and affordability."
+          paragraph="With To Go, you get assured reliable ride services for your events. From concerts to hangouts, we connect events attendees to their destinations with ease, convenience, and affordability."
           buttonsComponent={<ArrowButton title="Register  Event, Get Rides" />}
           image={{
             src: AboutHero,
