@@ -3,19 +3,18 @@ import { Footer, Hero, MainLayout } from "./components";
 import { AboutHero } from "../../../assets";
 import ArrowButton from "./components/ArrowButton";
 import { AnimatedText } from "./components/magicui";
-import {EventAttendees, EventLogistics} from "./components";
+import { EventAttendees, EventLogistics } from "./components";
 
 const Events = () => {
-
   const textList = [
-    'Conferences',
-    'Trade Shows',
-    'Weddings',
-    'Corporate Meetings',
-    'Tours',
-    'Art Exhibitions',
-    'Festivals',
-    'Tech Events',
+    "Conferences",
+    "Trade Shows",
+    "Weddings",
+    "Corporate Meetings",
+    "Tours",
+    "Art Exhibitions",
+    "Festivals",
+    "Tech Events",
   ];
 
   return (
@@ -30,14 +29,14 @@ const Events = () => {
               <span className="block">In Nigeria</span>
             </>
           }
-          paragraph="With To Go, you get assured reliable ride services for your events. From concerts to hangouts, we connect eveent attendees to their destinations with ease, convenience, and affordability."
+          paragraph="With To Go, you get assured reliable ride services for your events. From concerts to hangouts, we connect event attendees to their destinations with ease, convenience, and affordability."
           buttonsComponent={<ArrowButton title="Register  Event, Get Rides" />}
           image={{
             src: AboutHero,
             alt: "Hero Image",
           }}
         />
-      <EventAttendees />
+        <EventAttendees />
       </MainLayout>
       <EventLogistics />
       <Footer />
