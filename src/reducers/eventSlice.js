@@ -27,6 +27,20 @@ export const eventSlice = createSlice({
       const { field, value } = action.payload;
       state[field] = value;
     },
+    togglePickDay: (state, action) => {
+      const day = action.payload;
+      if (state.pick_a_day.includes(day)) {
+        state.pick_a_day = state.pick_a_day.filter((d) => d !== day);
+      } else {
+        state.pick_a_day.push(day);
+      }
+    },
+    setSchedule: (state, action) => {
+      state.schedule = action.payload;
+    },
+    setAllDays: (state, action) => {
+      state.pick_a_day = action.payload ? ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] : [];;
+    },
     setScreen: (state, action) => {
       state.currentScreen = action.payload;
     },
@@ -40,7 +54,16 @@ export const eventSlice = createSlice({
   }
 });
 
-export const { updateField, setScreen, completeFirstStep, resetForm, goBackToFirstStep } = eventSlice.actions;
+export const {
+  updateField,
+  setScreen,
+  togglePickDay,
+  setSchedule,
+  setAllDays,
+  completeFirstStep,
+  resetForm,
+  goBackToFirstStep
+} = eventSlice.actions;
 
 export const selectEventForm = (state) => state.event;
 export const selectCurrentScreen = (state) => state.event.currentScreen;
