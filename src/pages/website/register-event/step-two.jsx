@@ -6,6 +6,9 @@ import {
   resetForm,
   selectEventForm,
   goBackToFirstStep,
+  togglePickDay,
+  setSchedule,
+  setAllDays,
 } from "../../../reducers/eventSlice";
 import { eventService } from "@/services/events";
 import {
@@ -43,46 +46,24 @@ export default function StepTwo() {
   ];
 
   const handleDayToggle = (day) => {
-    const currentDays = formData.pick_a_day;
-    const newDays = currentDays.includes(day)
-      ? currentDays.filter((d) => d !== day)
-      : [...currentDays, day];
-
-    dispatch(updateField({ field: "pick_a_day", value: newDays }));
+    dispatch(togglePickDay(day));
   };
 
   // Handle the schedule checkbox
   const handleScheduleChange = (e) => {
     const { checked } = e.target;
+    dispatch(setSchedule(checked));
     if (checked) {
-      // If checked, select all days of the week
-      dispatch(
-        updateField({
-          field: "pick_a_day",
-          value: daysOfWeek.map((day) => day.value),
-        })
-      );
-      dispatch(
-        updateField({
-          field: "schedule",
-          value: e.target.checked,
-        })
-      );
+      // Select all days if the checkbox is checked
+      dispatch(setAllDays(true));
     } else {
-      // If unchecked, clear all selected days
-      dispatch(updateField({ field: "pick_a_day", value: [] }));
-      dispatch(
-        updateField({
-          field: "schedule",
-          value: e.target.checked,
-        })
-      );
+      // Clear all selected days if the checkbox is unchecked
+      dispatch(setAllDays(false));
     }
   };
 
   const handleImageUpload = (e) => {
     const file = e.target.files?.[0];
-    console.log({ file });
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -174,9 +155,14 @@ export default function StepTwo() {
       if (eventBanner) {
         formDataToSend.append("upload_event_banner", eventBanner);
       }
-
+      
+      // Handle the pick_a_day field
+      if (formData.pick_a_day && formData.pick_a_day.length > 0) {
+        formDataToSend.append("pick_a_day", JSON.stringify(formData.pick_a_day));
+      }
+      
       Object.entries(formData).forEach(([key, value]) => {
-        if (key !== "currentScreen" && key !== "firstStepCompleted") {
+        if (key !== "currentScreen" && key !== "firstStepCompleted" && key !== "pick_a_day") {
           if (key === "date_of_event" && value) {
             formDataToSend.append(key, format(new Date(value), "yyyy-MM-dd"));
           } else {
@@ -185,7 +171,8 @@ export default function StepTwo() {
         }
       });
 
-      console.log({ formData });
+      
+      console.log(typeof(formDataToSend.get("pick_a_day")));
       const response = await eventService.registerEvent(formDataToSend);
       if (response.status === 201) {
         dispatch(
@@ -446,11 +433,11 @@ export default function StepTwo() {
             Go Back
           </button>
           <button
-            disabled={isLoading}
+            // disabled={isLoading}
             type="submit"
             className="flex flex-col items-center justify-center w-full py-4 text-center text-white transition-colors bg-black rounded-lg hover:bg-black/90"
           >
-            {isLoading ? (
+            {/* {isLoading ? (
               <svg
                 className="w-5 h-5 mr-3 -ml-1 text-white animate-spin"
                 xmlns="http://www.w3.org/2000/svg"
@@ -471,9 +458,9 @@ export default function StepTwo() {
                   d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                 ></path>
               </svg>
-            ) : (
+            ) : ( */}
               "Book For Your Event"
-            )}
+            {/* )} */}
           </button>
         </div>
       </form>

@@ -4,6 +4,7 @@ import { TourHero } from "../../../assets";
 import { AnimatedText } from "./components/magicui";
 import { Benefits, CoreFeatures } from "./components";
 import { Link } from "react-router-dom";
+import ArrowButton from "./components/ArrowButton";
 
 const Tour = () => {
   const textList = [
@@ -24,6 +25,7 @@ const Tour = () => {
             </>
           }
           paragraph="Effortlessly book your rides and stay in eco-friendly modular apartments, tailored for the modern tourist, traveler, explorer and you."
+          buttonsComponent={<ArrowButton title="🎟️ Secure Your Experience Today" className="font-bold"/>}
           image={{
             src: TourHero,
             alt: "Hero Image",
