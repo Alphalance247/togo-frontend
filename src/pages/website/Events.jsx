@@ -3,19 +3,18 @@ import { Footer, Hero, MainLayout } from "./components";
 import { AboutHero } from "../../../assets";
 import ArrowButton from "./components/ArrowButton";
 import { AnimatedText } from "./components/magicui";
-import {EventAttendees, EventLogistics} from "./components";
+import { EventAttendees, EventLogistics } from "./components";
 
 const Events = () => {
-
   const textList = [
-    'Conferences',
-    'Trade Shows',
-    'Weddings',
-    'Corporate Meetings',
-    'Tours',
-    'Art Exhibitions',
-    'Festivals',
-    'Tech Events',
+    "Conferences",
+    "Trade Shows",
+    "Weddings",
+    "Corporate Meetings",
+    "Tours",
+    "Art Exhibitions",
+    "Festivals",
+    "Tech Events",
   ];
 
   return (
@@ -37,7 +36,7 @@ const Events = () => {
             alt: "Hero Image",
           }}
         />
-      <EventAttendees />
+        <EventAttendees />
       </MainLayout>
       <EventLogistics />
       <Footer />
