@@ -1,30 +1,34 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import eventIcon from "../../../../assets/event_icon.png";
+import preBookIcon from "../../../../assets/pre_book_icon.png";
+import optionsIcon from "../../../../assets/options_icon.png";
+import calenderIcon from "../../../../assets/calender_icon.png";
 
 const EventLogistics = () => {
   // Event organizing content
   const organizingEventContent = [
     {
       heading: "Effortless Event Registration",
-      icon: "/assets/event_icon.png",
+      icon: eventIcon,
       subhead:
         "Easily register your event on the To-Go platform to unlock access to seamless transportation solutions for your attendees.",
     },
     {
       heading: "Pre-Book Rides for Attendees",
-      icon: "/assets/pre_book_icon.png",
+      icon: preBookIcon,
       subhead:
         "Plan ahead by pre-booking rides to eliminate last-minute transportation wahala and ensure attendees arrive on time.",
     },
     {
       heading: "Reliable Ride Options",
-      icon: "/assets/options_icon.png",
+      icon: optionsIcon,
       subhead:
         "From bus stops to destinations, provide your attendees with vetted, timely, and secure rides tailored to their needs.",
     },
     {
       heading: "Enhanced Event Experience",
-      icon: "/assets/calender_icon.png",
+      icon: calenderIcon,
       subhead:
         "Focus on your event while To-Go handles transportation, reducing logistical challenges and creating a worry-free experience for attendees.",
     },

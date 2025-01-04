@@ -45,7 +45,7 @@ const Footer = () => (
         <div className="max-w-xs space-y-6">
           <img src={logo} alt="To-Go Logo" className="w-[180px]" />
           <p className="text-sm text-gray-300">
-            2, Seriki Street Off Odunsi Road, Bariga Lagos
+            Seriki Street Off Odunsi Road, Bariga Lagos.
           </p>
         </div>
         <div className="flex flex-col pl-3 gap-y-8 mt-9 md:flex md:flex-row md:flex-wrap md:gap-x-6 md:pl-0 md:gap-y-6 lg:gap-x-24">
