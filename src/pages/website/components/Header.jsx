@@ -17,10 +17,12 @@ const Header = () => {
 
   return (
     <header className="flex items-center justify-between my-10 space-x-20 md:justify-start xmd:mb-14">
-      <img src={darklogo} className="z-40" alt="Dark Logo" />
+      <img src={darklogo} fetchPriority="high" className="z-40" alt="Dark Logo" />
       {/* Mobile Navigation Icon */}
       <div
         onClick={toggle}
+        role="button"
+        aria-label="Mobile Navigation Icon"
         aria-expanded={isOpen ? "true" : "false"}
         aria-controls="mobile-menu"
         className="z-40 block cursor-pointer md:hidden"
@@ -70,11 +72,12 @@ const Header = () => {
       {/* Mobile Navigation Menu */}
       <motion.ul
         id="mobile-menu"
+        role="list"
         initial={{ x: "100%" }}
         animate={{ x: isOpen ? 0 : "100%" }}
         exit={{ x: "100%" }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="fixed top-0 right-0 z-30 flex flex-col w-full h-full gap-4 px-8 pt-32 bg-white border-r md:hidden border-r-gray-900"
+        className="fixed top-0 right-0 z-30 flex flex-col w-full gap-4 px-8 pt-32 bg-white border-r md:hidden border-r-gray-900 min-h-svh"
       >
         {/* Mobile Navigation Items */}
         {links.map((link) => (
