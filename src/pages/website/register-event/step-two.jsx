@@ -156,13 +156,13 @@ export default function StepTwo() {
         formDataToSend.append("upload_event_banner", eventBanner);
       }
       
-      // Handle the pick_a_day field
-      if (formData.pick_a_day && formData.pick_a_day.length > 0) {
-        formDataToSend.append("pick_a_day", JSON.stringify(formData.pick_a_day));
+      // Handle the pick_day field
+      if (formData.pick_day && formData.pick_day.days.length > 0) {
+        formDataToSend.append("pick_day", JSON.stringify(formData.pick_day));
       }
       
       Object.entries(formData).forEach(([key, value]) => {
-        if (key !== "currentScreen" && key !== "firstStepCompleted" && key !== "pick_a_day") {
+        if (key !== "currentScreen" && key !== "firstStepCompleted" && key !== "pick_day") {
           if (key === "date_of_event" && value) {
             formDataToSend.append(key, format(new Date(value), "yyyy-MM-dd"));
           } else {
@@ -172,7 +172,7 @@ export default function StepTwo() {
       });
 
       
-      console.log(typeof(formDataToSend.get("pick_a_day")));
+      console.log(formDataToSend.get("pick_day"));
       const response = await eventService.registerEvent(formDataToSend);
       if (response.status === 201) {
         dispatch(
@@ -339,7 +339,7 @@ export default function StepTwo() {
                   type="button"
                   onClick={() => handleDayToggle(day.value)}
                   className={`h-10 w-10 rounded-2xl ${
-                    formData.pick_a_day.includes(day.value)
+                    formData.pick_day.days.includes(day.value)
                       ? "bg-black text-white"
                       : "bg-gray-100 text-black"
                   }`}
@@ -433,11 +433,11 @@ export default function StepTwo() {
             Go Back
           </button>
           <button
-            // disabled={isLoading}
+            disabled={isLoading}
             type="submit"
             className="flex flex-col items-center justify-center w-full py-4 text-center text-white transition-colors bg-black rounded-lg hover:bg-black/90"
           >
-            {/* {isLoading ? (
+            {isLoading ? (
               <svg
                 className="w-5 h-5 mr-3 -ml-1 text-white animate-spin"
                 xmlns="http://www.w3.org/2000/svg"
@@ -458,9 +458,9 @@ export default function StepTwo() {
                   d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                 ></path>
               </svg>
-            ) : ( */}
+            ) : (
               "Book For Your Event"
-            {/* )} */}
+            )}
           </button>
         </div>
       </form>
