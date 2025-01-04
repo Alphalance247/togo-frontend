@@ -12,7 +12,7 @@ const initialState = {
   event_venue_address: '',
   date_of_event: null,
   schedule: false,
-  pick_a_day: [],
+  pick_day: { days: [] },
   start_time: '00:00',
   end_time: '12:00',
   currentScreen: 'second',
@@ -29,17 +29,17 @@ export const eventSlice = createSlice({
     },
     togglePickDay: (state, action) => {
       const day = action.payload;
-      if (state.pick_a_day.includes(day)) {
-        state.pick_a_day = state.pick_a_day.filter((d) => d !== day);
+      if (state.pick_day.days.includes(day)) {
+        state.pick_day.days = state.pick_day.days.filter((d) => d !== day);
       } else {
-        state.pick_a_day.push(day);
+        state.pick_day.days.push(day);
       }
     },
     setSchedule: (state, action) => {
       state.schedule = action.payload;
     },
     setAllDays: (state, action) => {
-      state.pick_a_day = action.payload ? ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] : [];;
+      state.pick_day.days = action.payload ? ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] : [];
     },
     setScreen: (state, action) => {
       state.currentScreen = action.payload;
