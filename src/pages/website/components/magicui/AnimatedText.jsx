@@ -13,7 +13,7 @@ const AnimatedText = ({ textList, interval = 3000, color = 'text-gold-500' }) =>
   }, [textList, interval]);
 
   return (
-    <span className="flex items-center h-auto overflow-hidden">
+    <span className="flex items-center w-full h-auto overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.span
           key={textList[currentIndex]}

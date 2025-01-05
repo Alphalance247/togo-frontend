@@ -68,9 +68,8 @@ const Footer = () => (
       <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
         <div className="flex justify-between gap-6">
           {socialMediaLinks.map((link, index) => (
-            <div>
+            <div key={index + link.title}>
               <a
-                key={index}
                 href={link.href}
                 title={link.title}
                 target="_blank"

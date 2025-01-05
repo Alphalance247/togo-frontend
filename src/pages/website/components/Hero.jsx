@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import BlurFade from "./magicui/blur-fade";
 
 const Hero = ({
@@ -7,7 +8,7 @@ const Hero = ({
   buttonsComponent,
   image,
   className,
-  animateCircle,
+  animateCircle = false,
   classNameHeading = true,
 }) => {
   const subHeroHeadingStyle =
@@ -17,7 +18,7 @@ const Hero = ({
     "w-[80%] text-2xl  sm:text-[2.5rem] sm:leading-[3.2rem] xmd:text-[57px] xmd:leading-[72px]";
 
   return (
-    <BlurFade>
+    // <BlurFade>
       <section
         className={`gap-5 relative mb-14 md:flex md:items-center md:mb-28 lg:mb-40 ${className} xmd:gap-16`}
       >
@@ -38,17 +39,34 @@ const Hero = ({
               src={image.src}
               className="absolute inset-0 object-cover w-full h-full rounded-3xl"
               alt={image.alt || "Hero Image"}
+              fetchPriority="high"
             />
             {animateCircle && (
-              <div className="absolute inset-0 m-auto w-[80%] h-[80%] animate-spin-slow">
+              <div
+                className="absolute inset-0 m-auto w-[80%] h-[80%] animate-spin-slow"
+                aria-hidden="true"
+              >
                 <div className="absolute w-20 h-20 rounded-full bg-gold-500" />
               </div>
             )}
           </div>
         </div>
       </section>
-    </BlurFade>
+    // </BlurFade>
   );
+};
+
+Hero.propTypes = {
+  head: PropTypes.node.isRequired,
+  paragraph: PropTypes.string.isRequired,
+  buttonsComponent: PropTypes.node,
+  image: PropTypes.shape({
+    src: PropTypes.string.isRequired,
+    alt: PropTypes.string,
+  }).isRequired,
+  className: PropTypes.string,
+  animateCircle: PropTypes.bool,
+  classNameHeading: PropTypes.bool,
 };
 
 export default Hero;
