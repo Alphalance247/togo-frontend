@@ -141,28 +141,114 @@ const App = () => {
         />
         <Route path="/admin/reset-password" element={<AdminResetPassword />} />
 
-        <Route path="/admin/dashboard" element={<Dashboard />} />
-        <Route path="/admin/dashboard/rides" element={<TotalRides />} />
-        <Route path="/admin/permissions" element={<Permission />} />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute role="admin">
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
 
-        <Route path="/admin/user-analytics" element={<UserAnalytics />} />
+        <Route
+          path="/admin/dashboard/rides"
+          element={
+            <ProtectedRoute role="admin">
+              <TotalRides />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/permissions"
+          element={
+            <ProtectedRoute role="admin">
+              <Permission />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/user-analytics"
+          element={
+            <ProtectedRoute role="admin">
+              <UserAnalytics />
+            </ProtectedRoute>
+          }
+        />
+
         <Route
           path="/admin/financial-analytics"
-          element={<FinancialAnalytics />}
+          element={
+            <ProtectedRoute role="admin">
+              <FinancialAnalytics />
+            </ProtectedRoute>
+          }
         />
-        <Route path="/admin/driver-analytics" element={<DriverAnalytics />} />
+
+        <Route
+          path="/admin/driver-analytics"
+          element={
+            <ProtectedRoute role="admin">
+              <DriverAnalytics />
+            </ProtectedRoute>
+          }
+        />
+
         <Route
           path="/admin/driver-analytics/:driverId"
-          element={<DriverProfile />}
+          element={
+            <ProtectedRoute role="admin">
+              <DriverProfile />
+            </ProtectedRoute>
+          }
         />
+
         <Route
           path="/admin/driver-analytics/:driverId/all-rides"
-          element={<AllRidesByDriver />}
+          element={
+            <ProtectedRoute role="admin">
+              <AllRidesByDriver />
+            </ProtectedRoute>
+          }
         />
-        <Route path="/admin/operation-metrics" element={<OperationMetrics />} />
-        <Route path="/admin/reports" element={<Reports />} />
-        <Route path="/admin/prompt-cards" element={<PromptCards />} />
-        <Route path="/admin/email-ads" element={<EmailAds />} />
+
+        <Route
+          path="/admin/operation-metrics"
+          element={
+            <ProtectedRoute role="admin">
+              <OperationMetrics />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/reports"
+          element={
+            <ProtectedRoute role="admin">
+              <Reports />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/prompt-cards"
+          element={
+            <ProtectedRoute role="admin">
+              <PromptCards />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/email-ads"
+          element={
+            <ProtectedRoute role="admin">
+              <EmailAds />
+            </ProtectedRoute>
+          }
+        />
+
 
         <Route
           path="/signup/passenger/verification/:userId"
