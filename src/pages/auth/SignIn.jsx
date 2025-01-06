@@ -1,30 +1,46 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { newNotification } from '../../reducers/notificationReducer.js';
-import { updateUser } from '../../reducers/userReducer.js';
+import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { newNotification } from "../../reducers/notificationReducer.js";
+import { updateUser } from "../../reducers/userReducer.js";
 
 // import Line6 from '../../assets/Line 6.png';
 // import Line7 from '../../assets/Line 7.png';
 // import Google from '../../assets/google-icon-logo-svgrepo-com 1.svg';
 // import Facebook from '../../assets/facebook-2-logo-svgrepo-com 1.svg';
 // import Apple from '../../assets/apple-black-logo-svgrepo-com 1.svg';
-import { FaRegEyeSlash } from 'react-icons/fa';
-import { IoEyeOutline } from 'react-icons/io5';
-import { signin } from '../../services/authentication.js';
-import { toggleLoader } from '../../reducers/loaderReducer.js';
+import { FaRegEyeSlash } from "react-icons/fa";
+import { IoEyeOutline } from "react-icons/io5";
+import { signin } from "../../services/authentication.js";
+import { toggleLoader } from "../../reducers/loaderReducer.js";
 
 const SignIn = () => {
-  const [password, setPassword] = useState('');
+  const { token, user } = useSelector((state) => state.user);
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [errors, setErrors] = useState({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
   });
 
   const dispatch = useDispatch();
+
   const navigate = useNavigate();
+  // const userHasTokenRef = useRef(false);
+
+  useEffect(() => {
+    console.log("token: ", token)
+    if (token) {
+      navigate(
+        user?.user_type === "rider"
+          ? "/rider/home"
+          : user?.user_type === "passenger"
+          ? "/passenger/home"
+          : "/signin"
+      );
+    }
+  }, [navigate]);
 
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
@@ -43,12 +59,12 @@ const SignIn = () => {
     const validationErrors = {};
 
     if (!email) {
-      validationErrors.email = 'Email is required';
+      validationErrors.email = "Email is required";
     } else if (!isValidEmail(email)) {
-      validationErrors.email = 'Invalid email format';
+      validationErrors.email = "Invalid email format";
     }
     if (!password) {
-      validationErrors.password = 'Password is required';
+      validationErrors.password = "Password is required";
     }
     setErrors(validationErrors);
 
@@ -60,10 +76,10 @@ const SignIn = () => {
       dispatch(toggleLoader(true));
       // Create a form with all the neccessary fields
       const formData = new FormData();
-      formData.append('email', email);
-      formData.append('password', password);
+      formData.append("email", email);
+      formData.append("password", password);
 
-      const response = await signin(formData)
+      const response = await signin(formData);
 
       const userData = response.data;
       const token = response.data?.token;
@@ -73,16 +89,13 @@ const SignIn = () => {
         dispatch(toggleLoader(false));
         dispatch(
           newNotification({
-            message: 'Logged in successfully!',
-            extraMessage: '',
-            type: 'success',
+            message: "Logged in successfully!",
+            extraMessage: "",
+            type: "success",
           })
         );
         const isRider = user?.user_type === "rider";
-        window.localStorage.setItem(
-          "TogoUserData",
-          JSON.stringify(userData)
-        );
+        window.localStorage.setItem("TogoUserData", JSON.stringify(userData));
         dispatch(updateUser({ token, user }));
         if (isRider) navigate(`/rider/home`);
         else navigate(`/passenger/home`);
@@ -94,57 +107,57 @@ const SignIn = () => {
       dispatch(toggleLoader(false));
       if (error.response) {
         if (
-          error.response?.data?.error === 'Email not registered' ||
-          error.response?.data?.error === 'Invalid password'
+          error.response?.data?.error === "Email not registered" ||
+          error.response?.data?.error === "Invalid password"
         ) {
           dispatch(
             newNotification({
-              message: 'Invalid email or password!',
-              extraMessage: 'Please try again or send report',
-              type: 'error',
+              message: "Invalid email or password!",
+              extraMessage: "Please try again or send report",
+              type: "error",
             })
           );
         } else {
           dispatch(
             newNotification({
-              message: 'Something went wrong!',
-              extraMessage: 'Please try again or send report',
-              type: 'error',
+              message: "Something went wrong!",
+              extraMessage: "Please try again or send report",
+              type: "error",
             })
           );
         }
-        console.error('Error response data:', error.response.data);
+        console.error("Error response data:", error.response.data);
       } else if (error.request) {
         // The request was made but no response was received
-        if (error.message === 'Network Error') {
+        if (error.message === "Network Error") {
           dispatch(
             newNotification({
-              message: 'Network error!',
-              extraMessage: 'Please Check your internet connection',
-              type: 'warning',
+              message: "Network error!",
+              extraMessage: "Please Check your internet connection",
+              type: "warning",
             })
           );
           console.error(
-            'Network Error: Please check your internet connection.'
+            "Network Error: Please check your internet connection."
           );
         } else {
-          console.error('Request made but no response received:', error);
+          console.error("Request made but no response received:", error);
           dispatch(
             newNotification({
-              message: 'Something went wrong!',
-              extraMessage: 'Please try again or send report',
-              type: 'error',
+              message: "Something went wrong!",
+              extraMessage: "Please try again or send report",
+              type: "error",
             })
           );
         }
       } else {
         // Something happened in setting up the request that triggered an Error
-        console.error('Error setting up the request: ', error);
+        console.error("Error setting up the request: ", error);
         dispatch(
           newNotification({
-            message: 'Something went wrong!',
-            extraMessage: 'Please try again or send report',
-            type: 'error',
+            message: "Something went wrong!",
+            extraMessage: "Please try again or send report",
+            type: "error",
           })
         );
       }
@@ -155,7 +168,7 @@ const SignIn = () => {
     <>
       <div className="flex flex-col items-center justify-center mt-[1.5rem] mb-[4rem]">
         <div className="text-neutral-900 text-xl font-bold font-['Poppins'] leading-normal xs:text-[1.05rem]">
-          Hi, Welcome Back!👋{' '}
+          Hi, Welcome Back!👋{" "}
         </div>
         <div className="text-neutral-600 text-sm font-normal font-['Poppins'] leading-none xs:text-[0.75rem]">
           You’ve been missed!
@@ -182,11 +195,11 @@ const SignIn = () => {
 
           <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
             <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
-              Password{' '}
+              Password{" "}
             </label>
             <div className="relative w-[100%]">
               <input
-                type={showPassword ? 'text' : 'password'}
+                type={showPassword ? "text" : "password"}
                 value={password}
                 id="password"
                 name="password"
@@ -265,7 +278,7 @@ const SignIn = () => {
 
       <div className="flex items-center justify-center mt-3">
         <p className="typo">
-          Don&apos;t have an account?{' '}
+          Don&apos;t have an account?{" "}
           <Link to="/signup/passenger" className=" text-black font-bold">
             Sign Up
           </Link>

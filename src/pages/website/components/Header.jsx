@@ -9,7 +9,7 @@ const Header = () => {
   const { isOpen, toggle, onClose } = useDisclosure();
 
   const links = [
-    { to: "/explore", label: "Passengers" },
+    { to: "/", label: "Passengers" },
     { to: "/drive-and-earn", label: "Drive & Earn" },
     { to: "/togo-events", label: "To-Go - Event" },
     { to: "/tour", label: "Tour By To-Go" },
