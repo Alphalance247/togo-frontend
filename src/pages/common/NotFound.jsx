@@ -15,7 +15,7 @@ const NotFound = () => {
           Sorry, the page you are looking for could not be found.
         </p>
         <Link
-          to={user?.user_type === 'rider'? '/rider/home' : (user?.user_type === 'passenger'? '/passenger/home' : '/signin')}
+          to={user?.user_type === 'rider'? '/rider/home' : (user?.user_type === 'passenger'? '/passenger/home' : (user?.user_type === 'admin' ? "/admin/dashboard": '/signin'))}
           className="flex items-center space-x-2 bg-stone-900 hover:bg-stone-700 text-gray-100 px-4 py-2 mt-6 rounded transition duration-150"
           title="Return Home"
         >

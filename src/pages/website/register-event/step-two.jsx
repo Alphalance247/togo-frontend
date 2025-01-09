@@ -172,7 +172,7 @@ export default function StepTwo() {
         setIsLoading(false);
         dispatch(resetForm());
 
-        navigate("/explore");
+        navigate("/");
       }
       
       setIsLoading(false);
