@@ -25,6 +25,8 @@ import { cn } from "@/lib/utils";
 import {
   isEndTimeAfterStartTime,
   isDateInFuture,
+  getTimePeriod,
+  formatTime,
 } from "../utils/dateTimeValidations";
 
 export default function StepTwo() {
@@ -56,7 +58,7 @@ export default function StepTwo() {
     if (checked) {
       // Select all days if the checkbox is checked
       dispatch(setAllDays(true));
-    } else {
+  } else {
       // Clear all selected days if the checkbox is unchecked
       dispatch(setAllDays(false));
     }
@@ -106,20 +108,6 @@ export default function StepTwo() {
         })
       );
     }
-  };
-
-  const getTimePeriod = (time) => {
-    const hour = parseInt(time.split(":")[0]);
-    return hour >= 12 ? "PM" : "AM";
-  };
-
-  const formatTime = (time) => {
-    const [hours, minutes] = time.split(":").map(Number);
-    let formattedHours = hours % 12;
-    formattedHours = formattedHours === 0 ? 12 : formattedHours;
-    return `${formattedHours.toString().padStart(2, "0")}:${minutes
-      .toString()
-      .padStart(2, "0")}`;
   };
 
   const handleSubmit = async (e) => {

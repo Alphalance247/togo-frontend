@@ -1,0 +1,29 @@
+import axios from "axios";
+import { list } from "postcss";
+
+const devBaseUrl = 'https://togo-backend-development-app.azurewebsites.net';
+const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net';
+
+let baseUrl;
+
+if (import.meta.env.DEV || process.env.ENV === 'dev') {
+    baseUrl = devBaseUrl;
+} else {
+    baseUrl = productionBaseUrl;
+}
+
+export const tourService = {
+    createTour: async (formData) => {
+        const response = await axios.post(`${baseUrl}/tour/create/`, formData);
+        return response;
+    },
+    registerTour: async (formData) => {
+        const response = await axios.post(`${baseUrl}/event/create/`, formData);
+        return response;
+    },
+    listTours: async () => {
+        const response = await axios.get(`${baseUrl}/tour/lists/`);
+        return response;
+    }
+};
+

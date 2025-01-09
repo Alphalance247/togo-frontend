@@ -27,7 +27,7 @@ const Tour = () => {
           paragraph="Effortlessly book your rides and stay in eco-friendly modular apartments, tailored for the modern tourist, traveler, explorer and you."
           buttonsComponent={
             <Link
-              to={"/register-events"}
+              to={"/register-tour"}
               className="z-10 flex hover:bg-gold-500 hover:text-white items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg md:w-[90%] hover:bg-blend-darken"
             >
               <span className={`font-bold text-xl whitespace-nowrap`}>
@@ -50,7 +50,7 @@ const Tour = () => {
         <Benefits />
         <section className="container px-4 py-12 mx-auto text-center md:py-24">
           <Link
-            to="/register-events"
+            to="/register-tour"
             className="block w-full px-5 py-4 text-base font-semibold text-white transition-colors rounded-lg bg-zinc-900 hover:bg-zinc-800 sm:px-8 sm:text-lg md:w-fit"
           >
             Register To Tour & Vibes Today

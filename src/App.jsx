@@ -91,6 +91,8 @@ import NotFound from "./pages/common/NotFound";
 import LargeSizedNotification from "./components/LargeSizedNotification";
 import MessageNotification from "./components/MessageNotification";
 import Policy from "./pages/website/components/Policy";
+import TourSetup from "./pages/website/tour/TourSetup";
+import TourBooking from "./pages/website/tour/TourBooking";
 
 const App = () => {
   useHttpErrorInterceptor();
@@ -126,6 +128,8 @@ const App = () => {
         <Route path="/" element={<Passengers />} />
         <Route path="/togo-events" element={<Events />} />
         <Route path="/tour" element={<Tour />} />
+        <Route path="create-tour" element={<TourSetup />} />
+        <Route path="register-tour" element={<TourBooking />} />
         <Route path="/drive-and-earn" element={<DriveAndEarn />} />
         <Route path="/onboarding" element={<OnBoarding />} />
         <Route path="/register-events" element={<EventRegistration />} />

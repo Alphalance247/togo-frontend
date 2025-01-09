@@ -16,6 +16,8 @@ import landmarksReducer from "./reducers/landmarksReducer.js";
 import loaderReducer from "./reducers/loaderReducer.js";
 import chatReducer from "./reducers/chatReducer.js";
 import eventReducer from "./reducers/eventSlice.js";
+import tourReducer from "./reducers/tourSlice.js";
+import tourBookingReducer from "./reducers/tourBookingSlice.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
@@ -33,6 +35,8 @@ const store = configureStore({
     landmarks: landmarksReducer,
     loader: loaderReducer,
     event: eventReducer,
+    tour: tourReducer,
+    booking: tourBookingReducer,
   },
 });
 
