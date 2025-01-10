@@ -1,5 +1,4 @@
 import axios from "axios";
-import { list } from "postcss";
 
 const devBaseUrl = 'https://togo-backend-development-app.azurewebsites.net';
 const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net';
@@ -22,7 +21,7 @@ export const tourService = {
         return response;
     },
     listTours: async () => {
-        const response = await axios.get(`${baseUrl}/tour/lists/`);
+        const response = await axios.get(`${baseUrl}/tour/lists`);
         return response;
     }
 };

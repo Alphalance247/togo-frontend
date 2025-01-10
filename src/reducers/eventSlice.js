@@ -39,7 +39,7 @@ export const eventSlice = createSlice({
       state.schedule = action.payload;
     },
     setAllDays: (state, action) => {
-      state.pick_day.days = action.payload ? ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] : [];
+      state.pick_day.days = action.payload ? ['Monday', 'Tuesday',  'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ] : [];
     },
     setScreen: (state, action) => {
       state.currentScreen = action.payload;

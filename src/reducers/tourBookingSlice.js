@@ -1,38 +1,62 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { tourService } from '@/services/tour';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+
+export const fetchTours = createAsyncThunk(
+  'booking/fetchTours',
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await tourService.listTours();
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
 
 const initialState = {
-  selectedTours: [],
+  tours: [],
+  name: '',
+  selectedExperiences: [],
   totalAmount: 0,
   bookingComplete: false,
   ticketDetails: null,
-  availableTours: [
-    { id: 1, name: 'Bogobiri resort', price: 10000 },
-    { id: 2, name: 'Nike Art Gallery', price: 30000 },
-    { id: 3, name: 'Relegallery', price: 4000 },
-    { id: 4, name: 'Shortlet -Hotel', price: 10000 },
-    { id: 5, name: 'Pounded Yam & DrinksDrinks', price: 300 },
-    { id: 6, name: 'Kubwa', price: 400 }
-  ]
+  status: 'idle',
+  error: null,
+  viewMode: 'list'
 };
 
 export const tourBookingSlice = createSlice({
   name: 'booking',
   initialState,
   reducers: {
-    toggleTour: (state, action) => {
-      const tourId = action.payload;
-      const tourIndex = state.selectedTours.indexOf(tourId);
-      
-      if (tourIndex === -1) {
-        state.selectedTours.push(tourId);
+    selectTour: (state, action) => {
+      state.selectedTourId = action.payload;
+      state.viewMode = 'details';
+    },
+    backToList: (state) => {
+      state.viewMode = 'list';
+      state.selectedTourId = null;
+    },
+    setName: (state, action) => {
+      state.name = action.payload;
+    },
+    toggleExperience: (state, action) => {
+      const { tourId, experienceIndex } = action.payload;
+      const tour = state.tours.find(t => t.id === tourId);
+      if (!tour) return;
+
+      const experience = tour.experiences.experiences[experienceIndex];
+      const existingIndex = state.selectedExperiences.findIndex(
+        e => e.tourId === tourId && e.experience.tour_experience === experience.tour_experience
+      );
+
+      if (existingIndex !== -1) {
+        state.selectedExperiences.splice(existingIndex, 1);
       } else {
-        state.selectedTours.splice(tourIndex, 1);
+        state.selectedExperiences.push({ tourId, experience });
       }
-      
-      // Recalculate total
-      state.totalAmount = state.availableTours
-        .filter(tour => state.selectedTours.includes(tour.id))
-        .reduce((sum, tour) => sum + tour.price, 0);
+
+      state.totalAmount = state.selectedExperiences.reduce((sum, exp) => sum + exp.experience.price, 0);
     },
     completeBooking: (state, action) => {
       state.bookingComplete = true;
@@ -41,10 +65,24 @@ export const tourBookingSlice = createSlice({
     resetBooking: (state) => {
       return initialState;
     }
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchTours.pending, (state) => {
+        state.status = 'loading';
+      })
+      .addCase(fetchTours.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.tours = action.payload;
+      })
+      .addCase(fetchTours.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.payload;
+      });
   }
 });
 
-export const { toggleTour, completeBooking, resetBooking } = tourBookingSlice.actions;
+export const { selectTour, backToList, setName, toggleExperience, completeBooking, resetBooking } = tourBookingSlice.actions;
 
 export default tourBookingSlice.reducer;
 
