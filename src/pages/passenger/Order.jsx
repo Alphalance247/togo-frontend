@@ -18,7 +18,9 @@ import { useNavigate } from "react-router-dom";
 import { newNotification } from "../../reducers/notificationReducer";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { wordMatches } from "../../utils";
-import {radioCheckedIcon, radioUnCheckedIcon} from '../../../assets'
+import { radioCheckedIcon, radioUnCheckedIcon } from "../../../assets";
+import { RidePreference } from "./components/RidePreference";
+import AvailableRides from "./AvailableRides";
 
 const Order = () => {
   const [isClickedRides, setIsClickedRides] = useState([
@@ -29,7 +31,6 @@ const Order = () => {
   ]);
   const { token } = useSelector((state) => state.user);
   const [optionsToSearch, setOptionsToSearch] = useState({});
-  const [isPriceRangeClicked, setIsPriceRangeClicked] = useState(false);
   const [pickupValue, setPickupValue] = useState("");
   const [destinationValue, setDestinationValue] = useState("");
 
@@ -40,44 +41,7 @@ const Order = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [searchLoader, setSearchLoader] = useState(false);
-  const [selectedPriceRange, setSelectedPriceRange] = useState("");
-  const [selectedPriceRangeIndex, setSelectedPriceRangeIndex] = useState("");
-  const fixedPriceRanges = [
-    "100 - 500",
-    "550 - 1000",
-    "1000 - 2000",
-    "2050 - 4000",
-    "4050 - 7000",
-    "Above 7050",
-  ];
 
-  useEffect(() => {
-    const getSearchOptions = async () => {
-      try {
-        dispatch(toggleLoader(true));
-        const response = await searchOptions(token);
-        if (response.status === 200) {
-          dispatch(toggleLoader(false));
-          setOptionsToSearch(response.data);
-        }
-      } catch (error) {
-        dispatch(toggleLoader(false));
-        dispatch(
-          newNotification({
-            message: "Something went wrong!",
-            extraMessage: "Please try again or send report",
-            type: "error",
-          })
-        );
-        console.error(error);
-      }
-    };
-    getSearchOptions();
-  }, [dispatch, token]);
-
-  const handleSelectPrice = () => {
-    setIsPriceRangeClicked(!isPriceRangeClicked);
-  };
 
   const handleSelectPickup = (event) => {
     setPickupValue(event.target.value);
@@ -92,16 +56,7 @@ const Order = () => {
     setShowDestinationSuggestions(true);
   };
 
-  const handleClick = (id) => {
-    const updated = isClickedRides.map((_isClick, index) => {
-      if (index === id) {
-        return true;
-      } else {
-        return false;
-      }
-    });
-    setIsClickedRides(updated);
-  };
+
 
   const handleSearchTrips = async () => {
     if (
@@ -123,18 +78,13 @@ const Order = () => {
       const vehicleTypeIndex = isClickedRides.findIndex(
         (ride) => ride === true
       );
-      let prices = selectedPriceRange.split("-");
-      let min_price = prices[0];
-      let max_price = prices[1];
 
       console.log(vehicleTypeIndex);
 
       const dataObj = {
         route_from: pickupValue,
         route_to: destinationValue,
-        vehicle_type: optionsToSearch?.vehicle_types[vehicleTypeIndex].type,
-        min_price,
-        max_price,
+        // vehicle_type: optionsToSearch?.vehicle_types[vehicleTypeIndex].type,
       };
       const response = await searchTrips(token, dataObj);
       if (response.status === 200) {
@@ -156,14 +106,6 @@ const Order = () => {
     }
   };
 
-  const handleSelectedPrice = (id) => {
-    const priceRangeSelected = fixedPriceRanges.find(
-      (_price, index) => index === id
-    );
-    setSelectedPriceRange(priceRangeSelected);
-    setSelectedPriceRangeIndex(id)
-  };
-
   return (
     <>
       <div className="max-w-[640px] w-[90%] mx-auto relative">
@@ -180,7 +122,7 @@ const Order = () => {
                 handleSelectPickup(e);
               }}
               className="input-email h-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
-              placeholder="Pickup"
+              placeholder="Pickup Bus Stop"
             />
             {showPickupSuggestions &&
               optionsToSearch?.route_from?.length > 0 && (
@@ -220,7 +162,7 @@ const Order = () => {
                 handleSelectDestination(e);
               }}
               className="input-email h-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
-              placeholder="Destination"
+              placeholder="Drop off Bus stop"
             />
             {showDestinationSuggestions &&
               optionsToSearch?.bus_stop?.length > 0 && (
@@ -259,140 +201,21 @@ const Order = () => {
           <p className="text-stone-900 text-sm font-normal font-['Poppins'] leading-none">
             Ride Preference
           </p>
-          <div className="carousel">
-            {optionsToSearch?.vehicle_types?.length > 0 && optionsToSearch?.vehicle_types?.find(vehicle => vehicle.available) ? (
-              <Swiper
-                spaceBetween={1}
-                slidesPerView={3}
-                // onSlideChange={}
-                // onSwiper={(swiper) => console.log(swiper)}
-                breakpoints={{
-                  320: {
-                    slidesPerView: 3,
-                    spaceBetween: 1,
-                  },
-                  412: {
-                    slidesPerView: 3,
-                    spaceBetween: 5,
-                  },
-                }}
-              >
-                {optionsToSearch?.vehicle_types[0].available && (
-                  <SwiperSlide>
-                    <div
-                      onClick={() => {
-                        handleClick(0);
-                      }}
-                      className={isClickedRides[0] ? "clicked" : "unclicked"}
-                    >
-                      <img
-                        className="w-[95px] h-[95px] left-[-1px] top-[-7px] absolute"
-                        src={Car}
-                      />
-                      <div className="left-[15px] top-[11px] absolute text-stone-900 text-[9.26px] font-bold font-['Poppins'] leading-none">
-                        Car
-                      </div>
-                    </div>
-                  </SwiperSlide>
-                )}
-                {optionsToSearch?.vehicle_types[1].available && (
-                  <SwiperSlide>
-                    <div
-                      onClick={() => {
-                        handleClick(1);
-                      }}
-                      className={isClickedRides[1] ? "clicked" : "unclicked"}
-                    >
-                      <img
-                        className="w-[95px] h-[95px] left-[-1px] top-[-7px] absolute"
-                        src={Bus}
-                      />
-                      <div className="left-[15px] top-[11px] absolute text-stone-900 text-[9.26px] font-bold font-['Poppins'] leading-none">
-                        Bus
-                      </div>
-                    </div>
-                  </SwiperSlide>
-                )}
-                {optionsToSearch?.vehicle_types[2].available && (
-                  <SwiperSlide>
-                    <div
-                      onClick={() => {
-                        handleClick(2);
-                      }}
-                      className={isClickedRides[2] ? "clicked" : "unclicked"}
-                    >
-                      <img
-                        className="w-[95px] h-[95px] left-[-1px] top-[-7px] absolute"
-                        src={Rickshaw}
-                      />
-                      <div className="left-[15px] top-[11px] absolute text-stone-900 text-[9.26px] font-bold font-['Poppins'] leading-none">
-                        Rickshaw
-                      </div>
-                    </div>
-                  </SwiperSlide>
-                )}
-
-                {optionsToSearch?.vehicle_types[3].available && (
-                  <SwiperSlide>
-                    <div
-                      onClick={() => {
-                        handleClick(3);
-                      }}
-                      className={isClickedRides[3] ? "clicked" : "unclicked"}
-                    >
-                      <img
-                        className="w-[95px] h-[95px] left-[-1px] top-[-7px] absolute"
-                        src={Bike}
-                      />
-                      <div className="left-[15px] top-[11px] absolute text-stone-900 text-[9.26px] font-bold font-['Poppins'] leading-none">
-                        Bike
-                      </div>
-                    </div>
-                  </SwiperSlide>
-                )}
-              </Swiper>
-            ) : (
-              <p className="poppins h-6 font-medium xxsm:text-[16px] text-[20px] leading-6 text-gray-400 text-center">
-                No rides.
-              </p>
-            )}
+          <div >
+            <RidePreference />
           </div>
         </div>
-        <div className="flex flex-col gap-4 relative">
-          <p className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
-            Transportation Fare
-          </p>
 
-          <div className="flex flex-col gap-4">
-            {
-              fixedPriceRanges.map((priceRange, index) => (
-                <div
-                onClick={() => handleSelectedPrice(index)}
-                key={index}
-                className="w-[259px] cursor-pointer h-10 p-4 bg-zinc-100 rounded-xl flex gap-4 items-center"
-              >
-                <img src={ selectedPriceRangeIndex === index ? radioCheckedIcon : radioUnCheckedIcon} alt="" />
-                <p
-                  className={`text-black`}
-                >
-                  {priceRange}
-                </p>
-                    
-              </div>
-              ))}
-          </div>
+        <AvailableRides />
 
-    
-        </div>
-
-        <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
+        {/* <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
           <button
             onClick={handleSearchTrips}
             className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal"
           >
             Proceed
           </button>
-        </div>
+        </div> */}
         <div className="w-full mb-24">
           <NavBar currentRoute={"order"} />
         </div>

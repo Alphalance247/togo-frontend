@@ -1,0 +1,78 @@
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+
+import Car from "@assets/Motor-car.png";
+import Bus from "@assets/Bus 1.png";
+import Keke from "@assets/Rickshaw.png";
+import Bike from "@assets/MotorXL.png";
+import Bicycle from "@assets/bicycle.jpg";
+import { useState } from "react";
+
+export function RidePreference() {
+  const [clickedIndex, setClickedIndex] = useState(null);
+
+  return (
+    <Carousel
+      opts={{
+        align: "start",
+      }}
+      className="w-[120%] md:w-full overflow-x-hidden"
+    >
+      <CarouselContent>
+        {rideList.map((ride, index) => (
+          <CarouselItem
+            key={index}
+            onClick={() => {
+              setClickedIndex(index);
+            }}
+            className={`p-1 cursor-pointer basis-1/3 sm:basis-1/5 ${
+              clickedIndex === index && "border-2 border-black rounded-xl "
+            }`}
+          >
+            <div className="p-1 w-full h-full">
+              <Card>
+                <CardContent className="flex aspect-square items-center justify-center p-6">
+                  <div>
+                    <div className=" text-center text-stone-900 text-[9.26px] font-bold font-['Poppins'] leading-none">
+                      {ride.text}
+                    </div>
+                    <img className="w-10 h-10" src={ride.image} />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+    </Carousel>
+  );
+}
+
+const rideList = [
+  {
+    image: Car,
+    text: "Car",
+  },
+  {
+    image: Bus,
+    text: "Bus",
+  },
+  {
+    image: Keke,
+    text: "Keke",
+  },
+  {
+    image: Bike,
+    text: "Bike",
+  },
+  {
+    image: Bicycle,
+    text: "Bicycle",
+  },
+];
