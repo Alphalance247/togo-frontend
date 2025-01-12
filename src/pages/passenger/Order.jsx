@@ -166,7 +166,7 @@ const Order = () => {
 
   return (
     <>
-      <div className="max-w-[390px] w-[90%] mx-auto">
+      <div className="max-w-[640px] w-[90%] mx-auto relative">
         {searchLoader && <SearchLoader />}
         <div className="text-neutral-900 text-xl font-bold font-['Poppins'] leading-normal flex items-center justify-start mt-[2rem] mb-[1rem]">
           Orders

@@ -84,7 +84,7 @@ const Settings = () => {
   };
 
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
+    <div className="max-w-[640px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
       <p className="poppins font-bold w-fit left-6 text-[20px] text-[#121212] ">
         Settings
       </p>
