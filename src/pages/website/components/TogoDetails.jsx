@@ -4,25 +4,19 @@ import {
   backToList,
   toggleExperience,
 } from "../../../reducers/tourBookingSlice";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import tourImage from "../../../../assets/tour-profile.jpg";
+import bookedProfile from "../../../../assets/booked-profile.png";
 
-export default function TourDetails({ handleProceedToPayment }) {
+export default function TourDetails() {
   const dispatch = useDispatch();
-  const { tours, selectedTourId, selectedExperiences, totalAmount } =
+  const { tours, bookedToursCount, selectedTourId, selectedExperiences, totalAmount } =
     useSelector((state) => state.booking);
   const tour = tours.find((t) => t.id === selectedTourId);
 
   if (!tour) return null;
-
-  const formatTime = (time) => {
-    const [hours, minutes] = time.split(":");
-    const formattedHours = hours % 12 || 12;
-    const period = hours >= 12 ? "PM" : "AM";
-    return `${formattedHours}:${minutes} ${period}`;
-  };
 
   const isExperienceSelected = (experienceIndex) => {
     const experience = tour.experiences.experiences[experienceIndex];
@@ -42,7 +36,7 @@ export default function TourDetails({ handleProceedToPayment }) {
         <ArrowLeft className="w-5 h-5" />
         Back to Tours
       </button>
-      <h1 className="mb-8 text-3xl font-bold">Book Tour</h1>
+      <h1 className="mb-8 text-3xl font-bold">Get Ready To Tour</h1>
 
       <Card className="relative mb-8 overflow-hidden text-white">
         <img
@@ -51,34 +45,40 @@ export default function TourDetails({ handleProceedToPayment }) {
           className="absolute inset-0 z-10 object-contain w-full "
         />
         <div className="absolute inset-0 z-10 object-contain bg-gradient-to-br from-gray-900/70 to-black/50" />
-        <CardHeader className="relative z-20">
-          <div className="flex items-center gap-2 mb-2 text-orange-500">
-            <Flame className="w-5 h-5" />
-            <span className="font-semibold">Signature Event:</span>
+        <CardContent className="flex items-center justify-between h-full p-4 min-h-28">
+          <div className="relative z-20">
+            <div className="flex items-center gap-2 mb-2 font-normal text-white">
+              <Flame className="w-5 h-5 text-orange-500" />
+              <span>ExploreFest 2025 - Tour By To Go</span>
+            </div>
           </div>
-          <CardTitle className="text-3xl">{tour.converging_point}</CardTitle>
-          <div className="mt-2 text-gray-300">
-            <p>
-              {formatTime(tour.start_time)} - {formatTime(tour.end_time)}
-            </p>
-            {tour.pick_day && (
-              <p className="mt-1 text-sm">
-                Available: {tour.pick_day.days.slice().reverse().join(", ")}
-              </p>
-            )}
+          <div className="relative z-20 justify-end">
+            <Button className="text-white bg-[#343434] py-6 hover:bg-black font-normal">
+              Book For Event
+            </Button>
           </div>
-        </CardHeader>
+        </CardContent>
       </Card>
 
       <div className="space-y-6">
+        <div className="flex items-center gap-4">
+            <img
+              src={bookedProfile}
+              alt="booked profile"
+            />
+            <p>You and {bookedToursCount} others are booked</p>
+          </div>
         <div>
-            <input type="text" placeholder="Name" className="w-full p-4 border border-gray-300 rounded" />
+          <input
+            type="text"
+            placeholder="Name"
+            className="w-full p-4 border border-gray-300 rounded"
+          />
         </div>
-        <h2 className="text-2xl font-bold">Available Experiences</h2>
         {tour.experiences.experiences.map((experience, index) => (
           <div
             key={index}
-            className="flex items-center justify-between py-2 border-b"
+            className="flex items-center justify-between p-4 rounded-2xl my-2 bg-[#F3F3F3]"
           >
             <div className="flex items-center gap-3">
               <input
@@ -96,7 +96,7 @@ export default function TourDetails({ handleProceedToPayment }) {
               />
               <span className="text-lg">{experience.tour_experience}</span>
             </div>
-            <span className="text-lg">
+            <span className="text-lg border-l-2 border-[#B1B1B1] pl-4">
               ₦{experience.price.toLocaleString()}
             </span>
           </div>
@@ -108,8 +108,8 @@ export default function TourDetails({ handleProceedToPayment }) {
           <span className="text-2xl">₦{totalAmount.toLocaleString()}</span>
         </div>
         <Button
-          className="w-full py-6"
-          onClick={handleProceedToPayment}
+          className="w-full text-lg font-normal py-7 rounded-xl"
+          onClick={() => handleProceedToPayment(tour)}
           disabled={selectedExperiences.length === 0}
         >
           Proceed to Pay

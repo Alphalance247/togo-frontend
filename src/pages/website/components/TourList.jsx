@@ -146,25 +146,19 @@ export default function TourList() {
                 className="absolute inset-0 z-10 object-contain"
               />
               <div className="absolute inset-0 z-10 object-contain bg-gradient-to-br from-gray-900/70 to-black/50" />
-              <CardContent className="flex items-center justify-between h-full p-4">
+              <CardContent className="flex items-center justify-between h-full p-4 min-h-28">
                 <div className="relative z-20">
-                  <div className="flex items-center gap-2 mb-2 text-white">
+                  <div className="flex items-center gap-2 mb-2 font-normal text-white">
                     <Flame className="w-5 h-5 text-orange-500" />
-                    <span>Signature Event:</span>
+                    <span>ExploreFest 2025 - Tour By To Go</span>
                   </div>
-                  <h2 className="text-xl">
-                    {tour.converging_point}
-                  </h2>
-                  <p className="text-gray-300">
-                    {formatTime(tour.start_time)} - {formatTime(tour.end_time)}
-                  </p>
                 </div>
                 <div className="relative z-20 justify-end">
                   <Button
                     onClick={() => dispatch(selectTour(tour.id))}
-                    className="text-white bg-[#343434] hover:bg-black"
+                    className="text-white bg-[#343434] py-6 hover:bg-black font-normal"
                   >
-                    Book Tour
+                    Book For Event 
                   </Button>
                 </div>
               </CardContent>

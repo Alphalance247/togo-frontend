@@ -23,6 +23,10 @@ export const tourService = {
     listTours: async () => {
         const response = await axios.get(`${baseUrl}/tour/lists`);
         return response;
+    },
+    bookedTours: async () => {
+        const response = await axios.get(`${baseUrl}/tour/bookings`);
+        return response;
     }
 };
 
