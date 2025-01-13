@@ -6,7 +6,9 @@ export const fetchTours = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const response = await tourService.listTours();
-      return response.data;
+      const bookedToursResponse = await tourService.bookedTours();
+      const bookedToursCount = bookedToursResponse.data.length;
+      return { toursList: response.data, bookedToursCount }
     } catch (error) {
       return rejectWithValue(error.response.data);
     }
@@ -20,6 +22,7 @@ const initialState = {
   totalAmount: 0,
   bookingComplete: false,
   ticketDetails: null,
+  bookedToursCount: 0,
   status: 'idle',
   error: null,
   viewMode: 'list'
@@ -73,7 +76,8 @@ export const tourBookingSlice = createSlice({
       })
       .addCase(fetchTours.fulfilled, (state, action) => {
         state.status = 'succeeded';
-        state.tours = action.payload;
+        state.tours = action.payload.toursList;
+        state.bookedToursCount = action.payload.bookedToursCount
       })
       .addCase(fetchTours.rejected, (state, action) => {
         state.status = 'failed';
