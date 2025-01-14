@@ -534,7 +534,7 @@ const Rider = () => {
           </div>
 
           <div className="flex justify-center items-center">
-            <form className="max-w-[390px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex ns:max-w-[410px]">
+            <form className="max-w-[640px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex">
               <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   First Name
@@ -617,7 +617,7 @@ const Rider = () => {
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Location
                 </label>
-                <div className="flex justify-center items-center gap-[1.2rem]">
+                <div className="flex justify-between items-center gap-[1.2rem] w-full">
                   <div
                    onClick={() => setShowStatesModal(true)}
                     className="inputwrapper relative"
@@ -625,13 +625,13 @@ const Rider = () => {
                     <input
                       id="demoTextBox"
                       type="text"
-                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      className="w-[100%] cursor-pointer h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none placeholder:text-sm"
                       value={selectedState}
                       placeholder="Select state"
                       readOnly={true}
                     />
                     <img
-                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      className="absolute right-2 top-1/3 h-4 w-4 text-zinc-300"
                       src={arrowDown}
                       alt=""
                     />
@@ -644,7 +644,7 @@ const Rider = () => {
                     <input
                       // id="demoTextBox"
                       type="text"
-                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      className="w-[100%] cursor-pointer h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none placeholder:text-sm"
                       value={selectedLGA}
                       placeholder="Select LGA"
                       readOnly={true}
@@ -652,7 +652,7 @@ const Rider = () => {
 
                     <img
                       // onClick={() => updateShowModal(true)}
-                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      className="absolute right-2 top-1/3 h-4 w-4 text-zinc-300"
                       src={arrowDown}
                       alt=""
                     />
@@ -838,7 +838,7 @@ const Rider = () => {
             <div className="w-1.5 h-1.5 bg-zinc-300 rounded-full" />
           </div>
           <div className="flex justify-center items-center">
-            <form className="max-w-[390px] w-full mt-4 mb-8 flex-col item-center gap-4 inline-flex ns:max-w-[410px]">
+            <form className="max-w-[640px] w-full mt-4 mb-8 flex-col item-center gap-4 inline-flex">
               <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Route
@@ -1049,7 +1049,7 @@ const Rider = () => {
           </div>
 
           <div className="flex justify-center items-center">
-            <form className="max-w-[390px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex ns:max-w-[410px]">
+            <form className="max-w-[640px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex">
               <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Vehicle type
@@ -1251,7 +1251,7 @@ const Rider = () => {
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Work Time
                 </label>
-                <div className="flex justify-center items-center gap-[1.2rem]">
+                <div className="flex justify-between items-center gap-[1.2rem] w-full">
                   <div
                     onClick={() => {
                       handlePickTime(startTime, "startTime");
@@ -1261,12 +1261,12 @@ const Rider = () => {
                     <input
                       id="demoTextBox"
                       type="text"
-                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      className="w-[100%] cursor-pointer h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none placeholder:text-sm"
                       value={startTime}
                       readOnly={true}
                     />
                     <img
-                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      className="absolute right-2 top-1/3 h-4 w-4 text-zinc-300"
                       src={arrowDown}
                       alt=""
                     />
@@ -1281,7 +1281,7 @@ const Rider = () => {
                     <input
                       // id="demoTextBox"
                       type="text"
-                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      className="w-[100%] cursor-pointer h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none placeholder:text-sm"
                       value={endTime}
                       // onChange={(e) => setEndTime(e.target.value)}
                       readOnly={true}
@@ -1289,7 +1289,7 @@ const Rider = () => {
 
                     <img
                       // onClick={() => updateShowModal(true)}
-                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      className="absolute right-2 top-1/3 h-4 w-4 text-zinc-300"
                       src={arrowDown}
                       alt=""
                     />

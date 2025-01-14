@@ -208,14 +208,14 @@ const Order = () => {
 
         <AvailableRides />
 
-        {/* <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
+        <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
           <button
             onClick={handleSearchTrips}
             className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal"
           >
             Proceed
           </button>
-        </div> */}
+        </div>
         <div className="w-full mb-24">
           <NavBar currentRoute={"order"} />
         </div>
