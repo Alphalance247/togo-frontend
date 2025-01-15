@@ -101,7 +101,7 @@ const Orders = () => {
 
   // console.log(orders);
   return (
-    <div className="max-w-[390px] w-[90%] min-h-screen mx-auto pt-8 flex flex-col gap-4">
+    <div className="max-w-[640px] w-[90%] min-h-screen mx-auto pt-8 flex flex-col gap-4">
        
       <p className="poppins w-[68px] h-6 font-bold text-[20px] leading-6 text-[#121212]  ">
         Orders

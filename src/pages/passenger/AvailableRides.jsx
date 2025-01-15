@@ -15,7 +15,7 @@ const AvailableRides = () => {
   const location = useLocation();
   return (
     <>
-      {trips.length > 0 ? (
+      {trips.length > 0 && (
         <div className="max-w-[640px] w-[90%] mx-auto">
           {location.pathname !== "/passenger/order" ? (
             <div className="-ml-2">
@@ -95,15 +95,7 @@ const AvailableRides = () => {
             </Link>
           ))}
         </div>
-      ) : (
-        <div className="max-w-[390px] w-full mx-auto">
-          <div className="flex items-center justify-center h-screen">
-            <p className='className="poppins w-full max-w-[390px] absolute top-1/2 h-6 font-medium xxsm:text-[16px] text-[20px] leading-6 text-gray-400 text-center"'>
-              There are currently no riders Available
-            </p>
-          </div>
-        </div>
-      )}
+      ) }
     </>
   );
 };

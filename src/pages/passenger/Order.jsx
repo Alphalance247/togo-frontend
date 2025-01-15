@@ -8,8 +8,8 @@ import Bus from "../../../assets/Bus 1.png";
 import Rickshaw from "../../../assets/Rickshaw.png";
 import Bike from "../../../assets/MotorXL.png";
 import NavBar from "./NavBar";
-import { useState, useEffect } from "react";
-import { searchOptions } from "../../services/passenger";
+import { useState, useEffect, useRef } from "react";
+import { searchBusStops, searchOptions } from "../../services/passenger";
 import { searchTrips } from "../../services/passenger";
 import { useDispatch, useSelector } from "react-redux";
 import SearchLoader from "../passenger/SearchLoader";
@@ -38,25 +38,32 @@ const Order = () => {
   const [showPickupSuggestions, setShowPickupSuggestions] = useState(false);
   const [showDestinationSuggestions, setShowDestinationSuggestions] =
     useState(false);
+  const [pickupSuggestions, setPickupSuggestions] = useState([]);
+  const [destinationSuggestions, setDestinationSuggestions] = useState([]);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [searchLoader, setSearchLoader] = useState(false);
 
+  const pickupWrapperRef = useRef(null);
+  const destinationWrapperRef = useRef(null);
 
-  const handleSelectPickup = (event) => {
-    setPickupValue(event.target.value);
-    console.log(event.target.value);
+  const handleSelectPickup = async (event) => {
+    const search = event.target.value;
+    setPickupValue(search);
+    const response = await searchBusStops(token, search);
+    setPickupSuggestions(response.data?.results);
     setShowPickupSuggestions(true);
-
-    // setSearchTerm(event.target.value);
+    console.log(`search: ${search}`);
+    console.log(`response: ${response.data?.results}`);
   };
-  const handleSelectDestination = (event) => {
-    setDestinationValue(event.target.value);
-    // setSearchTerm(event.target.value);
+  const handleSelectDestination = async (event) => {
+    const search = event.target.value;
+    setDestinationValue(search);
+    const response = await searchBusStops(token, search);
+    setDestinationSuggestions(response.data?.results);
     setShowDestinationSuggestions(true);
   };
-
-
+ 
 
   const handleSearchTrips = async () => {
     if (
@@ -106,6 +113,26 @@ const Order = () => {
     }
   };
 
+  useEffect(() => {
+    function handleClickOutside(event) {
+      // Handle both mouse and touch events
+      if (pickupWrapperRef.current && !pickupWrapperRef.current.contains(event.target)) {
+        setShowPickupSuggestions(false);
+      }
+      if (destinationWrapperRef.current && !destinationWrapperRef.current.contains(event.target)) {
+        setShowDestinationSuggestions(false);
+      }
+    }
+  
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+  
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
+  }, []);
+
   return (
     <>
       <div className="max-w-[640px] w-[90%] mx-auto relative">
@@ -114,84 +141,67 @@ const Order = () => {
           Orders
         </div>
         <div className="flex flex-col gap-4 justify-center items-center mb-[1.5rem]">
-          <div className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex  flex-coljustify-between items-center">
+          <div ref={pickupWrapperRef}  className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex  flex-coljustify-between items-center">
             <input
               type="text"
               value={pickupValue}
               onChange={(e) => {
                 handleSelectPickup(e);
               }}
-              className="input-email h-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
+              className="input-email h-full w-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
               placeholder="Pickup Bus Stop"
             />
-            {showPickupSuggestions &&
-              optionsToSearch?.route_from?.length > 0 && (
-                <ul
-                  className={`absolute z-10 top-full left-0 right-0 bg-white border border-gray-200 rounded-md mt-1 shadow-lg ${
-                    pickupValue ? "block" : "hidden"
-                  }`}
-                >
-                  {optionsToSearch.route_from.map((pickup, index) => {
-                    switch (wordMatches(pickupValue, pickup.route_from)) {
-                      case true:
-                        return (
-                          <li
-                            key={index}
-                            className="px-3 py-2 cursor-pointer hover:bg-gray-100"
-                            onClick={() => {
-                              setPickupValue(pickup.route_from);
-                              setShowPickupSuggestions(false);
-                            }}
-                          >
-                            {pickup.route_from}
-                          </li>
-                        );
-                      default:
-                        return null; // You might want to return something else or nothing if there's no match
-                    }
-                  })}
-                </ul>
-              )}
+            {showPickupSuggestions && pickupSuggestions?.length > 0 && (
+              <ul
+                className={`absolute z-10 top-full left-0 right-0 bg-white border border-gray-200 rounded-md mt-1 shadow-lg ${
+                  pickupValue ? "block" : "hidden"
+                }`}
+              >
+                {pickupSuggestions.map((pickup, index) => (
+                  <li
+                    key={index}
+                    className="px-3 py-2 cursor-pointer hover:bg-gray-100"
+                    onClick={() => {
+                      setPickupValue(pickup);
+                      setShowPickupSuggestions(false);
+                    }}
+                  >
+                    {pickup}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          <div className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center">
+          <div ref={destinationWrapperRef} className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center">
             <input
               type="text"
               value={destinationValue}
               onChange={(e) => {
                 handleSelectDestination(e);
               }}
-              className="input-email h-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
+              className="input-email h-full w-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
               placeholder="Drop off Bus stop"
             />
             {showDestinationSuggestions &&
-              optionsToSearch?.bus_stop?.length > 0 && (
+              destinationSuggestions?.length > 0 && (
                 <ul
                   className={`absolute z-10 top-full left-0 right-0 bg-white border border-gray-200 rounded-md mt-1 shadow-lg ${
                     destinationValue ? "block" : "hidden"
                   }`}
                 >
-                  {optionsToSearch.bus_stop.map((destination, index) => {
-                    switch (
-                      wordMatches(destinationValue, destination.bus_stop)
-                    ) {
-                      case true:
-                        return (
-                          <li
-                            key={index}
-                            className="px-3 py-2 cursor-pointer hover:bg-gray-100"
-                            onClick={() => {
-                              setDestinationValue(destination.bus_stop);
-                              setShowDestinationSuggestions(false);
-                            }}
-                          >
-                            {destination.bus_stop}
-                          </li>
-                        );
-                      default:
-                        return null; // You might want to return something else or nothing if there's no match
-                    }
-                  })}
+                  {destinationSuggestions.map((destination, index) => (
+                    <li
+                      key={index}
+                      className="px-3 py-2 cursor-pointer hover:bg-gray-100"
+                      onClick={() => {
+                        setDestinationValue(destination);
+                        setDestinationSuggestions(false);
+                      }}
+                    >
+                      {destination}
+                    </li>
+                  ))}
                 </ul>
               )}
           </div>
@@ -201,8 +211,9 @@ const Order = () => {
           <p className="text-stone-900 text-sm font-normal font-['Poppins'] leading-none">
             Ride Preference
           </p>
-          <div >
+          <div>
             <RidePreference />
+            
           </div>
         </div>
 

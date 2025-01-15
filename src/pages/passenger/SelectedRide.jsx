@@ -92,7 +92,7 @@ const SelectedRide = () => {
 
   return (
     <>
-      <div className="bg-black h-screen mx-auto max-w-[390px]">
+      <div className="bg-black h-screen mx-auto max-w-[640px]">
         <NavigateBack
           currentRoute=""
           previousRoute={"available_rides"}
@@ -113,7 +113,7 @@ const SelectedRide = () => {
           </div>
         </div>
 
-        <div className="h-[80%] bg-white relative rounded-tr-[1.5rem] rounded-tl-[1.5rem] z-10">
+        <div className="h-[80%] bg-white relative rounded-tr-[1.5rem] rounded-tl-[1.5rem] z-10 shadow-2xl">
           <div className="">
             <img
               className="w-[95px] h-[95px] rounded-xl absolute left-[254px] -top-10"
@@ -149,7 +149,7 @@ const SelectedRide = () => {
               </span>
             </p>
           </div>
-          <div className="w-[90%] max-w-[390px] mx-auto flex flex-col justify-center items-center">
+          <div className="w-[90%] max-w-[640px] mx-auto flex flex-col justify-center items-center">
             <div className="w-full p-3 rounded-[30px] rounded-b-[10px] bg-white">
               {landmarks.map((landmark, index) => {
                 return (

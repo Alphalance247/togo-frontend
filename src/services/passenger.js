@@ -109,3 +109,11 @@ export const getTickets = (token) => {
   const response = axios.get(`${baseUrl}/passenger/tickets/`, config);
   return response;
 }
+
+export const searchBusStops = (token, serach) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = axios.get(`${baseUrl}/search-bus-stops/?search=${serach}`, config);
+  return response;
+}

@@ -108,7 +108,7 @@ const RideStatus = ({ updateShowStatus, rideId }) => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[390px] z-[100] h-[358px] p-3 rounded-[30px] rounded-b-[10px] bg-white"
+        className="w-full max-w-[640px] z-[100] h-[358px] p-3 rounded-[30px] rounded-b-[10px] bg-white"
       >
         <p className="text-center poppins leading-6 font-semibold text-[#121212] mt-3">
           Ride Status
@@ -198,7 +198,7 @@ const Ride = () => {
   };
 
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
+    <div className="max-w-[640px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
        
       <p className="poppins font-bold w-fit left-6 text-[20px] text-[#121212] ">
         Ride Status
