@@ -30,9 +30,10 @@ const Order = () => {
     false,
   ]);
   const { token } = useSelector((state) => state.user);
-  const [optionsToSearch, setOptionsToSearch] = useState({});
+  // const [optionsToSearch, setOptionsToSearch] = useState({});
   const [pickupValue, setPickupValue] = useState("");
   const [destinationValue, setDestinationValue] = useState("");
+  const [clickedRide, setClickedRide] = useState(null);
 
   // const [searchTerm, setSearchTerm] = useState("");
   const [showPickupSuggestions, setShowPickupSuggestions] = useState(false);
@@ -63,46 +64,26 @@ const Order = () => {
     setDestinationSuggestions(response.data?.results);
     setShowDestinationSuggestions(true);
   };
- 
 
   const handleSearchTrips = async () => {
-    if (
-      !pickupValue ||
-      !destinationValue ||
-      !selectedPriceRange ||
-      !isClickedRides.includes(true)
-    ) {
-      dispatch(
-        newNotification({
-          message: "Please fill in all the fields",
-          type: "warning",
-        })
-      );
-      return;
-    }
     try {
-      setSearchLoader(true);
-      const vehicleTypeIndex = isClickedRides.findIndex(
-        (ride) => ride === true
-      );
+      dispatch(toggleLoader(true));
 
-      console.log(vehicleTypeIndex);
-
-      const dataObj = {
+      const credentials = {
         route_from: pickupValue,
         route_to: destinationValue,
-        // vehicle_type: optionsToSearch?.vehicle_types[vehicleTypeIndex].type,
+        vehicle: clickedRide,
       };
-      const response = await searchTrips(token, dataObj);
+      const response = await searchTrips(token, credentials);
       if (response.status === 200) {
-        setSearchLoader(false);
+        dispatch(toggleLoader(false));
         console.log(response.data);
-        dispatch(addTrips(response.data.trips));
-        navigate(`/passenger/available_rides`);
+        dispatch(addTrips(response.data));
+        // navigate(`/passenger/available_rides`);
       }
     } catch (error) {
       console.error("Error fetching data:", error);
-      setSearchLoader(false);
+      dispatch(toggleLoader(false));
       dispatch(
         newNotification({
           message: "Something went wrong!",
@@ -116,20 +97,26 @@ const Order = () => {
   useEffect(() => {
     function handleClickOutside(event) {
       // Handle both mouse and touch events
-      if (pickupWrapperRef.current && !pickupWrapperRef.current.contains(event.target)) {
+      if (
+        pickupWrapperRef.current &&
+        !pickupWrapperRef.current.contains(event.target)
+      ) {
         setShowPickupSuggestions(false);
       }
-      if (destinationWrapperRef.current && !destinationWrapperRef.current.contains(event.target)) {
+      if (
+        destinationWrapperRef.current &&
+        !destinationWrapperRef.current.contains(event.target)
+      ) {
         setShowDestinationSuggestions(false);
       }
     }
-  
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('touchstart', handleClickOutside);
-  
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
     };
   }, []);
 
@@ -141,7 +128,10 @@ const Order = () => {
           Orders
         </div>
         <div className="flex flex-col gap-4 justify-center items-center mb-[1.5rem]">
-          <div ref={pickupWrapperRef}  className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex  flex-coljustify-between items-center">
+          <div
+            ref={pickupWrapperRef}
+            className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex  flex-coljustify-between items-center"
+          >
             <input
               type="text"
               value={pickupValue}
@@ -173,7 +163,10 @@ const Order = () => {
             )}
           </div>
 
-          <div ref={destinationWrapperRef} className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center">
+          <div
+            ref={destinationWrapperRef}
+            className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center"
+          >
             <input
               type="text"
               value={destinationValue}
@@ -212,8 +205,7 @@ const Order = () => {
             Ride Preference
           </p>
           <div>
-            <RidePreference />
-            
+            <RidePreference setClickedRide={setClickedRide} />
           </div>
         </div>
 
@@ -223,6 +215,7 @@ const Order = () => {
           <button
             onClick={handleSearchTrips}
             className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal"
+            disabled={!pickupValue || !destinationValue || !clickedRide}
           >
             Proceed
           </button>

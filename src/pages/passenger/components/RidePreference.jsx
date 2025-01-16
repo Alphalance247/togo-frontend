@@ -14,7 +14,7 @@ import Bike from "@assets/MotorXL.png";
 import Bicycle from "@assets/bicycle.jpg";
 import { useState } from "react";
 
-export function RidePreference() {
+export function RidePreference({ setClickedRide}) {
   const [clickedIndex, setClickedIndex] = useState(null);
 
   return (
@@ -30,6 +30,7 @@ export function RidePreference() {
             key={index}
             onClick={() => {
               setClickedIndex(index);
+              setClickedRide(ride.text)
             }}
             className={`p-1 cursor-pointer basis-1/3 sm:basis-1/5 ${
               clickedIndex === index && "border-2 border-black rounded-xl "

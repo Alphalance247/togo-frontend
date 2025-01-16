@@ -290,7 +290,7 @@ const Routes = ({ previousRoute }) => {
   };
 
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
+    <div className="max-w-[640px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
        
       <NavigateBack
         currentRoute="Routes"
@@ -338,8 +338,8 @@ const Routes = ({ previousRoute }) => {
           <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
             Estimated Travel Time
           </label>
-          <div className="flex justify-center items-center gap-[1.2rem]">
-            <div className="inputwrapper relative">
+          <div className="flex justify-between w-full items-center gap-[1.2rem]">
+            <div className="inputwrapper relative w-1/2">
               <input
                 id="demoTextBox"
                 type="number"
@@ -356,7 +356,7 @@ const Routes = ({ previousRoute }) => {
               </p>
             </div>
             <FaArrowRightLong className="w-6 h-6 text-zinc-300" />
-            <div className="inputwrapper relative">
+            <div className="inputwrapper relative w-1/2">
               <input
                 id="demoTextBox"
                 type="number"
@@ -404,12 +404,12 @@ const Routes = ({ previousRoute }) => {
           <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
             Work Time
           </label>
-          <div className="flex justify-center items-center gap-[1.2rem] ">
+          <div className="flex justify-center items-center gap-[1.2rem] w-full">
             <div
               onClick={() => {
                 handlePickTime(startTime, "startTime");
               }}
-              className="inputwrapper relative cursor-pointer"
+              className="inputwrapper relative cursor-pointer w-[50%]"
             >
               <input
                 id="demoTextBox"
@@ -430,7 +430,7 @@ const Routes = ({ previousRoute }) => {
               onClick={() => {
                 handlePickTime(endTime, "endTime");
               }}
-              className="inputwrapper relative cursor-pointer"
+              className="inputwrapper relative cursor-pointer w-[50%]"
             >
               <input
                 // id="demoTextBox"

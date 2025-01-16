@@ -18,15 +18,16 @@ const landmarksSlice = createSlice({
       state.push(...action.payload);
     },
     addLandMark: (state, action) => {
-      state.push(action.payload)
+      // state.push(action.payload)
+      return [action.payload, ...state]
     },
     
 
     updateLandmark: (state, action) => {
-      const {id, route_to, rider_price} = action.payload
+      const {id, route_from, route_to, rider_price} = action.payload
       return state.map((currentLanmark) => {
         if (currentLanmark.id === id) {
-          return { ...currentLanmark, route_to, rider_price };
+          return { ...currentLanmark, route_from, route_to, rider_price };
         }
         return currentLanmark;
       });

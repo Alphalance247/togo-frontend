@@ -306,10 +306,10 @@ const Home = () => {
 
         <Link
           to={"/rider/routes"}
-          className="rider-map w-full h-[168px] mt-6 rounded-[20px] bg-[#E8E9E8] xs:bg-[-50px] mb-8 relative"
+          className="w-full h-[168px] mt-6 rounded-[20px] bg-[#E8E9E8] xs:bg-[-50px] mb-8 relative"
         >
-          <p className="w-[117px] h-4 absolute top-[126px] left-6 font-bold  leading-4 text-[#1D1E1D] ">
-            Your Vehicle
+          <p className="absolute top-[126px] text-sm sm:text-base left-6 font-bold  leading-4 text-[#1D1E1D] ">
+            Update Your Routes & Bus Stops
           </p>
           <div className="w-8 h-8 absolute top-[30px] xs:left-[186px] ns:left-[270px] left-[246px] bg-[#0A0B0A] opacity-20 rounded-2xl"></div>
           <div className="w-3 h-3 absolute top-[40px] xs:left-[196px] ns:left-[280px] left-[256px] border border-[#E8E9E8] bg-[#1D1E1D] rounded-md "></div>
