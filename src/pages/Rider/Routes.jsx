@@ -16,7 +16,6 @@ const Routes = ({ previousRoute }) => {
   const [showModal, setShowModal] = useState(false);
   const [routeFrom, setRouteFrom] = useState("");
   const [routeTo, setRouteTo] = useState("");
-  const [busStop, setBusStop] = useState("");
   const [startTime, setStartTime] = useState("09:00 AM");
   const [endTime, setEndTime] = useState("04:00 PM");
   const [schedule, setSchedule] = useState([]);
@@ -57,7 +56,6 @@ const Routes = ({ previousRoute }) => {
 
           setRouteFrom(routesData?.route_from);
           setRouteTo(routesData?.route_to);
-          setBusStop(routesData?.bus_stop);
           setPrice(Number(routesData?.rider_price));
 
           const tripDuration = routesData?.trip_duration; // This is "Xhr Ymins"
@@ -164,7 +162,7 @@ const Routes = ({ previousRoute }) => {
   };
 
   const validateForm = () => {
-    if (!routeFrom || !routeTo || !busStop || !price || schedule.length === 0) {
+    if (!routeFrom || !routeTo  || !price || schedule.length === 0) {
       dispatch(
         newNotification({
           message: "Please fill in all the route details",
@@ -206,7 +204,6 @@ const Routes = ({ previousRoute }) => {
       const formData = new FormData();
       formData.append("route_from", routeFrom);
       formData.append("route_to", routeTo);
-      formData.append("bus_stop", busStop);
       formData.append(
         "trip_duration",
         `${tripDurationHour}hr ${tripDurationMins}mins`
@@ -227,7 +224,6 @@ const Routes = ({ previousRoute }) => {
 
         setRouteFrom(routesData?.route_from);
         setRouteTo(routesData?.route_to);
-        setBusStop(routesData?.bus_stop);
         setPrice(Number(routesData?.rider_price));
 
         const tripDuration = routesData?.trip_duration; // This is "Xhr Ymins"
@@ -319,20 +315,7 @@ const Routes = ({ previousRoute }) => {
           </div>
         </div>
 
-        <div className="w-full h-16 flex flex-col gap-2">
-          <p className="w-fit h-4 poppins text-[13.33px] leading-4 text-[#121212] ">
-            Bus stop
-          </p>
-          <div className="w-full h-10 flex  justify-between">
-            <input
-              type="text"
-              placeholder="Gidan Kwanu"
-              className="w-full h-10 rounded-[10px] p-3 gap-[10px] bg-[#f3f3f3] outline-none "
-              value={busStop}
-              onChange={(e) => setBusStop(e.target.value)}
-            />
-          </div>
-        </div>
+       
 
         <div className="w-full mx-auto flex-col justify-center items-start gap-2 flex">
           <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
