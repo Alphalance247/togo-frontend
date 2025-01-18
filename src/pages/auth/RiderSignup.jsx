@@ -42,7 +42,6 @@ const Rider = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [routeFrom, setRouteFrom] = useState("");
   const [routeTo, setRouteTo] = useState("");
-  const [busStop, setBusStop] = useState("");
   const [vehiclePicture, setVehiclePicture] = useState(null);
   const [driverLicense, setDriverLicense] = useState(null);
   const [vehicleType, setVehicleType] = useState("");
@@ -270,9 +269,7 @@ const Rider = () => {
     if (!routeTo) {
       validationErrors.routeTo = "Route to is required";
     }
-    if (!busStop) {
-      validationErrors.busStop = "Bus stop is required";
-    }
+  
     if (!vehiclePicture) {
       validationErrors.vehiclePicture = "Please add a vehicle picture";
     }
@@ -310,7 +307,6 @@ const Rider = () => {
       formData.append("car_pic", vehiclePicture);
       formData.append("licence", driverLicense);
       formData.append("route_to", routeTo);
-      formData.append("bus_stop", busStop);
       formData.append("plate_no", vehiclePlate);
       if (referralCode) formData.append("referral_code", referralCode);
       formData.append(
@@ -872,25 +868,7 @@ const Rider = () => {
                   </div>
                 )}
               </div>
-              <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
-                <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
-                  Bus Stop
-                </label>
-                <input
-                  className="w-full h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
-                  type="text"
-                  value={busStop}
-                  onChange={({ target }) => {
-                    setBusStop(target.value);
-                  }}
-                  placeholder="Input your final destination"
-                />
-                {errors.busStop && (
-                  <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
-                    {errors.busStop}
-                  </div>
-                )}
-              </div>
+          
 
               <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">

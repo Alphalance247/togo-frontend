@@ -147,10 +147,7 @@ const SelectedRide = () => {
               />
             </div>
             <p className="text-neutral-900 text-[11px] font-normal font-['Poppins'] leading-none">
-              You and {selectedRider.seats_taken} other passengers from{" "}
-              <span className="font-bold">
-                {selectedRider.rider_route.route_from}
-              </span>
+              You and {selectedRider.seats_taken} other passengers
             </p>
           </div>
           <div className="w-[90%] max-w-[640px] mx-auto flex flex-col justify-center items-center">
