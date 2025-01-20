@@ -36,6 +36,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { tourService } from "@/services/tour";
 import { newNotification } from "@/reducers/notificationReducer";
+import { Link } from "react-router-dom";
 
 const daysOfWeek = [
   { key: "S", value: "Sunday" },
