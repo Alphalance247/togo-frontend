@@ -60,7 +60,7 @@ const ExperienceInput = ({ index, experience, onLocationChange, onPriceChange, o
         onClick={index === 0 ? onAdd : () => onRemove(index)}
         className="absolute flex-shrink-0 p-5 bg-black border-4 border-white right-4 top-5 group rounded-2xl"
       >
-        {index === 0 ? <Plus className="w-4 h-4 text-white group-hover:text-black" /> : <Minus className="w-4 h-4" />}
+        {index === 0 ? <Plus className="w-4 h-4 text-white group-hover:text-black" /> : <Minus className="w-4 h-4 text-white group-hover:text-black" />}
       </Button>
     </div>
   </div>
