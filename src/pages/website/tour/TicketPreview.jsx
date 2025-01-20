@@ -1,102 +1,137 @@
-import { useSelector } from 'react-redux';
-import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { useDispatch, useSelector } from "react-redux";
+import { Button } from "@/components/ui/button";
+import { useParams } from "react-router-dom";
+import { fetchTourTicket } from "../../../reducers/tourBookingSlice";
+import { useEffect } from "react";
+import { toggleLoader } from "@/reducers/loaderReducer";
 
-export default function TicketPreview({ isOpen, onClose }) {
-  const booking = useSelector((state) => state.booking);
-  const ticketDetails = booking?.ticketDetails || {
-    riderName: 'Daniel Rasheed',
-    ticketId: 'ABJT23CD',
-    tourDate: '12/12/2025',
-    paymentMethod: 'Cash',
-    totalAmount: 5000,
-    tourTime: '8:20 am',
-    paymentStatus: 'Paid',
-    ticketPrice: 5000,
-    destination: 'Kubwa',
-    price: 400
-  };
+export default function TicketPreview() {
+  const { trxref } = useParams();
+  const dispatch = useDispatch();
+  const { ticketDetails, ticketView, ticketStatus } = useSelector(
+    (state) => state.booking
+  );
+
+  useEffect(() => {
+    if (ticketStatus === "idle") {
+      dispatch(toggleLoader(true)); // Show loader while fetching
+      dispatch(fetchTourTicket(trxref));
+    } else if (ticketStatus === "succeeded" || ticketStatus === "failed") {
+      dispatch(toggleLoader(false)); // Hide loader when done
+    }
+  }, [ticketStatus, dispatch, trxref]);
+
+  const splitTickerId = ticketDetails?.ticket_id?.split("-")[0];
 
   const handleDownload = () => {
-    // Implement ticket download functionality
-    console.log('Downloading ticket...');
+    if (ticketView && ticketDetails?.ticket_id) {
+      const blob = new Blob([ticketView], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${ticketDetails.ticket_id}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
   };
 
+  if (ticketStatus === "loading") {
+    return (
+      <section className="p-6 text-center">
+      </section>
+    );
+  }
+
+  if (ticketStatus === "failed") {
+    return (
+      <section className="p-6 text-center bg-red-100">
+        <p className="text-red-500">Failed to load ticket details. Please try again later.</p>
+      </section>
+    );
+  }
+
+  const formatTime = (time) => {
+    console.log({time})
+    const [hour, minute] = time.split(":");
+    const period = hour >= 12 ? "PM" : "AM";
+    const formattedHour = hour % 12 || 12;
+    return `${formattedHour}:${minute} ${period}`;
+  };
+
+  console.log(formatTime(ticketDetails.tour_start_time))
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>Preview Ticket</DialogTitle>
-        </DialogHeader>
-        <div className="space-y-6">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-sm text-gray-500">Rider's Name</p>
-              <p className="font-medium">{ticketDetails.riderName}</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-500">Ticket ID</p>
-              <p className="font-medium">{ticketDetails.ticketId}</p>
-            </div>
-          </div>
+    <div className="max-w-[450px] mt-20 mx-auto p-6 bg-white">
+      <header className="mb-8">
+        <h2 className="text-lg font-semibold text-center">Preview Ticket</h2>
+      </header>
 
-          <div className="grid grid-cols-3 gap-4">
-            <div>
-              <p className="text-sm text-gray-500">Tour Date</p>
-              <p className="font-medium">{ticketDetails.tourDate}</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-500">Payment Method</p>
-              <p className="font-medium">{ticketDetails.paymentMethod}</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-500">Total Ticket</p>
-              <p className="font-medium">N {ticketDetails.totalAmount.toLocaleString()}</p>
-            </div>
+      <section className="space-y-6">
+        <div className="flex justify-between gap-4">
+          <div>
+            <p className="text-xs text-gray-500">Rider's Name</p>
+            <p className="text-xs font-medium">{ticketDetails?.full_name}</p>
           </div>
-
-          <div className="grid grid-cols-3 gap-4">
-            <div>
-              <p className="text-sm text-gray-500">Tour Time</p>
-              <p className="font-medium">{ticketDetails.tourTime}</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-500">Payment Status</p>
-              <p className="font-medium">{ticketDetails.paymentStatus}</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-500">Ticket Price</p>
-              <p className="font-medium">N {ticketDetails.ticketPrice.toLocaleString()}</p>
-            </div>
+          <div>
+            <p className="text-xs text-gray-500">Ticket ID</p>
+            <p className="text-xs font-medium">{splitTickerId}</p>
           </div>
-
-          <div className="pt-4 border-t">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-500">Tour Destination</p>
-                <p className="font-medium">{ticketDetails.destination}</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-500">Price</p>
-                <p className="font-medium">{ticketDetails.price}</p>
-              </div>
-            </div>
-          </div>
-
-          <Button
-            className="w-full py-6"
-            onClick={handleDownload}
-          >
-            Download
-          </Button>
         </div>
-      </DialogContent>
-    </Dialog>
+
+        <div className="flex justify-between gap-4">
+          <div>
+            <p className="text-xs text-gray-500">Tour Date</p>
+            <p className="text-xs font-medium">{ticketDetails?.tour_date}</p>
+          </div>
+          <div>
+            <p className="text-xs text-gray-500">Payment Method</p>
+            <p className="text-xs font-medium">{ticketDetails?.payment_method}</p>
+          </div>
+          <div>
+            <p className="text-xs text-gray-500">Total Ticket</p>
+            <p className="text-xs font-medium">
+              N {ticketDetails?.total_price?.toLocaleString()}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex justify-between gap-4">
+          <div>
+            <p className="text-xs text-gray-500">Tour Time</p>
+            <p className="text-xs font-medium">{formatTime(ticketDetails?.tour_start_time)}</p>
+          </div>
+          <div>
+            <p className="text-xs text-gray-500">Payment Status</p>
+            <p className="text-xs font-medium">{ticketDetails?.payment_status}</p>
+          </div>
+          <div>
+            <p className="text-xs text-gray-500">Ticket Price</p>
+            <p className="text-xs font-medium">
+              N {ticketDetails?.total_price?.toLocaleString()}
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-4 border-t border-black border-dashed">
+          {ticketDetails?.experiences_selected?.experiences_selected?.map((experience, index) => (
+            <div className="flex items-center justify-between" key={index}>
+              <div>
+                <p className="text-xs text-gray-500">Tour Destination</p>
+                <p className="text-xs font-medium">{experience.tour_experience}</p>
+              </div>
+              <div>
+                <p className="text-xs text-gray-500">Price</p>
+                <p className="text-xs font-medium">{experience.price}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <Button className="w-full py-6 mt-6" onClick={handleDownload}>
+          Download
+        </Button>
+      </section>
+    </div>
   );
 }
-
