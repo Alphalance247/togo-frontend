@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowLeft, ChevronDown } from "lucide-react";
 import { useAppSelector, useAppDispatch } from "../../../hooks/redux";
 import {
   updateField,
@@ -8,7 +8,8 @@ import {
   selectEventForm,
 } from "../../../reducers/eventSlice";
 import { useStateAndLga } from "../../../hooks/useStateAndLga";
-import { newNotification } from "../../../reducers/notificationReducer.js";5
+import { newNotification } from "../../../reducers/notificationReducer.js";import { Link } from "react-router-dom";
+5
 
 export default function StepOne() {
   const dispatch = useAppDispatch();
@@ -48,6 +49,13 @@ export default function StepOne() {
 
   return (
     <div className="container min-h-screen px-4 py-8 mx-auto bg-white">
+      <Link
+        to="/togo-events"
+        className="flex items-center gap-2 mb-6 text-gray-600 hover:text-gray-900"
+      >
+        <ArrowLeft className="w-5 h-5" />
+        Back
+      </Link>
       <h1 className="mb-8 text-2xl font-bold">Register Your Events Now</h1>
 
       <form className="space-y-6" onSubmit={handleContinue}>

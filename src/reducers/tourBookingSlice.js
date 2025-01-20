@@ -8,6 +8,7 @@ export const fetchTours = createAsyncThunk(
       const response = await tourService.listTours();
       const bookedToursResponse = await tourService.bookedTours();
       const bookedToursCount = bookedToursResponse.data.length;
+      console.log()
       return { toursList: response.data, bookedToursCount }
     } catch (error) {
       return rejectWithValue(error.response.data);
@@ -15,31 +16,46 @@ export const fetchTours = createAsyncThunk(
   }
 );
 
+export const fetchTourTicket = createAsyncThunk(
+  'booking/fetchTourTicket',
+
+  async (ref, { rejectWithValue }) => {
+    try {
+      const response = await tourService.tourTicketDetails(ref);
+      const responseView = await tourService.viewTourTicket(ref);
+      return {ticketDetails: response.data, ticketView: responseView.data};
+    } catch (error) {
+      return rejectWithValue(error.response.data);
+    }
+  }
+
+)
+
 const initialState = {
   tours: [],
-  name: '',
   selectedExperiences: [],
   totalAmount: 0,
   bookingComplete: false,
   ticketDetails: null,
+  ticketView: null,
   bookedToursCount: 0,
   status: 'idle',
   error: null,
-  viewMode: 'list'
+  ticketStatus: 'idle'
 };
 
 export const tourBookingSlice = createSlice({
   name: 'booking',
   initialState,
   reducers: {
-    selectTour: (state, action) => {
-      state.selectedTourId = action.payload;
-      state.viewMode = 'details';
-    },
-    backToList: (state) => {
-      state.viewMode = 'list';
-      state.selectedTourId = null;
-    },
+    // selectTour: (state, action) => {
+    //   state.selectedTourId = action.payload;
+    //   state.viewMode = 'details';
+    // },
+    // backToList: (state) => {
+    //   state.viewMode = 'list';
+    //   state.selectedTourId = null;
+    // },
     setName: (state, action) => {
       state.name = action.payload;
     },
@@ -61,10 +77,6 @@ export const tourBookingSlice = createSlice({
 
       state.totalAmount = state.selectedExperiences.reduce((sum, exp) => sum + exp.experience.price, 0);
     },
-    completeBooking: (state, action) => {
-      state.bookingComplete = true;
-      state.ticketDetails = action.payload;
-    },
     resetBooking: (state) => {
       return initialState;
     }
@@ -82,6 +94,16 @@ export const tourBookingSlice = createSlice({
       .addCase(fetchTours.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.payload;
+      }).addCase(fetchTourTicket.fulfilled, (state, action) => {
+        state.ticketDetails = action.payload.ticketDetails;
+        state.ticketView = action.payload.ticketView;
+        state.ticketStatus = 'succeeded';
+      }).addCase(fetchTourTicket.rejected, (state, action) => {
+        state.error = action.payload;
+        state.ticketStatus = 'failed';
+      })
+      .addCase(fetchTourTicket.pending, (state) => {
+        state.ticketStatus = 'loading';
       });
   }
 });
