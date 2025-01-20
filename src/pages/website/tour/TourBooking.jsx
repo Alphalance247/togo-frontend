@@ -219,7 +219,7 @@ export default function TourBooking() {
         </>
       ) : (
         <div className="flex flex-col items-center justify-center w-full h-full">
-          <EmptyPage text="No tour found!" />
+          <EmptyPage text="No tour found! Please check back later" />
         </div>
       )}
     </div>
