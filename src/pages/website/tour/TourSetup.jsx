@@ -1,5 +1,11 @@
 import { useDispatch, useSelector } from "react-redux";
-import { ArrowLeft, Plus, Minus, ArrowRightIcon, CalendarIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  Plus,
+  Minus,
+  ArrowRightIcon,
+  CalendarIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,8 +20,17 @@ import {
   updateField,
   resetForm,
 } from "../../../reducers/tourSlice";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { formatTime, getTimePeriod, isDateInFuture, isEndTimeAfterStartTime } from "../utils/dateTimeValidations";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  formatTime,
+  getTimePeriod,
+  isDateInFuture,
+  isEndTimeAfterStartTime,
+} from "../utils/dateTimeValidations";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
@@ -32,7 +47,14 @@ const daysOfWeek = [
   { key: "S", value: "Saturday" },
 ];
 
-const ExperienceInput = ({ index, experience, onLocationChange, onPriceChange, onAdd, onRemove }) => (
+const ExperienceInput = ({
+  index,
+  experience,
+  onLocationChange,
+  onPriceChange,
+  onAdd,
+  onRemove,
+}) => (
   <div className="space-y-4">
     <div className="p-2 bg-gray-100 rounded-lg">
       <Input
@@ -60,7 +82,11 @@ const ExperienceInput = ({ index, experience, onLocationChange, onPriceChange, o
         onClick={index === 0 ? onAdd : () => onRemove(index)}
         className="absolute flex-shrink-0 p-5 bg-black border-4 border-white right-4 top-5 group rounded-2xl"
       >
-        {index === 0 ? <Plus className="w-4 h-4 text-white group-hover:text-black" /> : <Minus className="w-4 h-4 text-white group-hover:text-black" />}
+        {index === 0 ? (
+          <Plus className="w-4 h-4 text-white group-hover:text-black" />
+        ) : (
+          <Minus className="w-4 h-4 text-white group-hover:text-black" />
+        )}
       </Button>
     </div>
   </div>
@@ -81,10 +107,16 @@ const TimeInput = ({ label, time, onTimeChange, onPeriodChange }) => (
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-24 p-0">
-        <Button className="w-full rounded-t-lg rounded-b-none" onClick={() => onPeriodChange("AM")}>
+        <Button
+          className="w-full rounded-t-lg rounded-b-none"
+          onClick={() => onPeriodChange("AM")}
+        >
           AM
         </Button>
-        <Button className="w-full rounded-t-none rounded-b-lg" onClick={() => onPeriodChange("PM")}>
+        <Button
+          className="w-full rounded-t-none rounded-b-lg"
+          onClick={() => onPeriodChange("PM")}
+        >
           PM
         </Button>
       </PopoverContent>
@@ -115,11 +147,21 @@ export default function TourSetup() {
       if (newPeriod === "AM" && hours === 12) hours = 0;
     }
 
-    const newTime = `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
+    const newTime = `${hours.toString().padStart(2, "0")}:${minutes
+      .toString()
+      .padStart(2, "0")}`;
     dispatch(updateField({ field, value: newTime }));
 
-    if (field === "end_time" && !isEndTimeAfterStartTime(tour.start_time, newTime)) {
-      dispatch(newNotification({ message: "End time must be after start time", type: "error" }));
+    if (
+      field === "end_time" &&
+      !isEndTimeAfterStartTime(tour.start_time, newTime)
+    ) {
+      dispatch(
+        newNotification({
+          message: "End time must be after start time",
+          type: "error",
+        })
+      );
     }
   };
 
@@ -149,28 +191,53 @@ export default function TourSetup() {
     e.preventDefault();
 
     if (!tour.date || !isDateInFuture(new Date(tour.date))) {
-      dispatch(newNotification({ message: "Tour date must be in the future", type: "error" }));
+      dispatch(
+        newNotification({
+          message: "Tour date must be in the future",
+          type: "error",
+        })
+      );
       return;
     }
 
     if (!isEndTimeAfterStartTime(tour.start_time, tour.end_time)) {
-      dispatch(newNotification({ message: "End time must be after start time", type: "error" }));
+      dispatch(
+        newNotification({
+          message: "End time must be after start time",
+          type: "error",
+        })
+      );
       return;
     }
 
-    const requiredFields = ["converging_point", "start_time", "end_time", "date"];
+    const requiredFields = [
+      "converging_point",
+      "start_time",
+      "end_time",
+      "date",
+    ];
     for (const field of requiredFields) {
       if (!tour[field]) {
-      dispatch(newNotification({ message: `${field.replace("_", " ")} is required`, type: "error" }));
-      return;
+        dispatch(
+          newNotification({
+            message: `${field.replace("_", " ")} is required`,
+            type: "error",
+          })
+        );
+        return;
       }
     }
 
     if (!tour.pick_day || tour.pick_day.days.length === 0) {
-      dispatch(newNotification({ message: "At least one day must be selected", type: "error" }));
+      dispatch(
+        newNotification({
+          message: "At least one day must be selected",
+          type: "error",
+        })
+      );
       return;
     }
-    
+
     setIsUpdating(true);
 
     try {
@@ -200,7 +267,12 @@ export default function TourSetup() {
 
       const response = await tourService.createTour(formDataToSend);
       if (response.status === 201) {
-        dispatch(newNotification({ message: "Tour created successfully!", type: "success" }));
+        dispatch(
+          newNotification({
+            message: "Tour created successfully!",
+            type: "success",
+          })
+        );
         setIsUpdating(false);
         dispatch(resetForm());
       }
@@ -212,7 +284,12 @@ export default function TourSetup() {
           .map(([field, messages]) => `${field}: ${messages.join(", ")}`)
           .join("\n");
 
-        dispatch(newNotification({ message: `Failed to create Tour. Please correct the following errors:\n${errorMessages}`, type: "error" }));
+        dispatch(
+          newNotification({
+            message: `Failed to create Tour. Please correct the following errors:\n${errorMessages}`,
+            type: "error",
+          })
+        );
       }
     } finally {
       setIsUpdating(false);
@@ -222,9 +299,12 @@ export default function TourSetup() {
   return (
     <div className="max-w-4xl min-h-screen p-4 mx-auto bg-white md:p-6 lg:p-8">
       <header className="flex items-center mb-8">
-        <button className="p-2 rounded-lg hover:bg-gray-100">
-          <ArrowLeft className="w-6 h-6" />
-        </button>
+        <Link
+          to="/tour"
+          className="flex items-center gap-2 mb-6 text-gray-600 hover:text-gray-900"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </Link>
         <h1 className="ml-4 text-2xl font-semibold">Tour Set Up</h1>
       </header>
 
@@ -232,13 +312,23 @@ export default function TourSetup() {
         <div>
           <h2 className="mb-4 text-xl">ExploreFest Route</h2>
           <div className="p-4 bg-gray-100 rounded-lg">
-            <Label htmlFor="startingPoint" className="text-sm font-bold text-gray-500">
+            <Label
+              htmlFor="startingPoint"
+              className="text-sm font-bold text-gray-500"
+            >
               Starting Point
             </Label>
             <Input
               id="startingPoint"
               value={tour.converging_point}
-              onChange={(e) => dispatch(updateField({ field: "converging_point", value: e.target.value }))}
+              onChange={(e) =>
+                dispatch(
+                  updateField({
+                    field: "converging_point",
+                    value: e.target.value,
+                  })
+                )
+              }
               className="mt-1 border-none shadow-none"
             />
           </div>
@@ -267,10 +357,17 @@ export default function TourSetup() {
             <PopoverTrigger asChild>
               <Button
                 variant={"outline"}
-                className={cn("w-full justify-start px-4 py-3 text-left font-normal bg-gray-100 border-none", !tour.date && "text-muted-foreground")}
+                className={cn(
+                  "w-full justify-start px-4 py-3 text-left font-normal bg-gray-100 border-none",
+                  !tour.date && "text-muted-foreground"
+                )}
               >
                 <CalendarIcon className="w-4 h-4 mr-2" />
-                {tour.date ? format(new Date(tour.date), "PPP") : <span>Pick a date</span>}
+                {tour.date ? (
+                  format(new Date(tour.date), "PPP")
+                ) : (
+                  <span>Pick a date</span>
+                )}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
@@ -279,9 +376,19 @@ export default function TourSetup() {
                 selected={tour.date ? new Date(tour.date) : undefined}
                 onSelect={(date) => {
                   if (!date || !isDateInFuture(new Date(date.toISOString()))) {
-                    dispatch(newNotification({ message: "Tour date must be in the future", type: "error" }));
+                    dispatch(
+                      newNotification({
+                        message: "Tour date must be in the future",
+                        type: "error",
+                      })
+                    );
                   }
-                  dispatch(updateField({ field: "date", value: date ? date.toISOString() : "" }));
+                  dispatch(
+                    updateField({
+                      field: "date",
+                      value: date ? date.toISOString() : "",
+                    })
+                  );
                 }}
                 initialFocus
               />
@@ -313,7 +420,11 @@ export default function TourSetup() {
                     key={day.value}
                     type="button"
                     onClick={() => handleDayToggle(day.value)}
-                    className={`h-10 w-10 rounded-2xl ${tour.pick_day.days.includes(day.value) ? "bg-black text-white" : "bg-gray-100 text-black"}`}
+                    className={`h-10 w-10 rounded-2xl ${
+                      tour.pick_day.days.includes(day.value)
+                        ? "bg-black text-white"
+                        : "bg-gray-100 text-black"
+                    }`}
                   >
                     {day.key}
                   </Button>
@@ -329,20 +440,28 @@ export default function TourSetup() {
                 label="Start Time"
                 time={tour.start_time}
                 onTimeChange={(value) => handleTimeChange("start_time", value)}
-                onPeriodChange={(period) => handleTimeChange("start_time", period, true)}
+                onPeriodChange={(period) =>
+                  handleTimeChange("start_time", period, true)
+                }
               />
               <ArrowRightIcon className="w-6 h-6 text-[#B1B1B1]" />
               <TimeInput
                 label="End Time"
                 time={tour.end_time}
                 onTimeChange={(value) => handleTimeChange("end_time", value)}
-                onPeriodChange={(period) => handleTimeChange("end_time", period, true)}
+                onPeriodChange={(period) =>
+                  handleTimeChange("end_time", period, true)
+                }
               />
             </div>
           </div>
         </div>
 
-        <Button className="w-full py-6 mt-8" onClick={handleUpdate} disabled={isUpdating}>
+        <Button
+          className="w-full py-6 mt-8"
+          onClick={handleUpdate}
+          disabled={isUpdating}
+        >
           {isUpdating ? "Creating..." : "Create Tour"}
         </Button>
       </section>
