@@ -34,17 +34,14 @@ export const tourService = {
     },
     confirmPaymentStatus: async (ref) => {
         const response = await axios.get(`${baseUrl}/tour/verify-payment/${ref}/`)
-        console.error({response})
         return response;
     },
     tourTicketDetails: async (ref) => {
         const response = await axios.get(`${baseUrl}/tour/ticket/${ref}`)
-        console.log({details: response})
         return response;
     },
     viewTourTicket: async (ref) => {
         const response = await axios.get(`${baseUrl}/tour/ticket/view/${ref}`)
-        console.log({view: response})
         return response;
     }
 };

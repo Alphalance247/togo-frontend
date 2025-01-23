@@ -16,7 +16,11 @@ export default function TicketPreview() {
     if (ticketStatus === "idle") {
       dispatch(toggleLoader(true)); // Show loader while fetching
       dispatch(fetchTourTicket(trxref));
-    } else if (ticketStatus === "succeeded" || ticketStatus === "failed") {
+    } else if (
+      ticketStatus === "succeeded" ||
+      ticketStatus === "failed" ||
+      !ticketDetails
+    ) {
       dispatch(toggleLoader(false)); // Hide loader when done
     }
   }, [ticketStatus, dispatch, trxref]);
@@ -40,6 +44,7 @@ export default function TicketPreview() {
   if (ticketStatus === "loading") {
     return (
       <section className="p-6 text-center">
+        <p>Loading ticket details...</p>
       </section>
     );
   }
@@ -47,20 +52,37 @@ export default function TicketPreview() {
   if (ticketStatus === "failed") {
     return (
       <section className="p-6 text-center bg-red-100">
-        <p className="text-red-500">Failed to load ticket details. Please try again later.</p>
+        <p className="text-red-500">
+          Failed to load ticket details. Please try again later.
+        </p>
+      </section>
+    );
+  }
+
+  if (ticketStatus === "processing" || ticketStatus === "idle" || !ticketDetails) {
+    return (
+      <section className="p-6 text-center bg-yellow-100">
+        <p className="text-yellow-500">
+          Your ticket is still being processed. Please check back later.
+        </p>
+
+        <Button
+          className="mt-6"
+          onClick={() => dispatch(fetchTourTicket(trxref))}
+        >
+          Refresh
+        </Button>
       </section>
     );
   }
 
   const formatTime = (time) => {
-    console.log({time})
     const [hour, minute] = time.split(":");
     const period = hour >= 12 ? "PM" : "AM";
     const formattedHour = hour % 12 || 12;
     return `${formattedHour}:${minute} ${period}`;
   };
 
-  console.log(formatTime(ticketDetails.tour_start_time))
   return (
     <div className="max-w-[450px] mt-20 mx-auto p-6 bg-white">
       <header className="mb-8">
@@ -86,7 +108,9 @@ export default function TicketPreview() {
           </div>
           <div>
             <p className="text-xs text-gray-500">Payment Method</p>
-            <p className="text-xs font-medium">{ticketDetails?.payment_method}</p>
+            <p className="text-xs font-medium">
+              {ticketDetails?.payment_method}
+            </p>
           </div>
           <div>
             <p className="text-xs text-gray-500">Total Ticket</p>
@@ -99,11 +123,15 @@ export default function TicketPreview() {
         <div className="flex justify-between gap-4">
           <div>
             <p className="text-xs text-gray-500">Tour Time</p>
-            <p className="text-xs font-medium">{formatTime(ticketDetails?.tour_start_time)}</p>
+            <p className="text-xs font-medium">
+              {formatTime(ticketDetails?.tour_start_time)}
+            </p>
           </div>
           <div>
             <p className="text-xs text-gray-500">Payment Status</p>
-            <p className="text-xs font-medium">{ticketDetails?.payment_status}</p>
+            <p className="text-xs font-medium">
+              {ticketDetails?.payment_status}
+            </p>
           </div>
           <div>
             <p className="text-xs text-gray-500">Ticket Price</p>
@@ -114,18 +142,22 @@ export default function TicketPreview() {
         </div>
 
         <div className="pt-4 border-t border-black border-dashed">
-          {ticketDetails?.experiences_selected?.experiences_selected?.map((experience, index) => (
-            <div className="flex items-center justify-between" key={index}>
-              <div>
-                <p className="text-xs text-gray-500">Tour Destination</p>
-                <p className="text-xs font-medium">{experience.tour_experience}</p>
+          {ticketDetails?.experiences_selected?.experiences_selected?.map(
+            (experience, index) => (
+              <div className="flex items-center justify-between" key={index}>
+                <div>
+                  <p className="text-xs text-gray-500">Tour Destination</p>
+                  <p className="text-xs font-medium">
+                    {experience.tour_experience}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-gray-500">Price</p>
+                  <p className="text-xs font-medium">{experience.price}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-xs text-gray-500">Price</p>
-                <p className="text-xs font-medium">{experience.price}</p>
-              </div>
-            </div>
-          ))}
+            )
+          )}
         </div>
 
         <Button className="w-full py-6 mt-6" onClick={handleDownload}>

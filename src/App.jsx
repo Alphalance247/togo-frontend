@@ -95,6 +95,7 @@ import TourSetup from "./pages/website/tour/TourSetup";
 import TourBooking from "./pages/website/tour/TourBooking";
 import TourPaymentStatus from "./pages/website/tour/TourPaymentStatus";
 import TicketPreview from "./pages/website/tour/TicketPreview";
+import TourList from "./pages/website/tour/TourList";
 
 const App = () => {
   useHttpErrorInterceptor();
@@ -131,7 +132,8 @@ const App = () => {
         <Route path="/togo-events" element={<Events />} />
         <Route path="/tour" element={<Tour />} />
         <Route path="/create-tour" element={<TourSetup />} />
-        <Route path="/register-tour" element={<TourBooking />} />
+        <Route path="/register-tour/:id" element={<TourBooking />} />
+        <Route path="/tour-list" element={<TourList />} />
         <Route path="/tour/confirm_payment_status" element={<TourPaymentStatus />} />
         <Route path="/tour/tour_ticket/:trxref" element={<TicketPreview />}/>
         <Route path="/drive-and-earn" element={<DriveAndEarn />} />
