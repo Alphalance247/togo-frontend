@@ -175,7 +175,7 @@ const SignIn = () => {
         </div>
       </div>
       <div className="flex justify-center items-center">
-        <form className="max-w-[390px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex ns:max-w-[410px]">
+        <form className="max-w-[640px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex">
           <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
             <label className="text-stone-900 text-sm font-normal font-['Poppins'] leading-none">
               Email or Phone Number

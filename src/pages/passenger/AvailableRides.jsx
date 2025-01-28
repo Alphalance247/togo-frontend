@@ -7,31 +7,31 @@ import AvatarMan from "../../../assets/Ellipse2.png";
 import Car from "../../../assets/smallcar.png";
 import { useSelector } from "react-redux";
 import NavigateBack from "../../components/NavigateBack";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 // import SelectedRide from './SelectedRide';
 
 const AvailableRides = () => {
   const trips = useSelector((state) => state.trips);
-  console.log(trips);
+  const location = useLocation();
   return (
     <>
-      {trips.length > 0 ? (
-        <div className="max-w-[390px] w-[90%] mx-auto">
-          <div className="-ml-2">
-            <NavigateBack
-              currentRoute=""
-              previousRoute={"home"}
-              // currentRouteWidth="46px"
-            />
-          </div>
+      {trips.length > 0 && (
+        <div className="max-w-[640px] w-[90%] mx-auto">
+          {location.pathname !== "/passenger/order" ? (
+            <div className="-ml-2">
+              <NavigateBack currentRoute="" previousRoute={"home"} />
+            </div>
+          ) : (
+            <p className="-ml-2">Select a ride</p>
+          )}
 
           {trips.map((trip) => (
             <Link
               to={`/passenger/available_rides/${trip.id}`}
               key={trip.id}
-              className="flex w-full justify-center items-center mt-[1rem] overflow-y-auto"
+              className="flex w-full justify-center items-center mt-[1rem] overflow-y-auto border-y "
             >
-              <div className="w-full h-[6rem] flex gap-[12px] justify-around items-center px-3 xs:px-1">
+              <div className="w-full h-[6rem] flex justify-between items-center xs:px-1">
                 <div className="flex items-center gap-5">
                   <img
                     className="object-cover object-center w-12 h-12 rounded-full"
@@ -95,15 +95,7 @@ const AvailableRides = () => {
             </Link>
           ))}
         </div>
-      ) : (
-        <div className="max-w-[390px] w-full mx-auto">
-          <div className="flex items-center justify-center h-screen">
-            <p className='className="poppins w-full max-w-[390px] absolute top-1/2 h-6 font-medium xxsm:text-[16px] text-[20px] leading-6 text-gray-400 text-center"'>
-              There are currently no riders Available
-            </p>
-          </div>
-        </div>
-      )}
+      ) }
     </>
   );
 };

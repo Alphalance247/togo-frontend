@@ -170,7 +170,7 @@ const Home = () => {
   };
 
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto">
+    <div className="max-w-[640px] w-[90%] mx-auto">
        
       <div className="flex justify-between">
         <div className="rider-welcome flex flex-col">
@@ -263,7 +263,7 @@ const Home = () => {
         </div>
 
         <div className="driver-score-card w-full h-[128px] flex justify-between gap-5 mt-6">
-          <div className="w-40 ns:w-[180px] h-[128px] rounded-[20px] bg-[#1D1E1D] relative">
+          <div className="w-[50%] h-[128px] rounded-[20px] bg-[#1D1E1D] relative">
             <p className="w-[67px] h-4 absolute top-[61px] xs:left-[11px] left-[21px] xs:text-[9.11px] text-[11.11px] leading-4 text-center text-white opacity-80">
               Driver Score
             </p>
@@ -278,7 +278,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="w-40 ns:w-[180px] h-[128px] rounded-[20px] bg-[#E8E9E8] relative">
+          <div className="w-[50%] h-[128px] rounded-[20px] bg-[#E8E9E8] relative">
             <p className="w-[77px] h-[32px] absolute top-[48px] xs:left-[14px] left-[23px] xs:text-[11.11px] text-[11.8px] leading-4 text-[#525252] ">
               Confirmation
               <br /> Rate
@@ -306,10 +306,10 @@ const Home = () => {
 
         <Link
           to={"/rider/routes"}
-          className="rider-map w-full h-[168px] mt-6 rounded-[20px] bg-[#E8E9E8] xs:bg-[-50px] mb-8 relative"
+          className="w-full h-[168px] mt-6 rounded-[20px] bg-[#E8E9E8] xs:bg-[-50px] mb-8 relative"
         >
-          <p className="w-[117px] h-4 absolute top-[126px] left-6 font-bold  leading-4 text-[#1D1E1D] ">
-            Your Vehicle
+          <p className="absolute top-[126px] text-sm sm:text-base left-6 font-bold  leading-4 text-[#1D1E1D] ">
+            Update Your Routes & Bus Stops
           </p>
           <div className="w-8 h-8 absolute top-[30px] xs:left-[186px] ns:left-[270px] left-[246px] bg-[#0A0B0A] opacity-20 rounded-2xl"></div>
           <div className="w-3 h-3 absolute top-[40px] xs:left-[196px] ns:left-[280px] left-[256px] border border-[#E8E9E8] bg-[#1D1E1D] rounded-md "></div>

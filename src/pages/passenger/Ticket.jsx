@@ -60,7 +60,7 @@ const Ticket = () => {
   };
 
   return (
-    <div className="w-[90%] max-w-[390px] mx-auto">
+    <div className="w-[90%] max-w-[640px] mx-auto">
       <div className="w-full mt-[2rem] mb-[1rem] text-neutral-900 text-xl font-bold font-['Poppins'] leading-normal">
         Tickets
       </div>

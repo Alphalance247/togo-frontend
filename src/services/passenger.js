@@ -30,12 +30,13 @@ export const searchOptions = async (token) => {
   return response;
 };
 export const searchTrips = async (token, dataObj) => {
-  const {route_from, route_to, vehicle_type, min_price, max_price} = dataObj;
+  const {route_from, route_to, vehicle} = dataObj;
+  console.log(`vehicle, ${vehicle}`)
 
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.get(`${baseUrl}/search/?$route_from=${route_from}&route_to=${route_to}&vehicle_type=${vehicle_type}&min_price=${min_price}&max_price=${max_price}`, config);
+  const response = await axios.get(`${baseUrl}/trip-search/?$route_from=${route_from}&route_to=${route_to}&vehicle=${vehicle}`, config);
   return response;
 };
 
@@ -107,5 +108,13 @@ export const getTickets = (token) => {
     headers: { Authorization: `Bearer ${token}` },
   };
   const response = axios.get(`${baseUrl}/passenger/tickets/`, config);
+  return response;
+}
+
+export const searchBusStops = (token, serach) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = axios.get(`${baseUrl}/search-bus-stops/?search=${serach}`, config);
   return response;
 }

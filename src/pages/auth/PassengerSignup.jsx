@@ -308,7 +308,7 @@ const Passenger = () => {
         <div className="flex justify-center items-center">
           <form
             onSubmit={handleFormSubmit}
-            className="max-w-[390px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex ns:max-w-[410px]"
+            className="max-w-[640px] w-full  mt-4 mb-8 flex-col item-center gap-4 inline-flex"
             encType="multipart/form-data"
           >
             <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
@@ -391,7 +391,7 @@ const Passenger = () => {
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Location
                 </label>
-                <div className="flex justify-center items-center gap-[1.2rem]">
+                <div className="flex justify-between items-center gap-[1.2rem] w-full">
                   <div
                    onClick={() => setShowStatesModal(true)}
                     className="inputwrapper relative"
@@ -399,13 +399,13 @@ const Passenger = () => {
                     <input
                       id="demoTextBox"
                       type="text"
-                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      className="w-[100%] cursor-pointer h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none placeholder:text-sm"
                       value={selectedState}
                       placeholder="Select state"
                       readOnly={true}
                     />
                     <img
-                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      className="absolute right-2 top-1/3 h-4 w-4 text-zinc-300"
                       src={arrowDown}
                       alt=""
                     />
@@ -418,7 +418,7 @@ const Passenger = () => {
                     <input
                       // id="demoTextBox"
                       type="text"
-                      className="w-[100%] h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
+                      className="w-[100%] cursor-pointer h-10 p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none placeholder:text-sm"
                       value={selectedLGA}
                       placeholder="Select LGA"
                       readOnly={true}
@@ -426,7 +426,7 @@ const Passenger = () => {
 
                     <img
                       // onClick={() => updateShowModal(true)}
-                      className="absolute right-2 top-[25%] h-5 w-5 text-zinc-300"
+                      className="absolute right-2 top-1/3 h-4 w-4 text-zinc-300"
                       src={arrowDown}
                       alt=""
                     />

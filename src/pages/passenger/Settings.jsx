@@ -84,7 +84,7 @@ const Settings = () => {
   };
 
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
+    <div className="max-w-[640px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
       <p className="poppins font-bold w-fit left-6 text-[20px] text-[#121212] ">
         Settings
       </p>
@@ -116,40 +116,9 @@ const Settings = () => {
         {/* Horizontal Line */}
         <div className="w-full border-b border-[#dddddd]"></div>
         <div className="w-full flex flex-col gap-8 h-[368px]">
-          <Link to="/passenger/settings/payment">
-            <div className="w-full h-8 pr-2 flex justify-between items-center">
-              <div className="w-fit p-2 flex gap-4 items-center">
-                <img className="w-5 h-5" src={Money} alt="" />
-                <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
-                  Payment Method
-                </p>
-              </div>
-              <img className="w-5 h-5" src={arrowRight} alt="" />
-            </div>
-          </Link>
-          <Link to="/passenger/settings/promotion">
-            <div className="w-full h-8 pr-2 flex justify-between items-center">
-              <div className="w-fit p-2 flex gap-4 items-center">
-                <img className="w-5 h-5" src={Tag} alt="" />
-                <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
-                  Promotion
-                </p>
-              </div>
-              <img className="w-5 h-5" src={arrowRight} alt="" />
-            </div>
-          </Link>
+         
 
-          <Link to="/passenger/settings/trips">
-            <div className="w-full h-8 pr-2 flex justify-between items-center">
-              <div className="w-fit p-2 flex gap-4 items-center">
-                <img className="w-5 h-5" src={clockIcon} alt="" />
-                <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
-                  Trips
-                </p>
-              </div>
-              <img className="w-5 h-5" src={arrowRight} alt="" />
-            </div>
-          </Link>
+         
           <Link
             to={"/passenger/settings/support"}
             className="w-full h-8 pr-2 flex justify-between items-center"

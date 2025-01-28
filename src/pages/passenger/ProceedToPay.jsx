@@ -45,7 +45,7 @@ const ProceedToPay = () => {
     retrieveTrip();
   }, [dispatch, token]);
   return (
-    <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
+    <div className="max-w-[640px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-[90%] flex">
         <div className="flex gap-4 pt-12 pl-4">
           <img src={trip?.rider?.user_picture} className="w-12 h-12 rounded-full object-cover object-center" alt="" />
@@ -61,7 +61,7 @@ const ProceedToPay = () => {
         </div>
       </div>
 
-      <div className="h-[600px] w-full bg-white mt-[80px] p-0 rounded-t-[30px] relative">
+      <div className="h-[600px] w-full bg-white mt-[80px] p-0 relative rounded-tr-[1.5rem] rounded-tl-[1.5rem] z-10 shadow-2xl">
         <img
           src={trip?.vehicle?.car_pic}
           alt="The rider's car"
@@ -99,7 +99,7 @@ const ProceedToPay = () => {
 
                 <div className="flex gap-2 items-center">
                   <img className="w-3 h-3" src={bulletCircle} />
-                  <p className="text-[14.33px]">{trip?.user_order?.bus_stop}</p>
+                  <p className="text-[14.33px]">{trip?.user_order?.route_to}</p>
                 </div>
               </div>
 

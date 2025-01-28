@@ -64,7 +64,7 @@ const Home = () => {
 
   return (
     <>
-      <div className="max-w-[390px] w-[90%] mx-auto p-0">
+      <div className="max-w-[640px] w-[90%] mx-auto p-0 relative">
         <div className="flex justify-center items-center">
           <div className="w-full flex justify-between items-center mt-[2rem] mb-[1.5rem]">
             <div className="font-['Poppins'] flex flex-col gap-2">
@@ -122,25 +122,22 @@ const Home = () => {
         <div className="flex justify-center items-center mt-[1.5rem]">
           <Link
             to="/passenger/order"
-            className="vector w-full h-48 relative bg-[#F8F1BA] rounded-[30px]"
+            className="vector w-full h-48 relative bg-[#F1EFDF] rounded-[30px]"
           >
             <img className="top-0  absolute" src={UserCar} />
             <h3 className="left-[174px] top-[37px] absolute text-lg text-stone-900 font-bold font-['Poppins'] leading-6 xs:text-[0.8rem]">
-              Schedule Trip
+              Book Your Ride
             </h3>
           </Link>
         </div>
 
         <div className="flex flex-row-revere justify-center items-center gap-3 mt-4">
-          <div className="map w-[50%] ns:w-[180px] h-36 rounded-[20px] bg-[#E8E9E8] relative">
-            <p className=" h-[32px] absolute top-[48px] xs:left-[14px] left-[23px] xs:text-[11.11px] text-[11.8px] leading-4 text-[#525252] ">
-              Travelled Distance
+          <Link to={"/register-tour"} className=" w-[50%]  h-36 flex justify-center items-center rounded-[20px] bg-[#E8E9E8] relative">
+            <p className=" font-semibold leading-6 text-black text-center">
+              Tour by To-Go
             </p>
-            <p className=" text-wrap absolute top-[68px] xs:left-[14px] left-[23px] font-bold xs:text-[20px] text-[23.04px] leading-8 text-black">
-              {0} KM
-            </p>
-          </div>
-          <div className="w-[50%] h-36  flex flex-col justify-center items-center  bg-black rounded-[20px]">
+          </Link>
+          <Link to={"/register-events"} className="w-[50%] h-36  flex flex-col justify-center items-center  bg-black rounded-[20px]">
             <motion.div
               animate={{ scale: [1, 1.1, 1] }} // Scale animation
               transition={{ duration: 0.6, repeat: Infinity }} // Animation duration and loop
@@ -158,9 +155,9 @@ const Home = () => {
               </div>
             </motion.div>
             <p className="text-center text-white font-semibold text-[11.11px] font-['Poppins'] leading-none mt-[1rem]">
-              Nearby Search
+              Onboard Your Event
             </p>
-          </div>
+          </Link >
         </div>
         <Link to={"/passenger/inbox"}>
           <div className="inbox w-full h-[104px] rounded-[20px] bg-[#E8E9E8] relative mt-6 -z-0">

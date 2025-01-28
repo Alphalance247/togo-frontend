@@ -21,14 +21,14 @@ const SelectedRide = () => {
   const [isClicked, setIsClicked] = useState([]);
   const [landmarkId, setLandmarkId] = useState("");
   const navigate = useNavigate();
-  console.log(user)
+  console.log(user);
 
   useEffect(() => {
     const newLandmarks = [
       {
         route_to: selectedRider.rider_route.route_to,
         rider_price: selectedRider.rider_route.rider_price,
-        bus_stop: selectedRider.rider_route.bus_stop,
+        route_from: selectedRider.rider_route.route_from,
         id: "undefined",
       },
       ...selectedRider?.rider_route?.landmarks,
@@ -38,6 +38,7 @@ const SelectedRide = () => {
   }, []);
 
   const handleLandmarkClick = (id) => {
+    console.log(id);
     const updated = isClicked.map((_isClick, index) => {
       if (index === id) {
         return true;
@@ -69,7 +70,7 @@ const SelectedRide = () => {
       if (response.status === 201) {
         dispatch(toggleLoader(false));
         navigate("/passenger/home");
-        trackEvent('ButtonClick', { buttonName: 'Confirm order' });
+        trackEvent("ButtonClick", { buttonName: "Confirm order" });
         dispatch(
           newNotification({
             message: "Order confirmed!",
@@ -92,14 +93,17 @@ const SelectedRide = () => {
 
   return (
     <>
-      <div className="bg-black h-screen mx-auto max-w-[390px]">
+      <div className="bg-black h-screen mx-auto max-w-[640px]">
         <NavigateBack
           currentRoute=""
           previousRoute={"available_rides"}
           currentRouteWidth="46px"
         />
         <div className="mt-[2rem] mb-[3rem] ml-6 gap-4 flex items-center">
-          <img className="object-cover object-center w-12 h-12 rounded-full" src={selectedRider?.rider.user_picture} />
+          <img
+            className="object-cover object-center w-12 h-12 rounded-full"
+            src={selectedRider?.rider.user_picture}
+          />
           <div className="flex flex-col items-start justify-start gap-2">
             <h2 className="text-white text-[11.11px] font-semibold font-['Poppins'] leading-none">
               {selectedRider?.rider.first_name} {selectedRider.rider.last_name}
@@ -113,7 +117,7 @@ const SelectedRide = () => {
           </div>
         </div>
 
-        <div className="h-[80%] bg-white relative rounded-tr-[1.5rem] rounded-tl-[1.5rem] z-10">
+        <div className="pb-10 bg-white relative rounded-tr-[1.5rem] rounded-tl-[1.5rem] z-10 shadow-2xl">
           <div className="">
             <img
               className="w-[95px] h-[95px] rounded-xl absolute left-[254px] -top-10"
@@ -143,41 +147,55 @@ const SelectedRide = () => {
               />
             </div>
             <p className="text-neutral-900 text-[11px] font-normal font-['Poppins'] leading-none">
-              You and {selectedRider.seats_taken} other passengers from{" "}
-              <span className="font-bold">
-                {selectedRider.rider_route.route_from}
-              </span>
+              You and {selectedRider.seats_taken} other passengers
             </p>
           </div>
-          <div className="w-[90%] max-w-[390px] mx-auto flex flex-col justify-center items-center">
+          <div className="w-[90%] max-w-[640px] mx-auto flex flex-col justify-center items-center">
             <div className="w-full p-3 rounded-[30px] rounded-b-[10px] bg-white">
               {landmarks.map((landmark, index) => {
                 return (
                   <div
                     key={index}
-                    className="mt-[33px] flex flex-col justify-between"
+                    className=" mt-5 flex flex-col justify-between cursor-pointer"
+                    onClick={() => {
+                      handleLandmarkClick(index);
+                      setLandmarkId(landmark.id);
+                    }}
                   >
                     <div
                       onClick={() => {
                         handleLandmarkClick(index);
                         setLandmarkId(landmark.id);
                       }}
-                      className="cursor-pointer h-10 w-full rounded-[10px] p-3 bg-[#f3f3f3] flex justify-between"
+                      className="w-full"
                     >
-                      <div className="flex items-center justify-center gap-2">
+                      <div className="relative">
+                        <input
+                          placeholder="From"
+                          className="w-full h-[72px] rounded-[10px] mb-2 py-4 px-6 bg-[#f3f3f3] outline-none"
+                          type="text"
+                          value={landmark.route_from}
+                          disabled
+                        />
+
+                        <input
+                          placeholder="To"
+                          className="w-full h-[72px] rounded-[10px] py-4 px-6 bg-[#f3f3f3] outline-none"
+                          type="text"
+                          value={landmark.route_to}
+                          disabled
+                        />
+
+                        <button className="w-[77px] absolute top-1/3 right-4 px-4 py-3 bg-stone-900 rounded-[10px] text-white text-xs font-medium font-['Poppins'] leading-normal">
+                          {landmark.rider_price}
+                        </button>
+
                         <img
                           src={isClicked[index] ? blackCheckBox : lightCheckBox}
                           alt="Checkbox"
+                          className="absolute right-1/2 top-[43%] w-5 h-5 "
                         />
-                        <p className="w-fit poppins leading-4 text-[13.33px] text-[#1d1e1d]">
-                          {landmark.id !== "undefined"
-                            ? landmark.route_to
-                            : `${landmark.route_to} (${landmark.bus_stop})`}
-                        </p>
                       </div>
-                      <p className="w-fit poppins leading-4 text-[13.33px] text-[#1d1e1d]">
-                        {landmark.rider_price}
-                      </p>
                     </div>
                   </div>
                 );
@@ -198,3 +216,91 @@ const SelectedRide = () => {
   );
 };
 export default SelectedRide;
+
+// {landmarks?.map((landmark, index) => (
+//           <div key={landmark.id} className="relative">
+//             <div className={`w-full flex flex-col`}>
+//               <div className="relative">
+//                 <input
+//                   placeholder="From"
+//                   className="w-full h-[72px] rounded-[10px] mb-2 py-4 px-6 bg-[#f3f3f3] outline-none"
+//                   type="text"
+//                   value={landmark.route_from}
+//                   onChange={(e) =>
+//                     handleRouteFromChange(
+//                       e,
+//                       landmark.id,
+//                       landmark.route_to,
+//                       landmark.rider_price
+//                     )
+//                   }
+//                 />
+//                 <input
+//                   placeholder="To"
+//                   className="w-full h-[72px] rounded-[10px] mb-2 py-4 px-6 bg-[#f3f3f3] outline-none"
+//                   type="text"
+//                   value={landmark.route_to}
+//                   onChange={(e) =>
+//                     handleRouteToChange(
+//                       e,
+//                       landmark.id,
+//                       landmark.rider_price,
+//                       landmark.route_from
+//                     )
+//                   }
+//                   onBlur={() => {
+//                     setTimeout(() => setShowSuggestions(false), 200);
+//                   }}
+//                 />
+//                 {showSuggestions &&
+//                   suggestions.length > 0 &&
+//                   activeLandmarkId === landmark.id && (
+//                     <div className="absolute z-50 w-full max-h-60 overflow-y-auto bg-white border border-gray-400 rounded-lg shadow-lg">
+//                       {suggestions.map((suggestion, idx) => (
+//                         <div
+//                           key={idx}
+//                           className="p-3 hover:bg-gray-100 cursor-pointer"
+//                           onClick={() =>
+//                             handleSuggestionClick(
+//                               suggestion,
+//                               landmark.id,
+//                               landmark.rider_price,
+//                               landmark.route_from
+//                             )
+//                           }
+//                         >
+//                           {suggestion}
+//                         </div>
+//                       ))}
+//                     </div>
+//                   )}
+//               </div>
+//               <input
+//                 placeholder="Price"
+//                 className="w-full h-10 no-spinner rounded-[10px] py-4 px-6 bg-[#f3f3f3] outline-none"
+//                 type="number"
+//                 value={landmark.rider_price}
+//                 onChange={(e) =>
+//                   handlePriceChange(
+//                     e,
+//                     landmark.id,
+//                     landmark.route_to,
+//                     landmark.route_from
+//                   )
+//                 }
+//               />
+//             </div>
+//             <img
+//               onClick={
+//                 index === 0 && landmark.route_from && landmark.route_to && landmark.rider_price
+//                   ? handleAddLandmark
+//                   : () => handleRemoveLandmark(landmark.id)
+//               }
+//               className={`absolute right-4 ${
+//                 index === 0 ? "top-1/4" : "top-1/4"
+//               } cursor-pointer`}
+//               src={index === 0 && landmark.route_from && landmark.route_to && landmark.rider_price ? addButton : minusButton}
+//               alt=""
+//             />
+//           </div>
+//         ))}

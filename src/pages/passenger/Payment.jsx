@@ -67,7 +67,7 @@ const Payment = () => {
     }
   };
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto pt-4 flex flex-col gap-4">
+    <div className="max-w-[640px] w-[90%] mx-auto pt-4 flex flex-col gap-4">
       <div className="w-full -ml-4">
         <NavigateBack
           currentRoute="Payment Method"
@@ -76,8 +76,8 @@ const Payment = () => {
       </div>
       <div className="relative w-full">
         <img src={UserCard} className="w-full mt-4" alt="" />
-        <div className="w-[190px] xxsm:w-[180px] bg-[#F3F3F3] rounded-lg h-[60px] flex justify-center items-center absolute top-[43%] right-[25%]">
-          <p className="font-bold poppins text-[39.81px] absolute">N{price}</p>
+        <div className="w-1/2 bg-[#F3F3F3] rounded-lg h-[80px] sm:h-[108px] flex justify-center items-center absolute top-1/3 right-[25%]">
+          <p className="font-bold poppins text-[39.81px] xs:text-xl absolute">N{price}</p>
         </div>
       </div>
 
