@@ -15,7 +15,7 @@ const RideHistory = () => {
 
   useEffect(() => {
     const fetchTickets = async () => {
-      dispatch(toggleLoader(true));
+      // dispatch(toggleLoader(true));
       try {
         const response = await getTickets(token);
         if (response.status === 200) {
@@ -37,7 +37,7 @@ const RideHistory = () => {
           })
         );
       } finally {
-        dispatch(toggleLoader(false));
+        // dispatch(toggleLoader(false));
       }
     };
 

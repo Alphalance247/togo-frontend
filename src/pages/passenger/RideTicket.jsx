@@ -95,30 +95,33 @@ const RideTicket = () => {
     );
   };
   return (
-    <div className="max-w-[390px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
+    <div className="max-w-[640px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-full mt-4 text-white">
         <NavigateBack currentRoute="Ride Ticket" previousRoute={`home`} />
       </div>
       <div className="w-full flex">
-        <div className="flex gap-4 pt-12 px-4">
-          <img
-            src={ticket?.rider.user_picture}
-            className="w-12 h-12 object-cover object-center rounded-full"
-            alt=""
-          />
-          <div className="flex flex-col gap-1">
-            <p className="text-white font-semibold text-[11.63px] text-wrap break-words w-[20ch]">
-              {ticket?.rider.first_name} {ticket?.rider.last_name}
-            </p>
-            <div className="flex gap-2 h-4 items-center">
-              <p className="text-[13.33px] text-white">
-                {ticket?.vehicle.brand}
+        <div className="w-full flex gap-4 justify-between items-center pt-12 px-4">
+          <div className="flex gap-4 items-center">
+            <img
+              src={ticket?.rider.user_picture}
+              className="w-12 h-12 object-cover object-center rounded-full"
+              alt=""
+            />
+            <div className="flex flex-col gap-1">
+              <p className="text-white font-semibold text-[11.63px] text-wrap break-words w-[20ch]">
+                {ticket?.rider.first_name} {ticket?.rider.last_name}
               </p>
-              <p className="w-fit h-6 rounded-md p-1 flex justify-center items-center gap-2 bg-[#F8F1BA] text-[10.11px] text-[#1D1E1D] font-semibold">
-                {ticket?.vehicle.plate_no}
-              </p>
+              <div className="flex gap-2 h-4 items-center">
+                <p className="text-[13.33px] text-white">
+                  {ticket?.vehicle.brand}
+                </p>
+                <p className="w-fit h-6 rounded-md p-1 flex justify-center items-center gap-2 bg-[#F8F1BA] text-[10.11px] text-[#1D1E1D] font-semibold">
+                  {ticket?.vehicle.plate_no}
+                </p>
+              </div>
             </div>
           </div>
+
           {ticket?.user_order.rider_order_status !== "Completed" ? (
             <div className="flex gap-2 items-start ml-4">
               <Link
@@ -126,14 +129,21 @@ const RideTicket = () => {
               >
                 <img src={message} className="w-10 h-10" alt="" />
               </Link>
-              <a href={`tel:${ticket?.rider.phone_no}`}><img src={call} className="w-10 h-10" alt="" /></a>
+              <a href={`tel:${ticket?.rider.phone_no}`}>
+                <img src={call} className="w-10 h-10" alt="" />
+              </a>
             </div>
           ) : (
             <div className="flex gap-2 items-start ml-4">
               <div onClick={handleClickWhenRideCompleted}>
                 <img src={message} className="w-10 h-10" alt="" />
               </div>
-              <img  onClick={handleClickWhenRideCompleted} src={call} className="w-10 h-10" alt="" />
+              <img
+                onClick={handleClickWhenRideCompleted}
+                src={call}
+                className="w-10 h-10"
+                alt=""
+              />
             </div>
           )}
         </div>
@@ -143,7 +153,7 @@ const RideTicket = () => {
         <img
           src={ticket?.vehicle.car_pic}
           alt="The rider's car"
-          className="w-[95px] h-[95px] rounded-xl absolute left-[254px] -top-10"
+          className="w-[95px] h-[95px] rounded-xl absolute right-4 xxsm:right-3 -top-10"
         />
         <div className="flex flex-col gap-8 px-4 pt-4">
           <div className=" flex flex-col gap-8 w-full">
@@ -161,7 +171,7 @@ const RideTicket = () => {
                       {ticket?.user_order.route_from}
                     </p>
                     <p className="w-full h-4 poppins text-[13.11px] leading-4 text-[#1d1e1d]">
-                      {ticket?.user_order.bus_stop}
+                      {ticket?.user_order.route_to}
                     </p>
                   </div>
                 </div>

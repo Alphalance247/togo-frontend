@@ -28,7 +28,7 @@ const SelectedRide = () => {
       {
         route_to: selectedRider.rider_route.route_to,
         rider_price: selectedRider.rider_route.rider_price,
-        bus_stop: selectedRider.rider_route.bus_stop,
+        route_from: selectedRider.rider_route.route_from,
         id: "undefined",
       },
       ...selectedRider?.rider_route?.landmarks,

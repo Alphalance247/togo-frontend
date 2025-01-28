@@ -164,8 +164,8 @@ const MessagePassenger = () => {
   };
 
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto flex flex-col h-[85vh]">
-      <div className="flex z-50 w-[90%] max-w-[390px] items-center justify-between pt-6 bg-[white] fixed">
+    <div className="max-w-[640px] w-[90%] mx-auto flex flex-col h-[85vh]">
+      <div className="flex z-50 w-[90%] max-w-[640px] items-center justify-between pt-6 bg-[white] fixed">
         <NavigateBack currentRoute={passengerName} previousRoute={"inbox"} />
         <div className="w-8 h-8 mt-2">
           <a href={`tel:${passengerPhoneNo}`}>
@@ -201,7 +201,7 @@ const MessagePassenger = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="w-[90%] max-w-[390px] flex justify-between fixed bottom-7">
+      <div className="w-[90%] max-w-[640px] flex justify-between fixed bottom-7">
         <input
           type="text"
           value={message}

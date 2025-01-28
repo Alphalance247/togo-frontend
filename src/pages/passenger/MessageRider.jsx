@@ -174,8 +174,8 @@ const MessageDetails = () => {
   };
 
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto flex flex-col h-[85vh]">
-      <div className="flex z-50 w-[90%] max-w-[390px] items-center py-6 mb-4 bg-[white] fixed">
+    <div className="max-w-[640px] w-[90%] mx-auto flex flex-col h-[85vh]">
+      <div className="flex z-50 w-[90%] max-w-[640px] items-center py-6 mb-4 bg-[white] fixed">
         <div
           className={`w-full message-header flex items-center justify-between`}
         >
@@ -235,7 +235,7 @@ const MessageDetails = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="w-[90%] max-w-[390px] flex justify-between fixed bottom-7">
+      <div className="w-[90%] max-w-[640px] flex justify-between fixed bottom-7">
         <input
           type="text"
           value={message}
@@ -243,7 +243,7 @@ const MessageDetails = () => {
           className="w-[80%] h-11 rounded-[30px] py-3 px-4 bg-[#f3f3f3] outline-none"
           placeholder="Message"
         />
-        <button className="" onClick={handleSendMessage}>
+        <button className="self-end" onClick={handleSendMessage}>
           <img src={sendMessageButton} alt="" />
         </button>
       </div>

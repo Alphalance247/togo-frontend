@@ -148,7 +148,7 @@ const Orders = () => {
                       {order.route_from}
                     </p>
                     <p className="w-full h-4 poppins text-[13.11px] leading-4 text-[#1d1e1d]">
-                      {order.bus_stop}
+                      {order.route_to}
                     </p>
                   </div>
                   <p className="poppins text-[10.26px] text-[#949494] w-fit self-end">
