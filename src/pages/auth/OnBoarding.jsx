@@ -147,7 +147,7 @@ const SwipeableComponent = () => {
       </div>
 
       <Link className="" to="/signup/passenger">
-        <div className="h-[3rem] btn max-w-[340px] w-[85%]">
+        <div className="h-[3rem] btn max-w-[640px] w-[85%]">
           <button className="typo-next w-[100%] xs:text-[.85rem]">
             Get Started
           </button>
