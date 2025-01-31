@@ -16,45 +16,53 @@ const StoresBtn = () => {
 
   return (
     <div className="lg:w-[80%] ">
-      <div className="flex items-center gap-4 md:gap-6 relative">
-        <Link
-          to="https://play.google.com/store/apps/details?id=com.ToGo.Mobility"
-          target="_blank"
-          aria-label="Download from Google Play Store"
-          className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:font-semibold custom-button"
-          onClick={handleClick}
-        >
-          <img src={google} alt="Google Play Store icon" />
-          <span className="flex flex-col">
-            <span className="text-xs uppercase whitespace-nowrap">
-              Get it on
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-4 md:gap-6 relative">
+          <Link
+            to="https://play.google.com/store/apps/details?id=com.ToGo.Mobility"
+            target="_blank"
+            aria-label="Download from Google Play Store"
+            className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:font-semibold custom-button"
+            onClick={handleClick}
+          >
+            <img src={google} alt="Google Play Store icon" />
+            <span className="flex flex-col">
+              <span className="text-xs uppercase whitespace-nowrap">
+                Get it on
+              </span>
+              <span className="text-sm md:text-lg whitespace-nowrap lg:text-xl">
+                Google Play
+              </span>
             </span>
-            <span className="text-sm md:text-lg whitespace-nowrap lg:text-xl">
-              Google Play
+          </Link>
+          <Link
+            to="https://apps.apple.com/us/app/to-go-mobility/id6680193427"
+            target="_blank"
+            aria-label="Download from Apple Store"
+            className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:bg-blend-darken hover:font-semibold custom-button"
+            onClick={handleClick}
+          >
+            <img
+              src={apple}
+              className="md:w-10 md:h-10"
+              alt="Apple Store icon"
+            />
+            <span className="flex flex-col">
+              <span className="text-xs whitespace-nowrap">Download on</span>
+              <span className="text-sm md:text-lg  whitespace-nowrap lg:text-xl">
+                Apple Store
+              </span>
             </span>
-          </span>
-        </Link>
-        <Link
-          to="https://apps.apple.com/us/app/to-go-mobility/id6680193427"
-          target="_blank"
-          aria-label="Download from Apple Store"
-          className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:bg-blend-darken hover:font-semibold custom-button"
-          onClick={handleClick}
-        >
-          <img src={apple} className="md:w-10 md:h-10" alt="Apple Store icon" />
-          <span className="flex flex-col">
-            <span className="text-xs whitespace-nowrap">Download on the</span>
-            <span className="text-sm md:text-lg  whitespace-nowrap lg:text-xl">
-              Apple Store
-            </span>
-          </span>
-        </Link>
+          </Link>
+       
+        </div>
         {showMessage && (
-          <div className="absolute -bottom-6 right-1/3 py- text-sm text-red-500 transition-opacity duration-300 ease-in-out">
-            Under maintenance, use the Web App
-          </div>
-        )}
+            <div className=" text-sm text-center text-red-500 transition-opacity duration-300 ease-in-out">
+              Under maintenance, use the Web App
+            </div>
+          )}
       </div>
+
       <Link
         to="/onboarding"
         aria-label="Get the Web App"
