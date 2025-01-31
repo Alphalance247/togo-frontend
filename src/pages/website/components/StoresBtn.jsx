@@ -1,15 +1,28 @@
 import { Link } from "react-router-dom";
 import { google, apple, ArrowIcon } from "../../../../assets";
+import { useState } from "react";
 
 const StoresBtn = () => {
+  const [showMessage, setShowMessage] = useState(false);
+
+  // Disabling the playstore and apple store links
+  const handleClick = (e) => {
+    e.preventDefault();
+    setShowMessage(true);
+    setTimeout(() => {
+      setShowMessage(false);
+    }, 5000);
+  };
+
   return (
-    <div className="lg:w-[80%]">
-      <div className="flex items-center gap-4 md:gap-6">
+    <div className="lg:w-[80%] ">
+      <div className="flex items-center gap-4 md:gap-6 relative">
         <Link
           to="https://play.google.com/store/apps/details?id=com.ToGo.Mobility"
           target="_blank"
           aria-label="Download from Google Play Store"
           className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:font-semibold custom-button"
+          onClick={handleClick}
         >
           <img src={google} alt="Google Play Store icon" />
           <span className="flex flex-col">
@@ -26,6 +39,7 @@ const StoresBtn = () => {
           target="_blank"
           aria-label="Download from Apple Store"
           className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:bg-blend-darken hover:font-semibold custom-button"
+          onClick={handleClick}
         >
           <img src={apple} className="md:w-10 md:h-10" alt="Apple Store icon" />
           <span className="flex flex-col">
@@ -35,6 +49,11 @@ const StoresBtn = () => {
             </span>
           </span>
         </Link>
+        {showMessage && (
+          <div className="absolute -bottom-6 right-1/3 py- text-sm text-red-500 transition-opacity duration-300 ease-in-out">
+            Under maintenance, use the Web App
+          </div>
+        )}
       </div>
       <Link
         to="/onboarding"
