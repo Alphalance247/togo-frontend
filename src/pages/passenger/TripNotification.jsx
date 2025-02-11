@@ -9,6 +9,9 @@ import { confirmPickup, confirmRideStatus } from "../../services/passenger";
 import { newNotification } from "../../reducers/notificationReducer";
 
 // import { newTripNotification } from "../../reducers/tripNotification.reducer";
+import { Bell } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 const TripNotification = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -147,16 +150,16 @@ const TripNotification = () => {
           dispatch(toggleLoader(false));
           localStorage.removeItem("tripInfo");
           setIsVisible(false);
-          setStatus('')
+          setStatus("");
         }
-      } else if (status === 'Completed' || status === 'On Transit') {
+      } else if (status === "Completed" || status === "On Transit") {
         const response = await confirmRideStatus(token, tripId, status);
         if (response.status === 200) {
           dispatch(toggleLoader(false));
           // Clear the local storage tripInfo
           localStorage.removeItem("tripInfo");
           setIsVisible(false);
-          setStatus('')
+          setStatus("");
         }
       }
     } catch (error) {
@@ -173,23 +176,39 @@ const TripNotification = () => {
 
   return (
     isVisible && (
-      <div className="w-[90%] max-w-[390px] fixed top-4 poppins h-[151px] rounded-[30px] border border-[#25BC73] py-6 px-[22px] bg-[#eafff5] mx-auto flex flex-col justify-between z-[200]">
-        <div className="flex gap-4 h-10 items-center">
-          {picture && (
-            <img
-              src={picture}
-              className="w-10 h-10 rounded-full object-cover object-center"
-            />
-          )}
-          <p className="text-[14.75px]">{message}</p>
-        </div>
-
-        <button
-          onClick={handleButtonClick}
-          className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
+      <div className="fixed z-[200] bottom-0 w-full min-h-screen bg-black bg-opacity-10 flex items-end justify-center">
+        <Card
+          className={`w-full max-w-[640px] h-[400px] relative rounded-none rounded-t-[32px] bg-[#eafff5] border border-[#25BC73] animate-slide-up`}
         >
-          Yes confirmed!
-        </button>
+          <div className="absolute -top-20 right-4">
+            <div
+              className={`bg-green-100 text-green-500 w-16 h-16 rounded-full flex items-center justify-center`}
+            >
+              <Bell className="h-6 w-6 animate-ping" />
+            </div>
+          </div>
+
+          <CardContent className="pt-16 pb-8 text-center space-y-6 max-w-md mx-auto flex flex-col items-center justify-center h-full">
+            {picture && (
+              <div className="flex justify-center">
+                <div className="bg-pink-200 w-24 h-24 rounded-full overflow-hidden">
+                  <img
+                    src={picture}
+                    alt="Driver avatar"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            )}
+            <p className="text-[14.75px] font-medium">{message}</p>
+            <button
+              onClick={handleButtonClick}
+              className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
+            >
+              Yes confirmed!
+            </button>
+          </CardContent>
+        </Card>
       </div>
     )
   );

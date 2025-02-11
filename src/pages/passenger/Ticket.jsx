@@ -111,7 +111,7 @@ const Ticket = () => {
                       )}
                     </p>
                     <p className="poppins text-[13.33px] leading-4">
-                      {ticket.user_order.bus_stop}
+                      {ticket.user_order.route_to}
                     </p>
                   </div>
                 </Link>

@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
-// import riderPic from "../../assets/message-profile-pic-3.png";
-import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
-// import { w3cwebsocket as W3CWebSocket } from "websocket";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { passengerSocket, riderSocket } from "../services/websocket";
-// import { toggleLoader } from "../reducers/loaderReducer";
 import { truncateString } from "../utils";
+import messagesIcon from "../../assets/messagesIcon.png";
+import { Button } from "@/components/ui/button";
 
 // import { newTripNotification } from "../../reducers/tripNotification.reducer";
 
@@ -13,10 +12,10 @@ const MessageNotification = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [message, setMessage] = useState("");
   const [messageSender, setMessageSender] = useState("");
-  const [roomId, setRoomId] = useState('');
+  const [roomId, setRoomId] = useState("");
   const { user, token } = useSelector((state) => state.user);
   const userType = user?.user_type;
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const setupWebSocket = () => {
     const socket =
@@ -71,7 +70,9 @@ const MessageNotification = () => {
       "messageNotificationInfo"
     );
     if (storedmessageNotificationInfo) {
-      const { room_id, message, sender } = JSON.parse(storedmessageNotificationInfo);
+      const { room_id, message, sender } = JSON.parse(
+        storedmessageNotificationInfo
+      );
 
       if (room_id && message && sender) {
         setMessage(message);
@@ -97,26 +98,29 @@ const MessageNotification = () => {
   const handleButtonClick = () => {
     localStorage.removeItem("messageNotificationInfo");
     setIsVisible(false);
-    userType === 'rider' ? navigate(`/rider/inbox/message/${messageSender.user_id}/?room_id=${4}`) : navigate(`/passenger/inbox/message/${messageSender.user_id}/?room_id=${4}`)
+    userType === "rider"
+      ? navigate(
+          `/rider/inbox/message/${messageSender.user_id}/?room_id=${roomId}`
+        )
+      : navigate(
+          `/passenger/inbox/message/${messageSender.user_id}/?room_id=${roomId}`
+        );
   };
 
   return (
-    isVisible && (
-      <div className="w-[90%] max-w-[390px] fixed top-4 poppins h-[151px] rounded-[30px] border border-[#25BC73] py-3 px-[22px] bg-[#eafff5] mx-auto flex flex-col justify-between gap-2 z-[200]">
-        <h2 className="text-center font-bold">New Message</h2>
-        <div className="flex h-10 py-1 items-center justify-center rounded-md">
-          {/* {picture && <img src={picture} className="w-10 h-10 rounded-full object-cover object-center" />} */}
-          {/* <p className="text-[14.75px] font-medium text-center">{truncateString('Hello')}</p> */}
-          <div
-            className={`rounded-[20px] p-3 py-2 gap-[10px] font-medium bg-[#f3f3f3] rounded-br-none`}
-          >
-            <p className="poppins leading-5 text-[#1d1d1d] text-[13.75px]">
-              {truncateString(message)}
-            </p>
-          </div>
-        </div>
+    isVisible && ( 
 
-        <button onClick={handleButtonClick} className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center mt-2">
+      <div className="w-full z-[200] fixed top-8 max-w-sm animate-in fade-in slide-in-from-top-2 duration-300">
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-[#FFF9E8] px-4 py-3 shadow-sm">
+          <img src={messagesIcon} alt="" />
+          <span className="flex-1 text-sm font-medium text-neutral-800">
+            {truncateString(message)}
+          </span>
+        </div>
+        <button
+          onClick={handleButtonClick}
+          className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center mt-2"
+        >
           View Message
         </button>
       </div>

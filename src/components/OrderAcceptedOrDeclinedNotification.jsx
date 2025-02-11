@@ -7,14 +7,18 @@ import NotificationErrorIcon from "../../assets/notification-error-icon.png";
 import { passengerSocket } from "../services/websocket";
 import { trackEvent } from "../metaPixel";
 
-const LargeSizedNotification = () => {
+import { Bell } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider}) => {
   const [isVisible, setIsVisible] = useState(false);
   const { token } = useSelector((state) => state.user);
   const { user } = useSelector((state) => state.user);
   const userType = user?.user_type;
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
-  const [tripId, setTripId] = useState('')
+  const [tripId, setTripId] = useState("");
 
   const setupWebSocket = () => {
     const socket = passengerSocket(token);
@@ -36,14 +40,15 @@ const LargeSizedNotification = () => {
         const rideInfo = {
           rideStatus: acc_dec === "accepted" ? "accepted" : "declined",
           rideMessage: message,
-          rideId: trip_id
+          rideId: trip_id,
         };
         localStorage.setItem("rideInfo", JSON.stringify(rideInfo));
 
         setMessage(message);
-        setTripId(trip_id)
+        setTripId(trip_id);
         setStatus(acc_dec);
         setIsVisible(true);
+        setIsWaitForRider(false)
       }
     };
 
@@ -75,6 +80,7 @@ const LargeSizedNotification = () => {
         setStatus(rideStatus);
 
         setIsVisible(true);
+        setIsWaitForRider(false);
 
         return;
       }
@@ -97,7 +103,7 @@ const LargeSizedNotification = () => {
     // Clear the local storage rideInfo
     localStorage.removeItem("rideInfo");
     setIsVisible(false);
-    trackEvent('ButtonClick', { buttonName: 'Proceed to pay' });
+    trackEvent("ButtonClick", { buttonName: "Proceed to pay" });
   };
 
   const getStyle = () => {
@@ -111,47 +117,60 @@ const LargeSizedNotification = () => {
 
   return (
     isVisible && (
-      <div
-        className={`w-[90%] max-w-[390px] fixed top-4 z-[200] poppins h-[192px] rounded-[30px] border ${getStyle()} py-6 px-[22px] mx-auto mt-4 flex gap-6`}
-      >
-        <img
-          src={status === "accepted" ? greenCheck : NotificationErrorIcon}
-          className="w-6 h-6"
-          alt="Notification Icon"
-        />
-        <div className="flex flex-col gap-4 h-10 items-start">
-          <p className="text-[14.75px]">{message}</p>
-          {status === "accepted" ? (
-            <p className="text-[14.75px]">
-              You can now <span className="font-bold">Proceed to Pay</span>
-            </p>
-          ) : (
-            <p className="text-[14.75px]">
-              You can book a <span className="font-bold">new ride</span>
-            </p>
-          )}
+      <div className="fixed z-[200] bottom-0 w-full min-h-screen bg-black bg-opacity-10 flex items-end justify-center">
+        <Card
+          className={`w-full max-w-[640px] h-[400px] relative rounded-none rounded-t-[32px] ${getStyle()} animate-slide-up`}
+        >
+          <div className="absolute -top-20 right-4">
+            <div
+              className={` ${
+                status === "accepted"
+                  ? "bg-green-100 text-green-500"
+                  : "bg-red-100 text-red-500"
+              } w-16 h-16 rounded-full flex items-center justify-center animate-ping`}
+            >
+              <Bell className="h-6 w-6" />
+            </div>
+          </div>
 
-          {status === "accepted" ? (
-            <Link
-              to={`/passenger/proceed_to_pay/${tripId}`}
-              className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
-              onClick={handleLinkClick}
-            >
-              Proceed to Pay
-            </Link>
-          ) : (
-            <Link
-              to="/passenger/order"
-              className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
-              onClick={handleLinkClick}
-            >
-              Book new ride
-            </Link>
-          )}
-        </div>
+          <CardContent className="pt-16 pb-8 text-center space-y-6 max-w-md mx-auto flex flex-col items-center justify-center h-full">
+            <div className="space-y-4">
+              <p className="text-[14.75px]">
+                {message}
+              </p>
+              {status === "accepted" ? (
+                <p className="text-[14.75px]">
+                  You can now <span className="font-bold">Proceed to Pay</span>
+                </p>
+              ) : (
+                <p className="text-[14.75px]">
+                  You can book a <span className="font-bold">new ride</span>
+                </p>
+              )}
+            </div>
+
+            {status === "accepted" ? (
+              <Link
+                to={`/passenger/proceed_to_pay/${tripId}`}
+                className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
+                onClick={handleLinkClick}
+              >
+                Proceed to Pay
+              </Link>
+            ) : (
+              <Link
+                to="/passenger/order"
+                className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
+                onClick={handleLinkClick}
+              >
+                Book new ride
+              </Link>
+            )}
+          </CardContent>
+        </Card>
       </div>
     )
   );
 };
 
-export default LargeSizedNotification;
+export default OrderAcceptedOrDeclinedNotification;

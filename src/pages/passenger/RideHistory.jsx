@@ -82,7 +82,7 @@ const RideHistory = () => {
                       Destination
                     </h2>
                     <p className="text-stone-900 text-[9.26px] font-normal font-['Poppins'] leading-none">
-                      {lastTicket?.user_order?.bus_stop}
+                      {lastTicket?.user_order?.route_to}
                     </p>
                   </div>
                 </div>
