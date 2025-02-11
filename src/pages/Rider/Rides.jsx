@@ -219,7 +219,7 @@ const Ride = () => {
                         {ride?.route_from}
                       </p>
                       <p className="w-full h-4 poppins text-[13.11px] leading-4 text-[#1d1e1d]">
-                        {ride?.bus_stop}
+                        {ride?.route_to}
                       </p>
                     </div>
                   </div>

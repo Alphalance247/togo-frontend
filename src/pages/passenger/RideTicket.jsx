@@ -211,6 +211,18 @@ const RideTicket = () => {
             </div>
           </div>
 
+          <div className="flex gap-4">
+            <div
+              className={`bg-sky-100 text-sky-500 w-16 h-16 rounded-full flex items-center justify-center`}
+            >
+              <Bell className="h-4 w-4 animate-ping" />
+            </div>
+            <p className="text-[13.75px] font-medium">
+              Passengers should ensure to always confirm their ride status from
+              driver during & after rides.
+            </p>
+          </div>
+
           {/* <button className="w-full poppins mt-8 rounded-[10px] py-3 h-12 bg-[#1d1e1d] text-white mx-auto">
             Share Receipt
           </button> */}

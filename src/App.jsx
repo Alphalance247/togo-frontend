@@ -88,7 +88,7 @@ import TotalRides from "./pages/admin/dashboard/TotalRides";
 import EditProfile from "./pages/common/EditProfile";
 import Notification from "./components/Notification";
 import NotFound from "./pages/common/NotFound";
-import LargeSizedNotification from "./components/LargeSizedNotification";
+import OrderAcceptedOrDeclinedNotification from "./components/OrderAcceptedOrDeclinedNotification";
 import MessageNotification from "./components/MessageNotification";
 import Policy from "./pages/website/components/Policy";
 import TourSetup from "./pages/website/tour/TourSetup";
@@ -96,6 +96,8 @@ import TourBooking from "./pages/website/tour/TourBooking";
 import TourPaymentStatus from "./pages/website/tour/TourPaymentStatus";
 import TicketPreview from "./pages/website/tour/TicketPreview";
 import TourList from "./pages/website/tour/TourList";
+import PassengerWaitForRiderNotification from "./components/PassengerWaitForRiderNotification";
+import { useState } from "react";
 
 const App = () => {
   useHttpErrorInterceptor();
@@ -108,13 +110,16 @@ const App = () => {
     dispatch(updateUser({ token, user }));
   }
 
+  const [isWaitForRider, setIsWaitForRider] = useState(false)
+
   return (
     <div className="overflow-x-hidden">
       <Loader />
       <div className="flex justify-center w-full">
         <Notification />
-        <LargeSizedNotification />
+        <OrderAcceptedOrDeclinedNotification setIsWaitForRider={setIsWaitForRider} />
         <TripNotification />
+        <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider}/>
         <RiderNotification />
         <MessageNotification />
 
@@ -331,7 +336,7 @@ const App = () => {
           path="/passenger/available_rides/:userId"
           element={
             <ProtectedRoute role="passenger">
-              <SelectedRide />
+              <SelectedRide setIsWaitForRider={setIsWaitForRider} />
             </ProtectedRoute>
           }
         />

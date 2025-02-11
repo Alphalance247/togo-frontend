@@ -11,7 +11,7 @@ import { newNotification } from "../../reducers/notificationReducer";
 import { confirmOrder } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { trackEvent } from "../../metaPixel";
-const SelectedRide = () => {
+const SelectedRide = ({setIsWaitForRider}) => {
   const trips = useSelector((state) => state.trips);
   const { token, user } = useSelector((state) => state.user);
   const { userId } = useParams();
@@ -71,13 +71,14 @@ const SelectedRide = () => {
         dispatch(toggleLoader(false));
         navigate("/passenger/home");
         trackEvent("ButtonClick", { buttonName: "Confirm order" });
-        dispatch(
-          newNotification({
-            message: "Order confirmed!",
-            extraMessage: "Pending approval by the rider",
-            type: "success",
-          })
-        );
+        // dispatch(
+        //   newNotification({
+        //     message: "Order confirmed!",
+        //     extraMessage: "Pending approval by the rider",
+        //     type: "success",
+        //   })
+        // );
+        setIsWaitForRider(true);
       }
     } catch (error) {
       dispatch(toggleLoader(false));
