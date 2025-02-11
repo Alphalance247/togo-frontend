@@ -9,6 +9,7 @@ import { addOrders, removeOrder } from "../../reducers/ordersReducer";
 import { acceptOrder, getRiderOrders } from "../../services/rider";
 import EmptyPage from "../../components/EmptyPage";
 import { toggleLoader } from "../../reducers/loaderReducer";
+import RiderOrdersCount from "@/components/RiderOrdersCount";
 
 const Orders = () => {
   const orders = useSelector((state) => state.orders);
@@ -110,6 +111,7 @@ const Orders = () => {
         <EmptyPage text={'There are currently no orders.'} />
       ) : (
         <div className="flex w-full flex-col gap-4">
+          <RiderOrdersCount orderCount={orders.length}/>
           {orders.map((order) => (
             <div
               key={order.id}

@@ -1,7 +1,4 @@
-import riderPic from "../../../assets/message-profile-pic-3.png";
-import Car from "../../../assets/Motor-car.png";
-import bulletCircle from "../../../assets/dark-circle.png";
-import directionArrows from "../../../assets/arrow-up-and-down.png";
+
 import message from "../../../assets/messageIconImg.png";
 import call from "../../../assets/callIconImg.png";
 import calendarIcon from "../../../assets/calendarOutlineIcon.png";
@@ -14,10 +11,11 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { getRideTicket } from "../../services/passenger";
-// import Ticket from "./Ticket";
 import { format, parseISO } from "date-fns";
 import NavigateBack from "../../components/NavigateBack";
 import { newNotification } from "../../reducers/notificationReducer";
+import { Bell } from "lucide-react";
+
 
 const RideTicket = () => {
   const { ref } = useParams();
@@ -211,13 +209,13 @@ const RideTicket = () => {
             </div>
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex gap-4 items-center">
             <div
-              className={`bg-sky-100 text-sky-500 w-16 h-16 rounded-full flex items-center justify-center`}
+              className={`bg-sky-100 text-sky-500 w-12 h-12 rounded-full flex items-center justify-center`}
             >
               <Bell className="h-4 w-4 animate-ping" />
             </div>
-            <p className="text-[13.75px] font-medium">
+            <p className="text-[13.75px] font-medium w-[80%] text-xs sm:text-sm">
               Passengers should ensure to always confirm their ride status from
               driver during & after rides.
             </p>

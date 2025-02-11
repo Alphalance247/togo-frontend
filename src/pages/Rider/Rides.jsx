@@ -104,11 +104,11 @@ const RideStatus = ({ updateShowStatus, rideId }) => {
   return (
     <div
       onClick={handleClickOutside} // Call the handleClickOutside function when clicking outside the modal
-      className="fixed z-50 top-0 bottom-0 right-0 left-0 flex justify-center items-end bg-black bg-opacity-50"
+      className="fixed z-50 top-0 bottom-0 right-0 left-0 flex justify-center items-end bg-black bg-opacity-50 "
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[640px] z-[100] h-[358px] p-3 rounded-[30px] rounded-b-[10px] bg-white"
+        className="w-full max-w-[640px] z-[100] h-[358px] p-3 rounded-[30px] rounded-b-[10px] bg-white animate-slide-up"
       >
         <p className="text-center poppins leading-6 font-semibold text-[#121212] mt-3">
           Ride Status
@@ -116,7 +116,7 @@ const RideStatus = ({ updateShowStatus, rideId }) => {
         <div className="mt-[33px] h-[152px]  flex flex-col justify-between ">
           <div
             onClick={() => updateCurrentStatus("pickup")}
-            className="h-10 w-full rounded-[10px] p-3 bg-[#f3f3f3] flex justify-between"
+            className="h-10 w-full rounded-[10px] p-3 bg-[#f3f3f3] flex justify-between "
           >
             <p className="w-fit poppins leading-4 text-[13.33px] text-[#1d1e1d] ">
               Pick up
@@ -243,7 +243,7 @@ const Ride = () => {
 
               <div
                 onClick={() => updateShowStatus(ride.id, true)}
-                className="w-full h-10 rounded-[10px] p-3 flex justify-between bg-white"
+                className="w-full h-10 rounded-[10px] p-3 flex justify-between bg-white "
               >
                 <p className="w-fit leading-4 poppins text-[13.33px] text-[#121212] ">
                   Ride Status
