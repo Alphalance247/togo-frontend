@@ -11,6 +11,7 @@ import { newNotification } from "../../reducers/notificationReducer";
 
 const PaymentSuccessUI = ({ paymentRef }) => {
   localStorage.removeItem("tripTransactionInfo");
+  const dispatch = useDispatch()
   useEffect(() => {
     dispatch(
       newNotification({
@@ -51,11 +52,11 @@ const PaymentSuccessUI = ({ paymentRef }) => {
 };
 
 const PaymentFailedUI = () => {
-
+  const dispatch = useDispatch()
   useEffect(() => {
     dispatch(
       newNotification({
-        message: "Payment Failure",
+        message: "Payment Failed",
         type: "error",
       })
     );
