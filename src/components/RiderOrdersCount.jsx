@@ -9,7 +9,7 @@ export default function RiderOrdersCount({orderCount}) {
   return (
     <Alert className="relative flex w-full items-center gap-6 bg-[#EBF8FC] p-4 pr-12 border-[2px] rounded-[16px] border-dotted border-[#A1DDF3]">
       <img src={riderOrderCountIcon} alt="" />
-      <p className="text-sm font-medium text-[#33B5E5]">You have {orderCount} available Order</p>
+      <p className="text-xs sm:text-sm font-medium text-[#33B5E5]">You have {orderCount} available Order</p>
       <Button
         variant="ghost"
         size="icon"

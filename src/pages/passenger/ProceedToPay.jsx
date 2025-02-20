@@ -15,10 +15,9 @@ import { Link, useParams } from "react-router-dom";
 const ProceedToPay = () => {
   const dispatch = useDispatch();
   const token = useSelector((state) => state.user.token);
-  const {tripId} = useParams();
+  const { tripId } = useParams();
   const [trip, setTrip] = useState({});
-  const [price, setPrice] = useState('');
-
+  const [price, setPrice] = useState("");
 
   useEffect(() => {
     const retrieveTrip = async () => {
@@ -28,7 +27,16 @@ const ProceedToPay = () => {
         if (response.status === 200) {
           dispatch(toggleLoader(false));
           setTrip(response.data);
-          setPrice(response.data.user_order.rider_price)
+          setPrice(response.data.user_order.rider_price);
+
+          const tripTransactionInfo = {
+            tripPrice: response.data.user_order.rider_price,
+            tripId,
+          };
+          localStorage.setItem(
+            "tripTransactionInfo",
+            JSON.stringify(tripTransactionInfo)
+          );
         }
       } catch (error) {
         dispatch(toggleLoader(false));
@@ -48,14 +56,20 @@ const ProceedToPay = () => {
     <div className="max-w-[640px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-[90%] flex">
         <div className="flex gap-4 pt-12 pl-4">
-          <img src={trip?.rider?.user_picture} className="w-12 h-12 rounded-full object-cover object-center" alt="" />
+          <img
+            src={trip?.rider?.user_picture}
+            className="w-12 h-12 rounded-full object-cover object-center"
+            alt=""
+          />
           <div className="flex flex-col justify-between">
             <p className="text-white font-semibold w-fit text-[15.33px]">
               {trip?.rider?.first_name} {trip?.rider?.last_name}
             </p>
             <div className="flex gap-1 w-10 h-4">
               <img src={star} className="" alt="" />
-              <p className="text-white text-[13.11px]">{trip?.rider?.rider_rating || '0.0'}</p>
+              <p className="text-white text-[13.11px]">
+                {trip?.rider?.rider_rating || "0.0"}
+              </p>
             </div>
           </div>
         </div>
@@ -72,7 +86,9 @@ const ProceedToPay = () => {
             <div className="flex flex-col w-[240px]">
               <p className="font-bold text-[19.2px] poppins">N {price}</p>
               <div className="flex gap-2 items-center">
-                <p className="text-[13.33px] text-[#1D1E1D]">{trip?.vehicle?.brand}</p>
+                <p className="text-[13.33px] text-[#1D1E1D]">
+                  {trip?.vehicle?.brand}
+                </p>
                 <p className="w-fit h-6 rounded-md p-1 flex items-start gap-2 bg-[#F8F1BA] text-[11.11px] text-[#1D1E1D] font-semibold">
                   {trip?.vehicle?.plate_no}
                 </p>
@@ -81,20 +97,27 @@ const ProceedToPay = () => {
 
             <div className="flex items-center ">
               <div className="w-[88px] pl-4 flex">
-                {
-                  trip?.other_user_orders?.map((order) => (
-                    <img key={order.id} src={order.passenger.user_picture} className="w-8 h-8 rounded-full object-cover object-center -ml-4" alt="" />
-                  ))
-                }
+                {trip?.other_user_orders?.map((order) => (
+                  <img
+                    key={order.id}
+                    src={order.passenger.user_picture}
+                    className="w-8 h-8 rounded-full object-cover object-center -ml-4"
+                    alt=""
+                  />
+                ))}
               </div>
-              <p className="poppins text-[11.5px] ">You and {trip?.seats_taken - 1} other passengers</p>
+              <p className="poppins text-[11.5px] ">
+                You and {trip?.seats_taken - 1} other passengers
+              </p>
             </div>
 
             <div className="bg-[#f3f3f3] rounded-[20px] py-[14px] px-[24px] flex justify-between items-center h-[112px] w-full">
               <div className="flex flex-col gap-8">
                 <div className="flex gap-2 items-center">
                   <img className="w-3 h-3" src={bulletCircle} />
-                  <p className="text-[14.33px]">{trip?.user_order?.route_from}</p>
+                  <p className="text-[14.33px]">
+                    {trip?.user_order?.route_from}
+                  </p>
                 </div>
 
                 <div className="flex gap-2 items-center">
@@ -107,11 +130,12 @@ const ProceedToPay = () => {
             </div>
           </div>
 
-          <Link to={`/passenger/payment/${tripId}?price=${price}`}
+          <Link
+            to={`/passenger/payment/${tripId}?price=${price}`}
             className="w-full poppins mt-8 rounded-[10px] py-3 h-12 bg-[#1d1e1d] text-white mx-auto flex items-center justify-center"
           >
             Proceed to pay
-          </Link >
+          </Link>
         </div>
       </div>
     </div>

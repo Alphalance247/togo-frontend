@@ -83,7 +83,6 @@ const riderNotification = () => {
   };
 
   const initializeNotification = () => {
-    console.log('userType: ', userType)
     if (userType !== "rider") return;
 
     const storedPaymentInfo = localStorage.getItem("paymentInfo");

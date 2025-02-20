@@ -111,4 +111,3 @@ export const tourBookingSlice = createSlice({
 export const { selectTour, backToList, setName, toggleExperience, completeBooking, resetBooking } = tourBookingSlice.actions;
 
 export default tourBookingSlice.reducer;
-

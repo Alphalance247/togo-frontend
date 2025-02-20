@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import success from "../../../assets/success.png";
 import failed from "../../../assets/failed.png";
 import { motion } from "framer-motion";
@@ -9,8 +9,16 @@ import { confirmPaymentStatus } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { newNotification } from "../../reducers/notificationReducer";
 
-const PaymentSuccessUI = ({paymentRef}) => {
+const PaymentSuccessUI = ({ paymentRef }) => {
   localStorage.removeItem("tripTransactionInfo");
+  useEffect(() => {
+    dispatch(
+      newNotification({
+        message: "Payment success",
+        type: "success",
+      })
+    );
+  }, []);
   return (
     <div className="flex flex-col gap-20 poppins">
       <motion.div
@@ -43,12 +51,38 @@ const PaymentSuccessUI = ({paymentRef}) => {
 };
 
 const PaymentFailedUI = () => {
+
+  useEffect(() => {
+    dispatch(
+      newNotification({
+        message: "Payment Failure",
+        type: "error",
+      })
+    );
+  }, []);
+
+  const navigate = useNavigate();
   const storedTripTransactionInfo = localStorage.getItem("tripTransactionInfo");
-  let tripId, tripPrice;
+  let tripId, tripPrice, tripPaymentUrl;
   if (storedTripTransactionInfo) {
     tripId = JSON.parse(storedTripTransactionInfo).tripId;
     tripPrice = JSON.parse(storedTripTransactionInfo).tripPrice;
+    tripPaymentUrl = JSON.parse(storedTripTransactionInfo)?.authorizationUrl;
   }
+
+  const handleRetry = () => {
+    if (tripPaymentUrl) {
+      window.location.href = tripPaymentUrl;
+    } else {
+      navigate(`/passenger/payment/${tripId}/?price=${tripPrice}`);
+    }
+  };
+
+  const handleCancel = () => {
+    localStorage.removeItem("tripTransactionInfo");
+    navigate("/passenger/home");
+  };
+
   return (
     <div className="flex flex-col gap-20 poppins">
       <motion.div
@@ -62,14 +96,31 @@ const PaymentFailedUI = () => {
         <p className="font-bold">Payment Failed</p>
         <p className="text-[13.33px]">Kindly try again</p>
       </div>
-      <Link
+
+      {/* window.location.href = tripPaymentUrl */}
+      {/* <Link
         to={`/passenger/payment/${tripId}/?price=${tripPrice}`}
         className="w-full mx-auto flex-col justify-center items-start gap-2 flex"
       >
         <button className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
           Retry
         </button>
-      </Link>
+      </Link> */}
+      <div className="flex flex-col gap-4">
+        <button
+          onClick={handleRetry}
+          className="w-full mx-auto px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
+        >
+          Retry
+        </button>
+
+        <button
+          onClick={handleCancel}
+          className="w-full mx-auto px-4 py-3 border border-stone-900 rounded-[10px] text-stone-900 hover:border-red-400 text-base font-medium font-['Poppins'] leading-normal hover:bg-red-400 hover:text-white"
+        >
+          Cancel
+        </button>
+      </div>
     </div>
   );
 };
@@ -103,7 +154,6 @@ const ConfirmPaymentStatus = () => {
             setUi("failed");
           }
         }
-
       } catch (error) {
         dispatch(toggleLoader(false));
         setUi("failed");

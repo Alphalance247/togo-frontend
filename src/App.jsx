@@ -1,5 +1,5 @@
 // Libraries
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useNavigate } from "react-router-dom";
 import Loader from "./components/Loader";
 import { useDispatch } from "react-redux";
 import { updateUser } from "./reducers/userReducer";
@@ -97,11 +97,13 @@ import TourPaymentStatus from "./pages/website/tour/TourPaymentStatus";
 import TicketPreview from "./pages/website/tour/TicketPreview";
 import TourList from "./pages/website/tour/TourList";
 import PassengerWaitForRiderNotification from "./components/PassengerWaitForRiderNotification";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { newNotification } from "@/reducers/notificationReducer";
 
 const App = () => {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   if (window.localStorage.getItem("TogoUserData")) {
     const { token, user } = JSON.parse(
@@ -110,16 +112,47 @@ const App = () => {
     dispatch(updateUser({ token, user }));
   }
 
-  const [isWaitForRider, setIsWaitForRider] = useState(false)
+  // payment check on mount
+  useEffect(() => {
+    if (
+      localStorage.getItem("tripTransactionInfo") &&
+      !window.location.pathname.includes("/passenger/confirm_payment_status")
+    ) {
+      const tripTransactionInfo = localStorage.getItem("tripTransactionInfo");
+      const transactionReference =
+        JSON.parse(tripTransactionInfo)?.transactionReference;
+      dispatch(
+        newNotification({
+          message: "Pending payment requires verification",
+          type: "error",
+        })
+      );
+      if (transactionReference) {
+        navigate(
+          `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}`
+        );
+      } else {
+        navigate(`/passenger/confirm_payment_status/`);
+      }
+    }
+  }, []);
+
+  // useEffect(() => {
+
+  // }, [navigate]);
+
+  const [isWaitForRider, setIsWaitForRider] = useState(false);
 
   return (
     <div className="overflow-x-hidden">
       <Loader />
       <div className="flex justify-center w-full">
         <Notification />
-        <OrderAcceptedOrDeclinedNotification setIsWaitForRider={setIsWaitForRider} />
+        <OrderAcceptedOrDeclinedNotification
+          setIsWaitForRider={setIsWaitForRider}
+        />
         <TripNotification />
-        <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider}/>
+        <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider} />
         <RiderNotification />
         <MessageNotification />
 
@@ -139,8 +172,11 @@ const App = () => {
         <Route path="/create-tour" element={<TourSetup />} />
         <Route path="/register-tour/:id" element={<TourBooking />} />
         <Route path="/tour-list" element={<TourList />} />
-        <Route path="/tour/confirm_payment_status" element={<TourPaymentStatus />} />
-        <Route path="/tour/tour_ticket/:trxref" element={<TicketPreview />}/>
+        <Route
+          path="/tour/confirm_payment_status"
+          element={<TourPaymentStatus />}
+        />
+        <Route path="/tour/tour_ticket/:trxref" element={<TicketPreview />} />
         <Route path="/drive-and-earn" element={<DriveAndEarn />} />
         <Route path="/onboarding" element={<OnBoarding />} />
         <Route path="/register-events" element={<EventRegistration />} />
@@ -263,7 +299,6 @@ const App = () => {
             </ProtectedRoute>
           }
         />
-
 
         <Route
           path="/signup/passenger/verification/:userId"
