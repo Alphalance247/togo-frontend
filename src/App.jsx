@@ -99,49 +99,117 @@ import TourList from "./pages/website/tour/TourList";
 import PassengerWaitForRiderNotification from "./components/PassengerWaitForRiderNotification";
 import { useEffect, useState } from "react";
 import { newNotification } from "@/reducers/notificationReducer";
+import { getPendingPayments } from "./services/passenger";
+import { toggleLoader } from "./reducers/loaderReducer";
 
 const App = () => {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [isWaitForRider, setIsWaitForRider] = useState(false);
+
+  let token, user;
 
   if (window.localStorage.getItem("TogoUserData")) {
-    const { token, user } = JSON.parse(
-      window.localStorage.getItem("TogoUserData")
-    );
+    ({ token, user } = JSON.parse(window.localStorage.getItem("TogoUserData")));
     dispatch(updateUser({ token, user }));
   }
 
   // payment check on mount
   useEffect(() => {
-    if (
-      localStorage.getItem("tripTransactionInfo") &&
-      !window.location.pathname.includes("/passenger/confirm_payment_status")
-    ) {
-      const tripTransactionInfo = localStorage.getItem("tripTransactionInfo");
-      const transactionReference =
-        JSON.parse(tripTransactionInfo)?.transactionReference;
-      dispatch(
-        newNotification({
-          message: "Pending payment requires verification",
-          type: "error",
-        })
-      );
-      if (transactionReference) {
-        navigate(
-          `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}`
-        );
-      } else {
-        navigate(`/passenger/confirm_payment_status/`);
+    // if (
+    //   localStorage.getItem("tripTransactionInfo") &&
+    //   !window.location.pathname.includes("/passenger/confirm_payment_status") &&
+    //   !window.location.pathname.includes("/passenger/payment")
+    // ) {
+    //   const tripTransactionInfo = localStorage.getItem("tripTransactionInfo");
+    //   const transactionReference =
+    //     JSON.parse(tripTransactionInfo)?.transactionReference;
+    //   dispatch(
+    //     newNotification({
+    //       message: "Pending payment requires verification",
+    //       type: "error",
+    //     })
+    //   );
+    //   if (transactionReference) {
+    //     navigate(
+    //       `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}`
+    //     );
+    //   } else {
+    //     navigate(`/passenger/confirm_payment_status/`);
+    //   }
+    // }
+
+    const checkPendingPayments = async () => {
+      if (window.location.pathname.includes("/passenger")) {
+        try {
+          dispatch(toggleLoader(true));
+          const response = await getPendingPayments(token);
+          console.log(
+            response.data.pending_orders[0]?.rider_order_status?.toLowerCase() !==
+              "decline"
+          );
+          if (
+            response.status === 200 &&
+            response.data.pending_orders.length > 0
+          ) {
+            if (
+              response.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
+              "pending"
+            ) {
+              setIsWaitForRider(true);
+            } else if (
+              response.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
+                "accepted" &&
+              response.data.pending_orders[0]?.passenger_order_status?.toLowerCase() ===
+                "pending"
+            ) {
+              setIsWaitForRider(false);
+              if (
+                !window.location.pathname.includes(
+                  "/passenger/confirm_payment_status"
+                ) &&
+                !window.location.pathname.includes("/passenger/payment") &&
+                !window.location.pathname.includes("/passenger/proceed_to_pay")
+              ) {
+                dispatch(
+                  newNotification({
+                    message: "Pending payment requires confirmation",
+                    type: "error",
+                  })
+                );
+
+                const transactionReference =
+                  response.data.pending_orders[0]?.reference;
+                const tripId = response.data.pending_orders[0]?.trip
+                // const price = response.data.pending_orders[0]?.rider_price
+
+                if (transactionReference)
+                  navigate(
+                    `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}`
+                  );
+                else navigate(`/passenger/proceed_to_pay/${tripId}`)
+              }
+            } else {
+              setIsWaitForRider(false);
+            }
+
+            console.log(response.data);
+          }
+        } catch (error) {
+          console.error(`Error: ${error}`);
+        } finally {
+          dispatch(toggleLoader(false));
+        }
       }
-    }
-  }, []);
+    };
+
+    checkPendingPayments();
+  }, [navigate, token]);
 
   // useEffect(() => {
 
   // }, [navigate]);
-
-  const [isWaitForRider, setIsWaitForRider] = useState(false);
 
   return (
     <div className="overflow-x-hidden">

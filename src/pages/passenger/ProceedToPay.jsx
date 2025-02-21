@@ -136,6 +136,13 @@ const ProceedToPay = () => {
           >
             Proceed to pay
           </Link>
+
+          <button
+          // onClick={handleCancel}
+          className="w-full mx-auto px-4 py-3 border border-stone-900 rounded-[10px] text-stone-900 hover:border-red-400 text-base font-medium font-['Poppins'] leading-normal hover:bg-red-400 hover:text-white"
+        >
+          Cancel
+        </button>
         </div>
       </div>
     </div>

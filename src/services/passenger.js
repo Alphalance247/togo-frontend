@@ -73,6 +73,30 @@ export const confirmPaymentStatus = async (token, ref) => {
   return response;
 };
 
+export const getPendingPayments = async (token) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/pending-payments/`, config);
+  return response;
+};
+
+export const retryPayment = async (token, tripId, paymentReference) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.post(`${baseUrl}/passenger/payment-method/${tripId}/`, paymentReference, config);
+  return response;
+};
+
+export const cancelOrder = async (token, orderId) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.delete(`${baseUrl}/cancel-order/${orderId}`, config);
+  return response;
+};
+
 export const confirmPickup = async (token, tripId) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },

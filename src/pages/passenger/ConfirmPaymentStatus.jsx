@@ -5,13 +5,13 @@ import { motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import { confirmPaymentStatus } from "../../services/passenger";
+import { confirmPaymentStatus, cancelOrder } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { newNotification } from "../../reducers/notificationReducer";
 
 const PaymentSuccessUI = ({ paymentRef }) => {
   localStorage.removeItem("tripTransactionInfo");
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   useEffect(() => {
     dispatch(
       newNotification({
@@ -52,7 +52,9 @@ const PaymentSuccessUI = ({ paymentRef }) => {
 };
 
 const PaymentFailedUI = () => {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+  const { token } = useSelector((state) => state.user);
+
   useEffect(() => {
     dispatch(
       newNotification({
@@ -79,9 +81,39 @@ const PaymentFailedUI = () => {
     }
   };
 
-  const handleCancel = () => {
-    localStorage.removeItem("tripTransactionInfo");
-    navigate("/passenger/home");
+  // const handleCancel = () => {
+  //   localStorage.removeItem("tripTransactionInfo");
+  //   navigate("/passenger/home");
+  // };
+
+  const handleCancel = async () => {
+    dispatch(toggleLoader(true));
+    try {
+      // const response = await cancelOrder(token, tripId);
+      // if (response.status === 200) {
+      //   dispatch(
+      //     newNotification({
+      //       message: "Order cancelled successfully",
+      //       type: "success",
+      //     })
+      //   );
+      //   localStorage.removeItem("tripTransactionInfo");
+      //   navigate("/passenger/home");
+      // }
+      localStorage.removeItem("tripTransactionInfo");
+      navigate("/passenger/home");
+    } catch (error) {
+      console.error(error);
+      dispatch(
+        newNotification({
+          message: "Failed to cancel order",
+          extraMessage: "Please try again or contact support",
+          type: "error",
+        })
+      );
+    } finally {
+      dispatch(toggleLoader(false));
+    }
   };
 
   return (
