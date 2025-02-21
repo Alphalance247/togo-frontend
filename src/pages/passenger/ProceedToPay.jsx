@@ -7,10 +7,11 @@ import Car from "../../../assets/Motor-car.png";
 import bulletCircle from "../../../assets/dark-circle.png";
 import directionArrows from "../../../assets/arrow-up-and-down.png";
 import { useEffect, useState } from "react";
-import { getTrip } from "../../services/passenger";
+import { cancelOrder, getTrip } from "../../services/passenger";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { Link, useParams } from "react-router-dom";
+import { newNotification } from "@/reducers/notificationReducer";
 
 const ProceedToPay = () => {
   const dispatch = useDispatch();
@@ -18,6 +19,7 @@ const ProceedToPay = () => {
   const { tripId } = useParams();
   const [trip, setTrip] = useState({});
   const [price, setPrice] = useState("");
+  const [orderId, setOrderId] = useState("");
 
   useEffect(() => {
     const retrieveTrip = async () => {
@@ -32,11 +34,13 @@ const ProceedToPay = () => {
           const tripTransactionInfo = {
             tripPrice: response.data.user_order.rider_price,
             tripId,
+            orderId: response.data.user_order.id
           };
           localStorage.setItem(
             "tripTransactionInfo",
             JSON.stringify(tripTransactionInfo)
           );
+          setOrderId(response.data.user_order.id)
         }
       } catch (error) {
         dispatch(toggleLoader(false));
@@ -52,6 +56,36 @@ const ProceedToPay = () => {
     };
     retrieveTrip();
   }, [dispatch, token]);
+
+   const handleCancel = async () => {
+    dispatch(toggleLoader(true));
+    try {
+      const response = await cancelOrder(token, orderId);
+      if (response.status === 200) {
+        dispatch(
+          newNotification({
+            message: "Order cancelled successfully",
+            type: "success",
+          })
+        );
+        localStorage.removeItem("tripTransactionInfo");
+        navigate("/passenger/home");
+      }
+    } catch (error) {
+      console.error(error);
+      dispatch(
+        newNotification({
+          message: "Failed to cancel order",
+          extraMessage: "Please try again or contact support",
+          type: "error",
+        })
+      );
+    } finally {
+      dispatch(toggleLoader(false));
+    }
+  };
+
+
   return (
     <div className="max-w-[640px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-[90%] flex">
@@ -138,7 +172,7 @@ const ProceedToPay = () => {
           </Link>
 
           <button
-          // onClick={handleCancel}
+          onClick={handleCancel}
           className="w-full mx-auto px-4 py-3 border border-stone-900 rounded-[10px] text-stone-900 hover:border-red-400 text-base font-medium font-['Poppins'] leading-normal hover:bg-red-400 hover:text-white"
         >
           Cancel

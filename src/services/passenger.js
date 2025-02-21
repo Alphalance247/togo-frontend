@@ -1,16 +1,16 @@
-import axios from 'axios';
+import axios from "axios";
 
-const devBaseUrl = 'https://togo-backend-development-app.azurewebsites.net/api';
-const productionBaseUrl = 'https://togo-backend-production-app.azurewebsites.net/api';
+const devBaseUrl = "https://togo-backend-development-app.azurewebsites.net/api";
+const productionBaseUrl =
+  "https://togo-backend-production-app.azurewebsites.net/api";
 
 let baseUrl;
 
-if (import.meta.env.DEV || process.env.ENV === 'dev') {
-    baseUrl = devBaseUrl
+if (import.meta.env.DEV || process.env.ENV === "dev") {
+  baseUrl = devBaseUrl;
 } else {
-    baseUrl = productionBaseUrl 
+  baseUrl = productionBaseUrl;
 }
-
 
 export const searchWhereTo = async (token, query) => {
   const config = {
@@ -30,13 +30,16 @@ export const searchOptions = async (token) => {
   return response;
 };
 export const searchTrips = async (token, dataObj) => {
-  const {route_from, route_to, vehicle} = dataObj;
-  console.log(`vehicle, ${vehicle}`)
+  const { route_from, route_to, vehicle } = dataObj;
+  console.log(`vehicle, ${vehicle}`);
 
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.get(`${baseUrl}/trip-search/?$route_from=${route_from}&route_to=${route_to}&vehicle=${vehicle}`, config);
+  const response = await axios.get(
+    `${baseUrl}/trip-search/?$route_from=${route_from}&route_to=${route_to}&vehicle=${vehicle}`,
+    config
+  );
   return response;
 };
 
@@ -44,8 +47,12 @@ export const confirmOrder = async (token, credentials) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  
-  const response = await axios.post(`${baseUrl}/passenger/order/`, credentials, config);
+
+  const response = await axios.post(
+    `${baseUrl}/passenger/order/`,
+    credentials,
+    config
+  );
   return response;
 };
 
@@ -53,15 +60,22 @@ export const getTrip = async (token, tripId) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.get(`${baseUrl}/passenger/trip/${tripId}`, config);
+  const response = await axios.get(
+    `${baseUrl}/passenger/trip/${tripId}`,
+    config
+  );
   return response;
-}
+};
 
 export const paymentMethod = async (token, tripId, paymentData) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.post(`${baseUrl}/passenger/payment-method/${tripId}/`, paymentData, config);
+  const response = await axios.post(
+    `${baseUrl}/passenger/payment-method/${tripId}/`,
+    paymentData,
+    config
+  );
   return response;
 };
 
@@ -85,7 +99,11 @@ export const retryPayment = async (token, tripId, paymentReference) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.post(`${baseUrl}/passenger/payment-method/${tripId}/`, paymentReference, config);
+  const response = await axios.post(
+    `${baseUrl}/passenger/payment-method/${tripId}/`,
+    { payment_method: "Card" },
+    config
+  );
   return response;
 };
 
@@ -93,7 +111,10 @@ export const cancelOrder = async (token, orderId) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.delete(`${baseUrl}/cancel-order/${orderId}`, config);
+  const response = await axios.delete(
+    `${baseUrl}/cancel-order/${orderId}`,
+    config
+  );
   return response;
 };
 
@@ -101,31 +122,40 @@ export const confirmPickup = async (token, tripId) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = await axios.get(`${baseUrl}/passenger/yes_confirmed/${tripId}/`, config);
+  const response = await axios.get(
+    `${baseUrl}/passenger/yes_confirmed/${tripId}/`,
+    config
+  );
   return response;
-}
+};
 
 export const confirmRideStatus = async (token, tripId, status) => {
   const config = {
-    headers: { Authorization: `Bearer ${token}`},
+    headers: { Authorization: `Bearer ${token}` },
   };
 
   const data = {
     passenger_order_status: status,
-  }
+  };
 
-  const response = await axios.put(`${baseUrl}/passenger/order-status/${tripId}/`, data, config);
+  const response = await axios.put(
+    `${baseUrl}/passenger/order-status/${tripId}/`,
+    data,
+    config
+  );
   return response;
-}
-
+};
 
 export const getRideTicket = (token, paymentRef) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = axios.get(`${baseUrl}/passenger/receipt/${paymentRef}/`, config);
+  const response = axios.get(
+    `${baseUrl}/passenger/receipt/${paymentRef}/`,
+    config
+  );
   return response;
-}
+};
 
 export const getTickets = (token) => {
   const config = {
@@ -133,12 +163,15 @@ export const getTickets = (token) => {
   };
   const response = axios.get(`${baseUrl}/passenger/tickets/`, config);
   return response;
-}
+};
 
 export const searchBusStops = (token, serach) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
-  const response = axios.get(`${baseUrl}/search-bus-stops/?search=${serach}`, config);
+  const response = axios.get(
+    `${baseUrl}/search-bus-stops/?search=${serach}`,
+    config
+  );
   return response;
-}
+};

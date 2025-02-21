@@ -117,29 +117,6 @@ const App = () => {
 
   // payment check on mount
   useEffect(() => {
-    // if (
-    //   localStorage.getItem("tripTransactionInfo") &&
-    //   !window.location.pathname.includes("/passenger/confirm_payment_status") &&
-    //   !window.location.pathname.includes("/passenger/payment")
-    // ) {
-    //   const tripTransactionInfo = localStorage.getItem("tripTransactionInfo");
-    //   const transactionReference =
-    //     JSON.parse(tripTransactionInfo)?.transactionReference;
-    //   dispatch(
-    //     newNotification({
-    //       message: "Pending payment requires verification",
-    //       type: "error",
-    //     })
-    //   );
-    //   if (transactionReference) {
-    //     navigate(
-    //       `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}`
-    //     );
-    //   } else {
-    //     navigate(`/passenger/confirm_payment_status/`);
-    //   }
-    // }
-
     const checkPendingPayments = async () => {
       if (window.location.pathname.includes("/passenger")) {
         try {
@@ -166,32 +143,23 @@ const App = () => {
             ) {
               setIsWaitForRider(false);
               if (
-                !window.location.pathname.includes(
-                  "/passenger/confirm_payment_status"
-                ) &&
+                // !window.location.pathname.includes(
+                //   "/passenger/confirm_payment_status"
+                // ) &&
                 !window.location.pathname.includes("/passenger/payment") &&
                 !window.location.pathname.includes("/passenger/proceed_to_pay")
               ) {
-                dispatch(
-                  newNotification({
-                    message: "Pending payment requires confirmation",
-                    type: "error",
-                  })
-                );
-
                 const transactionReference =
                   response.data.pending_orders[0]?.reference;
-                const tripId = response.data.pending_orders[0]?.trip
-                // const price = response.data.pending_orders[0]?.rider_price
+                const tripId = response.data.pending_orders[0]?.trip;
+                const orderId = response.data.pending_orders[0]?.id;
 
                 if (transactionReference)
                   navigate(
-                    `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}`
+                    `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}&orderId=${orderId}&tripId=${tripId}`
                   );
-                else navigate(`/passenger/proceed_to_pay/${tripId}`)
+                else navigate(`/passenger/proceed_to_pay/${tripId}`);
               }
-            } else {
-              setIsWaitForRider(false);
             }
 
             console.log(response.data);
