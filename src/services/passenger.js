@@ -112,7 +112,7 @@ export const cancelOrder = async (token, orderId) => {
     headers: { Authorization: `Bearer ${token}` },
   };
   const response = await axios.delete(
-    `${baseUrl}/api/orders/cancel/${orderId}`,
+    `${baseUrl}/orders/cancel/${orderId}`,
     config
   );
   return response;

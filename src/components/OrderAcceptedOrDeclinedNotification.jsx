@@ -11,7 +11,7 @@ import { Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider}) => {
+const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider }) => {
   const [isVisible, setIsVisible] = useState(false);
   const { token } = useSelector((state) => state.user);
   const { user } = useSelector((state) => state.user);
@@ -36,19 +36,14 @@ const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider}) => {
           data: { acc_dec },
         } = parsedMessage;
 
-        // Save the message and status to local storage for easy retrieval
-        const rideInfo = {
-          rideStatus: acc_dec === "accepted" ? "accepted" : "declined",
-          rideMessage: message,
-          rideId: trip_id,
-        };
-        localStorage.setItem("rideInfo", JSON.stringify(rideInfo));
+        console.log(parsedMessage);
+
 
         setMessage(message);
         setTripId(trip_id);
         setStatus(acc_dec);
         setIsVisible(true);
-        setIsWaitForRider(false)
+        setIsWaitForRider(false);
       }
     };
 
@@ -60,7 +55,6 @@ const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider}) => {
       console.log("Disconnected from WebSocket server");
     };
 
-    // Clean up WebSocket connection on component unmount
     if (socket.readyState === 1)
       return () => {
         socket.close();
@@ -70,38 +64,18 @@ const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider}) => {
   const initializeNotification = () => {
     if (userType !== "passenger") return;
 
-    const storedRideInfo = localStorage.getItem("rideInfo");
-    if (storedRideInfo) {
-      const { rideStatus, rideMessage, rideId } = JSON.parse(storedRideInfo);
-
-      if (rideStatus && rideMessage) {
-        setMessage(rideMessage);
-        setTripId(rideId);
-        setStatus(rideStatus);
-
-        setIsVisible(true);
-        setIsWaitForRider(false);
-
-        return;
-      }
-    }
-
-    // 6. Continue to WebSocket connection setup if no stored data
     return setupWebSocket();
   };
 
   useEffect(() => {
     const cleanup = initializeNotification();
 
-    // Cleanup function
     return () => {
       if (cleanup) cleanup();
     };
   }, [token, userType]);
 
   const handleLinkClick = () => {
-    // Clear the local storage rideInfo
-    localStorage.removeItem("rideInfo");
     setIsVisible(false);
     trackEvent("ButtonClick", { buttonName: "Proceed to pay" });
   };
@@ -135,9 +109,7 @@ const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider}) => {
 
           <CardContent className="pt-16 pb-8 text-center space-y-6 max-w-md mx-auto flex flex-col items-center justify-center h-full">
             <div className="space-y-4">
-              <p className="text-[14.75px]">
-                {message}
-              </p>
+              <p className="text-[14.75px]">{message}</p>
               {status === "accepted" ? (
                 <p className="text-[14.75px]">
                   You can now <span className="font-bold">Proceed to Pay</span>

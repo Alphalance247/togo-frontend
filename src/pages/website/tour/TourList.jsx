@@ -8,6 +8,7 @@ import tourImage from "../../../../assets/tour-profile.jpg";
 import { toggleLoader } from "@/reducers/loaderReducer";
 import EmptyPage from "@/components/EmptyPage";
 import { Link } from "react-router-dom";
+import { newNotification } from "@/reducers/notificationReducer";
 
 export default function TourList() {
   const dispatch = useDispatch();
@@ -22,18 +23,20 @@ export default function TourList() {
   useEffect(() => {
     if (status === "loading" || status === "idle") {
       dispatch(toggleLoader(true));
+    } else if (status === "failed") {
+      dispatch(
+        newNotification({
+          message: "Something went wrong",
+          extraMessage: "Please try again, or contact support",
+          type: "",
+        })
+      );
+      dispatch(toggleLoader(false));
     } else {
       dispatch(toggleLoader(false));
     }
   }, [status, dispatch]);
 
-  if (status === "loading") {
-    return <div className="p-8 text-center">Loading tours...</div>;
-  }
-
-  if (status === "failed") {
-    return <div className="p-8 text-center text-red-500">Error: {error}</div>;
-  }
 
   if (tours.length === 0) {
     return (
@@ -64,7 +67,9 @@ export default function TourList() {
                 <div className="relative z-20">
                   <div className="flex items-center gap-2 mb-2 font-normal text-white">
                     <Flame className="w-5 h-5 text-orange-500" />
-                    <span className="text-lg font-semibold">ExploreFest 2025 - Tour By To Go</span>
+                    <span className="text-lg font-semibold">
+                      ExploreFest 2025 - Tour By To Go
+                    </span>
                   </div>
                   <p className="mt-2 font-medium text-md">Tour Experiences</p>
                   {tour?.experiences?.experiences?.map((experience, index) => (
@@ -74,7 +79,7 @@ export default function TourList() {
                     >
                       <div>
                         <p className="mt-2 text-xs font-medium">
-                        -  {experience.tour_experience}
+                          - {experience.tour_experience}
                         </p>
                       </div>
                     </div>

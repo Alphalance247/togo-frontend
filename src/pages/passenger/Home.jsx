@@ -132,7 +132,7 @@ const Home = () => {
         </div>
 
         <div className="flex flex-row-revere justify-center items-center gap-3 mt-4">
-          <Link to={"/tour"} className=" w-[50%]  h-36 flex justify-center items-center rounded-[20px] bg-[#E8E9E8] relative">
+          <Link to={"/tour-list"} className=" w-[50%]  h-36 flex justify-center items-center rounded-[20px] bg-[#E8E9E8] relative">
             <p className=" font-semibold leading-6 text-black text-center">
               Tour by To-Go
             </p>

@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { cancelOrder, getTrip } from "../../services/passenger";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleLoader } from "../../reducers/loaderReducer";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { newNotification } from "@/reducers/notificationReducer";
 
 const ProceedToPay = () => {
@@ -20,6 +20,7 @@ const ProceedToPay = () => {
   const [trip, setTrip] = useState({});
   const [price, setPrice] = useState("");
   const [orderId, setOrderId] = useState("");
+  const navigate = useNavigate()
 
   useEffect(() => {
     const retrieveTrip = async () => {
@@ -173,7 +174,7 @@ const ProceedToPay = () => {
 
           <button
           onClick={handleCancel}
-          className="w-full mx-auto px-4 py-3 border border-stone-900 rounded-[10px] text-stone-900 hover:border-red-400 text-base font-medium font-['Poppins'] leading-normal hover:bg-red-400 hover:text-white"
+          className="w-full -mt-4 mx-auto px-4 py-3 border border-stone-900 rounded-[10px] text-stone-900 hover:border-red-400 text-base font-medium font-['Poppins'] leading-normal hover:bg-red-400 hover:text-white"
         >
           Cancel
         </button>

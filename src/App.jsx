@@ -118,14 +118,15 @@ const App = () => {
   // payment check on mount
   useEffect(() => {
     const checkPendingPayments = async () => {
-      if (window.location.pathname.includes("/passenger") && !window.location.pathname.includes("/signup/passenger")) {
+      if (
+        window.location.pathname.includes("/passenger") &&
+        !window.location.pathname.includes("/signup/passenger")
+      ) {
         try {
-          if (window.location.pathname.includes("/passenger/home")) dispatch(toggleLoader(true));
+          if (window.location.pathname.includes("/passenger/home"))
+            dispatch(toggleLoader(true));
           const response = await getPendingPayments(token);
-          console.log(
-            response.data.pending_orders[0]?.rider_order_status?.toLowerCase() !==
-              "decline"
-          );
+         
           if (
             response.status === 200 &&
             response.data.pending_orders.length > 0
