@@ -14,7 +14,6 @@ import { toggleLoader } from "../../reducers/loaderReducer";
 import { newNotification } from "../../reducers/notificationReducer";
 
 const PaymentSuccessUI = ({ paymentRef }) => {
-  localStorage.removeItem("tripTransactionInfo");
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(
@@ -69,7 +68,6 @@ const PaymentFailedUI = ({ paymentRef, orderId, tripId }) => {
   }, []);
 
   const navigate = useNavigate();
-  const storedTripTransactionInfo = localStorage.getItem("tripTransactionInfo");
   
 
   const handleRetry = async () => {
@@ -100,10 +98,7 @@ const PaymentFailedUI = ({ paymentRef, orderId, tripId }) => {
     }
   };
 
-  // const handleCancel = () => {
-  //   localStorage.removeItem("tripTransactionInfo");
-  //   navigate("/passenger/home");
-  // };
+ 
 
   const handleCancel = async () => {
     dispatch(toggleLoader(true));
@@ -116,7 +111,6 @@ const PaymentFailedUI = ({ paymentRef, orderId, tripId }) => {
             type: "success",
           })
         );
-        localStorage.removeItem("tripTransactionInfo");
         navigate("/passenger/home");
       }
     } catch (error) {

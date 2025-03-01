@@ -31,16 +31,6 @@ const ProceedToPay = () => {
           dispatch(toggleLoader(false));
           setTrip(response.data);
           setPrice(response.data.user_order.rider_price);
-
-          const tripTransactionInfo = {
-            tripPrice: response.data.user_order.rider_price,
-            tripId,
-            orderId: response.data.user_order.id
-          };
-          localStorage.setItem(
-            "tripTransactionInfo",
-            JSON.stringify(tripTransactionInfo)
-          );
           setOrderId(response.data.user_order.id)
         }
       } catch (error) {
@@ -69,7 +59,6 @@ const ProceedToPay = () => {
             type: "success",
           })
         );
-        localStorage.removeItem("tripTransactionInfo");
         navigate("/passenger/home");
       }
     } catch (error) {
