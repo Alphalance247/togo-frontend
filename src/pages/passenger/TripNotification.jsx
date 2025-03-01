@@ -13,7 +13,7 @@ import { Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-const TripNotification = () => {
+const TripNotification = ({rideStatusObj}) => {
   const [isVisible, setIsVisible] = useState(false);
   const [message, setMessage] = useState("");
   const [tripId, setTripId] = useState("");
@@ -141,10 +141,19 @@ const TripNotification = () => {
     };
   }, [token, userType]);
 
+  useEffect(() => {
+    if (rideStatusObj.status) {
+      setMessage(rideStatusObj.message);
+      setTripId(rideStatusObj.tripId);
+      setStatus(rideStatusObj.status);
+      setIsVisible(true);
+    }
+  }, [rideStatusObj])
+
   const handleButtonClick = async () => {
     dispatch(toggleLoader(true));
     try {
-      if (status === "pickup") {
+      if (status.toLowerCase() === "pickup") {
         const response = await confirmPickup(token, tripId);
         if (response.status === 200) {
           dispatch(toggleLoader(false));
@@ -152,7 +161,7 @@ const TripNotification = () => {
           setIsVisible(false);
           setStatus("");
         }
-      } else if (status === "Completed" || status === "On Transit") {
+      } else if (status.toLowerCase() === "completed" || status.toLowerCase() === "on transit") {
         const response = await confirmRideStatus(token, tripId, status);
         if (response.status === 200) {
           dispatch(toggleLoader(false));
@@ -173,6 +182,8 @@ const TripNotification = () => {
       );
     }
   };
+
+
 
   return (
     isVisible && (

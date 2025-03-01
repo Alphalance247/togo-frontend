@@ -137,7 +137,7 @@ const Home = () => {
               Tour by To-Go
             </p>
           </Link>
-          <Link to={"/togo-events"} className="w-[50%] h-36  flex flex-col justify-center items-center  bg-black rounded-[20px]">
+          <Link to={"/register-events"} className="w-[50%] h-36  flex flex-col justify-center items-center  bg-black rounded-[20px]">
             <motion.div
               animate={{ scale: [1, 1.1, 1] }} // Scale animation
               transition={{ duration: 0.6, repeat: Infinity }} // Animation duration and loop

@@ -24,7 +24,7 @@ const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider }) => {
     const socket = passengerSocket(token);
 
     socket.onopen = () => {
-      console.log("Connected to ride WebSocket server");
+      console.log("Connected to ride accepted/declined WebSocket server");
     };
 
     socket.onmessage = (event) => {

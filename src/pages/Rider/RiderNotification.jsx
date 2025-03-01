@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import riderPic from "../../../assets/message-profile-pic-3.png";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
@@ -15,8 +15,11 @@ const riderNotification = () => {
   const [notificationType, setNotificationType] = useState("");
   const { user, token } = useSelector((state) => state.user);
   const userType = user?.user_type;
+  
 
   const setupWebSocket = () => {
+
+    
     const socket = riderSocket(token);
 
     socket.onopen = () => {
@@ -26,6 +29,8 @@ const riderNotification = () => {
     socket.onmessage = (event) => {
       console.log("WebSocket Message:", event);
       const parsedMessage = JSON.parse(event.data);
+      console.log(parsedMessage.type === "notify.rider.payment");
+      
       if (parsedMessage.type === "notify.rider.payment") {
         setNotificationType("payment");
         const {
@@ -34,19 +39,19 @@ const riderNotification = () => {
           data: { user_picture },
         } = parsedMessage;
 
-        // Save the message and status to local storage for easy retrieval
         const paymentInfo = {
           paymentMessage: message,
           tripId: trip_id,
           picture: user_picture,
         };
-        localStorage.setItem("paymentInfo", JSON.stringify(paymentInfo));
 
         setMessage(message);
         setTripId(trip_id);
-        setPicture(paymentInfo.picture);
+        setPicture(paymentInfo?.picture);
         setIsVisible(true);
+
       }
+
       if (parsedMessage.type === "notify.rider.order") {
         console.log('order made')
         setNotificationType("order");
@@ -60,7 +65,7 @@ const riderNotification = () => {
           orderMessage: message,
           picture: user_picture,
         };
-        localStorage.setItem("orderInfo", JSON.stringify(orderInfo));
+       
 
         setMessage(message);
         setPicture(orderInfo.picture);
@@ -85,31 +90,6 @@ const riderNotification = () => {
   const initializeNotification = () => {
     if (userType !== "rider") return;
 
-    const storedPaymentInfo = localStorage.getItem("paymentInfo");
-    const orderInfo = localStorage.getItem("orderInfo");
-    if (storedPaymentInfo) {
-      const { paymentMessage, tripId } = JSON.parse(storedPaymentInfo);
-
-      if (paymentMessage && tripId) {
-        setMessage(paymentMessage);
-        setTripId(tripId);
-        setIsVisible(true);
-        setNotificationType("payment");
-        return;
-      }
-
-    
-    }
-
-    if (orderInfo) {
-      const { orderMessage, picture } = JSON.parse(orderInfo);
-      setMessage(orderMessage);
-      setPicture(picture);
-      setIsVisible(true);
-      setNotificationType("order");
-      return;
-    }
-
     return setupWebSocket();
   };
 
@@ -123,8 +103,6 @@ const riderNotification = () => {
   }, [token, userType]);
 
   const handleLinkClick = () => {
-    localStorage.removeItem("paymentInfo");
-    localStorage.removeItem("orderInfo");
     setIsVisible(false);
   };
 

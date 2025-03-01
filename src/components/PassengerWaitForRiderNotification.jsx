@@ -21,12 +21,6 @@ const PassengerWaitForRiderNotification = ({isWaitForRider}) => {
               Please, wait for driver to accept your ride order, then, proceed
               to pay.
             </p>
-            {/* <button
-              onClick={handleButtonClick}
-              className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
-            >
-              Yes confirmed!
-            </button> */}
           </CardContent>
         </Card>
       </div>

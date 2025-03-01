@@ -118,6 +118,14 @@ export const cancelOrder = async (token, orderId) => {
   return response;
 };
 
+export const getPassengerRideStatus = async (token) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(`${baseUrl}/passenger/orders/ride-status/`, config);
+  return response;
+};
+
 export const confirmPickup = async (token, tripId) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
@@ -145,6 +153,8 @@ export const confirmRideStatus = async (token, tripId, status) => {
   );
   return response;
 };
+
+
 
 export const getRideTicket = (token, paymentRef) => {
   const config = {
