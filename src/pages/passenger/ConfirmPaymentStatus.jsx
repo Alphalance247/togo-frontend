@@ -5,13 +5,16 @@ import { motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import { confirmPaymentStatus } from "../../services/passenger";
+import {
+  confirmPaymentStatus,
+  cancelOrder,
+  retryPayment,
+} from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { newNotification } from "../../reducers/notificationReducer";
 
 const PaymentSuccessUI = ({ paymentRef }) => {
-  localStorage.removeItem("tripTransactionInfo");
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   useEffect(() => {
     dispatch(
       newNotification({
@@ -51,8 +54,10 @@ const PaymentSuccessUI = ({ paymentRef }) => {
   );
 };
 
-const PaymentFailedUI = () => {
-  const dispatch = useDispatch()
+const PaymentFailedUI = ({ paymentRef, orderId, tripId }) => {
+  const dispatch = useDispatch();
+  const { token } = useSelector((state) => state.user);
+
   useEffect(() => {
     dispatch(
       newNotification({
@@ -63,25 +68,64 @@ const PaymentFailedUI = () => {
   }, []);
 
   const navigate = useNavigate();
-  const storedTripTransactionInfo = localStorage.getItem("tripTransactionInfo");
-  let tripId, tripPrice, tripPaymentUrl;
-  if (storedTripTransactionInfo) {
-    tripId = JSON.parse(storedTripTransactionInfo).tripId;
-    tripPrice = JSON.parse(storedTripTransactionInfo).tripPrice;
-    tripPaymentUrl = JSON.parse(storedTripTransactionInfo)?.authorizationUrl;
-  }
+  
 
-  const handleRetry = () => {
-    if (tripPaymentUrl) {
-      window.location.href = tripPaymentUrl;
-    } else {
-      navigate(`/passenger/payment/${tripId}/?price=${tripPrice}`);
+  const handleRetry = async () => {
+    dispatch(toggleLoader(true));
+    try {
+      const response = await retryPayment(token, tripId, paymentRef);
+      if (response.status === 200) {
+        dispatch(
+          newNotification({
+            message: "Please wait...",
+            extraMessage: "You're being redirected to the payment page.",
+            type: "success",
+          })
+        );
+        window.location.href = response.data.data.authorization_url;
+      }
+    } catch (error) {
+      console.error(error);
+      dispatch(
+        newNotification({
+          message: "Failed to retry payment",
+          extraMessage: "Please try again or contact support",
+          type: "error",
+        })
+      );
+    } finally {
+      dispatch(toggleLoader(false));
     }
   };
 
-  const handleCancel = () => {
-    localStorage.removeItem("tripTransactionInfo");
-    navigate("/passenger/home");
+ 
+
+  const handleCancel = async () => {
+    dispatch(toggleLoader(true));
+    try {
+      const response = await cancelOrder(token, orderId);
+      if (response.status === 200) {
+        dispatch(
+          newNotification({
+            message: "Order cancelled successfully",
+            type: "success",
+          })
+        );
+        navigate("/passenger/home");
+      }
+    } catch (error) {
+      console.error(error);
+      // if (error.response.data.detail)
+      dispatch(
+        newNotification({
+          message: "Failed to cancel order",
+          extraMessage: "Please try again or contact support",
+          type: "error",
+        })
+      );
+    } finally {
+      dispatch(toggleLoader(false));
+    }
   };
 
   return (
@@ -136,6 +180,8 @@ const ConfirmPaymentStatus = () => {
   }
   const query = useQuery();
   const ref = query.get("trxref");
+  const orderId = query.get("orderId");
+  const tripId = query.get("tripId");
 
   useEffect(() => {
     const getPaymentStatus = async () => {
@@ -175,7 +221,9 @@ const ConfirmPaymentStatus = () => {
     <div className="max-w-[390px] w-[90%] mx-auto flex justify-center">
       <div className="mt-24 w-full">
         {ui === "success" && <PaymentSuccessUI paymentRef={ref} />}
-        {ui === "failed" && <PaymentFailedUI />}
+        {ui === "failed" && (
+          <PaymentFailedUI paymentRef={ref} orderId={orderId} tripId={tripId} />
+        )}
       </div>
     </div>
   );

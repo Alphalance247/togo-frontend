@@ -35,11 +35,7 @@ const Payment = () => {
     const formData = new FormData();
     formData.append("payment_method", "Card");
     dispatch(toggleLoader(true));
-    const tripTransactionInfo = {
-      tripPrice: price,
-      tripId,
-    };
-    localStorage.setItem("tripTransactionInfo", JSON.stringify(tripTransactionInfo));
+ 
     try {
       const response = await paymentMethod(token, tripId, formData);
       if (response.status === 200) {
@@ -53,9 +49,6 @@ const Payment = () => {
         );
         trackEvent('ButtonClick', { buttonName: 'Redirected to payment page' });
         console.log(`response.data: ${JSON.stringify(response.data)}`)
-        tripTransactionInfo.authorizationUrl = response.data.data.authorization_url
-        tripTransactionInfo.transactionReference = response.data.data.reference
-        localStorage.setItem("tripTransactionInfo", JSON.stringify(tripTransactionInfo));
         window.location.href = response.data.data.authorization_url;
         // window.open(response.data.data.authorization_url, '_blank', 'noopener,noreferrer');
       }

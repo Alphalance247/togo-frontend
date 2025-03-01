@@ -13,7 +13,7 @@ import { Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-const TripNotification = () => {
+const TripNotification = ({ rideStatusObj }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [message, setMessage] = useState("");
   const [tripId, setTripId] = useState("");
@@ -40,15 +40,6 @@ const TripNotification = () => {
           data: { picture },
         } = parsedMessage;
 
-        // Save the message and status to local storage for easy retrieval
-        const tripInfo = {
-          tripMessage: message,
-          tripId: trip_id,
-          status: "pickup",
-          picture,
-        };
-        localStorage.setItem("tripInfo", JSON.stringify(tripInfo));
-
         setMessage(message);
         setTripId(trip_id);
         setPicture(picture);
@@ -61,15 +52,6 @@ const TripNotification = () => {
           data: { picture },
         } = parsedMessage;
 
-        // Save the message and status to local storage for easy retrieval
-        const tripInfo = {
-          tripMessage: message,
-          tripId: trip_id,
-          status: "On Transit",
-          picture,
-        };
-        localStorage.setItem("tripInfo", JSON.stringify(tripInfo));
-
         setMessage(message);
         setTripId(trip_id);
         setPicture(picture);
@@ -81,15 +63,6 @@ const TripNotification = () => {
           trip_id,
           data: { picture },
         } = parsedMessage;
-
-        // Save the message and status to local storage for easy retrieval
-        const tripInfo = {
-          tripMessage: message,
-          tripId: trip_id,
-          status: "Completed",
-          picture,
-        };
-        localStorage.setItem("tripInfo", JSON.stringify(tripInfo));
 
         setMessage(message);
         setTripId(trip_id);
@@ -116,19 +89,6 @@ const TripNotification = () => {
   const initializeNotification = () => {
     if (userType !== "passenger") return;
 
-    const storedtripInfo = localStorage.getItem("tripInfo");
-    if (storedtripInfo) {
-      const { tripMessage, tripId, status } = JSON.parse(storedtripInfo);
-
-      if (tripMessage && tripId) {
-        setMessage(tripMessage);
-        setTripId(tripId);
-        setStatus(status);
-        setIsVisible(true);
-        return;
-      }
-    }
-
     return setupWebSocket();
   };
 
@@ -141,23 +101,33 @@ const TripNotification = () => {
     };
   }, [token, userType]);
 
+  useEffect(() => {
+    if (rideStatusObj.status) {
+      setMessage(rideStatusObj.message);
+      setTripId(rideStatusObj.tripId);
+      setStatus(rideStatusObj.status);
+      setIsVisible(true);
+    }
+  }, [rideStatusObj]);
+
   const handleButtonClick = async () => {
     dispatch(toggleLoader(true));
     try {
-      if (status === "pickup") {
+      if (status.toLowerCase() === "pickup") {
         const response = await confirmPickup(token, tripId);
         if (response.status === 200) {
           dispatch(toggleLoader(false));
-          localStorage.removeItem("tripInfo");
           setIsVisible(false);
           setStatus("");
         }
-      } else if (status === "Completed" || status === "On Transit") {
+      } else if (
+        status.toLowerCase() === "completed" ||
+        status.toLowerCase() === "on transit"
+      ) {
         const response = await confirmRideStatus(token, tripId, status);
         if (response.status === 200) {
           dispatch(toggleLoader(false));
-          // Clear the local storage tripInfo
-          localStorage.removeItem("tripInfo");
+
           setIsVisible(false);
           setStatus("");
         }

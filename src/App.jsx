@@ -99,49 +99,148 @@ import TourList from "./pages/website/tour/TourList";
 import PassengerWaitForRiderNotification from "./components/PassengerWaitForRiderNotification";
 import { useEffect, useState } from "react";
 import { newNotification } from "@/reducers/notificationReducer";
+import {
+  getPassengerRideStatus,
+  getPendingPayments,
+} from "./services/passenger";
+import { toggleLoader } from "./reducers/loaderReducer";
 
 const App = () => {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [isWaitForRider, setIsWaitForRider] = useState(false);
+  const [rideStatusObj, setRideStatusObj] = useState({
+    tripId: "",
+    status: "",
+    routeTo: "",
+    message: "",
+  });
+
+  let token, user;
 
   if (window.localStorage.getItem("TogoUserData")) {
-    const { token, user } = JSON.parse(
-      window.localStorage.getItem("TogoUserData")
-    );
+    ({ token, user } = JSON.parse(window.localStorage.getItem("TogoUserData")));
     dispatch(updateUser({ token, user }));
   }
 
   // payment check on mount
   useEffect(() => {
-    if (
-      localStorage.getItem("tripTransactionInfo") &&
-      !window.location.pathname.includes("/passenger/confirm_payment_status")
-    ) {
-      const tripTransactionInfo = localStorage.getItem("tripTransactionInfo");
-      const transactionReference =
-        JSON.parse(tripTransactionInfo)?.transactionReference;
-      dispatch(
-        newNotification({
-          message: "Pending payment requires verification",
-          type: "error",
-        })
-      );
-      if (transactionReference) {
-        navigate(
-          `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}`
-        );
-      } else {
-        navigate(`/passenger/confirm_payment_status/`);
+    const checkOrderStatus = async () => {
+      if (
+        window.location.pathname.includes("/passenger") &&
+        !window.location.pathname.includes("/signup/passenger")
+      ) {
+        try {
+          if (
+            window.location.pathname.includes("/passenger/home") ||
+            window.location.pathname.includes("/passenger/order")
+          )
+            dispatch(toggleLoader(true));
+          // const response = await getPendingPayments(token);
+
+          const [pendingPaymentsResponse, OrderStatusResponse] =
+            await Promise.all([
+              getPendingPayments(token),
+              getPassengerRideStatus(token),
+            ]);
+
+          if (
+            pendingPaymentsResponse.status === 200 &&
+            pendingPaymentsResponse.data.pending_orders.length > 0 &&
+            pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() !==
+              "decline"
+          ) {
+            console.log(
+              `pendingPaymentsResponse: ${pendingPaymentsResponse.data}`
+            );
+            if (
+              pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
+              "pending"
+            ) {
+              setIsWaitForRider(true);
+            } else if (
+              pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
+                "accepted" &&
+              pendingPaymentsResponse.data.pending_orders[0]?.passenger_order_status?.toLowerCase() ===
+                "pending"
+            ) {
+              setIsWaitForRider(false);
+              if (
+                // !window.location.pathname.includes(
+                //   "/passenger/confirm_payment_status"
+                // ) &&
+                !window.location.pathname.includes("/passenger/payment") &&
+                !window.location.pathname.includes("/passenger/proceed_to_pay")
+              ) {
+                const transactionReference =
+                  pendingPaymentsResponse.data.pending_orders[0]?.reference;
+                const tripId =
+                  pendingPaymentsResponse.data.pending_orders[0]?.trip;
+                const orderId =
+                  pendingPaymentsResponse.data.pending_orders[0]?.id;
+
+                if (transactionReference)
+                  navigate(
+                    `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}&orderId=${orderId}&tripId=${tripId}`
+                  );
+                else navigate(`/passenger/proceed_to_pay/${tripId}`);
+              }
+            }
+          } else if (OrderStatusResponse) {
+            console.log(`orderstatusresponse: ${OrderStatusResponse.data}`);
+            const riderOrderStatus =
+              OrderStatusResponse.data.order_details?.rider_order_status;
+            const passengerOrderStatus =
+              OrderStatusResponse.data.order_details?.passenger_order_status;
+            const riderRouteTo =
+              OrderStatusResponse.data.order_details?.route_to;
+            const rideTripId = OrderStatusResponse.data.order_details?.trip;
+
+            if (
+              riderOrderStatus.toLowerCase() === "pick up" &&
+              (passengerOrderStatus.toLowerCase() === "pending" ||
+                passengerOrderStatus.toLowerCase() !== "on transit")
+            ) {
+              setRideStatusObj({
+                status: "pickup",
+                message: `The rider has started your ride to ${riderRouteTo}.`,
+                tripId: rideTripId,
+              });
+            } else if (
+              riderOrderStatus.toLowerCase() === "on transit" &&
+              passengerOrderStatus.toLowerCase() === "on transit"
+            ) {
+              setRideStatusObj({
+                status: "On Transit",
+                message: `Ride On Transit to ${riderRouteTo}.`,
+                tripId: rideTripId,
+              });
+            } else if (
+              riderOrderStatus.toLowerCase() === "completed" &&
+              passengerOrderStatus.toLowerCase() === "on transit"
+            ) {
+              setRideStatusObj({
+                status: "Completed",
+                message: `The rider has completed your ride to ${riderRouteTo}.`,
+                tripId: rideTripId,
+              });
+            } 
+          }
+        } catch (error) {
+          console.error(`Error: ${error}`);
+        } finally {
+          dispatch(toggleLoader(false));
+        }
       }
-    }
-  }, []);
+    };
+
+    checkOrderStatus();
+  }, [navigate, token]);
 
   // useEffect(() => {
 
   // }, [navigate]);
-
-  const [isWaitForRider, setIsWaitForRider] = useState(false);
 
   return (
     <div className="overflow-x-hidden">
@@ -151,7 +250,7 @@ const App = () => {
         <OrderAcceptedOrDeclinedNotification
           setIsWaitForRider={setIsWaitForRider}
         />
-        <TripNotification />
+        <TripNotification rideStatusObj={rideStatusObj} />
         <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider} />
         <RiderNotification />
         <MessageNotification />
