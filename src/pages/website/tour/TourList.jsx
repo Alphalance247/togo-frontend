@@ -46,56 +46,57 @@ export default function TourList() {
     );
   }
 
+  const lastCreatedTourIndex = tours.length - 1
+
   return (
     <div className="max-w-5xl p-4 mx-auto my-16 space-y-8">
       <h1 className="mb-8 text-3xl font-bold">Available Tours</h1>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {tours
-          ?.filter((tour) => tour.experiences.experiences?.length > 0)
-          .map((tour) => (
-            <Card
-              key={tour.id}
-              className="relative overflow-hidden text-white bg-black"
-            >
-              <img
-                src={tourImage}
-                alt="tour backgroud Image"
-                className="absolute inset-0 z-10 object-contain"
-              />
-              <div className="absolute inset-0 z-10 object-contain bg-gradient-to-br from-gray-900/70 to-black/50" />
-              <CardContent className="flex items-center justify-between h-full p-4 min-h-28">
-                <div className="relative z-20">
-                  <div className="flex items-center gap-2 mb-2 font-normal text-white">
-                    <Flame className="w-5 h-5 text-orange-500" />
-                    <span className="text-lg font-semibold">
-                      ExploreFest 2025 - Tour By To Go
-                    </span>
-                  </div>
-                  <p className="mt-2 font-medium text-md">Tour Experiences</p>
-                  {tour?.experiences?.experiences?.map((experience, index) => (
-                    <div
-                      className="flex items-center justify-between"
-                      key={index}
-                    >
-                      <div>
-                        <p className="mt-2 text-xs font-medium">
-                          - {experience.tour_experience}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+        {/* Displaying only the last created tour */}
+        {tours.length > 0 && tours[lastCreatedTourIndex].experiences.experiences?.length > 0 && (
+          <Card
+            key={tours[lastCreatedTourIndex].id}
+            className="relative overflow-hidden text-white bg-black"
+          >
+            <img
+              src={tourImage}
+              alt="tour backgroud Image"
+              className="absolute inset-0 z-10 object-contain"
+            />
+            <div className="absolute inset-0 z-10 object-contain bg-gradient-to-br from-gray-900/70 to-black/50" />
+            <CardContent className="flex items-center justify-between h-full p-4 min-h-28">
+              <div className="relative z-20">
+                <div className="flex items-center gap-2 mb-2 font-normal text-white">
+                  <Flame className="w-5 h-5 text-orange-500" />
+                  <span className="text-lg font-semibold">
+                    ExploreFest 2025 - Tour By To Go
+                  </span>
                 </div>
-                <div className="relative z-20 justify-end">
-                  <Link
-                    to={`/register-tour/${tour.id}`}
-                    className="text-white bg-[#343434] text-nowrap p-3 rounded-lg hover:bg-black font-normal"
+                <p className="mt-2 font-medium text-md">Tour Experiences</p>
+                {tours[lastCreatedTourIndex]?.experiences?.experiences?.map((experience, index) => (
+                  <div
+                    className="flex items-center justify-between"
+                    key={index}
                   >
-                    Book For Event
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                    <div>
+                      <p className="mt-2 text-xs font-medium">
+                        - {experience.tour_experience}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="relative z-20 justify-end">
+                <Link
+                  to={`/register-tour/${tours[lastCreatedTourIndex].id}`}
+                  className="text-white bg-[#343434] text-nowrap p-3 rounded-lg hover:bg-black font-normal"
+                >
+                  Book For Event
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   );
