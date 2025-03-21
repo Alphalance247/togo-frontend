@@ -128,6 +128,8 @@ const TimeInput = ({ label, time, onTimeChange, onPeriodChange }) => (
 export default function TourSetup() {
   const dispatch = useDispatch();
   const tour = useSelector((state) => state.tour);
+    const { token } = useSelector((state) => state.user);
+  
   const [isUpdating, setIsUpdating] = useState(false);
 
   const handleExperienceLocationChange = (index, value) => {
@@ -266,9 +268,6 @@ export default function TourSetup() {
           }
         }
       });
-
-      const token =
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQyNTY4NjY4LCJpYXQiOjE3NDI0ODIyNjgsImp0aSI6ImNiMjJlYWNkODZjYTRlNjg4ZDkzNDYwNjg2NTM2OGQwIiwidXNlcl9pZCI6ImRldi10ZXN0QHRvZ28uY29tIn0.CaRGrhRKCcM4dawVlV0pdlN90wR5uPIqHsZtsQTigLM";
 
       const response = await tourService.createTour(token, formDataToSend);
       if (response.status === 201) {

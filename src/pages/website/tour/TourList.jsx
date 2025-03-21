@@ -46,16 +46,15 @@ export default function TourList() {
     );
   }
 
-  const lastCreatedTourIndex = tours.length - 1
 
   return (
     <div className="max-w-5xl p-4 mx-auto my-16 space-y-8">
       <h1 className="mb-8 text-3xl font-bold">Available Tours</h1>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {/* Displaying only the last created tour */}
-        {tours.length > 0 && tours[lastCreatedTourIndex].experiences.experiences?.length > 0 && (
+        {tours.length > 0 && tours[0].experiences.experiences?.length > 0 && (
           <Card
-            key={tours[lastCreatedTourIndex].id}
+            key={tours[0].id}
             className="relative overflow-hidden text-white bg-black"
           >
             <img
@@ -73,7 +72,7 @@ export default function TourList() {
                   </span>
                 </div>
                 <p className="mt-2 font-medium text-md">Tour Experiences</p>
-                {tours[lastCreatedTourIndex]?.experiences?.experiences?.map((experience, index) => (
+                {tours[0]?.experiences?.experiences?.map((experience, index) => (
                   <div
                     className="flex items-center justify-between"
                     key={index}
@@ -88,7 +87,7 @@ export default function TourList() {
               </div>
               <div className="relative z-20 justify-end">
                 <Link
-                  to={`/register-tour/${tours[lastCreatedTourIndex].id}`}
+                  to={`/register-tour/${tours[0].id}`}
                   className="text-white bg-[#343434] text-nowrap p-3 rounded-lg hover:bg-black font-normal"
                 >
                   Book For Event
