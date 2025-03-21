@@ -1044,8 +1044,11 @@ const Rider = () => {
                   </option>
                   <option value="Car">Car</option>
                   <option value="Bus">Bus</option>
-                  <option value="Tricycle">Tricycle</option>
+                  <option value="Keke Napep">Keke Napep</option>
                   <option value="Motorcycle">Motorcycle</option>
+                  <option value="Bicycle">Bicycle</option>
+                  <option value="Train">Train</option>
+                  <option value="Boat and Ferries">Boat and Ferries</option>
                 </select>
                 {errors.vehicleType && (
                   <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">

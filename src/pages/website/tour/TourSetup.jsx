@@ -243,6 +243,7 @@ export default function TourSetup() {
 
     try {
       const formDataToSend = new FormData();
+      formDataToSend.append("tour_guide", 1)
 
       if (tour.pick_day && tour.pick_day.days.length > 0) {
         formDataToSend.append("pick_day", JSON.stringify(tour.pick_day));
@@ -266,7 +267,10 @@ export default function TourSetup() {
         }
       });
 
-      const response = await tourService.createTour(formDataToSend);
+      const token =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQyNTY4NjY4LCJpYXQiOjE3NDI0ODIyNjgsImp0aSI6ImNiMjJlYWNkODZjYTRlNjg4ZDkzNDYwNjg2NTM2OGQwIiwidXNlcl9pZCI6ImRldi10ZXN0QHRvZ28uY29tIn0.CaRGrhRKCcM4dawVlV0pdlN90wR5uPIqHsZtsQTigLM";
+
+      const response = await tourService.createTour(token, formDataToSend);
       if (response.status === 201) {
         dispatch(
           newNotification({

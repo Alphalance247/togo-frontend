@@ -68,11 +68,11 @@ const rideList = [
   },
   {
     image: Keke,
-    text: "Keke",
+    text: "Keke Napep",
   },
   {
     image: Bike,
-    text: "Bike",
+    text: "Motorcycle",
   },
   {
     image: Bicycle,

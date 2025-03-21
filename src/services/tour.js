@@ -12,8 +12,18 @@ if (import.meta.env.DEV || process.env.ENV === 'dev') {
 }
 
 export const tourService = {
-    createTour: async (formData) => {
-        const response = await axios.post(`${baseUrl}/tour/create/`, formData);
+    createTour: async (token, formData) => {
+        const config = {
+            headers: { Authorization: `Bearer ${token}` },
+        };
+        const response = await axios.post(`${baseUrl}/tour/create/`, formData, config);
+        return response;
+    },
+    updateTour: async (id, token, formData) => {
+        const config = {
+            headers: { Authorization: `Bearer ${token}` },
+        };
+        const response = await axios.put(`${baseUrl}/tour/${id}/update/`, formData, config);
         return response;
     },
     registerTour: async (formData) => {
