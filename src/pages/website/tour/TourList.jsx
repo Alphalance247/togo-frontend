@@ -41,7 +41,7 @@ export default function TourList() {
   if (tours.length === 0) {
     return (
       <div className="flex justify-center ml-4">
-        <EmptyPage text={"Tours not availble. Coming soon."} />
+        <EmptyPage text={"Tours not available. Coming soon."} />
       </div>
     );
   }
@@ -59,7 +59,7 @@ export default function TourList() {
           >
             <img
               src={tourImage}
-              alt="tour backgroud Image"
+              alt="tour background Image"
               className="absolute inset-0 z-10 object-contain"
             />
             <div className="absolute inset-0 z-10 object-contain bg-gradient-to-br from-gray-900/70 to-black/50" />

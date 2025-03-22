@@ -9,7 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   updateExperiencePrice,
   updateExperienceLocation,
@@ -36,7 +36,9 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { tourService } from "@/services/tour";
 import { newNotification } from "@/reducers/notificationReducer";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import { fetchTours } from "@/reducers/tourBookingSlice";
+import { toggleLoader } from "@/reducers/loaderReducer";
 
 const daysOfWeek = [
   { key: "S", value: "Sunday" },
@@ -128,6 +130,113 @@ const TimeInput = ({ label, time, onTimeChange, onPeriodChange }) => (
 export default function UpdateTour() {
   const dispatch = useDispatch();
   const tour = useSelector((state) => state.tour);
+  const { token } = useSelector((state) => state.user);
+  const { tours, status, error } = useSelector((state) => state.booking);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (status === "idle") {
+      dispatch(fetchTours());
+    }
+  }, [status, dispatch]);
+
+  useEffect(() => {
+    if (status === "loading" || status === "idle") {
+      dispatch(toggleLoader(true));
+    } else if (status === "failed") {
+      dispatch(
+        newNotification({
+          message: "Something went wrong",
+          extraMessage: "Please try again, or contact support",
+          type: "",
+        })
+      );
+      dispatch(toggleLoader(false));
+    } else {
+      dispatch(toggleLoader(false));
+    }
+  }, [status, dispatch]);
+
+  useEffect(() => {
+    if (tours && tours.length > 0) {
+      const tourData = tours[0];
+
+      dispatch(resetForm());
+
+      dispatch(
+        updateField({
+          field: "converging_point",
+          value: tourData.converging_point,
+        })
+      );
+      dispatch(
+        updateField({
+          field: "date",
+          value: new Date(tourData.date).toISOString(),
+        })
+      );
+      dispatch(
+        updateField({ field: "start_time", value: tourData.start_time })
+      );
+      dispatch(updateField({ field: "end_time", value: tourData.end_time }));
+
+      // Set all_day value
+      if (tourData.all_day !== tour.all_day) {
+        dispatch(toggleAllDay(tourData.all_day));
+      } 
+      if (!tourData.all_day && tourData.pick_day && tourData.pick_day.days) {
+       
+        console.log(`days: ${tourData.pick_day.days}`)
+        
+        tourData.pick_day.days.forEach((day) => {
+          if (!tour.pick_day.days.includes(day)) {
+        console.log(`day: ${day}`)
+
+
+            dispatch(toggleDay(day));
+          }
+        });
+      }
+
+      // Set experiences
+      if (tourData.experiences && tourData.experiences.experiences) {
+        // Add each experience
+        tourData.experiences.experiences.forEach((exp, index) => {
+          if (index === 0) {
+            // Update first experience
+            dispatch(
+              updateExperienceLocation({
+                index: 0,
+                tour_experience: exp.tour_experience,
+              })
+            );
+            dispatch(
+              updateExperiencePrice({
+                index: 0,
+                price: exp.price,
+              })
+            );
+          } else {
+            // Add additional experiences
+            dispatch(addExperience());
+            dispatch(
+              updateExperienceLocation({
+                index,
+                tour_experience: exp.tour_experience,
+              })
+            );
+            dispatch(
+              updateExperiencePrice({
+                index,
+                price: exp.price,
+              })
+            );
+          }
+        });
+      }
+    }
+  }, [tours, dispatch]);
+
   const [isUpdating, setIsUpdating] = useState(false);
 
   const handleExperienceLocationChange = (index, value) => {
@@ -243,6 +352,8 @@ export default function UpdateTour() {
 
     try {
       const formDataToSend = new FormData();
+      formDataToSend.append("tour_guide", 1);
+
 
       if (tour.pick_day && tour.pick_day.days.length > 0) {
         formDataToSend.append("pick_day", JSON.stringify(tour.pick_day));
@@ -266,19 +377,23 @@ export default function UpdateTour() {
         }
       });
 
-      const response = await tourService.createTour(formDataToSend);
-      if (response.status === 201) {
+      const response = await tourService.updateTour(
+        tours[0].id,
+        token,
+        formDataToSend
+      );
+      if (response.status === 200) {
         dispatch(
           newNotification({
-            message: "Tour created successfully!",
+            message: "Tour updated successfully!",
             type: "success",
           })
         );
         setIsUpdating(false);
-        dispatch(resetForm());
+        dispatch(fetchTours())
+        navigate("/create-tour");
       }
 
-      setIsUpdating(false);
     } catch (error) {
       if (error.response && error.response.data) {
         const errorMessages = Object.entries(error.response.data)
@@ -296,6 +411,7 @@ export default function UpdateTour() {
       setIsUpdating(false);
     }
   };
+  console.log(`tour: ${JSON.stringify(tour)}`);
 
   return (
     <div className="max-w-4xl min-h-screen p-4 mx-auto bg-white md:p-6 lg:p-8">
@@ -322,15 +438,15 @@ export default function UpdateTour() {
             <Input
               id="startingPoint"
               value={tour.converging_point}
-              onChange={(e) =>
+              onChange={(e) => {
                 dispatch(
                   updateField({
                     field: "converging_point",
                     value: e.target.value,
                   })
-                )
-              }
-              className="mt-1 border-none shadow-none"
+                );
+              }}
+              className="mt-1 border-none shadow-none outline-none"
             />
           </div>
         </div>
@@ -463,7 +579,16 @@ export default function UpdateTour() {
           onClick={handleUpdate}
           disabled={isUpdating}
         >
-          {isUpdating ? "Creating..." : "Create Tour"}
+          {isUpdating ? "Updating..." : "Update Tour"}
+        </Button>
+        <Button
+          variant="outline"
+          className="w-full py-6 mt-8 border border-black"
+          onClick={() => {
+            navigate("/create-tour");
+          }}
+        >
+          Create new Tour
         </Button>
       </section>
     </div>

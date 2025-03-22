@@ -270,7 +270,7 @@ const App = () => {
         <Route path="/togo-events" element={<Events />} />
         <Route path="/tour" element={<Tour />} />
         <Route path="/create-tour" element={<TourSetup />} />
-        <Route path="/update-tour" element={<UpdateTour />} />
+        <Route path="/update-tour/:id" element={<UpdateTour />} />
         <Route path="/register-tour/:id" element={<TourBooking />} />
         <Route path="/tour-list" element={<TourList />} />
         <Route
