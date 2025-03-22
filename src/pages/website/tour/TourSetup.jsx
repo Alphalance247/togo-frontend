@@ -9,7 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   updateExperiencePrice,
   updateExperienceLocation,
@@ -36,7 +36,9 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { tourService } from "@/services/tour";
 import { newNotification } from "@/reducers/notificationReducer";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { toggleLoader } from "@/reducers/loaderReducer";
+import { fetchTours } from "@/reducers/tourBookingSlice";
 
 const daysOfWeek = [
   { key: "S", value: "Sunday" },
@@ -127,7 +129,38 @@ const TimeInput = ({ label, time, onTimeChange, onPeriodChange }) => (
 
 export default function TourSetup() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const tour = useSelector((state) => state.tour);
+  const { token } = useSelector((state) => state.user);
+  const { tours, status, error } = useSelector((state) => state.booking);
+
+  useEffect(() => {
+    if (status === "idle") {
+      dispatch(fetchTours());
+    }
+  }, [status, dispatch]);
+
+  useEffect(() => {
+    if (status === "loading" || status === "idle") {
+      dispatch(toggleLoader(true));
+    } else if (status === "failed") {
+      dispatch(
+        newNotification({
+          message: "Something went wrong",
+          extraMessage: "Please try again, or contact support",
+          type: "",
+        })
+      );
+      dispatch(toggleLoader(false));
+    } else {
+      dispatch(toggleLoader(false));
+    }
+  }, [status, dispatch]);
+
+  useEffect(() => {
+    dispatch(resetForm())
+  }, [])
+
   const [isUpdating, setIsUpdating] = useState(false);
 
   const handleExperienceLocationChange = (index, value) => {
@@ -243,6 +276,7 @@ export default function TourSetup() {
 
     try {
       const formDataToSend = new FormData();
+      formDataToSend.append("tour_guide", 1);
 
       if (tour.pick_day && tour.pick_day.days.length > 0) {
         formDataToSend.append("pick_day", JSON.stringify(tour.pick_day));
@@ -266,7 +300,7 @@ export default function TourSetup() {
         }
       });
 
-      const response = await tourService.createTour(formDataToSend);
+      const response = await tourService.createTour(token, formDataToSend);
       if (response.status === 201) {
         dispatch(
           newNotification({
@@ -464,6 +498,17 @@ export default function TourSetup() {
           disabled={isUpdating}
         >
           {isUpdating ? "Creating..." : "Create Tour"}
+        </Button>
+        <Button
+          variant="outline"
+          className="w-full py-6 mt-8 bg-transparent border border-black"
+          onClick={() => {
+            navigate(
+              tours && tours.length > 0 && `/update-tour/${tours[0].id}`
+            );
+          }}
+        >
+          Update existing Tour
         </Button>
       </section>
     </div>

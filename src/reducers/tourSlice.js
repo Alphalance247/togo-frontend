@@ -20,6 +20,7 @@ export const tourSlice = createSlice({
   reducers: {
     updateField: (state, action) => {
       const { field, value } = action.payload;
+      console.log(field, value)
       state[field] = value;
     },
     updateExperiencePrice: (state, action) => {

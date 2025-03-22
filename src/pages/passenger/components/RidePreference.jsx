@@ -12,6 +12,8 @@ import Bus from "@assets/Bus 1.png";
 import Keke from "@assets/Rickshaw.png";
 import Bike from "@assets/MotorXL.png";
 import Bicycle from "@assets/bicycle.jpg";
+import Train from "@assets/train_mockup.jpg";
+import Boat from "@assets/boat_mockup.png";
 import { useState } from "react";
 
 export function RidePreference({ setClickedRide}) {
@@ -32,15 +34,15 @@ export function RidePreference({ setClickedRide}) {
               setClickedIndex(index);
               setClickedRide(ride.text)
             }}
-            className={`p-1 cursor-pointer basis-1/3 sm:basis-1/5 ${
+            className={`p-1 cursor-pointer basis-1/3 sm:basis-1/5 md:basis-1/5 ${
               clickedIndex === index && "border-2 border-black rounded-xl "
             }`}
           >
             <div className="p-1 w-full h-full">
               <Card>
                 <CardContent className="flex aspect-square items-center justify-center p-6">
-                  <div>
-                    <div className=" text-center text-stone-900 text-[9.26px] font-bold font-['Poppins'] leading-none">
+                  <div className="flex flex-col items-center justify-center gap-2">
+                    <div className=" flex text-center text-stone-900 text-[9.26px] font-bold font-['Poppins'] leading-none">
                       {ride.text}
                     </div>
                     <img className="w-10 h-10" src={ride.image} />
@@ -66,14 +68,22 @@ const rideList = [
   },
   {
     image: Keke,
-    text: "Keke",
+    text: "Keke Napep",
   },
   {
     image: Bike,
-    text: "Bike",
+    text: "Motorcycle",
   },
   {
     image: Bicycle,
     text: "Bicycle",
+  },
+  {
+    image: Train,
+    text: "Train",
+  },
+  {
+    image: Boat,
+    text: "Boat and Ferries",
   },
 ];

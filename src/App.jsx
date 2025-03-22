@@ -104,6 +104,7 @@ import {
   getPendingPayments,
 } from "./services/passenger";
 import { toggleLoader } from "./reducers/loaderReducer";
+import UpdateTour from "./pages/website/tour/UpdateTour";
 
 const App = () => {
   useHttpErrorInterceptor();
@@ -269,6 +270,7 @@ const App = () => {
         <Route path="/togo-events" element={<Events />} />
         <Route path="/tour" element={<Tour />} />
         <Route path="/create-tour" element={<TourSetup />} />
+        <Route path="/update-tour/:id" element={<UpdateTour />} />
         <Route path="/register-tour/:id" element={<TourBooking />} />
         <Route path="/tour-list" element={<TourList />} />
         <Route
