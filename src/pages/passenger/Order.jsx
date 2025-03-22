@@ -72,7 +72,7 @@ const Order = () => {
       const credentials = {
         route_from: pickupValue,
         route_to: destinationValue,
-        vehicle: clickedRide,
+        ...(clickedRide && { vehicle: clickedRide }),
       };
       const response = await searchTrips(token, credentials);
       if (response.status === 200) {
@@ -214,8 +214,8 @@ const Order = () => {
         <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
           <button
             onClick={handleSearchTrips}
-            className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal"
-            disabled={!pickupValue || !destinationValue || !clickedRide}
+            className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal disabled:bg-opacity-50"
+            disabled={!pickupValue || !destinationValue}
           >
             Proceed
           </button>
