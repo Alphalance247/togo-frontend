@@ -19,6 +19,14 @@ export const getVehicleDetails = async (token) => {
   return response;
 };
 
+export const updateVehicleImage = async (token, formData) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.patch(`${baseUrl}/api/vehicle/update-car-pic/`, formData, config);
+  return response;
+};
+
 export const updateOnlineStatus = async (token, status) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
