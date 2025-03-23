@@ -36,9 +36,13 @@ export const searchTrips = async (token, dataObj) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
   };
+
+  let url = `${baseUrl}/trip-search/?$route_from=${route_from}&route_to=${route_to}`;
+  if (vehicle) {
+    url += `&vehicle=${vehicle}`;
+  }
   const response = await axios.get(
-    `${baseUrl}/trip-search/?$route_from=${route_from}&route_to=${route_to}&vehicle=${vehicle}`,
-    config
+    url, config
   );
   return response;
 };
