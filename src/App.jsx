@@ -36,6 +36,7 @@ import PassengerSettings from "./pages/passenger/Settings";
 import PassengerInbox from "./pages/passenger/Inbox";
 import AvailableRides from "./pages/passenger/AvailableRides";
 import SelectedRide from "./pages/passenger/SelectedRide";
+import RequestRide from "./pages/passenger/RideRequest";
 import PassengerPayment from "./pages/passenger/Payment";
 import Promotion from "./pages/passenger/Promotion";
 import ProceedToPay from "./pages/passenger/ProceedToPay";
@@ -125,7 +126,7 @@ const App = () => {
     dispatch(updateUser({ token, user }));
   }
 
-  // payment check on mount
+  // passenger payment status check
   useEffect(() => {
     const checkOrderStatus = async () => {
       if (
@@ -239,10 +240,6 @@ const App = () => {
     checkOrderStatus();
   }, [navigate, token]);
 
-  // useEffect(() => {
-
-  // }, [navigate]);
-
   return (
     <div className="overflow-x-hidden">
       <Loader />
@@ -256,14 +253,6 @@ const App = () => {
         <RiderNotification />
         <MessageNotification />
 
-        {/* < ForgotPassword/> */}
-        {/* <ResetPassword/> */}
-        {/* < Dashboard/>*/}
-
-        {/* <Sidebar/> */}
-        {/* < TopBar /> */}
-        {/* < DashboardCard/> */}
-        {/* <RevenueChart/> */}
       </div>
       <Routes>
         <Route path="/" element={<Passengers />} />
@@ -481,6 +470,14 @@ const App = () => {
           element={
             <ProtectedRoute role="passenger">
               <ProceedToPay />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/request-ride"
+          element={
+            <ProtectedRoute role="passenger">
+              <RequestRide />
             </ProtectedRoute>
           }
         />

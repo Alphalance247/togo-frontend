@@ -10,8 +10,9 @@ import { confirmOrder } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { trackEvent } from "../../metaPixel";
 import { IoRadioButtonOn, IoRadioButtonOff } from "react-icons/io5";
+import { Link } from "react-router-dom";
 
-const SelectedRide = ({setIsWaitForRider}) => {
+const SelectedRide = ({ setIsWaitForRider }) => {
   const trips = useSelector((state) => state.trips);
   const { token, user } = useSelector((state) => state.user);
   const { userId } = useParams();
@@ -183,11 +184,13 @@ const SelectedRide = ({setIsWaitForRider}) => {
                           {landmark.rider_price}
                         </button>
 
-                       
                         <div className="absolute -left-6 top-2">
-                          {isClicked[index] ? <IoRadioButtonOn size={20} /> : <IoRadioButtonOff size={20} />}
+                          {isClicked[index] ? (
+                            <IoRadioButtonOn size={20} />
+                          ) : (
+                            <IoRadioButtonOff size={20} />
+                          )}
                         </div>
-
                       </div>
                     </div>
                   </div>
@@ -203,6 +206,15 @@ const SelectedRide = ({setIsWaitForRider}) => {
               Confirm Order
             </button>
           </div>
+
+          <Link
+            to={"/passenger/request-ride"}
+            className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex"
+          >
+            <button className="w-full mx-auto mt-[1rem] text-center px-4 py-3 border border-stone-900 hover:bg-stone-900 hover:text-white rounded-[10px] text-stone-900 text-sm sm:text-base xs:text-[13px] font-medium font-['Poppins'] leading-normal">
+              Request a Ride for Unlisted Bus Stops
+            </button>
+          </Link>
         </div>
       </div>
     </>

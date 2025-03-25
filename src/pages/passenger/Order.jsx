@@ -1,41 +1,24 @@
-// import { CiSearch } from 'react-icons/ci';
-// import { CiLocationOn } from 'react-icons/ci';
-import arrowDown from "../../../assets/rider-arrow-down.png";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import Car from "../../../assets/Motor-car.png";
-import Bus from "../../../assets/Bus 1.png";
-import Rickshaw from "../../../assets/Rickshaw.png";
-import Bike from "../../../assets/MotorXL.png";
 import NavBar from "./NavBar";
 import { useState, useEffect, useRef } from "react";
 import { searchBusStops, searchOptions } from "../../services/passenger";
 import { searchTrips } from "../../services/passenger";
 import { useDispatch, useSelector } from "react-redux";
-import SearchLoader from "../passenger/SearchLoader";
+// import SearchLoader from "../passenger/SearchLoader";
 import { addTrips } from "../../reducers/tripsReducer";
 import { useNavigate } from "react-router-dom";
 import { newNotification } from "../../reducers/notificationReducer";
 import { toggleLoader } from "../../reducers/loaderReducer";
-import { wordMatches } from "../../utils";
-import { radioCheckedIcon, radioUnCheckedIcon } from "../../../assets";
+
 import { RidePreference } from "./components/RidePreference";
 import AvailableRides from "./AvailableRides";
 
 const Order = () => {
-  const [isClickedRides, setIsClickedRides] = useState([
-    false,
-    false,
-    false,
-    false,
-  ]);
+
   const { token } = useSelector((state) => state.user);
-  // const [optionsToSearch, setOptionsToSearch] = useState({});
   const [pickupValue, setPickupValue] = useState("");
   const [destinationValue, setDestinationValue] = useState("");
   const [clickedRide, setClickedRide] = useState(null);
 
-  // const [searchTerm, setSearchTerm] = useState("");
   const [showPickupSuggestions, setShowPickupSuggestions] = useState(false);
   const [showDestinationSuggestions, setShowDestinationSuggestions] =
     useState(false);
@@ -43,7 +26,6 @@ const Order = () => {
   const [destinationSuggestions, setDestinationSuggestions] = useState([]);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [searchLoader, setSearchLoader] = useState(false);
 
   const pickupWrapperRef = useRef(null);
   const destinationWrapperRef = useRef(null);
@@ -79,7 +61,6 @@ const Order = () => {
         dispatch(toggleLoader(false));
         console.log(response.data);
         dispatch(addTrips(response.data));
-        // navigate(`/passenger/available_rides`);
         setPickupValue("")
         setDestinationValue("")
         setClickedRide(null)
@@ -99,7 +80,6 @@ const Order = () => {
 
   useEffect(() => {
     function handleClickOutside(event) {
-      // Handle both mouse and touch events
       if (
         pickupWrapperRef.current &&
         !pickupWrapperRef.current.contains(event.target)
@@ -126,14 +106,13 @@ const Order = () => {
   return (
     <>
       <div className="max-w-[640px] w-[90%] mx-auto relative">
-        {searchLoader && <SearchLoader />}
         <div className="text-neutral-900 text-xl font-bold font-['Poppins'] leading-normal flex items-center justify-start mt-[2rem] mb-[1rem]">
           Orders
         </div>
         <div className="flex flex-col gap-4 justify-center items-center mb-[1.5rem]">
           <div
             ref={pickupWrapperRef}
-            className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex  flex-coljustify-between items-center"
+            className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex  flex-col justify-between items-center"
           >
             <input
               type="text"

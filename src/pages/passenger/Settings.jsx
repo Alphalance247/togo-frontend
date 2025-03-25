@@ -120,6 +120,19 @@ const Settings = () => {
 
          
           <Link
+            to={"/passenger/request-ride"}
+            className="w-full h-8 pr-2 flex justify-between items-center"
+          >
+            <div className="w-fit p-2 flex gap-4 items-center">
+              <img className="w-5 h-5" src={cardIcon} alt="" />
+              <p className="leading-4 poppins text-[15px] text-[#1d1e1d]">
+                Request Ride
+              </p>
+            </div>
+            <img className="w-5 h-5" src={arrowRight} alt="" />
+          </Link>
+
+          <Link
             to={"/passenger/settings/support"}
             className="w-full h-8 pr-2 flex justify-between items-center"
           >
