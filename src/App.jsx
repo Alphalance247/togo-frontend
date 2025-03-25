@@ -106,6 +106,7 @@ import {
 } from "./services/passenger";
 import { toggleLoader } from "./reducers/loaderReducer";
 import UpdateTour from "./pages/website/tour/UpdateTour";
+import DriverRideRequestPopup from "./pages/Rider/DriverRideRequestPopup";
 
 const App = () => {
   useHttpErrorInterceptor();
@@ -252,6 +253,7 @@ const App = () => {
         <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider} />
         <RiderNotification />
         <MessageNotification />
+        <DriverRideRequestPopup />
 
       </div>
       <Routes>
