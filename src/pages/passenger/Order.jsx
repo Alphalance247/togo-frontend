@@ -80,6 +80,9 @@ const Order = () => {
         console.log(response.data);
         dispatch(addTrips(response.data));
         // navigate(`/passenger/available_rides`);
+        setPickupValue("")
+        setDestinationValue("")
+        setClickedRide(null)
       }
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -205,7 +208,7 @@ const Order = () => {
             Ride Preference
           </p>
           <div>
-            <RidePreference setClickedRide={setClickedRide} />
+            <RidePreference clickedRide={clickedRide} setClickedRide={setClickedRide} />
           </div>
         </div>
 

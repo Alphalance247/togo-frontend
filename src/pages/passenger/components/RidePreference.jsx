@@ -16,7 +16,7 @@ import Train from "@assets/train_mockup.jpg";
 import Boat from "@assets/boat_mockup.png";
 import { useState } from "react";
 
-export function RidePreference({ setClickedRide}) {
+export function RidePreference({ clickedRide, setClickedRide }) {
   const [clickedIndex, setClickedIndex] = useState(null);
 
   return (
@@ -32,10 +32,12 @@ export function RidePreference({ setClickedRide}) {
             key={index}
             onClick={() => {
               setClickedIndex(index);
-              setClickedRide(ride.text)
+              setClickedRide(ride.text);
             }}
             className={`p-1 cursor-pointer basis-1/3 sm:basis-1/5 md:basis-1/5 ${
-              clickedIndex === index && "border-2 border-black rounded-xl "
+              clickedRide &&
+              clickedIndex === index &&
+              "border-2 border-black rounded-xl"
             }`}
           >
             <div className="p-1 w-full h-full">
