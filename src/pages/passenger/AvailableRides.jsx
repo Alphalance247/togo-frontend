@@ -1,15 +1,11 @@
 import Star from "../../../assets/star.svg";
-import Avatar2 from "../../../assets/Ellipse2.png";
 import Contact from "../../../assets/profile-2user.svg";
 import Dot from "../../../assets/Ellipse 3.svg";
-import Cars from "../../../assets/Motor-car.png";
-import AvatarMan from "../../../assets/Ellipse2.png";
-import Car from "../../../assets/smallcar.png";
+
 import { useSelector } from "react-redux";
 import NavigateBack from "../../components/NavigateBack";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import EmptyPage from "@/components/EmptyPage";
-// import SelectedRide from './SelectedRide';
 
 const AvailableRides = () => {
   const trips = useSelector((state) => state.trips);
@@ -23,7 +19,7 @@ const AvailableRides = () => {
               <NavigateBack currentRoute="" previousRoute={"home"} />
             </div>
           ) : (
-            <p className="-ml-2">Select a ride</p>
+            <h3 className="-ml-2">Select a ride</h3>
           ))}
 
           {trips.length === 0 && (

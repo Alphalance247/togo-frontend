@@ -11,6 +11,7 @@ import { toggleLoader } from "../../reducers/loaderReducer";
 
 import { RidePreference } from "./components/RidePreference";
 import AvailableRides from "./AvailableRides";
+import AvailableDrivers from "./AvailableDrivers";
 
 const Order = () => {
 
@@ -192,6 +193,7 @@ const Order = () => {
         </div>
 
         <AvailableRides />
+        {/* <AvailableDrivers /> */}
 
         <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
           <button
