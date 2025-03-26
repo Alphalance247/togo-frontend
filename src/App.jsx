@@ -255,7 +255,7 @@ const App = () => {
         <RiderNotification />
         <MessageNotification />
         {/* <DriverRideRequestPopup /> */}
-        <DriverCounterOfferPopup />
+        {/* <DriverCounterOfferPopup /> */}
 
       </div>
       <Routes>

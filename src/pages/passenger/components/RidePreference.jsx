@@ -42,7 +42,7 @@ export function RidePreference({ clickedRide, setClickedRide }) {
           >
             <div className="p-1 w-full h-full">
               <Card>
-                <CardContent className="flex aspect-square items-center justify-center p-6">
+                <CardContent className="flex items-center justify-center p-6 h-28">
                   <div className="flex flex-col items-center justify-center gap-2">
                     <div className=" flex text-center text-stone-900 text-[9.26px] font-bold font-['Poppins'] leading-none">
                       {ride.text}

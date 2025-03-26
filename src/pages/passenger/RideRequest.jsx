@@ -201,7 +201,7 @@ const RequestRide = () => {
           </div>
         </div>
 
-        <div className="w-full bg-[#f8f8f8] border border-[#f5f5f5] shadow-lg p-4 rounded-[12px]">
+        <div className="w-full bg-[#f8f8f8] border border-[#f5f5f5] shadow-lg p-6 rounded-[12px]">
           <h3 className="font-medium">My Ride Offer</h3>
           <div className="relative">
             <span className="absolute left-3 top-[23%] font-bold">N</span>
@@ -211,13 +211,13 @@ const RequestRide = () => {
               placeholder="500"
             />
           </div>
-          <div className="flex justify-between mt-4">
+          {/* <div className="flex justify-between mt-4">
             <div className="font-bold text-sm">Min Offer: 450</div>
             <div className="font-bold text-sm">Max Offer: 650</div>
-          </div>
+          </div> */}
         </div>
 
-        <div className="flex gap-2 items-center mt-4">
+        {/* <div className="flex gap-2 items-center mt-4">
           <div
             className={`bg-sky-100 text-sky-500 w-12 h-12 rounded-full flex items-center justify-center`}
           >
@@ -227,7 +227,7 @@ const RequestRide = () => {
             Minimum & Maximum Ride Offers are directly set by the drivers and
             not To Go.
           </p>
-        </div>
+        </div> */}
 
         <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
           <button

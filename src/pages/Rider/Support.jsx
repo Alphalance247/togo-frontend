@@ -8,7 +8,7 @@ import linkedin from '../../../assets/linkedinSupportIcon.png';
 
 const Support = () => {
   return (
-    <div className="max-w-[390px] h-screen w-[90%] mx-auto mt-4 mb-2">
+    <div className="max-w-[640px] h-screen w-[90%] mx-auto mt-4 mb-2">
       <div className="w-full">
         <NavigateBack
           currentRoute="Support"
