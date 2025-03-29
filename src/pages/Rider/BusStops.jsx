@@ -204,13 +204,6 @@ const BusStops = () => {
         route_from: landmark.route_from,
         route_to: landmark.route_to,
         rider_price: landmark.rider_price,
-        // Include location coordinates if available
-        ...(landmark.from_location && {
-          from_coordinates: `${landmark.from_location.lat},${landmark.from_location.lng}`
-        }),
-        ...(landmark.to_location && {
-          to_coordinates: `${landmark.to_location.lat},${landmark.to_location.lng}`
-        })
       }));
 
       const response = await postLandmarks(token, httpLandmarks);
