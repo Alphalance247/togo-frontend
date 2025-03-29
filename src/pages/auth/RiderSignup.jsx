@@ -23,14 +23,15 @@ import { toggleLoader } from "../../reducers/loaderReducer.js";
 import { trackEvent } from "../../metaPixel.js";
 import StatePicker from "../common/StatePicker.jsx";
 import LGAPicker from "../common/LGAPicker.jsx";
+import GooglePlacesSearch from "../common/GooglePlacesSearch";
 
 const Rider = () => {
   const navigate = useNavigate();
 
-  const [selectedState, setSelectedState] = useState('')
+  const [selectedState, setSelectedState] = useState("");
   const [showStatesModal, setShowStatesModal] = useState(false);
 
-  const [selectedLGA, setSelectedLGA] = useState('')
+  const [selectedLGA, setSelectedLGA] = useState("");
   const [showLGAModal, setShowLGAModal] = useState(false);
 
   const [email, setEmail] = useState("");
@@ -48,8 +49,6 @@ const Rider = () => {
   const [vehicleBrand, setVehicleBrand] = useState("");
   const [vehiclePlate, setVehiclePlate] = useState("");
   const [seatCapacity, setSeatCapacity] = useState("");
-  // const [startTime, setStartTime] = useState("");
-  // const [endTime, setEndTime] = useState("");
   const [showConfirmPassword, setConfirmShowPassword] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [isClickedDays, setIsClickedDays] = useState({
@@ -101,23 +100,6 @@ const Rider = () => {
   };
 
   const handlePickTime = (timeString, clickedTimeString) => {
-    // console.log(timeString)
-    // const [time, format] = timeString.split(" ");
-    // const [hour, minute] = time.split(":");
-
-    // // Convert hour to padded format if it's less than 10
-    // const paddedHour = hour.padStart(2, "0");
-    // const paddedMinute = minute.padStart(2, "0");
-
-    // // Store them in an object
-    // const timeObject = {
-    //   hour: paddedHour,
-    //   minute: paddedMinute,
-    //   format: format,
-    // };
-
-    // Set the time object to the picker value
-    // setPickerValue(timeObject);
     setClickedTimeValue(clickedTimeString);
     setShowModal(true);
   };
@@ -233,7 +215,7 @@ const Rider = () => {
     }
     if (!selectedState || !selectedLGA) {
       validationErrors.location = "State and LGA are required";
-    } 
+    }
     if (!profilePic) {
       validationErrors.profilePic = "Please add a profile picture";
     }
@@ -260,6 +242,22 @@ const Rider = () => {
     setStep(2);
   };
 
+  const handleRouteFromChange = (e) => {
+    setRouteFrom(e.target.value);
+  };
+
+  const handleRouteToChange = (e) => {
+    setRouteTo(e.target.value);
+  };
+
+  const handleFromPlaceSelect = (place) => {
+    setRouteFrom(place.name);
+  };
+
+  const handleToPlaceSelect = (place) => {
+    setRouteTo(place.name);
+  };
+
   const validateSecondPageFields = () => {
     const validationErrors = {};
 
@@ -269,7 +267,7 @@ const Rider = () => {
     if (!routeTo) {
       validationErrors.routeTo = "Route to is required";
     }
-  
+
     if (!vehiclePicture) {
       validationErrors.vehiclePicture = "Please add a vehicle picture";
     }
@@ -505,7 +503,7 @@ const Rider = () => {
                   to="/signup/rider"
                   className=" text-zinc-100 text-[0.8rem] font-normal font-['Poppins'] xs:text-[0.7rem]"
                 >
-                  Rider
+                  Driver
                 </Link>
               </div>
               <div className="bg-zinc-100 w-[50%] flex justify-center items-center rounded-[20px] ">
@@ -609,13 +607,13 @@ const Rider = () => {
                 )}
               </div>
 
-              <div  className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
+              <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Location
                 </label>
                 <div className="flex justify-between items-center gap-[1.2rem] w-full">
                   <div
-                   onClick={() => setShowStatesModal(true)}
+                    onClick={() => setShowStatesModal(true)}
                     className="inputwrapper relative"
                   >
                     <input
@@ -655,10 +653,10 @@ const Rider = () => {
                   </div>
                 </div>
                 {errors.location && (
-                <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
-                  {errors.location}
-                </div>
-              )}
+                  <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
+                    {errors.location}
+                  </div>
+                )}
               </div>
 
               <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
@@ -839,37 +837,35 @@ const Rider = () => {
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Route
                 </label>
-                <input
-                  className="input-email w-full h-[4.5rem] px-6 py-4 bg-zinc-100 rounded-[10px] flex-col justify-start items-start gap-2 inline-flex mb-[0.3rem] outline-none"
-                  type="text"
-                  value={routeFrom}
-                  onChange={({ target }) => {
-                    setRouteFrom(target.value);
-                  }}
-                  placeholder="From Gwagalada"
-                />
+                <div className="w-full rounded-[10px] mb-2 bg-zinc-100">
+                  <GooglePlacesSearch
+                    placeholder="From Gwagwalada"
+                    value={routeFrom}
+                    onChange={handleRouteFromChange}
+                    onPlaceSelect={handleFromPlaceSelect}
+                    className="input-email w-full h-[4.5rem] px-6 py-4 bg-zinc-100 rounded-[10px] flex-col justify-start items-start gap-2 inline-flex mb-[0.3rem] outline-none"
+                  />
+                </div>
                 {errors.routeFrom && (
                   <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
                     {errors.routeFrom}
                   </div>
                 )}
-                <input
-                  className=" input-email w-full h-[72px] px-6 py-4 bg-zinc-100 rounded-[10px] flex-col justify-start items-start gap-2 inline-flex outline-none"
-                  type="text"
-                  value={routeTo}
-                  onChange={({ target }) => {
-                    setRouteTo(target.value);
-                  }}
-                  placeholder="To Minna"
-                />
+                <div className="w-full rounded-[10px] bg-zinc-100">
+                  <GooglePlacesSearch
+                    placeholder="To Minna"
+                    value={routeTo}
+                    onChange={handleRouteToChange}
+                    onPlaceSelect={handleToPlaceSelect}
+                    className="input-email w-full h-[72px] px-6 py-4 bg-zinc-100 rounded-[10px] flex-col justify-start items-start gap-2 inline-flex outline-none"
+                  />
+                </div>
                 {errors.routeTo && (
                   <div className="text-red-500 text-sm font-normal font-['Poppins'] leading-none">
                     {errors.routeTo}
                   </div>
                 )}
               </div>
-          
-
               <div className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex">
                 <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
                   Vechicle picture
@@ -945,7 +941,6 @@ const Rider = () => {
                   </div>
                 )}
               </div>
-
               {/* <div
                 onClick={(e) => {
                   e.preventDefault();
@@ -957,7 +952,6 @@ const Rider = () => {
                   Continue
                 </button>
               </div> */}
-
               <div className="w-[90%] justify-between items-center gap-2 flex mt-[1.5rem] mx-auto">
                 <div
                   onClick={() => setStep(step - 1)}
@@ -1300,18 +1294,7 @@ const Rider = () => {
                   </div>
                 )}
               </div>
-              {/* <div
-                // to="/signup/verification"
-                onClick={(e) => {
-                  e.preventDefault();
-                  validateLastPageFields();
-                }}
-                className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex"
-              >
-                <button className="w-full mx-auto mt-[2rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
-                  Sign Up
-                </button>
-              </div> */}
+
               <div className="w-[90%] justify-between items-center gap-2 flex mt-[1.5rem] mx-auto">
                 <div
                   onClick={() => setStep(step - 1)}
