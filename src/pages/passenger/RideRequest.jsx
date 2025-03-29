@@ -13,7 +13,7 @@ import { toggleLoader } from "../../reducers/loaderReducer";
 import { RidePreference } from "./components/RidePreference";
 import NavigateBack from "@/components/NavigateBack";
 
-const RequestRide = () => {
+const RequestRide = ({setIsWaitForRiderMessage}) => {
   const { token } = useSelector((state) => state.user);
   const [pickupValue, setPickupValue] = useState("");
   const [destinationValue, setDestinationValue] = useState("");

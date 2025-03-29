@@ -16,7 +16,6 @@ const Support = () => {
         />
       </div>
       <div className="">
-        {/* <EmptyPage text={"Not availble. Coming soon."} /> */}
         <div className="w-full flex flex-col gap-8 mt-10">
           <a href="mailto:sodiqolamilekanalabi@togomobility.com" className="border-b pb-4">
             <div className="w-full h-8 pr-2 flex justify-between items-center">

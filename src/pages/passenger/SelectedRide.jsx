@@ -12,7 +12,7 @@ import { trackEvent } from "../../metaPixel";
 import { IoRadioButtonOn, IoRadioButtonOff } from "react-icons/io5";
 import { Link } from "react-router-dom";
 
-const SelectedRide = ({ setIsWaitForRider }) => {
+const SelectedRide = ({ setIsWaitForRider, setIsWaitForRiderMessage }) => {
   const trips = useSelector((state) => state.trips);
   const { token, user } = useSelector((state) => state.user);
   const { userId } = useParams();
@@ -71,6 +71,7 @@ const SelectedRide = ({ setIsWaitForRider }) => {
         dispatch(toggleLoader(false));
         navigate("/passenger/home");
         trackEvent("ButtonClick", { buttonName: "Confirm order" });
+        setIsWaitForRiderMessage("Please, wait for driver to accept your ride order, then, proceed to pay.")
         setIsWaitForRider(true);
       }
     } catch (error) {

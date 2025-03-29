@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Bell } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
-const PassengerWaitForRiderNotification = ({isWaitForRider}) => {
+const PassengerWaitForRiderNotification = ({isWaitForRider, isWaitForRiderMessage}) => {
 
   return (
     isWaitForRider && (
@@ -18,8 +18,7 @@ const PassengerWaitForRiderNotification = ({isWaitForRider}) => {
               <Bell className="h-6 w-6 animate-ping" />
             </div>
             <p className="text-[14.75px] font-medium">
-              Please, wait for driver to accept your ride order, then, proceed
-              to pay.
+              {isWaitForRiderMessage}
             </p>
           </CardContent>
         </Card>

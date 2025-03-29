@@ -91,7 +91,7 @@ const Settlement = () => {
     }
   };
   return (
-    <div className="max-w-[390px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
+    <div className="max-w-[640px] w-[90%] mx-auto pt-8 flex flex-col gap-4">
       <div className=" w-full ">
         <NavigateBack
           currentRoute="Account Settlement"

@@ -114,6 +114,7 @@ const App = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [isWaitForRider, setIsWaitForRider] = useState(false);
+  const [isWaitForRiderMessage, setIsWaitForRiderMessage] = useState("");
   const [rideStatusObj, setRideStatusObj] = useState({
     tripId: "",
     status: "",
@@ -162,6 +163,7 @@ const App = () => {
               pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
               "pending"
             ) {
+              setIsWaitForRiderMessage("Please, wait for driver to accept your ride order, then, proceed to pay.")
               setIsWaitForRider(true);
             } else if (
               pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
@@ -171,9 +173,6 @@ const App = () => {
             ) {
               setIsWaitForRider(false);
               if (
-                // !window.location.pathname.includes(
-                //   "/passenger/confirm_payment_status"
-                // ) &&
                 !window.location.pathname.includes("/passenger/payment") &&
                 !window.location.pathname.includes("/passenger/proceed_to_pay")
               ) {
@@ -192,7 +191,7 @@ const App = () => {
               }
             }
           } else if (OrderStatusResponse) {
-            console.log(`orderstatusresponse: ${OrderStatusResponse.data}`);
+            // console.log(`orderstatusresponse: ${OrderStatusResponse.data}`);
             const riderOrderStatus =
               OrderStatusResponse.data.order_details?.rider_order_status;
             const passengerOrderStatus =
@@ -251,7 +250,7 @@ const App = () => {
           setIsWaitForRider={setIsWaitForRider}
         />
         <TripNotification rideStatusObj={rideStatusObj} />
-        <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider} />
+        <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider} isWaitForRiderMessage={isWaitForRiderMessage} />
         <RiderNotification />
         <MessageNotification />
         {/* <DriverRideRequestPopup /> */}
@@ -465,7 +464,7 @@ const App = () => {
           path="/passenger/available_rides/:userId"
           element={
             <ProtectedRoute role="passenger">
-              <SelectedRide setIsWaitForRider={setIsWaitForRider} />
+              <SelectedRide setIsWaitForRider={setIsWaitForRider} setIsWaitForRiderMessage={setIsWaitForRiderMessage}  />
             </ProtectedRoute>
           }
         />
@@ -481,7 +480,7 @@ const App = () => {
           path="/passenger/request-ride"
           element={
             <ProtectedRoute role="passenger">
-              <RequestRide />
+              <RequestRide setIsWaitForRider={setIsWaitForRider} setIsWaitForRiderMessage={setIsWaitForRiderMessage} />
             </ProtectedRoute>
           }
         />
