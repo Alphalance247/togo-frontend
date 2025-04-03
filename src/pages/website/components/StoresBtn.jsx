@@ -5,15 +5,6 @@ import { useState } from "react";
 const StoresBtn = () => {
   const [showMessage, setShowMessage] = useState(false);
 
-  // Disabling the playstore and apple store links
-  const handleClick = (e) => {
-    e.preventDefault();
-    setShowMessage(true);
-    setTimeout(() => {
-      setShowMessage(false);
-    }, 5000);
-  };
-
   return (
     <div className="lg:w-[80%] ">
       <div className="flex flex-col gap-2">
@@ -23,7 +14,6 @@ const StoresBtn = () => {
             target="_blank"
             aria-label="Download from Google Play Store"
             className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:font-semibold custom-button"
-            onClick={handleClick}
           >
             <img src={google} alt="Google Play Store icon" />
             <span className="flex flex-col">
@@ -40,7 +30,6 @@ const StoresBtn = () => {
             target="_blank"
             aria-label="Download from Apple Store"
             className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:bg-blend-darken hover:font-semibold custom-button"
-            onClick={handleClick}
           >
             <img
               src={apple}
