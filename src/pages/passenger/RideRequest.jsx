@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { searchTrips } from "../../services/passenger";
+import { rideRequest } from "../../services/passenger";
 import { useDispatch, useSelector } from "react-redux";
 import { Bell } from "lucide-react";
 
@@ -12,16 +12,15 @@ import GooglePlacesSearch from "../../pages/common/GooglePlacesSearch";
 import { RidePreference } from "./components/RidePreference";
 import NavigateBack from "@/components/NavigateBack";
 
-const RequestRide = ({setIsWaitForRiderMessage}) => {
+const RequestRide = ({ setIsWaitForRider, setIsWaitForRiderMessage }) => {
   const { token } = useSelector((state) => state.user);
   const [pickupValue, setPickupValue] = useState("");
   const [destinationValue, setDestinationValue] = useState("");
   const [clickedRide, setClickedRide] = useState(null);
-  const [rideOffer, setRideOffer] = useState("");
+  const [rideOffer, setRideOffer] = useState(null);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
 
   const handlePickupChange = (e) => {
     setPickupValue(e.target.value);
@@ -39,30 +38,33 @@ const RequestRide = ({setIsWaitForRiderMessage}) => {
     setDestinationValue(place.name);
   };
 
-  const handleSearchTrips = async () => {
+  const handleRequestRide = async () => {
     try {
       dispatch(toggleLoader(true));
 
       const credentials = {
         route_from: pickupValue,
         route_to: destinationValue,
-        offer: rideOffer,
-        ...(clickedRide && { vehicle: clickedRide }),
+        price: Number(rideOffer),
+        ...(clickedRide && { vehicle_preference: clickedRide }),
       };
-      
-      const response = await searchTrips(token, credentials);
-      if (response.status === 200) {
+
+      const response = await rideRequest(token, credentials);
+      if (response.status === 201) {
         dispatch(toggleLoader(false));
         console.log(response.data);
-        dispatch(addTrips(response.data));
-        // navigate(`/passenger/available_rides`);
         setPickupValue("");
         setDestinationValue("");
         setClickedRide(null);
         setRideOffer("");
+        setIsWaitForRider(true);
+        setIsWaitForRiderMessage(
+          "Please, wait for driver to accept your ride offer, make a counter offer & then, you proceed to pay."
+        );
+        navigate(`/passenger/home`);
       }
     } catch (error) {
-      console.error("Error fetching data:", error);
+      console.error("Error sending data:", error);
       dispatch(toggleLoader(false));
       dispatch(
         newNotification({
@@ -87,9 +89,7 @@ const RequestRide = ({setIsWaitForRiderMessage}) => {
         </div>
 
         <div className="flex flex-col gap-4 justify-center items-center mb-[1.5rem]">
-          <div
-            className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex flex-col justify-between items-center"
-          >
+          <div className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex flex-col justify-between items-center">
             <GooglePlacesSearch
               placeholder="Pickup Bus Stop"
               value={pickupValue}
@@ -99,9 +99,7 @@ const RequestRide = ({setIsWaitForRiderMessage}) => {
             />
           </div>
 
-          <div
-            className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center"
-          >
+          <div className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center">
             <GooglePlacesSearch
               placeholder="Drop off Bus stop"
               value={destinationValue}
@@ -127,13 +125,16 @@ const RequestRide = ({setIsWaitForRiderMessage}) => {
         <div className="w-full bg-[#f8f8f8] border border-[#f5f5f5] shadow-lg p-6 rounded-[12px]">
           <h3 className="font-medium">My Ride Offer</h3>
           <div className="relative">
-            <span className="absolute left-3 top-[23%] font-bold">N</span>
+            <span className="absolute left-3 top-[22%] font-bold">N</span>
             <input
               className="px-6 py-2 rounded-[12px] w-full outline-none border border-[#B9B9B9] bg-[#f5f5f5] shadow-sm focus:shadow-2xl"
               type="text"
               placeholder="500"
-              value={rideOffer}
-              onChange={(e) => setRideOffer(e.target.value)}
+              value={rideOffer ? Number(rideOffer).toLocaleString() : ""}
+              onChange={(e) => {
+                const numericValue = e.target.value.replace(/[^0-9]/g, "");
+                setRideOffer(numericValue);
+              }}
             />
           </div>
           {/* <div className="flex justify-between mt-4">
@@ -156,7 +157,7 @@ const RequestRide = ({setIsWaitForRiderMessage}) => {
 
         <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
           <button
-            onClick={handleSearchTrips}
+            onClick={handleRequestRide}
             className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal disabled:bg-opacity-50"
             disabled={!pickupValue || !destinationValue || !rideOffer}
           >

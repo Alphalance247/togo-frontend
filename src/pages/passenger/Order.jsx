@@ -18,11 +18,7 @@ const Order = () => {
   const [destinationValue, setDestinationValue] = useState("");
   const [clickedRide, setClickedRide] = useState(null);
   
-
-  
   const dispatch = useDispatch();
-
-
 
   const handlePickupChange = (e) => {
     setPickupValue(e.target.value);

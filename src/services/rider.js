@@ -73,6 +73,28 @@ export const acceptOrder = async (token, orderId, credentials) => {
   return response;
 };
 
+export const acceptOrDeclineRideRequest = async (token, rideRequestId, action) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.post(
+    `${baseUrl}/api/ride-requests/${rideRequestId}/action/`, {action},
+    config
+  );
+  return response;
+};
+
+export const rideRequestCounterOffer = async (token, rideRequestId, credentials) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.post(
+    `${baseUrl}/api/ride-requests/${rideRequestId}/counter-offer`, credentials,
+    config
+  );
+  return response;
+};
+
 export const getAccountDetails = async (token) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
