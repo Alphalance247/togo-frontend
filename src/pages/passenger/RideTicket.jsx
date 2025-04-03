@@ -209,7 +209,7 @@ const RideTicket = () => {
             </div>
           </div>
 
-          <div className="flex gap-4 items-center">
+          <div className="flex gap-2 items-center">
             <div
               className={`bg-sky-100 text-sky-500 w-12 h-12 rounded-full flex items-center justify-center`}
             >

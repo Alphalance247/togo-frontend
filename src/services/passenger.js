@@ -29,9 +29,9 @@ export const searchOptions = async (token) => {
   const response = await axios.get(`${baseUrl}/search-option`, config);
   return response;
 };
+
 export const searchTrips = async (token, dataObj) => {
   const { route_from, route_to, vehicle } = dataObj;
-  console.log(`vehicle, ${vehicle}`);
 
   const config = {
     headers: { Authorization: `Bearer ${token}` },
@@ -43,6 +43,21 @@ export const searchTrips = async (token, dataObj) => {
   }
   const response = await axios.get(
     url, config
+  );
+  return response;
+};
+
+export const rideRequest = async (token, dataObj) => {
+  
+
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+
+  let url = `${baseUrl}/ride-requests/create/`;
+ 
+  const response = await axios.post(
+    url, dataObj, config
   );
   return response;
 };

@@ -103,7 +103,7 @@ const ProceedToPay = () => {
         <img
           src={trip?.vehicle?.car_pic}
           alt="The rider's car"
-          className="w-[95px] h-[95px] rounded-xl absolute left-[254px] -top-12"
+          className="w-[95px] h-[95px] rounded-xl absolute right-4 -top-12"
         />
         <div className="flex flex-col gap-8 px-4 pt-4">
           <div className=" flex flex-col gap-8 w-full">

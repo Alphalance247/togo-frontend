@@ -3,13 +3,13 @@ import NavigateBack from "./NavigateBack";
 import Schedule from "./Schedule";
 import { FaArrowRightLong } from "react-icons/fa6";
 import arrowDown from "../../../assets/rider-arrow-down.png";
-// import { useState } from "react";
 import { useEffect, useState, useRef } from "react";
 import TimePicker from "../../components/TimePicker.jsx";
 import { getRouteDetails, updateRouteDetails } from "../../services/rider";
 import { newNotification } from "../../reducers/notificationReducer";
 import { useSelector, useDispatch } from "react-redux";
 import { toggleLoader } from "../../reducers/loaderReducer";
+import GooglePlacesSearch from "../../pages/common/GooglePlacesSearch";
 
 const Routes = ({ previousRoute }) => {
   const { token } = useSelector((state) => state.user);
@@ -28,8 +28,6 @@ const Routes = ({ previousRoute }) => {
     minute: "00",
     format: "AM",
   });
-
-  console.log(schedule)
 
   const [clickedTimeValue, setClickedTimeValue] = useState("");
   const [isClickedDays, setIsClickedDays] = useState({
@@ -57,6 +55,7 @@ const Routes = ({ previousRoute }) => {
           setRouteFrom(routesData?.route_from);
           setRouteTo(routesData?.route_to);
           setPrice(Number(routesData?.rider_price));
+
 
           const tripDuration = routesData?.trip_duration; // This is "Xhr Ymins"
           // split the string into an array of words ["Xhr", "Ymins"]
@@ -116,10 +115,6 @@ const Routes = ({ previousRoute }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // const updateToggleRef = () => {
-  //   if (!isClickedDays.allDaysToggled) toggleRef.current.click();
-  // };
-
   const updateShowModal = (value) => {
     setShowModal(value);
   };
@@ -140,25 +135,24 @@ const Routes = ({ previousRoute }) => {
   };
 
   const handlePickTime = (timeString, clickedTimeString) => {
-    // console.log(timeString)
-    // const [time, format] = timeString.split(" ");
-    // const [hour, minute] = time.split(":");
-
-    // // Convert hour to padded format if it's less than 10
-    // const paddedHour = hour.padStart(2, "0");
-    // const paddedMinute = minute.padStart(2, "0");
-
-    // // Store them in an object
-    // const timeObject = {
-    //   hour: paddedHour,
-    //   minute: paddedMinute,
-    //   format: format,
-    // };
-
-    // Set the time object to the picker value
-    // setPickerValue(timeObject);
     setClickedTimeValue(clickedTimeString);
     setShowModal(true);
+  };
+
+  const handleFromChange = (e) => {
+    setRouteFrom(e.target.value);
+  };
+
+  const handleToChange = (e) => {
+    setRouteTo(e.target.value);
+  };
+
+  const handleFromPlaceSelect = (place) => {
+    setRouteFrom(place.name);
+  };
+
+  const handleToPlaceSelect = (place) => {
+    setRouteTo(place.name);
   };
 
   const validateForm = () => {
@@ -204,6 +198,9 @@ const Routes = ({ previousRoute }) => {
       const formData = new FormData();
       formData.append("route_from", routeFrom);
       formData.append("route_to", routeTo);
+      
+    
+      
       formData.append(
         "trip_duration",
         `${tripDurationHour}hr ${tripDurationMins}mins`
@@ -299,23 +296,27 @@ const Routes = ({ previousRoute }) => {
             Preferred Route
           </p>
           <div className="w-full h-[152px] flex flex-col gap-2">
-            <input
-              className="w-full poppins h-[72px] rounded-[10px] py-4 px-6 gap-2 bg-[#f3f3f3] outline-none"
-              placeholder="From Gwagwalada"
-              value={routeFrom}
-              onChange={(e) => setRouteFrom(e.target.value)}
-            />
+            <div className="w-full rounded-[10px] h-[72px] bg-[#f3f3f3] py-4 px-6">
+              <GooglePlacesSearch
+                placeholder="From Gwagwalada"
+                value={routeFrom}
+                onChange={handleFromChange}
+                onPlaceSelect={handleFromPlaceSelect}
+                className="w-full h-full bg-[#f3f3f3] outline-none poppins"
+              />
+            </div>
 
-            <input
-              className="w-full poppins h-[72px] rounded-[10px] py-4 px-6 gap-2 bg-[#f3f3f3] outline-none"
-              placeholder="To Minna"
-              value={routeTo}
-              onChange={(e) => setRouteTo(e.target.value)}
-            />
+            <div className="w-full rounded-[10px] h-[72px] bg-[#f3f3f3] py-4 px-6">
+              <GooglePlacesSearch
+                placeholder="To Minna"
+                value={routeTo}
+                onChange={handleToChange}
+                onPlaceSelect={handleToPlaceSelect}
+                className="w-full h-full bg-[#f3f3f3] outline-none poppins"
+              />
+            </div>
           </div>
         </div>
-
-       
 
         <div className="w-full mx-auto flex-col justify-center items-start gap-2 flex">
           <label className="text-neutral-900 text-sm font-normal font-['Poppins'] leading-none">
@@ -416,7 +417,6 @@ const Routes = ({ previousRoute }) => {
               className="inputwrapper relative cursor-pointer w-[50%]"
             >
               <input
-                // id="demoTextBox"
                 type="text"
                 className="w-[100%] h-10 p-3 xxsm:text-[14px] bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none"
                 value={endTime}
@@ -425,7 +425,6 @@ const Routes = ({ previousRoute }) => {
               />
 
               <img
-                // onClick={() => updateShowModal(true)}
                 className="absolute right-2 top-[25%] h-5 w-5 xxsm:h-4 xxsm:w-4 xxsm:top-[30%] text-zinc-300"
                 src={arrowDown}
                 alt=""

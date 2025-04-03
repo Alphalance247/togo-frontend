@@ -19,6 +19,14 @@ export const getVehicleDetails = async (token) => {
   return response;
 };
 
+export const updateVehicleImage = async (token, formData) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.patch(`${baseUrl}/api/vehicle/update-car-pic/`, formData, config);
+  return response;
+};
+
 export const updateOnlineStatus = async (token, status) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
@@ -60,6 +68,28 @@ export const acceptOrder = async (token, orderId, credentials) => {
   };
   const response = await axios.post(
     `${baseUrl}/api/rider/orders-accept-decline/${orderId}/`, credentials,
+    config
+  );
+  return response;
+};
+
+export const acceptOrDeclineRideRequest = async (token, rideRequestId, action) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.post(
+    `${baseUrl}/api/ride-requests/${rideRequestId}/action/`, {action},
+    config
+  );
+  return response;
+};
+
+export const rideRequestCounterOffer = async (token, rideRequestId, credentials) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.post(
+    `${baseUrl}/api/ride-requests/${rideRequestId}/counter-offer`, credentials,
     config
   );
   return response;

@@ -1,7 +1,5 @@
 import NavigateBack from "../../components/NavigateBack";
-import Avatar2 from "../../../assets/Ellipse2.png";
 import Star from "../../../assets/star2.svg";
-import Car from "../../../assets/Motor-car.png";
 import blackCheckBox from "../../../assets/black-checkbox.png";
 import lightCheckBox from "../../../assets/light-checkbox.png";
 import { useEffect, useState } from "react";
@@ -11,7 +9,10 @@ import { newNotification } from "../../reducers/notificationReducer";
 import { confirmOrder } from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { trackEvent } from "../../metaPixel";
-const SelectedRide = ({setIsWaitForRider}) => {
+import { IoRadioButtonOn, IoRadioButtonOff } from "react-icons/io5";
+import { Link } from "react-router-dom";
+
+const SelectedRide = ({ setIsWaitForRider, setIsWaitForRiderMessage }) => {
   const trips = useSelector((state) => state.trips);
   const { token, user } = useSelector((state) => state.user);
   const { userId } = useParams();
@@ -21,7 +22,6 @@ const SelectedRide = ({setIsWaitForRider}) => {
   const [isClicked, setIsClicked] = useState([]);
   const [landmarkId, setLandmarkId] = useState("");
   const navigate = useNavigate();
-  console.log(user);
 
   useEffect(() => {
     const newLandmarks = [
@@ -71,13 +71,7 @@ const SelectedRide = ({setIsWaitForRider}) => {
         dispatch(toggleLoader(false));
         navigate("/passenger/home");
         trackEvent("ButtonClick", { buttonName: "Confirm order" });
-        // dispatch(
-        //   newNotification({
-        //     message: "Order confirmed!",
-        //     extraMessage: "Pending approval by the rider",
-        //     type: "success",
-        //   })
-        // );
+        setIsWaitForRiderMessage("Please, wait for driver to accept your ride order, then, proceed to pay.")
         setIsWaitForRider(true);
       }
     } catch (error) {
@@ -121,7 +115,7 @@ const SelectedRide = ({setIsWaitForRider}) => {
         <div className="pb-10 bg-white relative rounded-tr-[1.5rem] rounded-tl-[1.5rem] z-10 shadow-2xl">
           <div className="">
             <img
-              className="w-[95px] h-[95px] rounded-xl absolute left-[254px] -top-10"
+              className="w-[95px] h-[95px] rounded-xl absolute right-4 -top-10"
               src={selectedRider.vehicle.car_pic}
               alt=""
             />
@@ -191,11 +185,13 @@ const SelectedRide = ({setIsWaitForRider}) => {
                           {landmark.rider_price}
                         </button>
 
-                        <img
-                          src={isClicked[index] ? blackCheckBox : lightCheckBox}
-                          alt="Checkbox"
-                          className="absolute right-1/2 top-[43%] w-5 h-5 "
-                        />
+                        <div className="absolute -left-6 top-2">
+                          {isClicked[index] ? (
+                            <IoRadioButtonOn size={20} />
+                          ) : (
+                            <IoRadioButtonOff size={20} />
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -211,97 +207,18 @@ const SelectedRide = ({setIsWaitForRider}) => {
               Confirm Order
             </button>
           </div>
+
+          <Link
+            to={"/passenger/request-ride"}
+            className="w-[90%] mx-auto flex-col justify-center items-start gap-2 flex"
+          >
+            <button className="w-full mx-auto mt-[1rem] text-center px-4 py-3 border border-stone-900 hover:bg-stone-900 hover:text-white rounded-[10px] text-stone-900 text-sm sm:text-base xs:text-[13px] font-medium font-['Poppins'] leading-normal">
+              Request a Ride for Unlisted Bus Stops
+            </button>
+          </Link>
         </div>
       </div>
     </>
   );
 };
 export default SelectedRide;
-
-// {landmarks?.map((landmark, index) => (
-//           <div key={landmark.id} className="relative">
-//             <div className={`w-full flex flex-col`}>
-//               <div className="relative">
-//                 <input
-//                   placeholder="From"
-//                   className="w-full h-[72px] rounded-[10px] mb-2 py-4 px-6 bg-[#f3f3f3] outline-none"
-//                   type="text"
-//                   value={landmark.route_from}
-//                   onChange={(e) =>
-//                     handleRouteFromChange(
-//                       e,
-//                       landmark.id,
-//                       landmark.route_to,
-//                       landmark.rider_price
-//                     )
-//                   }
-//                 />
-//                 <input
-//                   placeholder="To"
-//                   className="w-full h-[72px] rounded-[10px] mb-2 py-4 px-6 bg-[#f3f3f3] outline-none"
-//                   type="text"
-//                   value={landmark.route_to}
-//                   onChange={(e) =>
-//                     handleRouteToChange(
-//                       e,
-//                       landmark.id,
-//                       landmark.rider_price,
-//                       landmark.route_from
-//                     )
-//                   }
-//                   onBlur={() => {
-//                     setTimeout(() => setShowSuggestions(false), 200);
-//                   }}
-//                 />
-//                 {showSuggestions &&
-//                   suggestions.length > 0 &&
-//                   activeLandmarkId === landmark.id && (
-//                     <div className="absolute z-50 w-full max-h-60 overflow-y-auto bg-white border border-gray-400 rounded-lg shadow-lg">
-//                       {suggestions.map((suggestion, idx) => (
-//                         <div
-//                           key={idx}
-//                           className="p-3 hover:bg-gray-100 cursor-pointer"
-//                           onClick={() =>
-//                             handleSuggestionClick(
-//                               suggestion,
-//                               landmark.id,
-//                               landmark.rider_price,
-//                               landmark.route_from
-//                             )
-//                           }
-//                         >
-//                           {suggestion}
-//                         </div>
-//                       ))}
-//                     </div>
-//                   )}
-//               </div>
-//               <input
-//                 placeholder="Price"
-//                 className="w-full h-10 no-spinner rounded-[10px] py-4 px-6 bg-[#f3f3f3] outline-none"
-//                 type="number"
-//                 value={landmark.rider_price}
-//                 onChange={(e) =>
-//                   handlePriceChange(
-//                     e,
-//                     landmark.id,
-//                     landmark.route_to,
-//                     landmark.route_from
-//                   )
-//                 }
-//               />
-//             </div>
-//             <img
-//               onClick={
-//                 index === 0 && landmark.route_from && landmark.route_to && landmark.rider_price
-//                   ? handleAddLandmark
-//                   : () => handleRemoveLandmark(landmark.id)
-//               }
-//               className={`absolute right-4 ${
-//                 index === 0 ? "top-1/4" : "top-1/4"
-//               } cursor-pointer`}
-//               src={index === 0 && landmark.route_from && landmark.route_to && landmark.rider_price ? addButton : minusButton}
-//               alt=""
-//             />
-//           </div>
-//         ))}

@@ -8,7 +8,7 @@ import linkedin from '../../../assets/linkedinSupportIcon.png';
 
 const Support = () => {
   return (
-    <div className="max-w-[390px] h-screen w-[90%] mx-auto mt-4 mb-2">
+    <div className="max-w-[640px] h-screen w-[90%] mx-auto mt-4 mb-2">
       <div className="w-full">
         <NavigateBack
           currentRoute="Support"
@@ -16,7 +16,6 @@ const Support = () => {
         />
       </div>
       <div className="">
-        {/* <EmptyPage text={"Not availble. Coming soon."} /> */}
         <div className="w-full flex flex-col gap-8 mt-10">
           <a href="mailto:sodiqolamilekanalabi@togomobility.com" className="border-b pb-4">
             <div className="w-full h-8 pr-2 flex justify-between items-center">

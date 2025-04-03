@@ -1,31 +1,34 @@
 import Star from "../../../assets/star.svg";
-import Avatar2 from "../../../assets/Ellipse2.png";
 import Contact from "../../../assets/profile-2user.svg";
 import Dot from "../../../assets/Ellipse 3.svg";
-import Cars from "../../../assets/Motor-car.png";
-import AvatarMan from "../../../assets/Ellipse2.png";
-import Car from "../../../assets/smallcar.png";
+
 import { useSelector } from "react-redux";
 import NavigateBack from "../../components/NavigateBack";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-// import SelectedRide from './SelectedRide';
+import { Link, useLocation } from "react-router-dom";
+import EmptyPage from "@/components/EmptyPage";
 
 const AvailableRides = () => {
   const trips = useSelector((state) => state.trips);
   const location = useLocation();
   return (
     <>
-      {trips.length > 0 && (
-        <div className="max-w-[640px] w-[90%] mx-auto">
-          {location.pathname !== "/passenger/order" ? (
+      {trips && (
+        <div className="max-w-[640px] w-[90%] mx-auto ">
+          {trips.length > 0 && (location.pathname !== "/passenger/order" ? (
             <div className="-ml-2">
               <NavigateBack currentRoute="" previousRoute={"home"} />
             </div>
           ) : (
-            <p className="-ml-2">Select a ride</p>
+            <h3 className="-ml-2">Select a ride</h3>
+          ))}
+
+          {trips.length === 0 && (
+            <div className="relative h-[50px]">
+              <EmptyPage text={"No Ride matches your search"} />
+            </div>
           )}
 
-          {trips.map((trip) => (
+          {trips.length > 0 && trips.map((trip) => (
             <Link
               to={`/passenger/available_rides/${trip.id}`}
               key={trip.id}
@@ -95,7 +98,7 @@ const AvailableRides = () => {
             </Link>
           ))}
         </div>
-      ) }
+      )}
     </>
   );
 };

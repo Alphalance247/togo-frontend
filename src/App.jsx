@@ -36,6 +36,7 @@ import PassengerSettings from "./pages/passenger/Settings";
 import PassengerInbox from "./pages/passenger/Inbox";
 import AvailableRides from "./pages/passenger/AvailableRides";
 import SelectedRide from "./pages/passenger/SelectedRide";
+import RequestRide from "./pages/passenger/RideRequest";
 import PassengerPayment from "./pages/passenger/Payment";
 import Promotion from "./pages/passenger/Promotion";
 import ProceedToPay from "./pages/passenger/ProceedToPay";
@@ -105,12 +106,15 @@ import {
 } from "./services/passenger";
 import { toggleLoader } from "./reducers/loaderReducer";
 import UpdateTour from "./pages/website/tour/UpdateTour";
+import DriverRideRequestPopup from "./pages/Rider/DriverRideRequestPopup";
+import DriverCounterOfferPopup from "./pages/Rider/DriverCounterOfferPopup";
 
 const App = () => {
   useHttpErrorInterceptor();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [isWaitForRider, setIsWaitForRider] = useState(false);
+  const [isWaitForRiderMessage, setIsWaitForRiderMessage] = useState("");
   const [rideStatusObj, setRideStatusObj] = useState({
     tripId: "",
     status: "",
@@ -125,7 +129,7 @@ const App = () => {
     dispatch(updateUser({ token, user }));
   }
 
-  // payment check on mount
+  // passenger payment status check
   useEffect(() => {
     const checkOrderStatus = async () => {
       if (
@@ -159,6 +163,7 @@ const App = () => {
               pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
               "pending"
             ) {
+              setIsWaitForRiderMessage("Please, wait for driver to accept your ride order, then, proceed to pay.")
               setIsWaitForRider(true);
             } else if (
               pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
@@ -168,9 +173,6 @@ const App = () => {
             ) {
               setIsWaitForRider(false);
               if (
-                // !window.location.pathname.includes(
-                //   "/passenger/confirm_payment_status"
-                // ) &&
                 !window.location.pathname.includes("/passenger/payment") &&
                 !window.location.pathname.includes("/passenger/proceed_to_pay")
               ) {
@@ -189,7 +191,7 @@ const App = () => {
               }
             }
           } else if (OrderStatusResponse) {
-            console.log(`orderstatusresponse: ${OrderStatusResponse.data}`);
+            // console.log(`orderstatusresponse: ${OrderStatusResponse.data}`);
             const riderOrderStatus =
               OrderStatusResponse.data.order_details?.rider_order_status;
             const passengerOrderStatus =
@@ -239,10 +241,6 @@ const App = () => {
     checkOrderStatus();
   }, [navigate, token]);
 
-  // useEffect(() => {
-
-  // }, [navigate]);
-
   return (
     <div className="overflow-x-hidden">
       <Loader />
@@ -252,18 +250,12 @@ const App = () => {
           setIsWaitForRider={setIsWaitForRider}
         />
         <TripNotification rideStatusObj={rideStatusObj} />
-        <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider} />
+        <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider} isWaitForRiderMessage={isWaitForRiderMessage} />
         <RiderNotification />
         <MessageNotification />
+        {/* <DriverRideRequestPopup /> */}
+        {/* <DriverCounterOfferPopup /> */}
 
-        {/* < ForgotPassword/> */}
-        {/* <ResetPassword/> */}
-        {/* < Dashboard/>*/}
-
-        {/* <Sidebar/> */}
-        {/* < TopBar /> */}
-        {/* < DashboardCard/> */}
-        {/* <RevenueChart/> */}
       </div>
       <Routes>
         <Route path="/" element={<Passengers />} />
@@ -472,7 +464,7 @@ const App = () => {
           path="/passenger/available_rides/:userId"
           element={
             <ProtectedRoute role="passenger">
-              <SelectedRide setIsWaitForRider={setIsWaitForRider} />
+              <SelectedRide setIsWaitForRider={setIsWaitForRider} setIsWaitForRiderMessage={setIsWaitForRiderMessage}  />
             </ProtectedRoute>
           }
         />
@@ -481,6 +473,14 @@ const App = () => {
           element={
             <ProtectedRoute role="passenger">
               <ProceedToPay />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/passenger/request-ride"
+          element={
+            <ProtectedRoute role="passenger">
+              <RequestRide setIsWaitForRider={setIsWaitForRider} setIsWaitForRiderMessage={setIsWaitForRiderMessage} />
             </ProtectedRoute>
           }
         />

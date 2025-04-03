@@ -291,7 +291,7 @@ const Passenger = () => {
                 to="/signup/rider"
                 className="text-stone-900 text-[0.8rem] font-normal font-['Poppins']  xs:text-[0.7rem]"
               >
-                Rider
+                Driver
               </Link>
             </div>
             <div className="bg-stone-900 w-[50%] flex justify-center items-center rounded-[20px] ">

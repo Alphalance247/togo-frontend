@@ -1,21 +1,74 @@
 /* eslint-disable react/prop-types */
 import { Link } from "react-router-dom";
-import HomeDark from "../../../assets/rider-home-dark.png";
-import HomeLight from "../../../assets/rider-home-light.png";
-import OrderLight from "../../../assets/rider-order-light.png";
-import OrderDark from "../../../assets/rider-order-dark.png";
-import TicketLight from '../../../assets/Ticket.png';
-import TicketDark from '../../../assets/Ticket 1.png';
-import SettingsLight from "../../../assets/rider-settings-light.png";
-import SettingsDark from "../../../assets/rider-settings-dark.png";
-const NavBar = ({currentRoute}) => {
+import { HomeIcon, Map, Ticket, Settings } from "lucide-react";
+const NavBar = ({ currentRoute }) => {
   return (
-    <div className="h-[100px] fixed bottom-0 pt-[12px] sm:px-0 pb-[32px] bg-white w-full">
-      <div className="w-[90%] max-w-[620px]   py-[12px] flex  justify-between items-center bg-white">
-          <Link to={"/passenger/home"}><img className="w-[53]" src={ currentRoute === "home" ? HomeDark : HomeLight} alt="" /></Link>
-          <Link to={"/passenger/order"}><img className="w-[53]" src={currentRoute === "order" ? OrderDark : OrderLight} alt="" /></Link>
-          <Link to={"/passenger/tickets"}><img className="w-[53]" src={currentRoute === "ticket" ? TicketDark : TicketLight} alt="" /></Link>
-          <Link to={"/passenger/settings"}><img className="w-[53]" src={currentRoute === "settings" ? SettingsDark :SettingsLight} alt="" /></Link>
+    <div className="h-[100px] fixed bottom-0 pt-[12px] w-[90vw] max-w-[640px] sm:px-0 pb-[32px] bg-white border-t">
+      <div className="w-full  py-[12px] flex  justify-between items-center bg-white">
+        <Link
+          className="flex flex-col items-center gap-1"
+          to={"/passenger/home"}
+        >
+          {currentRoute === "home" ? (
+            <HomeIcon className="w-[53]" />
+          ) : (
+            <HomeIcon className="w-[53] text-gray-400" />
+          )}
+
+          {currentRoute === "home" ? (
+            <span className="text-[10.5px]">Home</span>
+          ) : (
+            <span className="text-[10.5px] text-gray-400">Home</span>
+          )}
+        </Link>
+        <Link
+          className="flex flex-col items-center gap-1"
+          to={"/passenger/order"}
+        >
+          {currentRoute === "order" ? (
+            <Map className="w-[53]" />
+          ) : (
+            <Map className="w-[53] text-gray-400" />
+          )}
+
+          {currentRoute === "order" ? (
+            <span className="text-[10.5px]">Orders</span>
+          ) : (
+            <span className="text-[10.5px] text-gray-400">Orders</span>
+          )}
+        </Link>
+        <Link
+          className="flex flex-col items-center gap-1"
+          to={"/passenger/tickets"}
+        >
+          {currentRoute === "ticket" ? (
+            <Ticket className="w-[53]" />
+          ) : (
+            <Ticket className="w-[53] text-gray-400" />
+          )}
+
+          {currentRoute === "ticket" ? (
+            <span className="text-[10.5px]">Tickets</span>
+          ) : (
+            <span className="text-[10.5px] text-gray-400">Tickets</span>
+          )}
+        </Link>
+        <Link
+          className="flex flex-col items-center gap-1"
+          to={"/passenger/settings"}
+        >
+          {currentRoute === "settings" ? (
+            <Settings className="w-[53]" />
+          ) : (
+            <Settings className="w-[53] text-gray-400" />
+          )}
+
+          {currentRoute === "settings" ? (
+            <span className="text-[10.5px]">Settings</span>
+          ) : (
+            <span className="text-[10.5px] text-gray-400">Settings</span>
+          )}
+        </Link>
       </div>
     </div>
   );
