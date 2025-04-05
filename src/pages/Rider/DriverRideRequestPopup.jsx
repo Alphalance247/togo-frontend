@@ -158,7 +158,15 @@ const DriverRideRequestPopup = ({
       </div>
     </div>
   ) : (
-    <DriverCounterOfferPopup rideRequestId={rideRequestId} onClose={onClose} />
+    <DriverCounterOfferPopup
+      rideRequestId={rideRequestId}
+      passengerName={passengerName}
+      price={price}
+      pickupLocation={pickupLocation}
+      destination={destination}
+      timestamp={timestamp}
+      onClose={onClose}
+    />
   );
 };
 

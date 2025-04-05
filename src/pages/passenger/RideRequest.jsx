@@ -45,7 +45,7 @@ const RequestRide = ({ setIsWaitForRider, setIsWaitForRiderMessage }) => {
       const credentials = {
         route_from: pickupValue,
         route_to: destinationValue,
-        price: Number(rideOffer),
+        price: rideOffer,
         ...(clickedRide && { vehicle_preference: clickedRide }),
       };
 
