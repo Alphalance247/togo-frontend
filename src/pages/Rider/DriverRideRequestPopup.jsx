@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { newNotification } from "@/reducers/notificationReducer";
 import DriverCounterOfferPopup from "./DriverCounterOfferPopup";
 import { useState } from "react";
+import { acceptOrDeclineRideRequest } from "@/services/rider";
 
 const DriverRideRequestPopup = ({
   rideRequestId,
@@ -91,8 +92,8 @@ const DriverRideRequestPopup = ({
   return !showCounterOfferPopup ? (
     <div className="fixed inset-0 bg-black bg-opacity-30 z-[10000] flex justify-center">
       <div className="w-full max-w-[640px] rounded-t-[30px] py-4 px-[18px] flex flex-col gap-4 bg-[#Ffff] absolute bottom-0 h-[320px] animate-slide-up">
-        <div className="w-full h-10 pb-[6px] flex  justify-between">
-          <div className="w-[95px] h-[34px] flex flex-col gap-[2px]">
+        <div className="w-full h-10 pb-[6px] flex gap-4 justify-between">
+          <div className=" h-[34px] flex flex-col gap-[2px]">
             <p className="leading-4 poppins text-[10.26px] text-[#1d1e1d]">
               Name
             </p>
@@ -108,7 +109,7 @@ const DriverRideRequestPopup = ({
               N{price}
             </p>
           </div>
-          <div className="w-[74px] h-[30px]  items-center flex rounded-[10px] py-1 px-2 bg-[#F8F1BA]  gap-[8px] ">
+          <div className="w-[74px] h-[30px]  items-center flex rounded-[10px] py-1 px-2 bg-[#F8F1BA]  gap-[4px] ">
             <img className="w-4" src={moneyOutline} alt="" />
             <p className="poppins text-[13.11px] xs:text-[12px] leading-4 text-black">
               Cash
@@ -117,9 +118,9 @@ const DriverRideRequestPopup = ({
         </div>
 
         <div className="h-12 flex gap-4">
-          <img className="w-3" src={fromHereToThere} alt="" />
+          <img className="w-3 h-full" src={fromHereToThere} alt="" />
           <div className="w-full h-12 flex justify-between">
-            <div className="w-[75px] h-12 flex flex-col gap-6 ">
+            <div className="w-[60%] h-12 flex flex-col gap-6 ">
               <p className="w-full h-4 poppins text-[13.11px] leading-3 text-[#1d1e1d]">
                 {pickupLocation}
               </p>
@@ -128,7 +129,7 @@ const DriverRideRequestPopup = ({
               </p>
             </div>
             <p className="poppins text-[10.26px] text-[#949494] w-fit self-end">
-              {timestamp}
+              {/* {timestamp} */}
             </p>
           </div>
         </div>
