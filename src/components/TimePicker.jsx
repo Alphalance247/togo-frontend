@@ -27,7 +27,7 @@ const TimePicker = ({ updateShowModal, pickerValue, setPickerValue, handleSaveTi
         </p>
         <div className="relative w-[80%] mx-auto">
           <Picker
-            //  optionGroups={optionGroups}
+             optionGroups={optionGroups}
             value={pickerValue}
             onChange={setPickerValue}
             itemHeight={40}

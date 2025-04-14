@@ -1,24 +1,50 @@
 import NavBar from "./NavBar";
-import { useState, useEffect, useRef } from "react";
-import { searchTrips } from "../../services/passenger";
+import { useState, useEffect } from "react";
+import { searchTrips, getRideRequestList } from "../../services/passenger";
 import { useDispatch, useSelector } from "react-redux";
 import { addTrips } from "../../reducers/tripsReducer";
-// import { useNavigate } from "react-router-dom";
 import { newNotification } from "../../reducers/notificationReducer";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import GooglePlacesSearch from "../common/GooglePlacesSearch";
-
 import { RidePreference } from "./components/RidePreference";
 import AvailableRides from "./AvailableRides";
-// import AvailableDrivers from "./AvailableDrivers";
+import AvailableDrivers from "./AvailableDrivers";
 
 const Order = () => {
   const { token } = useSelector((state) => state.user);
   const [pickupValue, setPickupValue] = useState("");
   const [destinationValue, setDestinationValue] = useState("");
   const [clickedRide, setClickedRide] = useState(null);
+  const [rideRequests, setRideRequests] = useState({
+    accepted_ride_requests: [],
+    counter_offers: [],
+  });
   
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    const fetchRideRequests = async () => {
+      try {
+        dispatch(toggleLoader(true));
+        const response = await getRideRequestList(token);
+        setRideRequests(response.data);
+      } catch (error) {
+        console.error("Error fetching ride requests:", error);
+        dispatch(
+          newNotification({
+            message: "Failed to load ride requests",
+            type: "error",
+          })
+        );
+      } finally {
+        dispatch(toggleLoader(false));
+      }
+    };
+
+    if (token) {
+      fetchRideRequests();
+    }
+  }, [token, dispatch]);
 
   const handlePickupChange = (e) => {
     setPickupValue(e.target.value);
@@ -48,16 +74,13 @@ const Order = () => {
       
       const response = await searchTrips(token, credentials);
       if (response.status === 200) {
-        dispatch(toggleLoader(false));
-        console.log(response.data);
         dispatch(addTrips(response.data));
-        setPickupValue("")
-        setDestinationValue("")
-        setClickedRide(null)
+        setPickupValue("");
+        setDestinationValue("");
+        setClickedRide(null);
       }
     } catch (error) {
       console.error("Error fetching data:", error);
-      dispatch(toggleLoader(false));
       dispatch(
         newNotification({
           message: "Something went wrong!",
@@ -65,8 +88,14 @@ const Order = () => {
           type: "error",
         })
       );
+    } finally {
+      dispatch(toggleLoader(false));
     }
   };
+
+  const hasActiveRequests = 
+    rideRequests?.accepted_ride_requests?.length > 0 || 
+    rideRequests?.counter_offers?.length > 0;
 
   return (
     <>
@@ -75,9 +104,7 @@ const Order = () => {
           Orders
         </div>
         <div className="flex flex-col gap-4 justify-center items-center mb-[1.5rem]">
-          <div
-            className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex flex-col justify-between items-center"
-          >
+          <div className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex flex-col justify-between items-center">
             <GooglePlacesSearch
               placeholder="Pickup Bus Stop"
               value={pickupValue}
@@ -87,9 +114,7 @@ const Order = () => {
             />
           </div>
 
-          <div
-            className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center"
-          >
+          <div className="relative w-full h-12 px-4 py-2 bg-zinc-100 rounded-xl flex justify-between items-center">
             <GooglePlacesSearch
               placeholder="Drop off Bus stop"
               value={destinationValue}
@@ -109,8 +134,11 @@ const Order = () => {
           </div>
         </div>
 
-        <AvailableRides />
-        {/* <AvailableDrivers /> */}
+        {hasActiveRequests ? (
+          <AvailableDrivers rideRequests={rideRequests} />
+        ) : (
+          <AvailableRides />
+        )}
 
         <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
           <button
@@ -128,4 +156,5 @@ const Order = () => {
     </>
   );
 };
+
 export default Order;

@@ -18,6 +18,7 @@ const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider }) => {
   const userType = user?.user_type;
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
+  const [isRideRequest, setIsRideRequest] = useState(false);
   const [tripId, setTripId] = useState("");
 
   const setupWebSocket = () => {
@@ -38,12 +39,28 @@ const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider }) => {
 
         console.log(parsedMessage);
 
-
         setMessage(message);
         setTripId(trip_id);
         setStatus(acc_dec);
         setIsVisible(true);
         setIsWaitForRider(false);
+        setIsRideRequest(false);
+      } else if (parsedMessage.type === "notify_passenger_ride_action") {
+        const { message } = parsedMessage;
+
+        console.log(parsedMessage);
+
+        setMessage(message);
+        setStatus(
+          message.includes("declined")
+            ? "declined"
+            : message.includes("counter")
+            ? "counter offer"
+            : "accepted"
+        );
+        setIsVisible(true);
+        setIsWaitForRider(false);
+        setIsRideRequest(true);
       }
     };
 
@@ -110,32 +127,43 @@ const OrderAcceptedOrDeclinedNotification = ({ setIsWaitForRider }) => {
           <CardContent className="pt-16 pb-8 text-center space-y-6 max-w-md mx-auto flex flex-col items-center justify-center h-full">
             <div className="space-y-4">
               <p className="text-[14.75px]">{message}</p>
-              {status === "accepted" ? (
+              {!isRideRequest && status === "accepted" && (
                 <p className="text-[14.75px]">
                   You can now <span className="font-bold">Proceed to Pay</span>
                 </p>
-              ) : (
+              )}
+
+              {isRideRequest && status === "accepted" && (
                 <p className="text-[14.75px]">
-                  You can book a <span className="font-bold">new ride</span>
+                  You can now <span className="font-bold">Proceed</span>
                 </p>
               )}
+
+              {status === "declined" ||
+                (isRideRequest &&
+                  status !== "accepted" &&
+                  status !== "counter" && (
+                    <p className="text-[14.75px]">
+                      You can book a <span className="font-bold">new ride</span>
+                    </p>
+                  ))}
             </div>
 
-            {status === "accepted" ? (
+            {status === "accepted" && status !== "declined" ? (
               <Link
-                to={`/passenger/proceed_to_pay/${tripId}`}
+                to={`/passenger/order`}
                 className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
                 onClick={handleLinkClick}
               >
-                Proceed to Pay
+                Proceed
               </Link>
             ) : (
               <Link
-                to="/passenger/order"
+                to="/passenger/request-ride"
                 className="w-full h-10 py-3 bg-[#1d1e1d] text-white rounded-[10px] flex items-center justify-center"
                 onClick={handleLinkClick}
               >
-                Book new ride
+                Request new ride
               </Link>
             )}
           </CardContent>

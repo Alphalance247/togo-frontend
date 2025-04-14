@@ -62,6 +62,38 @@ export const rideRequest = async (token, dataObj) => {
   return response;
 };
 
+export const UpdateRideRequestOffer = async (token, rideRequestId, dataObj) => {
+  
+
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+
+  let url = `${baseUrl}/ride-request/${rideRequestId}/update-price/`;
+ 
+  const response = await axios.put(
+    url, dataObj, config
+  );
+  return response;
+};
+
+export const rideRequestPaymentMethod = async (token, rideRequestId, dataObj) => {
+  
+
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+
+  let url = `${baseUrl}/ride-requests/${rideRequestId}/select-rider-create-trip/`;
+ 
+  const response = await axios.post(
+    url, dataObj, config
+  );
+  return response;
+};
+
+
+
 export const confirmOrder = async (token, credentials) => {
   const config = {
     headers: { Authorization: `Bearer ${token}` },
@@ -81,6 +113,17 @@ export const getTrip = async (token, tripId) => {
   };
   const response = await axios.get(
     `${baseUrl}/passenger/trip/${tripId}`,
+    config
+  );
+  return response;
+};
+
+export const getRideRequestList = async (token) => {
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  const response = await axios.get(
+    `${baseUrl}/passenger/ride-requests-status/`,
     config
   );
   return response;

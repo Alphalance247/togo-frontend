@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { useLoadScript } from "@react-google-maps/api";
 
 const libraries = ["places"];
@@ -9,6 +9,7 @@ const GooglePlacesSearch = ({
   onChange,
   onPlaceSelect,
   className,
+  readOnly
 }) => {
   const [predictions, setPredictions] = useState([]);
   const [showPredictions, setShowPredictions] = useState(false);
@@ -20,9 +21,21 @@ const GooglePlacesSearch = ({
     libraries,
   });
 
+  // Effect to handle pre-filled value
+  useEffect(() => {
+    if (isLoaded && value && readOnly) {
+      onPlaceSelect({
+        name: value,
+        placeId: null,
+        location: null, 
+        formattedAddress: value
+      });
+    }
+  }, [isLoaded, value, readOnly, onPlaceSelect]);
+
   const getPlacePredictions = useCallback(
     (input) => {
-      if (!isLoaded) return;
+      if (!isLoaded || readOnly) return;
 
       const service = new window.google.maps.places.AutocompleteService();
 
@@ -46,17 +59,18 @@ const GooglePlacesSearch = ({
         }
       );
     },
-    [isLoaded]
+    [isLoaded, readOnly]
   );
 
   const handleInputChange = (e) => {
+    if (readOnly) return;
     const inputValue = e.target.value;
     onChange(e);
     getPlacePredictions(inputValue);
   };
 
   const handlePlaceSelect = (placeId, description) => {
-    if (!isLoaded) return;
+    if (!isLoaded || readOnly) return;
 
     const placesService = new window.google.maps.places.PlacesService(
       document.createElement("div")
@@ -91,7 +105,7 @@ const GooglePlacesSearch = ({
     }
   }, []);
 
-  useState(() => {
+  useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -106,6 +120,7 @@ const GooglePlacesSearch = ({
         onChange={onChange}
         placeholder={placeholder}
         className={className}
+        readOnly={readOnly}
       />
     );
   }
@@ -118,15 +133,15 @@ const GooglePlacesSearch = ({
         value={value}
         onChange={handleInputChange}
         placeholder={placeholder}
-        className={
+        readOnly={readOnly}
+        className={`${
           className ||
           "input-email h-full w-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
-        }
+        } ${readOnly ? 'cursor-not-allowed bg-white' : ''}`}
       />
-      {isLoaded && showPredictions && predictions.length > 0 && (
+      {isLoaded && !readOnly && showPredictions && predictions.length > 0 && (
         <ul className="absolute z-10 top-full left-0 right-0 bg-white border border-gray-200 rounded-md mt-1 shadow-lg max-h-60 overflow-y-auto">
           {predictions.map((prediction) => {
-            // Format the description to remove ", Nigeria" from the end
             const formattedDescription = prediction.description.replace(
               /, Nigeria$/,
               ""

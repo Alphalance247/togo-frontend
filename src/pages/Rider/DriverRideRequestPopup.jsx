@@ -121,10 +121,10 @@ const DriverRideRequestPopup = ({
           <img className="w-3 h-full" src={fromHereToThere} alt="" />
           <div className="w-full h-12 flex justify-between">
             <div className="w-[60%] h-12 flex flex-col gap-6 ">
-              <p className="w-full h-4 poppins text-[13.11px] leading-3 text-[#1d1e1d]">
+              <p className="w-full h-4 poppins text-[13.11px] leading-3 text-[#1d1e1d] truncate">
                 {pickupLocation}
               </p>
-              <p className="w-full h-4 poppins text-[13.11px] leading-4 text-[#1d1e1d]">
+              <p className="w-full h-4 poppins text-[13.11px] leading-4 text-[#1d1e1d] truncate">
                 {destination}
               </p>
             </div>

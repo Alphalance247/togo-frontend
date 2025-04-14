@@ -141,16 +141,6 @@ const PaymentFailedUI = ({ paymentRef, orderId, tripId }) => {
         <p className="font-bold">Payment Failed</p>
         <p className="text-[13.33px]">Kindly try again</p>
       </div>
-
-      {/* window.location.href = tripPaymentUrl */}
-      {/* <Link
-        to={`/passenger/payment/${tripId}/?price=${tripPrice}`}
-        className="w-full mx-auto flex-col justify-center items-start gap-2 flex"
-      >
-        <button className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
-          Retry
-        </button>
-      </Link> */}
       <div className="flex flex-col gap-4">
         <button
           onClick={handleRetry}

@@ -142,15 +142,15 @@ const Orders = () => {
               <div className="h-12 flex gap-4">
                 <img className="w-3" src={fromHereToThere} alt="" />
                 <div className="w-full h-12 flex justify-between">
-                  <div className="w-[75px] h-12 flex flex-col gap-6 ">
-                    <p className="w-full h-4 poppins text-[13.11px] leading-3 text-[#1d1e1d]">
+                  <div className="h-12 flex flex-col gap-6 ">
+                    <p className="w-full h-4 poppins text-[13.11px] xs:text-[10px] leading-3 text-[#1d1e1d] truncate">
                       {order.route_from}
                     </p>
-                    <p className="w-full h-4 poppins text-[13.11px] leading-4 text-[#1d1e1d]">
+                    <p className="w-full h-4 poppins text-[13.11px] xs:text-[10px] leading-4 text-[#1d1e1d] truncate">
                       {order.route_to}
                     </p>
                   </div>
-                  <p className="poppins text-[10.26px] text-[#949494] w-fit self-end">
+                  <p className="poppins text-[10.26px] xs:text-[10px] text-[#949494] self-end">
                     {order.trip_duration}
                   </p>
                 </div>
