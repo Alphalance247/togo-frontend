@@ -47,18 +47,22 @@ const Order = () => {
   }, [token, dispatch]);
 
   const handlePickupChange = (e) => {
+    if (hasActiveRequests) return;
     setPickupValue(e.target.value);
   };
 
   const handleDestinationChange = (e) => {
+    if (hasActiveRequests) return;
     setDestinationValue(e.target.value);
   };
 
   const handlePickupSelect = (place) => {
+    if (hasActiveRequests) return;
     setPickupValue(place.name);
   };
 
   const handleDestinationSelect = (place) => {
+    if (hasActiveRequests) return;
     setDestinationValue(place.name);
   };
 
@@ -110,7 +114,10 @@ const Order = () => {
               value={pickupValue}
               onChange={handlePickupChange}
               onPlaceSelect={handlePickupSelect}
-              className="input-email h-full w-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
+              readOnly={hasActiveRequests}
+              className={`input-email h-full w-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none ${
+                hasActiveRequests ? 'opacity-50' : ''
+              }`}
             />
           </div>
 
@@ -120,7 +127,10 @@ const Order = () => {
               value={destinationValue}
               onChange={handleDestinationChange}
               onPlaceSelect={handleDestinationSelect}
-              className="input-email h-full w-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none"
+              readOnly={hasActiveRequests}
+              className={`input-email h-full w-full bg-zinc-100 text-stone-900 text-sm font-normal font-['Poppins'] leading-none outline-none ${
+                hasActiveRequests ? 'opacity-50' : ''
+              }`}
             />
           </div>
         </div>
@@ -130,7 +140,11 @@ const Order = () => {
             Ride Preference
           </p>
           <div>
-            <RidePreference clickedRide={clickedRide} setClickedRide={setClickedRide} />
+            <RidePreference 
+              clickedRide={clickedRide} 
+              setClickedRide={setClickedRide} 
+              disabled={hasActiveRequests}
+            />
           </div>
         </div>
 
@@ -144,7 +158,7 @@ const Order = () => {
           <button
             onClick={handleSearchTrips}
             className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal disabled:bg-opacity-50"
-            disabled={!pickupValue || !destinationValue}
+            disabled={!pickupValue || !destinationValue || hasActiveRequests}
           >
             Proceed
           </button>
