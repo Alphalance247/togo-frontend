@@ -121,13 +121,13 @@ const AvailableDrivers = ({ rideRequests }) => {
 
   const handlePoceedToPayClick = (offer) => {
     navigate(
-      `/passenger/payment/?rideRequestId=${offer.ride_request_id}&riderId=${offer.rider.id}&price=${offer.price}`
+      `/passenger/payment/?rideRequestId=${offer.id}&riderId=${offer.rider.id}&price=${offer.price}`
     );
   };
 
   const handleCounterOfferClick = (offer) => {
     navigate(
-      `/passenger/request-ride/?rideRequestId=${offer.ride_request_id}&riderId=${offer.rider.id}&min_price=${offer.min_price}&max_price=${offer.max_price}&pickup=${offer.route_from}&destination=${offer.route_to}`
+      `/passenger/request-ride/?rideRequestId=${offer.ride_request_id}&CounterOfferId=${offer.id}&riderId=${offer.rider.id}&min_price=${offer.min_price}&max_price=${offer.max_price}&pickup=${offer.route_from}&destination=${offer.route_to}`
     );
   };
 

@@ -18,6 +18,7 @@ const RequestRide = ({ setIsWaitForRider, setIsWaitForRiderMessage }) => {
   const maxPrice = searchParams.get("max_price");
   const pickup = searchParams.get("pickup");
   const destination = searchParams.get("destination");
+  const CounterOfferId = searchParams.get("CounterOfferId");
 
   // Initialize state with URL params if they exist
   const [pickupValue, setPickupValue] = useState(pickup || "");
@@ -101,6 +102,7 @@ const RequestRide = ({ setIsWaitForRider, setIsWaitForRiderMessage }) => {
       } else {
         credentials = {
           price: rideOffer,
+          counter_offer_id: CounterOfferId,
         };
       }
 

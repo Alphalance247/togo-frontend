@@ -71,7 +71,7 @@ export const UpdateRideRequestOffer = async (token, rideRequestId, dataObj) => {
 
   let url = `${baseUrl}/ride-request/${rideRequestId}/update-price/`;
  
-  const response = await axios.put(
+  const response = await axios.post(
     url, dataObj, config
   );
   return response;
