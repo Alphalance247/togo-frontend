@@ -89,7 +89,7 @@ export const rideRequestCounterOffer = async (token, rideRequestId, credentials)
     headers: { Authorization: `Bearer ${token}` },
   };
   const response = await axios.post(
-    `${baseUrl}/api/ride-requests/${rideRequestId}/counter-offer`, credentials,
+    `${baseUrl}/api/ride-requests/${rideRequestId}/counter-offer/`, credentials,
     config
   );
   return response;

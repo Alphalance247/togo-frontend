@@ -6,12 +6,14 @@ import NavigateBack from "../../components/NavigateBack";
 import { useLocation, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { newNotification } from "../../reducers/notificationReducer";
-import { paymentMethod } from "../../services/passenger";
+import {
+  paymentMethod,
+  rideRequestPaymentMethod,
+} from "../../services/passenger";
 import { toggleLoader } from "../../reducers/loaderReducer";
 import { trackEvent } from "../../metaPixel";
 
 const Payment = () => {
-  const { tripId } = useParams();
   const dispatch = useDispatch();
   const { token } = useSelector((state) => state.user);
 
@@ -20,6 +22,9 @@ const Payment = () => {
   }
   const query = useQuery();
   const price = query.get("price");
+  const tripId = query.get("tripId");
+  const rideRequestId = query.get("rideRequestId");
+  const riderId = query.get("riderId");
 
   const handleWalletClick = () => {
     dispatch(
@@ -35,10 +40,17 @@ const Payment = () => {
     const formData = new FormData();
     formData.append("payment_method", "Card");
     dispatch(toggleLoader(true));
- 
+
+
+
     try {
-      const response = await paymentMethod(token, tripId, formData);
-      if (response.status === 200) {
+      const response = tripId
+        ? await paymentMethod(token, tripId, formData)
+        : await rideRequestPaymentMethod(token, rideRequestId, {
+            rider_id: riderId,
+            payment_method: "Card",
+          });
+      if (response.status === 200 || response.status === 201) {
         dispatch(toggleLoader(false));
         dispatch(
           newNotification({
@@ -47,13 +59,13 @@ const Payment = () => {
             type: "success",
           })
         );
-        trackEvent('ButtonClick', { buttonName: 'Redirected to payment page' });
-        console.log(`response.data: ${JSON.stringify(response.data)}`)
-        window.location.href = response.data.data.authorization_url;
+        trackEvent("ButtonClick", { buttonName: "Redirected to payment page" });
+        console.log(`response.data: ${JSON.stringify(response.data)}`);
+        rideRequestId ? window.location.href = response.data.payment.data.authorization_url :  window.location.href = response.data.data.authorization_url
         // window.open(response.data.data.authorization_url, '_blank', 'noopener,noreferrer');
       }
     } catch (error) {
-      console.error(error)
+      console.error(error);
       dispatch(toggleLoader(false));
       dispatch(
         newNotification({
@@ -75,12 +87,17 @@ const Payment = () => {
       <div className="relative w-full">
         <img src={UserCard} className="w-full mt-4" alt="" />
         <div className="w-1/2 bg-[#F3F3F3] rounded-lg h-[80px] sm:h-[108px] flex justify-center items-center absolute top-1/3 right-[25%]">
-          <p className="font-bold poppins text-[39.81px] xs:text-xl absolute">N{price}</p>
+          <p className="font-bold poppins text-[39.81px] xs:text-xl absolute">
+            N{price}
+          </p>
         </div>
       </div>
 
       <div className="mt-[1.5rem] flex justify-between items-center">
-        <div onClick={handleCardClick} className="w-[45%] cursor-pointer h-10 px-[51px] py-3 bg-zinc-100 rounded-[10px] justify-center items-center gap-2 flex">
+        <div
+          onClick={handleCardClick}
+          className="w-[45%] cursor-pointer h-10 px-[51px] py-3 bg-zinc-100 rounded-[10px] justify-center items-center gap-2 flex"
+        >
           <img src={Card} alt="" />
           <h1 className="grow shrink basis-0 text-black text-sm font-normal font-['Poppins'] leading-none">
             Card

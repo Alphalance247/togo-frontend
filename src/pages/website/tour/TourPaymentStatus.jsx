@@ -56,14 +56,6 @@ const PaymentFailedUI = () => {
         <p className="font-bold">Payment Failed</p>
         <p className="text-[13.33px]">Kindly try again</p>
       </div>
-      {/* <Link
-        to={`/passenger/payment/${tripId}/?price=${tripPrice}`}
-        className="flex flex-col items-start justify-center w-full gap-2 mx-auto"
-      >
-        <button className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal">
-          Retry
-        </button>
-      </Link> */}
     </div>
   );
 };

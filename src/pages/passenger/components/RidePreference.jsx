@@ -16,7 +16,7 @@ import Train from "@assets/train_mockup.jpg";
 import Boat from "@assets/boat_mockup.png";
 import { useState } from "react";
 
-export function RidePreference({ clickedRide, setClickedRide }) {
+export function RidePreference({ clickedRide, setClickedRide, disabled }) {
   const [clickedIndex, setClickedIndex] = useState(null);
 
   return (
@@ -24,17 +24,21 @@ export function RidePreference({ clickedRide, setClickedRide }) {
       opts={{
         align: "start",
       }}
-      className="w-[120%] md:w-full overflow-x-hidden"
+      className={`w-[120%] md:w-full overflow-x-hidden ${disabled ? 'opacity-50' : ''}`}
     >
       <CarouselContent>
         {rideList.map((ride, index) => (
           <CarouselItem
             key={index}
             onClick={() => {
-              setClickedIndex(index);
-              setClickedRide(ride.text);
+              if (!disabled) {
+                setClickedIndex(index);
+                setClickedRide(ride.text);
+              }
             }}
-            className={`p-1 cursor-pointer basis-1/3 sm:basis-1/5 md:basis-1/5 ${
+            className={`p-1 ${
+              disabled ? "cursor-not-allowed" : "cursor-pointer"
+            } basis-1/3 sm:basis-1/5 md:basis-1/5 ${
               clickedRide &&
               clickedIndex === index &&
               "border-2 border-black rounded-xl"

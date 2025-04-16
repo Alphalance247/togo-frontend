@@ -1,4 +1,3 @@
-
 import message from "../../../assets/messageIconImg.png";
 import call from "../../../assets/callIconImg.png";
 import calendarIcon from "../../../assets/calendarOutlineIcon.png";
@@ -14,8 +13,7 @@ import { getRideTicket } from "../../services/passenger";
 import { format, parseISO } from "date-fns";
 import NavigateBack from "../../components/NavigateBack";
 import { newNotification } from "../../reducers/notificationReducer";
-import { Bell } from "lucide-react";
-
+import { Bell, Home } from "lucide-react";
 
 const RideTicket = () => {
   const { ref } = useParams();
@@ -95,7 +93,10 @@ const RideTicket = () => {
   return (
     <div className="max-w-[640px] poppins w-full mx-auto bg-black h-screen overflow-x-hidden overflow-y-hidden">
       <div className="w-full mt-4 text-white">
-        <NavigateBack currentRoute="Ride Ticket" previousRoute={`home`} />
+        {/* <NavigateBack currentRoute="Ride Ticket" previousRoute={`home`} /> */}
+        <Link to={'/passenger/home'}>
+          <Home className="w-8 h-8 ml-4" size={20} />
+        </Link>
       </div>
       <div className="w-full flex">
         <div className="w-full flex gap-4 justify-between items-center pt-12 px-4">

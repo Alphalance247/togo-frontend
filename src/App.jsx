@@ -517,7 +517,7 @@ const App = () => {
           }
         />
         <Route
-          path="/passenger/payment/:tripId"
+          path="/passenger/payment"
           element={
             <ProtectedRoute role="passenger">
               <PassengerPayment />

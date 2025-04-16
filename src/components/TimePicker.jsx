@@ -15,7 +15,7 @@ const TimePicker = ({ updateShowModal, pickerValue, setPickerValue, handleSaveTi
 
   return (
     <div
-      onClick={() => updateShowModal(false)}
+      // onClick={() => updateShowModal(false)}
       className="fixed z-50 top-0 bottom-0 right-0 left-0 flex justify-center items-end bg-black bg-opacity-50"
     >
       <div
@@ -27,7 +27,6 @@ const TimePicker = ({ updateShowModal, pickerValue, setPickerValue, handleSaveTi
         </p>
         <div className="relative w-[80%] mx-auto">
           <Picker
-            //  optionGroups={optionGroups}
             value={pickerValue}
             onChange={setPickerValue}
             itemHeight={40}
@@ -39,7 +38,7 @@ const TimePicker = ({ updateShowModal, pickerValue, setPickerValue, handleSaveTi
                 {optionGroups[name].map((option) => (
                   <Picker.Item key={option} value={option}>
                     {({ selected }) => (
-                      /* Use the `selected` state ti conditionally style the selected item */
+                      /* Use the `selected` state to conditionally style the selected item */
                       <div
                         className={`w-10 h-10 poppins text-[27.65px] text-center leading-10 font-bold ${
                           selected ? "text-[#121212]" : "text-[#f0eeee]"
