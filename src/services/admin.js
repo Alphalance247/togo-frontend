@@ -105,13 +105,31 @@ export const getUserAnalyticsData = async (token, order, query = null) => {
 };
 
 
-export const getListOfDrivers = async (token) => {
+export const getListOfDrivers = async (
+  token,
+  order,
+  query = null,
+  type = "drivers"
+) => {
+  let path =
+    type === "drivers"
+      ? "/drivers"
+      : type === "performance"
+      ? "/drivers/performance/"
+      : "/drivers";
   try {
-    const response = await api.get("/drivers", {
+    if (order && type !== "performance") {
+      path = `${path}/filter/?filter=${order}`;
+    }
+    if (query && !type === "performance") {
+      path = `${path}/search/?q=${query}`;
+    }
+    const response = await api.get(path, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
+    console.log("response", response.data);
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {
@@ -122,3 +140,34 @@ export const getListOfDrivers = async (token) => {
     throw error;
   }
 };
+
+export const getFinanceData = async (token, order, query = null) => {
+  try {
+    // const params = {
+    //   order,
+    // };
+
+    // if (query) {
+    //   params.search = query;
+    // }
+
+    const response = await api.get("/finance/summary/", {
+      // params,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    console.log("response", response.data);
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch finance data"
+      );
+    }
+    throw error;
+  }
+};
+
+
+
