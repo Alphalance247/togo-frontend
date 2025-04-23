@@ -84,6 +84,7 @@ import EmailAds from "./pages/admin/dashboard/EmailAds";
 import DriverProfile from "./pages/admin/dashboard/DriverProfile";
 import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
 import TotalRides from "./pages/admin/dashboard/TotalRides";
+import AdminEvents from "./pages/admin/dashboard/AdminEvents";
 // import PromptCart from "./pages/admin/dashboard/PromptCards";
 
 import EditProfile from "./pages/common/EditProfile";
@@ -163,7 +164,9 @@ const App = () => {
               pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
               "pending"
             ) {
-              setIsWaitForRiderMessage("Please, wait for driver to accept your ride order, then, proceed to pay.")
+              setIsWaitForRiderMessage(
+                "Please, wait for driver to accept your ride order, then, proceed to pay."
+              );
               setIsWaitForRider(true);
             } else if (
               pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
@@ -228,7 +231,7 @@ const App = () => {
                 message: `The rider has completed your ride to ${riderRouteTo}.`,
                 tripId: rideTripId,
               });
-            } 
+            }
           }
         } catch (error) {
           console.error(`Error: ${error}`);
@@ -250,12 +253,14 @@ const App = () => {
           setIsWaitForRider={setIsWaitForRider}
         />
         <TripNotification rideStatusObj={rideStatusObj} />
-        <PassengerWaitForRiderNotification isWaitForRider={isWaitForRider} isWaitForRiderMessage={isWaitForRiderMessage} />
+        <PassengerWaitForRiderNotification
+          isWaitForRider={isWaitForRider}
+          isWaitForRiderMessage={isWaitForRiderMessage}
+        />
         <RiderNotification />
         <MessageNotification />
         {/* <DriverRideRequestPopup /> */}
         {/* <DriverCounterOfferPopup /> */}
-
       </div>
       <Routes>
         <Route path="/" element={<Passengers />} />
@@ -299,6 +304,14 @@ const App = () => {
           element={
             <ProtectedRoute role="admin">
               <TotalRides />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/events"
+          element={
+            <ProtectedRoute role="admin">
+              <AdminEvents />
             </ProtectedRoute>
           }
         />
@@ -464,7 +477,10 @@ const App = () => {
           path="/passenger/available_rides/:userId"
           element={
             <ProtectedRoute role="passenger">
-              <SelectedRide setIsWaitForRider={setIsWaitForRider} setIsWaitForRiderMessage={setIsWaitForRiderMessage}  />
+              <SelectedRide
+                setIsWaitForRider={setIsWaitForRider}
+                setIsWaitForRiderMessage={setIsWaitForRiderMessage}
+              />
             </ProtectedRoute>
           }
         />
@@ -480,7 +496,10 @@ const App = () => {
           path="/passenger/request-ride"
           element={
             <ProtectedRoute role="passenger">
-              <RequestRide setIsWaitForRider={setIsWaitForRider} setIsWaitForRiderMessage={setIsWaitForRiderMessage} />
+              <RequestRide
+                setIsWaitForRider={setIsWaitForRider}
+                setIsWaitForRiderMessage={setIsWaitForRiderMessage}
+              />
             </ProtectedRoute>
           }
         />

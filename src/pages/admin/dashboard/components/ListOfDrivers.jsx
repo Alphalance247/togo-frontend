@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 // import Search from "@/assets/search-normal.png";
 import Funnel from "@assets/Funnel.png";
 import { CiSearch } from "react-icons/ci";
@@ -12,20 +12,29 @@ import ScrollMenu from "./ScrollMenu";
 import LoadingTableRows from "./LoadingTableRows";
 import EmptyTableRows from "./EmptyTableRows";
 import { formatLastLogin } from "@/utils";
+import SearchPopover from "./SearchPopover";
 
 const ListOfDrivers = () => {
   const navigate = useNavigate();
   const { token } = useSelector((state) => state.user);
-
+  const [query, setQuery] = useState("");
+  const [order, setOrder] = useState("");
+  const [type, setType] = useState("drivers");
   const { data, isLoading, error } = useQuery({
-    queryKey: ["driversData"],
-    queryFn: () => getListOfDrivers(token),
+    queryKey: ["driversData", order, query, type],
+    queryFn: () => getListOfDrivers(token, order, query, type),
   });
 
   let drivers = [];
 
   if (data) {
-    drivers = data.drivers;
+    if (data?.data?.drivers) {
+      if (data?.data?.drivers?.results) {
+        drivers = data?.data?.drivers?.results;
+      } else {
+        drivers = data?.data?.drivers;
+      }
+    }
   }
 
   // const drivers = [
@@ -186,9 +195,9 @@ const ListOfDrivers = () => {
   //     numberOfSeats: 10,
   //   },
   // ];
-
+  console.log("Drivers", drivers);
   const { currentItems, currentPage, totalPages, handleNext, handlePrevious } =
-    useScrollPagination(drivers);
+    useScrollPagination(drivers, data?.pagination?.per_page);
 
   return (
     <div>
@@ -199,27 +208,49 @@ const ListOfDrivers = () => {
               <div className="flex justify-between items-center">
                 <div className="flex gap-4 items-end">
                   <h2 className="text-lg font-semibold">List of drivers</h2>
-                  <p className="text-green-400 text-[10px]">{data && data.summary.active_drivers} active</p>
+                  <p className="text-green-400 text-[10px]">
+                    {data && data.data?.summary?.active_drivers} active
+                  </p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <Button className="bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]">
+                  <Button
+                    onClick={() => setType("drivers")}
+                    className={
+                      type === "drivers"
+                        ? "bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]"
+                        : "bg-transparent shadow-transparent  text-[#B9B9B9] border-none outline-none hover:bg-[#FCF8DE]"
+                    }
+                  >
                     Profile
                   </Button>
-                  <Button className="bg-transparent shadow-transparent  text-[#B9B9B9] border-none outline-none hover:bg-[#FCF8DE]">
+                  <Button
+                    onClick={() => setType("performance")}
+                    className={
+                      type === "performance"
+                        ? "bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]"
+                        : "bg-transparent shadow-transparent  text-[#B9B9B9] border-none outline-none hover:bg-[#FCF8DE]"
+                    }
+                    // className="bg-transparent shadow-transparent  text-[#B9B9B9] border-none outline-none hover:bg-[#FCF8DE]"
+                  >
                     Performance
                   </Button>
                 </div>
                 <div className="flex items-center gap-5">
-                  <select className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10">
+                  <select
+                    onChange={(e) => setOrder(e.target.value.toLowerCase())}
+                    className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10"
+                  >
                     <option>Recent</option>
                     <option>Older</option>
+                    <option>A-Z</option>
+                    <option>Z-A</option>
                   </select>
-                  <div>
-                    <CiSearch className="w-7 h-7 text-[#B1B1B1]" />
+                  <div className="relative">
+                    <SearchPopover query={query} setQuery={setQuery} />
                   </div>
-                  <div>
+                  {/* <div>
                     <img src={Funnel} alt="" />
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </th>
@@ -320,7 +351,9 @@ const ListOfDrivers = () => {
                   canGoNext={currentPage < totalPages}
                   canGoPrevious={currentPage > 1}
                 />
-                <div className="text-right text-[11.11px]">{data && data.summary.total_drivers} results</div>
+                <div className="text-right text-[11.11px]">
+                  {data && data.data?.summary?.total_drivers} results
+                </div>
               </div>
             </td>
           </tr>

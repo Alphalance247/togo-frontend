@@ -10,6 +10,7 @@ import {
 
 // ScrollMenu.jsx
 export default function ScrollMenu({ onNext, onPrevious, canGoNext, canGoPrevious }) {
+  console.log(canGoNext, canGoPrevious);
     return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

@@ -105,13 +105,31 @@ export const getUserAnalyticsData = async (token, order, query = null) => {
 };
 
 
-export const getListOfDrivers = async (token) => {
+export const getListOfDrivers = async (
+  token,
+  order,
+  query = null,
+  type = "drivers"
+) => {
+  let path =
+    type === "drivers"
+      ? "/drivers"
+      : type === "performance"
+      ? "/drivers/performance/"
+      : "/drivers";
   try {
-    const response = await api.get("/drivers", {
+    if (order) {
+      path = `${path.replace("/performance", "")}/filter/?filter=${order}`;
+    }
+    if (query) {
+      path = `${path.replace("/performance", "")}/search/?q=${query}`;
+    }
+    const response = await api.get(path, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
+    console.log("response", response.data);
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {
@@ -122,3 +140,103 @@ export const getListOfDrivers = async (token) => {
     throw error;
   }
 };
+
+export const getDriverData = async (token, id) => {
+  try {
+    const response = await api.get(`/drivers/${id}/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch driver data"
+      );
+    }
+    throw error;
+  }
+};
+export const getDriverRide = async (token, id, filter, query) => {
+  let path = `/drivers/${id}/rides/`;
+  try {
+    if (filter) {
+      path = `${path.replace("/rides", "")}/filter-rides/?filter=${filter}`;
+    }
+    if (query) {
+      path = `${path.replace("/rides", "")}/search-rides/?q=${query}`;
+    }
+
+    const response = await api.get(path, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch driver data"
+      );
+    }
+    throw error;
+  }
+};
+
+export const getEventsData = async (token, order, query = null, page = 1) => {
+  let path = `/event/lists/?page=${page}`;
+  try {
+    // if (order) {
+    //   path = `${path.replace("/lists", "")}/filter/?filter=${order}`;
+    // }
+    // if (query) {
+    //   path = `${path.replace("/lists", "")}/search/?q=${query}`;
+    // }
+
+    const response = await api.get(path, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch events data"
+      );
+    }
+    throw error;
+  }
+};
+
+export const getFinanceData = async (token, order, query = null) => {
+  try {
+    // const params = {
+    //   order,
+    // };
+
+    // if (query) {
+    //   params.search = query;
+    // }
+
+    const response = await api.get("/finance/summary/", {
+      // params,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    console.log("response", response.data);
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch finance data"
+      );
+    }
+    throw error;
+  }
+};
+
+
+
