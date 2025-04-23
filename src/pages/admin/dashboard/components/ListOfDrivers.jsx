@@ -18,7 +18,7 @@ const ListOfDrivers = () => {
   const navigate = useNavigate();
   const { token } = useSelector((state) => state.user);
   const [query, setQuery] = useState("");
-  const [order, setOrder] = useState("recent");
+  const [order, setOrder] = useState("");
   const [type, setType] = useState("drivers");
   const { data, isLoading, error } = useQuery({
     queryKey: ["driversData", order, query, type],
@@ -28,8 +28,13 @@ const ListOfDrivers = () => {
   let drivers = [];
 
   if (data) {
-    console.log(data.data.drivers);
-    drivers = data.data?.drivers;
+    if (data?.data?.drivers) {
+      if (data?.data?.drivers?.results) {
+        drivers = data?.data?.drivers?.results;
+      } else {
+        drivers = data?.data?.drivers;
+      }
+    }
   }
 
   // const drivers = [

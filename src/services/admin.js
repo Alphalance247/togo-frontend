@@ -118,11 +118,11 @@ export const getListOfDrivers = async (
       ? "/drivers/performance/"
       : "/drivers";
   try {
-    if (order && type !== "performance") {
-      path = `${path}/filter/?filter=${order}`;
+    if (order) {
+      path = `${path.replace("/performance", "")}/filter/?filter=${order}`;
     }
-    if (query && !type === "performance") {
-      path = `${path}/search/?q=${query}`;
+    if (query) {
+      path = `${path.replace("/performance", "")}/search/?q=${query}`;
     }
     const response = await api.get(path, {
       headers: {
@@ -135,6 +135,75 @@ export const getListOfDrivers = async (
     if (error instanceof AxiosError) {
       throw new Error(
         error.response?.data?.message || "Failed to fetch drivers data"
+      );
+    }
+    throw error;
+  }
+};
+
+export const getDriverData = async (token, id) => {
+  try {
+    const response = await api.get(`/drivers/${id}/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch driver data"
+      );
+    }
+    throw error;
+  }
+};
+export const getDriverRide = async (token, id, filter, query) => {
+  let path = `/drivers/${id}/rides/`;
+  try {
+    if (filter) {
+      path = `${path.replace("/rides", "")}/filter-rides/?filter=${filter}`;
+    }
+    if (query) {
+      path = `${path.replace("/rides", "")}/search-rides/?q=${query}`;
+    }
+
+    const response = await api.get(path, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch driver data"
+      );
+    }
+    throw error;
+  }
+};
+
+export const getEventsData = async (token, order, query = null, page = 1) => {
+  let path = `/event/lists/?page=${page}`;
+  try {
+    // if (order) {
+    //   path = `${path.replace("/lists", "")}/filter/?filter=${order}`;
+    // }
+    // if (query) {
+    //   path = `${path.replace("/lists", "")}/search/?q=${query}`;
+    // }
+
+    const response = await api.get(path, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch events data"
       );
     }
     throw error;
