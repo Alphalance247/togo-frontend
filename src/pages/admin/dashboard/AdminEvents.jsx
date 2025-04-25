@@ -89,20 +89,24 @@ const AdminEvents = () => {
             </th>
           </tr>
           <tr className="w-full text-gray-300 uppercase text-[8.11px] leading-normal">
-            <th className="py-3 px-4 text-left whitespace-nowrap">Name</th>
+            <th className="py-3 px-4 text-left whitespace-nowrap">
+              Name of the Organiser
+            </th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Contact</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Location</th>
-            <th className="py-3 px-4 text-left whitespace-nowrap">Start Time</th>
+            <th className="py-3 px-4 text-left whitespace-nowrap">
+              Name of the event
+            </th>
             <th className="py-3 px-4 text-left whitespace-nowrap">End Time</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">
-              Total Attendees
+              Estimated Attendees
             </th>
             <th className="py-3 px-4 text-left whitespace-nowrap">
               Date of Event
             </th>
 
             <th className="py-3 px-4 text-left whitespace-nowrap">
-              User Status
+              Event Status
             </th>
           </tr>
         </thead>
@@ -133,26 +137,26 @@ const AdminEvents = () => {
                   </div>
                 </td>
                 <td className="py-3 px-4 whitespace-nowrap">
-                  {moment(event?.event_start_time).format(
-                    "h:mm A"
-                  )}
+                  {moment(event?.event_start_time).format("h:mm A")}
                 </td>
                 <td className="py-3 px-4 whitespace-nowrap">
-                  {moment(event?.event_end_time).format(
-                    "h:mm A"
-                  )}
+                  {moment(event?.event_end_time).format("h:mm A")}
                 </td>
                 <td className="py-3 px-4 whitespace-nowrap">
                   {event?.estimated_number_of_attendees}
                 </td>
                 <td className="py-3 px-4 whitespace-nowrap">
-                  {moment(event?.event_date).format(
-                    "DD MMM YYYY"
-                 )}
+                  {moment(event?.event_date).format("DD MMM YYYY")}
                 </td>
-                <td className={`py-3 px-4 whitespace-nowrap
-                  ${event?.is_active === "active" ? "text-green-500" : "text-red-500"}
-                  `}>
+                <td
+                  className={`py-3 px-4 whitespace-nowrap
+                  ${
+                    event?.is_active === "active"
+                      ? "text-green-500"
+                      : "text-red-500"
+                  }
+                  `}
+                >
                   {event?.is_active ? "Active" : "Inactive"}
                 </td>
               </tr>
@@ -176,9 +180,9 @@ const AdminEvents = () => {
                 />
               </div>
               <div className="text-right text-[11.11px]">
-                {events?.data&&events?.pagination?.total}
+                {events?.data && events?.pagination?.total}
               </div>
-              </td>
+            </td>
           </tr>
         </tfoot>
       </table>

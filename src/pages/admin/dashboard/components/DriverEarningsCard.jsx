@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   LineChart,
   Line,
@@ -12,6 +12,12 @@ import { checkMarkIconGold } from "@assets";
 import { PiSteeringWheelFill } from "react-icons/pi";
 import Head from "@assets/Ellipse2.png";
 import DatePickerWithRange from "./DatePickerWithRange";
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { useQuery } from "@tanstack/react-query";
+import { getDriversLeaderboardList } from "@/services/admin";
+import LoadingTableRows from "./LoadingTableRows";
+import { formatNaira } from "@/lib/money-formatter";
 
 const DriverEarningsCard = () => {
   const sampleData = [
@@ -34,14 +40,13 @@ const DriverEarningsCard = () => {
       earningsPercentage: 50,
     },
   ];
+  const [modal, setModal] = useState(false);
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins">
       <div className="flex justify-between items-center">
         <p>Earnings Analysis</p>
         <div className="">
-        
           <DatePickerWithRange className={"opacity-50 px-0"} />
-        
         </div>
       </div>
       <div className="mt-8 flex w-full">
@@ -106,8 +111,20 @@ const DriverEarningsCard = () => {
               <img src={Head} alt="" className="w-4 h-4" />
             </div>
           </div>
+          <button
+            onClick={() => setModal(true)}
+            className="text-[9.26px] text-[#8C7E14] absolute bottom-2 "
+          >
+            View Leaderboard
+          </button>
         </div>
       </div>
+      {modal && (
+        <LeaderboardModal
+          onClose={() => setModal(false)}
+          openModal={() => setModal(true)}
+        />
+      )}
     </div>
   );
 };
@@ -125,20 +142,113 @@ const CustomTooltip = ({ payload, active }) => {
   return null;
 };
 
+const Backdrop = ({ onClose }) => {
+  return (
+    <div
+      className="fixed inset-0 bg-black opacity-50 z-50"
+      onClick={onClose}
+      style={{ zIndex: 50 }}
+    ></div>
+  );
+};
+const LeaderboardModal = ({ onClose, openModal }) => {
+  const { token } = useSelector((state) => state.user);
+  const { data, isLoading, error, isError } = useQuery({
+    queryKey: ["leaderboardData"],
+    queryFn: () => getDriversLeaderboardList(token),
+  });
+  return (
+    <div className="fixed inset-0 flex items-center justify-center z-50">
+      <Backdrop onClose={onClose} />
+      <div className="bg-white rounded-[10px] py-8 shadow-lg z-50 min-w-[600px] h-fit overflow-y-auto">
+        <div className="flex justify-between w-full px-6">
+          <h2 className="text-base text-[#0d0d0d] ">Leaderboard</h2>
+          <button type="button" onClick={onClose}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M16.773 8.28724L8.28777 16.7725C7.99785 17.0624 7.51702 17.0624 7.22711 16.7725C6.93719 16.4826 6.93719 16.0018 7.22711 15.7119L15.7124 7.22658C16.0023 6.93666 16.4831 6.93666 16.773 7.22658C17.063 7.51649 17.063 7.99732 16.773 8.28724Z"
+                fill="#343434"
+              />
+              <path
+                d="M16.773 16.7734C16.4831 17.0633 16.0023 17.0633 15.7124 16.7734L7.22711 8.28814C6.93719 7.99823 6.93719 7.5174 7.22711 7.22748C7.51702 6.93757 7.99785 6.93757 8.28777 7.22748L16.773 15.7128C17.063 16.0027 17.063 16.4835 16.773 16.7734Z"
+                fill="#343434"
+              />
+            </svg>
+          </button>
+        </div>
+        <table className="min-w-full bg-white  mt-8  rounded-lg">
+          <thead>
+            <tr className="w-full text-[#b9b9b9] capitalize text-[11.11px] leading-normal border-b border-[#E2E2E2]">
+              <th className="py-2 text-left ">Place</th>
+              <th className="py-2 text-left ">Driver</th>
+              <th className="py-2 text-left ">Amount Earned</th>
+              <th className="py-2 text-left ">Location</th>
+            </tr>
+          </thead>
+          {isLoading && (
+            <tbody>
+              <LoadingTableRows />
+            </tbody>
+          )}
+          {!isLoading && (
+            <tbody>
+              {data?.data?.drivers.map((driver, index) => (
+                <tr
+                  key={driver.id}
+                  className="text-[11.11px] px-6 text-[#1D1E1D] border-b border-[#E2E2E2] "
+                >
+                  <td className="py-2 pl-6 text-left ">{driver?.id}</td>
+                  <td className="py-2 text-left">
+                    <div className="flex items-center gap-2">
+                      <img
+                        src={driver?.user_picture}
+                        alt={driver?.first_name + " " + driver?.last_name}
+                        className="w-6 h-6 rounded-full"
+                      />
+                      <Link to={`/admin/drivers/${driver.id}`} className="">
+                        {driver?.first_name} {driver?.last_name}
+                      </Link>
+                    </div>
+                  </td>
+                  <td className="py-2 text-left">
+                    {formatNaira(driver?.total_income)}
+                  </td>
+                  <td className="py-2 text-left">
+                    {driver?.lga}
+                    {driver?.lga ? "," : ""} {driver?.state}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          )}
+        </table>
+        {/* Add your leaderboard content here */}
+      </div>
+    </div>
+  );
+};
+
 const CustomLegend = ({ payload }) => {
   //   const legendLabels = {
   //     demand: "Demand",
   //     availableDrivers: "Available Drivers",
   //   };
   return (
-    <div className="flex justify-center">
-      <ul className="flex space-x-4">
+    <div className="flex justify-center  ">
+      <ul className="flex space-x-4 justify-between">
         {payload.map((entry, index) => (
           <li key={`item-${index}`} className="flex items-center space-x-2">
             <span
               className="inline-block w-4 h-4 rounded"
               style={{ backgroundColor: entry.color, opacity: 0.2 }}
             ></span>
+
             <span className="text-[10px]">
               20th January 2024 to 10th December 2024
             </span>

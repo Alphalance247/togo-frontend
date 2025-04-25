@@ -1,8 +1,21 @@
 import React from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { Layout } from "./components";
+import { useSelector } from "react-redux";
+import { getPromptsNotifications } from "@/services/admin";
+import { useQuery } from "@tanstack/react-query";
 
 function PromptCards() {
+  const { token } = useSelector((state) => state.user);
+  const {
+    data: notifications,
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["notifications"],
+    queryFn: () => getPromptsNotifications(token),
+  });
   return (
     <div>
       <Layout
