@@ -185,7 +185,7 @@ const LeaderboardModal = ({ onClose, openModal }) => {
         <table className="min-w-full bg-white  mt-8  rounded-lg">
           <thead>
             <tr className="w-full text-[#b9b9b9] capitalize text-[11.11px] leading-normal border-b border-[#E2E2E2]">
-              <th className="py-2 text-left ">Place</th>
+              <th className="py-2 text-left pl-6 ">Place</th>
               <th className="py-2 text-left ">Driver</th>
               <th className="py-2 text-left ">Amount Earned</th>
               <th className="py-2 text-left ">Location</th>
@@ -203,7 +203,7 @@ const LeaderboardModal = ({ onClose, openModal }) => {
                   key={driver.id}
                   className="text-[11.11px] px-6 text-[#1D1E1D] border-b border-[#E2E2E2] "
                 >
-                  <td className="py-2 pl-6 text-left ">{driver?.id}</td>
+                  <td className="py-2 pl-6 text-left ">{index + 1}</td>
                   <td className="py-2 text-left">
                     <div className="flex items-center gap-2">
                       <img
