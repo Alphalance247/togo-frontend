@@ -23,9 +23,9 @@ export const usePagination = (
     ...queryOptions,
   });
   const { data, isLoading, isError, error } = queryResult;
- 
+
   const totalItems = data?.pagination?.total;
-  
+
   const totalPages = data?.pagination?.total_pages;
   const currentPage = page;
   const hasNextPage = currentPage < totalPages;
@@ -51,29 +51,28 @@ export const usePagination = (
 
     setPage(1);
   };
-    return {
-        data: {
-            data: data?.data,
-            pagination: {
-                total: totalItems,
-                totalPages,
-                currentPage,
-                pageSize,
-                hasNextPage,
-                hasPreviousPage,
-                
-            }
-        },
-        isLoading,
-        isError,
-        error,
-        page,
+  return {
+    data: {
+      data: data?.data,
+      pagination: {
+        total: totalItems,
+        totalPages,
+        currentPage,
         pageSize,
-       
-        goToPage,
-        nextPage,
-        previousPage,
-        changePageSize,
-        queryResult
-    }
+        hasNextPage,
+        hasPreviousPage,
+      },
+    },
+    isLoading,
+    isError,
+    error,
+    page,
+    pageSize,
+
+    goToPage,
+    nextPage,
+    previousPage,
+    changePageSize,
+    queryResult,
+  };
 };

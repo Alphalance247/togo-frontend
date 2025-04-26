@@ -82,6 +82,7 @@ import Reports from "./pages/admin/dashboard/Reports";
 import PromptCards from "./pages/admin/dashboard/PromptCards";
 import EmailAds from "./pages/admin/dashboard/EmailAds";
 import DriverProfile from "./pages/admin/dashboard/DriverProfile";
+import Leaderboard from "./pages/admin/dashboard/Leaderboard";
 import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
 import TotalRides from "./pages/admin/dashboard/TotalRides";
 import AdminEvents from "./pages/admin/dashboard/AdminEvents";
@@ -348,6 +349,14 @@ const App = () => {
           element={
             <ProtectedRoute role="admin">
               <DriverAnalytics />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/driver-analytics/leaderboard"
+          element={
+            <ProtectedRoute role="admin">
+              <Leaderboard />
             </ProtectedRoute>
           }
         />

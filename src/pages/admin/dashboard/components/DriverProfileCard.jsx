@@ -6,7 +6,7 @@ import { distanceCoveredIcon } from "@assets";
 import { MdAccessTime } from "react-icons/md";
 import { FaCheckDouble } from "react-icons/fa6";
 import { Link, useParams } from "react-router-dom";
-
+import { formatNaira } from "@/lib/money-formatter";
 
 export default function DriverProfileCard({ props }) {
   const { driverId } = useParams();
@@ -23,12 +23,7 @@ export default function DriverProfileCard({ props }) {
     total_trips,
     total_income,
   } = props;
-  const formatNaira = (amount) => {
-    if (amount >= 1000) {
-      return `₦${(amount / 1000).toFixed(1)}k`;
-    }
-    return `₦${amount.toFixed(2)}`;
-  };
+
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins grid grid-cols-2 md:grid-cols-4 gap-4">
       <div className="flex gap-8 col-span-1 md:col-span-2">
