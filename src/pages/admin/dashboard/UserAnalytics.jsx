@@ -6,7 +6,7 @@ import { Layout, ScrollMenu, LoadingTableRows } from "./components";
 import { useSelector } from "react-redux";
 import { getUserAnalyticsData } from "@/services/admin";
 import { Skeleton } from "@mui/material";
-
+import { usePagination } from "@/hooks/useQueryPagination";
 import { SearchPopover } from "./components";
 import { formatLastLogin } from "@/utils";
 import useScrollPagination from "@/hooks/usePagination";
@@ -16,21 +16,32 @@ function UserAnalyticsTable() {
   const { token } = useSelector((state) => state.user);
   const [order, setOrder] = useState("recent");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
 
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["userAnalyticsData", order, query],
-    queryFn: () => getUserAnalyticsData(token, order, query),
-  });
-
+  const {
+    data,
+    pagination,
+    isLoading,
+    isError,
+    error,
+    nextPage,
+    previousPage,
+    goToPage,
+    changePageSize,
+  } = usePagination(
+    "userAnalytics",
+    ({ page, pageSize }) =>
+      getUserAnalyticsData(token, order, query, page, pageSize),
+    {
+      additionalQueryParams: { order, query },
+      initialPageSize: 10,
+      queryOptions: {
+        keepPreviousData: true, // Keep showing previous data while loading new page
+        staleTime: 5 * 60 * 1000, // Consider data fresh for 5 minutes
+      },
+    }
+  );
   let users = [];
-
-  if (data) {
-    users = data.results;
-  }
-
-  const {currentItems, currentPage, totalPages, handleNext, handlePrevious} = useScrollPagination(users)
-
- 
 
   return (
     <div className="w-full poppins ">
@@ -94,13 +105,13 @@ function UserAnalyticsTable() {
           </thead>
           {isLoading && (
             <tbody>
-             <LoadingTableRows />
+              <LoadingTableRows />
             </tbody>
           )}
           {!isLoading && (
             <tbody className="text-gray-600 text-[10.26px] font-light relative">
-              {currentItems.length > 0 ? (
-                currentItems.map((user, index) => (
+              {data?.data?.passengers?.length > 0 ? (
+                data?.data?.passengers?.map((user, index) => (
                   <>
                     <tr
                       key={index}
@@ -152,7 +163,9 @@ function UserAnalyticsTable() {
                   </p>
                 </div>
               )}
-              {currentItems.length > 0 && <EmptyTableRows totalItems={currentItems.length}/>}
+              {data?.data?.passengers?.length > 0 && (
+                <EmptyTableRows totalItems={data?.data?.passengers?.length} />
+              )}
             </tbody>
           )}
 
@@ -161,13 +174,17 @@ function UserAnalyticsTable() {
               <td colSpan="8">
                 <div className="w-full flex justify-between items-center bg-white py-3 px-4">
                   <ScrollMenu
-                    onNext={handleNext}
-                    onPrevious={handlePrevious}
-                    canGoNext={currentPage < totalPages}
-                    canGoPrevious={currentPage > 1}
+                    onNext={nextPage}
+                    onPrevious={previousPage}
+                    currentPage={data?.pagination?.currentPage}
+                    totalPages={data?.pagination?.totalPages}
+                    canGoNext={data?.pagination?.hasNextPage}
+                    canGoPrevious={data?.pagination?.hasPreviousPage}
+                    goToPage={goToPage}
+                    changePageSize={changePageSize}
                   />
                   <div className="text-right text-[11.11px]">
-                    {data && data.count} results
+                    {data && data?.pagination?.total} results
                   </div>
                 </div>
               </td>
