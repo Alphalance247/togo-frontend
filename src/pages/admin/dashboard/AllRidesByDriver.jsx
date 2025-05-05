@@ -1,14 +1,13 @@
 import React, { useState } from "react";
-import { Layout, ScrollMenu, SearchPopover } from "./components";
+import { Layout, SearchPopover } from "./components";
 import Funnel from "../../../../assets/Funnel.png";
-import { CiSearch } from "react-icons/ci";
 import { useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { getDriverRide } from "@/services/admin";
 import LoadingTableRows from "./components/LoadingTableRows";
-import useScrollPagination from "@/hooks/usePagination";
+import { Pagination } from "./components/Pagination";
 import EmptyTableRows from "./components/EmptyTableRows";
+import usePagination from "@mui/material/usePagination/usePagination";
 const AllRidesByDriver = () => {
   const rides = [
     {
@@ -136,20 +135,31 @@ const AllRidesByDriver = () => {
   const { driverId } = useParams();
   const [filter, setFilter] = useState("");
   const [query, setQuery] = useState("");
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["driverRides", driverId, filter, query],
-    queryFn: () => getDriverRide(token, driverId, filter, query),
-    onError: (error) => {
-      console.error("Error fetching driver rides data:", error);
+  const {
+    data,
+    pagination,
+    isLoading,
+    isError,
+    error,
+    nextPage,
+    previousPage,
+    goToPage,
+    showType,
+    handleShowType,
+  } = usePagination(
+    ["allRidesByDriver", token, driverId, filter, query],
+    (queryParams) => {
+      const { page, pageSize } = queryParams;
+      return getDriverRide(token, driverId, filter, query, page, pageSize);
     },
-  });
-  let orders = [];
-  if (data) {
-    orders = data?.data?.drivers?.orders;
-    // orders = data;
-  }
-  const { currentItems, currentPage, totalPages, handleNext, handlePrevious } =
-    useScrollPagination(orders, data?.pagination?.per_page);
+    {
+      initialPageSize: 10,
+      queryOptions: {
+        keepPreviousData: true,
+        staleTime: 5 * 60 * 1000,
+      },
+    }
+  );
   return (
     <div>
       <Layout
@@ -208,8 +218,8 @@ const AllRidesByDriver = () => {
             </tbody>
           )}
           <tbody className="text-gray-600 text-[10.26px] font-light relative">
-            {currentItems.length > 0 ? (
-              currentItems.map((rider, index) => (
+            {data?.drivers?.orders.length > 0 ? (
+              data?.drivers?.orders.map((rider, index) => (
                 <tr
                   key={index}
                   className="border-b border-gray-200 hover:bg-gray-100"
@@ -260,29 +270,30 @@ const AllRidesByDriver = () => {
                 </p>
               </div>
             )}
-            {currentItems.length > 0 && (
-              <EmptyTableRows totalItems={currentItems.length} />
+            {pagination && pagination?.total > 0 && (
+              <EmptyTableRows
+                totalItems={data?.drivers?.orders.length}
+                showType={showType}
+              />
             )}
           </tbody>
 
           <tfoot>
             <tr>
               <td colSpan="8">
-                <div className="w-full flex justify-between items-center bg-white py-3 px-4">
-                  <ScrollMenu
-                    onNext={handleNext}
-                    onPrevious={handlePrevious}
-                    currentPage={currentPage}
-                    canGoNext={currentPage < totalPages}
-                    canGoPrevious={currentPage > 1}
-                  />
-                  {/* <button className="border border-gray-300 rounded-lg p-2 text-sm">
-                    Scroll
-                  </button> */}
-                  <div className="text-right text-[11.11px]">
-                    {data && data?.pagination?.total} results
-                  </div>
-                </div>
+                <Pagination
+                  showType={showType}
+                  handleShowType={handleShowType}
+                  total={pagination?.total}
+                  per_page={data?.drivers?.orders.length}
+                  totalPages={pagination?.totalPages}
+                  gotoPage={goToPage}
+                  nextPage={nextPage}
+                  previousPage={previousPage}
+                  hasNextPage={pagination?.hasNextPage}
+                  hasPreviousPage={pagination?.hasPreviousPage}
+                  currentPage={pagination?.currentPage}
+                />
               </td>
             </tr>
           </tfoot>

@@ -68,7 +68,7 @@ function RevenueChart({
     }
     return null;
   };
-
+console.log(data);
   
 
   return (

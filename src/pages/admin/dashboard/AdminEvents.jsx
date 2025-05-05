@@ -9,47 +9,40 @@ import LoadingTableRows from "./components/LoadingTableRows";
 import moment from "moment";
 import EmptyTableRows from "./components/EmptyTableRows";
 import { usePagination } from "@/hooks/useQueryPagination";
+import { Pagination } from "./components/Pagination";
 
 const AdminEvents = () => {
   const [order, setOrder] = useState("recent");
   const [query, setQuery] = useState("");
   const { token } = useSelector((state) => state.user);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
-  // const { data, isLoading, error } = useQuery({
-  //   queryKey: ["eventsAnalytics", order, query],
-  //   queryFn: () => getEventsData(token, order, query),
-  // });
-  // let events = [];
-  // if (data) {
-  //   // console.log(data?.data);
-  //   events = data?.data?.events;
-  // }
-    const {
-      data: events,
-      pagination,
-      isLoading,
-      isError,
-      error,
-      nextPage,
-      previousPage,
-      goToPage,
-      changePageSize,
-    } = usePagination(
-      "eventsAnalytics",
-      ({ page, pageSize }) =>
-        getEventsData( token, order, query, page, pageSize ),
-      {
-        additionalQueryParams: { order, query },
-        initialPageSize: 10,
-        queryOptions: {
-          keepPreviousData: true, // Keep showing previous data while loading new page
-          staleTime: 5 * 60 * 1000, // Consider data fresh for 5 minutes
-        },
-      }
-      );
-  
- 
+
+  const {
+    data,
+    pagination,
+    isLoading,
+    isError,
+    error,
+    nextPage,
+    previousPage,
+    goToPage,
+    showType,
+    handleShowType,
+  } = usePagination(
+    ["eventsAnalytics", token, order, query],
+    (queryParams) => {
+      const { page, pageSize } = queryParams;
+      return getEventsData(token, order, query, page, pageSize);
+    },
+    {
+      additionalQueryParams: { order, query },
+      initialPageSize: 10,
+      queryOptions: {
+        keepPreviousData: true,
+        staleTime: 5 * 60 * 1000,
+      },
+    }
+  );
+
   // const { currentItems, currentPage, totalPages, handleNext, handlePrevious } =
   // useScrollPagination(events, data?.per_page);
 
@@ -117,71 +110,75 @@ const AdminEvents = () => {
         )}
         {!isLoading && (
           <tbody>
-            {events?.data?.events?.map((event) => (
-              <tr
-                key={event?.id}
-                className="text-gray-600 text-sm leading-normal"
-              >
-                <td className="py-3 px-4 whitespace-nowrap">
-                  {event?.name_of_organiser}
-                </td>
-                <td className="py-3 px-4 whitespace-nowrap">
-                  {event?.phone_number}
-                </td>
-                <td className="py-3 px-4 whitespace-nowrap">
-                  <div
-                    className="truncate-tooltip"
-                    title={event?.event_venue_address}
-                  >
-                    {event?.event_venue_address}
-                  </div>
-                </td>
-                <td className="py-3 px-4 whitespace-nowrap">
-                  {moment(event?.event_start_time).format("h:mm A")}
-                </td>
-                <td className="py-3 px-4 whitespace-nowrap">
-                  {moment(event?.event_end_time).format("h:mm A")}
-                </td>
-                <td className="py-3 px-4 whitespace-nowrap">
-                  {event?.estimated_number_of_attendees}
-                </td>
-                <td className="py-3 px-4 whitespace-nowrap">
-                  {moment(event?.event_date).format("DD MMM YYYY")}
-                </td>
-                <td
-                  className={`py-3 px-4 whitespace-nowrap
+            {data &&
+              data?.events?.map((event) => (
+                <tr
+                  key={event?.id}
+                  className="text-gray-600 text-sm leading-normal"
+                >
+                  <td className="py-3 px-4 whitespace-nowrap">
+                    {event?.name_of_organiser}
+                  </td>
+                  <td className="py-3 px-4 whitespace-nowrap">
+                    {event?.phone_number}
+                  </td>
+                  <td className="py-3 px-4 whitespace-nowrap">
+                    <div
+                      className="truncate-tooltip"
+                      title={event?.event_venue_address}
+                    >
+                      {event?.event_venue_address}
+                    </div>
+                  </td>
+                  <td className="py-3 px-4 whitespace-nowrap">
+                    {moment(event?.event_start_time).format("h:mm A")}
+                  </td>
+                  <td className="py-3 px-4 whitespace-nowrap">
+                    {moment(event?.event_end_time).format("h:mm A")}
+                  </td>
+                  <td className="py-3 px-4 whitespace-nowrap">
+                    {event?.estimated_number_of_attendees}
+                  </td>
+                  <td className="py-3 px-4 whitespace-nowrap">
+                    {moment(event?.event_date).format("DD MMM YYYY")}
+                  </td>
+                  <td
+                    className={`py-3 px-4 whitespace-nowrap
                   ${
                     event?.is_active === "active"
                       ? "text-green-500"
                       : "text-red-500"
                   }
                   `}
-                >
-                  {event?.is_active ? "Active" : "Inactive"}
-                </td>
-              </tr>
-            ))}
-            {events?.data?.events?.length > 0 && (
-              <EmptyTableRows totalItems={events?.data?.events.length} />
+                  >
+                    {event?.is_active ? "Active" : "Inactive"}
+                  </td>
+                </tr>
+              ))}
+            {pagination && pagination?.total > 0 && (
+              <EmptyTableRows
+                totalItems={data?.events.length || 0}
+                showType={showType}
+              />
             )}
           </tbody>
         )}
         <tfoot>
           <tr>
             <td colSpan="8">
-              <div className="w-full flex justify-between items-center bg-white py-3 px-4">
-                <ScrollMenu
-                  onNext={nextPage}
-                  onPrevious={previousPage}
-                  currentPage={events?.pagination?.currentPage}
-                  totalPages={events?.pagination?.totalPages}
-                  canGoNext={events?.pagination?.hasNextPage}
-                  canGoPrevious={events?.pagination?.hasPreviousPage}
-                />
-              </div>
-              <div className="text-right text-[11.11px]">
-                {events?.data && events?.pagination?.total}
-              </div>
+              <Pagination
+                showType={showType}
+                handleShowType={handleShowType}
+                total={pagination?.total}
+                per_page={data?.events?.length}
+                totalPages={pagination?.totalPages}
+                gotoPage={goToPage}
+                nextPage={nextPage}
+                previousPage={previousPage}
+                hasNextPage={pagination?.hasNextPage}
+                hasPreviousPage={pagination?.hasPreviousPage}
+                currentPage={pagination?.currentPage}
+              />
             </td>
           </tr>
         </tfoot>
