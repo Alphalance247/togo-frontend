@@ -111,9 +111,17 @@ export const getUserAnalyticsData = async (
     throw error;
   }
 };
-export const getPassengerData = async (token, id) => {
+export const getPassengerData = async (token, id, search, page, pageSize) => {
+  const params = {
+    search,
+    page,
+    page_size: pageSize,
+  };
+
+  console.log(params);
   try {
     const response = await api.get(`/user-analytics/${id}/order-stats/`, {
+      params,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -129,14 +137,7 @@ export const getPassengerData = async (token, id) => {
   }
 };
 
-export const getPassengerRide = async (
-  token,
-  id,
-  filter,
-  query,
-  page,
-  pageSize
-) => {
+export const getPassengerRide = async (token, id, search, page, pageSize, status) => {
   let path = `/user-analytics/${id}/rides/`;
 
   try {
@@ -144,6 +145,13 @@ export const getPassengerRide = async (
       page,
       page_size: pageSize,
     };
+    if (search) {
+      params.search = search;
+    }
+    if (status) {
+      params.ride_status = status;
+    }
+    console.log("params", params);
 
     const response = await api.get(path, {
       params,

@@ -12,11 +12,10 @@ import { formatNaira } from "@/lib/money-formatter";
 import { Pagination } from "./Pagination";
 export const PassengerRides = () => {
   const { userId } = useParams();
-  console.log(userId);
-  const [status, setStatus] = useState("completed");
+  const [status, setStatus] = useState("all");
   const [search, setSearch] = useState("");
   const { token } = useSelector((state) => state.user);
-  const [filteredRides, setFilteredRides] = useState();
+
   const {
     data,
     pagination,
@@ -29,30 +28,17 @@ export const PassengerRides = () => {
     showType,
     handleShowType,
   } = usePagination(
-    ["passengerRide", token, userId, filteredRides, search],
+    ["passengerRide", token, userId, search, status],
     (queryParams) => {
       const { page, pageSize } = queryParams;
 
-      return getPassengerRide(
-        token,
-        userId,
-        filteredRides,
-        search,
-        page,
-        pageSize
-      );
+      return getPassengerRide(token, userId, search, page, pageSize, status);
     },
     {
       initialPageSize: 10,
     }
   );
-  let rides = [];
-  if (data?.passengers) {
-    rides =
-      status === "completed"
-        ? data?.passengers?.completed_rides
-        : data?.passengers?.cancelled_rides;
-  }
+
   return (
     <div className="bg-white rounded-[11px] rounded-t-3xl pb-6">
       <table className="min-w-full">
@@ -62,33 +48,24 @@ export const PassengerRides = () => {
               <div className="flex justify-between items-center">
                 <h2 className="text-lg font-semibold">Passenger Rides</h2>
                 <div className="flex items-center gap-4">
-                   <Button
+                  <Button
                     className={`${
-                      status === ""
+                      status === "all"
                         ? "bg-[#FCF8DE] text-[#1d1d1d] shadow-transparent"
                         : "bg-white text-[#b9b9b9] "
                     } shadow-none `}
-                    onClick={() => setStatus("")}
+                    onClick={() => setStatus("all")}
                   >
-                  All
+                    All
                   </Button>
-                 <Button
-                    className={`${
-                      status === "Pending"
-                        ? "bg-[#FCF8DE] text-[#1d1d1d] shadow-transparent"
-                        : "bg-white text-[#b9b9b9] "
-                    } shadow-none `}
-                    onClick={() => setStatus("Pending")}
-                  >
-                    Pending
-                  </Button>
+
                   <Button
                     className={`${
                       status === "completed"
                         ? "bg-[#FCF8DE] text-[#1d1d1d] shadow-transparent"
                         : "bg-white text-[#b9b9b9] "
                     } shadow-none `}
-                    onClick={() => setStatus("Completed")}
+                    onClick={() => setStatus("completed")}
                   >
                     Completed
                   </Button>
@@ -126,17 +103,17 @@ export const PassengerRides = () => {
             <LoadingTableRows />
           </tbody>
         )}
-        {!isLoading && rides?.length === 0 && (
+        {!isLoading && data?.passengers?.length === 0 && (
           <tbody>
             <EmptyTableRows
-              totalItems={rides?.length || 0}
+              totalItems={data?.passengers?.length || 0}
               showType={showType}
             />
           </tbody>
         )}
-        {!isLoading && rides?.length > 0 && (
+        {!isLoading && data?.passengers?.length > 0 && (
           <tbody className="text-gray-600 text-[10.26px] font-light relative">
-            {rides?.map((ride) => (
+            {data?.passengers?.map((ride) => (
               <tr
                 key={ride?.reference}
                 className="w-full text-gray-600 text-sm leading-normal border-b border-gray-200"
@@ -156,7 +133,7 @@ export const PassengerRides = () => {
                   {ride?.route_to}
                 </td>
                 <td className="py-3 px-4 text-left whitespace-nowrap">
-                  {formatNaira(ride?.rider_price)}
+                  {formatNaira(ride?.rider_price || 0)}
                 </td>
                 <td className="py-3 px-4 text-left whitespace-nowrap">
                   {ride?.payment_type}
@@ -164,27 +141,26 @@ export const PassengerRides = () => {
               </tr>
             ))}
           </tbody>
-              )}
-              <tfoot>
-                  <tr>
-                      <td colSpan="6">
-                          <Pagination
-                              showType={showType}
-                              handleShowType={handleShowType}
-                              total={pagination?.total}
-                              per_page={rides?.length}
-                              totalPages={pagination?.totalPages}
-                              gotoPage={goToPage}
-                              nextPage={nextPage}
-                              previousPage={previousPage}
-                              hasNextPage={pagination?.hasNextPage}
-                              hasPreviousPage={pagination?.hasPreviousPage}
-                                currentPage={pagination?.currentPage}
-                          />
-
-                      </td>
-            </tr>
-              </tfoot>
+        )}
+        <tfoot>
+          <tr>
+            <td colSpan="6">
+              <Pagination
+                showType={showType}
+                handleShowType={handleShowType}
+                total={pagination?.total}
+                per_page={data?.passengers?.length}
+                totalPages={pagination?.totalPages}
+                gotoPage={goToPage}
+                nextPage={nextPage}
+                previousPage={previousPage}
+                hasNextPage={pagination?.hasNextPage}
+                hasPreviousPage={pagination?.hasPreviousPage}
+                currentPage={pagination?.currentPage}
+              />
+            </td>
+          </tr>
+        </tfoot>
       </table>
     </div>
   );
