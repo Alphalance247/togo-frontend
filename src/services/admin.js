@@ -77,10 +77,18 @@ export const getTotalRidesData = async token => {
   }
 };
 
-export const getUserAnalyticsData = async (token, order, query = null) => {
+export const getUserAnalyticsData = async (
+  token,
+  order,
+  query = null,
+  page,
+  pageSize
+) => {
   try {
     const params = {
       order,
+      page,
+      page_size: pageSize,
     };
 
     if (query) {
@@ -103,7 +111,74 @@ export const getUserAnalyticsData = async (token, order, query = null) => {
     throw error;
   }
 };
+export const getPassengerData = async (token, id) => {
+  try {
+    const response = await api.get(`/user-analytics/${id}/order-stats/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch passenger data"
+      );
+    }
+    throw error;
+  }
+};
 
+export const getPassengerRide = async (
+  token,
+  id,
+  filter,
+  query,
+  page,
+  pageSize
+) => {
+  let path = `/user-analytics/${id}/rides/`;
+
+  try {
+    const params = {
+      page,
+      page_size: pageSize,
+    };
+
+    const response = await api.get(path, {
+      params,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch passenger data"
+      );
+    }
+    throw error;
+  }
+};
+export const getPassengerActivities = async (token, id) => {
+  try {
+    const response = await api.get(`/user-analytics/activities/${id}/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch passenger data"
+      );
+    }
+    throw error;
+  }
+};
 
 export const getListOfDrivers = async (
   token,
@@ -118,18 +193,43 @@ export const getListOfDrivers = async (
       ? "/drivers/performance/"
       : "/drivers";
   try {
+    // if (order) {
+    //   path = `${path.replace("/performance", "")}/filter/?filter=${order}`;
+    // }
+    // if (query) {
+    //   path = `${path.replace("/performance", "")}/search/?q=${query}`;
+    // }
+    const params = {
+      order,
+      page: 1,
+      page_size: 10,
+    };
+    if (query) {
+      params.q = query;
+    }
     if (order) {
-      path = `${path.replace("/performance", "")}/filter/?filter=${order}`;
+      params.filter = order;
     }
     if (query) {
-      path = `${path.replace("/performance", "")}/search/?q=${query}`;
+      path = `${path + "/search/"}`;
     }
+    if (type === "performance" && query) {
+      path = `${path.replace("/performance/", "")}`;
+    }
+    if (order) {
+      path = `${path + "/filter/"}`;
+    }
+    if (type === "performance" && order) {
+      path = `${path.replace("/performance/", "")}`;
+    }
+
     const response = await api.get(path, {
+      params,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
-    console.log("response", response.data);
+
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {
@@ -208,9 +308,33 @@ export const getDriversLeaderboardList = async (token, order, query = null) => {
   }
 };
 
-export const getEventsData = async (token, order, query = null, page = 1) => {
-  let path = `/event/lists/?page=${page}`;
+export const getEventsData = async (
+  token,
+  order,
+  query = null,
+  page,
+  pageSize
+) => {
+  let path = `/event/lists/`;
   try {
+    const params = {
+      order,
+      page,
+      page_size: pageSize,
+    };
+    if (query) {
+      params.q = query;
+    }
+    if (order) {
+      params.filter = order;
+    }
+    // if (query) {
+    //   path = `${path + "/search/"}`;
+    // }
+    // if (order) {
+    //   path = `${path + "/filter/"}`;
+    // }
+
     // if (order) {
     //   path = `${path.replace("/lists", "")}/filter/?filter=${order}`;
     // }
@@ -219,10 +343,12 @@ export const getEventsData = async (token, order, query = null, page = 1) => {
     // }
 
     const response = await api.get(path, {
+      params,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
+
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {

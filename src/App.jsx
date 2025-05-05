@@ -75,17 +75,20 @@ import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
 import Dashboard from "./pages/admin/dashboard/Dashboard";
 import Permission from "./pages/admin/dashboard/Permission";
 import UserAnalytics from "./pages/admin/dashboard/UserAnalytics";
+import PassengerProfile from "./pages/admin/dashboard/PassengerProfile";
 import FinancialAnalytics from "./pages/admin/dashboard/FinancialAnalytics";
 import DriverAnalytics from "./pages/admin/dashboard/DriverAnalytics";
 import OperationMetrics from "./pages/admin/dashboard/OperationMetrics";
 import Reports from "./pages/admin/dashboard/Reports";
 import PromptCards from "./pages/admin/dashboard/PromptCards";
+import SetPrompt from "./pages/admin/dashboard/SetPrompt";
 import EmailAds from "./pages/admin/dashboard/EmailAds";
 import DriverProfile from "./pages/admin/dashboard/DriverProfile";
 import Leaderboard from "./pages/admin/dashboard/Leaderboard";
 import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
 import TotalRides from "./pages/admin/dashboard/TotalRides";
 import AdminEvents from "./pages/admin/dashboard/AdminEvents";
+
 // import PromptCart from "./pages/admin/dashboard/PromptCards";
 
 import EditProfile from "./pages/common/EditProfile";
@@ -334,7 +337,14 @@ const App = () => {
             </ProtectedRoute>
           }
         />
-
+        <Route
+          path="/admin/user-analytics/:userId"
+          element={
+            <ProtectedRoute role="admin">
+              <PassengerProfile />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/admin/financial-analytics"
           element={
@@ -402,6 +412,14 @@ const App = () => {
           element={
             <ProtectedRoute role="admin">
               <PromptCards />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/prompt-cards/set-prompt"
+          element={
+            <ProtectedRoute role="admin">
+              <SetPrompt />
             </ProtectedRoute>
           }
         />

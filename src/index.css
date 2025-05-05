@@ -449,6 +449,42 @@ input[type="password"]::-ms-reveal {
   max-width: 300px; /* Adjust tooltip width as needed */
 }
 
+
+/* Custom checkbox */
+/* Custom checkbox */
+.custom-checkbox {
+  appearance: none; /* Remove default checkbox styling */
+  width: 24px;
+  height: 24px;
+  border: 2px solid #ccc; /* Default border */
+  border-radius: 4px; /* Rounded corners */
+  background-color: #fff; /* Default background */
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+}
+
+/* Style for the checkbox when checked */
+.custom-checkbox:checked {
+  background-color: #fcf8de; /* Light yellow background */
+  border-color: #fbbf24; /* Match border with background */
+}
+
+/* Add a yellow checkmark when checked */
+.custom-checkbox:checked::before {
+  content: "✔"; /* Checkmark */
+  display: block;
+  color: #fbbf24; /* Yellow checkmark */
+  font-size: 20px;
+  text-align: center;
+  line-height: 20px; /* Center the checkmark */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

@@ -13,6 +13,8 @@ import LoadingTableRows from "./LoadingTableRows";
 import EmptyTableRows from "./EmptyTableRows";
 import { formatLastLogin } from "@/utils";
 import SearchPopover from "./SearchPopover";
+import { usePagination } from "@/hooks/useQueryPagination";
+import { Pagination } from "./Pagination";
 
 const ListOfDrivers = () => {
   const navigate = useNavigate();
@@ -20,22 +22,32 @@ const ListOfDrivers = () => {
   const [query, setQuery] = useState("");
   const [order, setOrder] = useState("");
   const [type, setType] = useState("drivers");
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["driversData", order, query, type],
-    queryFn: () => getListOfDrivers(token, order, query, type),
-  });
-
-  let drivers = [];
-
-  if (data) {
-    if (data?.data?.drivers) {
-      if (data?.data?.drivers?.results) {
-        drivers = data?.data?.drivers?.results;
-      } else {
-        drivers = data?.data?.drivers;
-      }
+  const {
+    data,
+    pagination,
+    isLoading,
+    isError,
+    error,
+    nextPage,
+    previousPage,
+    goToPage,
+    changePageSize,
+    showType,
+    handleShowType,
+  } = usePagination(
+    ["drivers", token, order, query, type],
+    (queryParams) => {
+      const { page, pageSize } = queryParams;
+      return getListOfDrivers(token, order, query, type, page, pageSize);
+    },
+    {
+      initialPageSize: 10,
+      // queryOptions: {
+      //   keepPreviousData: true,
+      //   staleTime: 5 * 60 * 1000,
+      // },
     }
-  }
+  );
 
   // const drivers = [
   //   {
@@ -195,9 +207,6 @@ const ListOfDrivers = () => {
   //     numberOfSeats: 10,
   //   },
   // ];
-  console.log("Drivers", drivers);
-  const { currentItems, currentPage, totalPages, handleNext, handlePrevious } =
-    useScrollPagination(drivers, data?.pagination?.per_page);
 
   return (
     <div>
@@ -209,7 +218,7 @@ const ListOfDrivers = () => {
                 <div className="flex gap-4 items-end">
                   <h2 className="text-lg font-semibold">List of drivers</h2>
                   <p className="text-green-400 text-[10px]">
-                    {data && data.data?.summary?.active_drivers} active
+                    {data && data.summary?.active_drivers} active
                   </p>
                 </div>
                 <div className="flex items-center gap-1">
@@ -282,8 +291,8 @@ const ListOfDrivers = () => {
         )}
         {!isLoading && (
           <tbody className="text-gray-600 text-[10.26px] font-light relative">
-            {currentItems.length > 0 ? (
-              currentItems.map((driver) => (
+            {data?.drivers?.length > 0 ? (
+              data?.drivers?.map((driver) => (
                 <tr
                   key={driver.id}
                   className="border-b border-gray-200 hover:bg-gray-100 cursor-pointer"
@@ -335,8 +344,11 @@ const ListOfDrivers = () => {
               </div>
             )}
 
-            {currentItems.length > 0 && (
-              <EmptyTableRows totalItems={currentItems.length} />
+            {pagination && pagination?.total > 0 && (
+              <EmptyTableRows
+                totalItems={data?.drivers?.length || 0}
+                showType={showType}
+              />
             )}
           </tbody>
         )}
@@ -344,7 +356,20 @@ const ListOfDrivers = () => {
         <tfoot>
           <tr>
             <td colSpan="8">
-              <div className="w-full flex justify-between items-center bg-white py-3 px-4">
+              <Pagination
+                showType={showType}
+                handleShowType={handleShowType}
+                total={pagination?.total}
+                per_page={data?.drivers?.length}
+                totalPages={pagination?.totalPages}
+                gotoPage={goToPage}
+                nextPage={nextPage}
+                previousPage={previousPage}
+                hasNextPage={pagination?.hasNextPage}
+                hasPreviousPage={pagination?.hasPreviousPage}
+                currentPage={pagination?.currentPage}
+              />
+              {/*<div className="w-full flex justify-between items-center bg-white py-3 px-4">
                 <ScrollMenu
                   onNext={handleNext}
                   onPrevious={handlePrevious}
@@ -354,7 +379,7 @@ const ListOfDrivers = () => {
                 <div className="text-right text-[11.11px]">
                   {data && data.data?.summary?.total_drivers} results
                 </div>
-              </div>
+              </div>*/}
             </td>
           </tr>
         </tfoot>
