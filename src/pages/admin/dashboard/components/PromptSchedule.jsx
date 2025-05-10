@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -19,17 +18,26 @@ import {
 import * as LucideIcons from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
-export default function PromptSchedule() {
-  const [startDate, setStartDate] = useState(new Date());
-  const [endDate, setEndDate] = useState(new Date());
-  const [hasEndDate, setHasEndDate] = useState(true);
-  const [time, setTime] = useState("09:00");
-  const [inactivityHours, setInactivityHours] = useState(0);
-  const [inactivityOption, setInactivityOption] = useState("time");
-  const [frequency, setFrequency] = useState("rush_hour");
-
+export default function PromptSchedule({
+  startDate,
+  setStartDate,
+  endDate,
+  setEndDate,
+  hasEndDate,
+  setHasEndDate,
+  startTime,
+  setStartTime,
+  endTime,
+  setEndTime,
+  inactivityHours,
+  setInactivityHours,
+  timeOption,
+  setTimeOption,
+  frequency,
+  setFrequency,
+}) {
   return (
-    <div className="w-full max-w-md p-6 space-y-8 bg-white rounded-lg">
+    <div className="w-full max-w-md space-y-8 bg-white rounded-lg">
       <h2 className="text-xl font-medium text-gray-700">Schedule</h2>
 
       <div className="space-y-6">
@@ -90,6 +98,7 @@ export default function PromptSchedule() {
                       selected={endDate}
                       onSelect={setEndDate}
                       initialFocus
+                      disabled={(date) => date < startDate}
                     />
                   </PopoverContent>
                 </Popover>
@@ -110,46 +119,55 @@ export default function PromptSchedule() {
         </div>
 
         {/* Time Selection */}
-        <div className="space-y-2">
+        <div className="space-y-4">
           <p className="text-sm font-medium text-gray-700">Time</p>
           <RadioGroup
             className="flex flex-col space-y-4"
-            value={inactivityOption}
-            onValueChange={setInactivityOption}
+            value={timeOption}
+            onValueChange={setTimeOption}
           >
             <div className="flex items-center space-x-2">
               <RadioGroupItem
-                value="time"
-                id="time"
+                value="specific"
+                id="specific"
                 className="h-5 w-5 border-yellow-500 text-yellow-500"
               />
-              <Input
-                type="time"
-                value={time}
-                onChange={(e) => setTime(e.target.value)}
-                className="w-full bg-gray-100"
-              />
+              <div className="flex items-center space-x-2">
+                <Input
+                  type="time"
+                  value={startTime}
+                  onChange={(e) => setStartTime(e.target.value)}
+                  className="w-32 bg-gray-100"
+                />
+                <span className="text-gray-700">to</span>
+                <Input
+                  type="time"
+                  value={endTime}
+                  onChange={(e) => setEndTime(e.target.value)}
+                  className="w-32 bg-gray-100"
+                />
+              </div>
             </div>
 
             <div className="flex items-center space-x-2">
               <RadioGroupItem
-                value="after"
-                id="after"
+                value="inactivity"
+                id="inactivity"
                 className="h-5 w-5 border-gray-200"
               />
-              <Label htmlFor="after" className="font-medium text-gray-700">
-                After
-              </Label>
-              <Input
-                type="number"
-                value={inactivityHours}
-                onChange={(e) =>
-                  setInactivityHours(parseInt(e.target.value) || 0)
-                }
-                className="w-16 h-8 bg-gray-100"
-                disabled={inactivityOption !== "after"}
-              />
-              <span className="text-gray-700">hours of inactivity</span>
+              <div className="flex items-center space-x-2">
+                <span className="text-gray-700">After</span>
+                <Input
+                  type="number"
+                  value={inactivityHours}
+                  onChange={(e) =>
+                    setInactivityHours(parseInt(e.target.value) || 0)
+                  }
+                  className="w-16 h-8 bg-gray-100"
+                  disabled={timeOption !== "inactivity"}
+                />
+                <span className="text-gray-700">hours of inactivity</span>
+              </div>
             </div>
           </RadioGroup>
         </div>
@@ -164,7 +182,9 @@ export default function PromptSchedule() {
             <SelectContent>
               <SelectItem value="rush_hour">Rush hour</SelectItem>
               <SelectItem value="daytime">Daytime</SelectItem>
-              <SelectItem value="evening_rush_hour">Evening Rush Hour</SelectItem>
+              <SelectItem value="evening_rush_hour">
+                Evening Rush Hour
+              </SelectItem>
               <SelectItem value="night_safety">Night Safety</SelectItem>
             </SelectContent>
           </Select>

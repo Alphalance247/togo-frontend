@@ -5,6 +5,8 @@ import { useSelector } from "react-redux";
 import { getPromptsNotifications } from "@/services/admin";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+
 function PromptCards() {
   const { token } = useSelector((state) => state.user);
   const {
@@ -16,6 +18,24 @@ function PromptCards() {
     queryKey: ["notifications"],
     queryFn: () => getPromptsNotifications(token),
   });
+
+  const [recipientType, setRecipientType] = useState("all");
+  const [filterNotifications, setFilterNotifications] = useState([]);
+  const filterByRecipientType = (type) => {
+    if (type === "all") {
+      setFilterNotifications(notifications);
+    } else {
+      const filtered = notifications.filter(
+        (notification) => notification.recipient === type
+      );
+      setFilterNotifications(filtered);
+    }
+  };
+  const handleRecipientTypeChange = (type) => {
+    console.log(type);
+    setRecipientType(type);
+    filterByRecipientType(type);
+  };
   return (
     <div>
       <Layout
@@ -33,60 +53,70 @@ function PromptCards() {
             </Link>
           </div>
           <div className="flex space-x-4 mb-4">
-            <button className="text-yellow-500 border-b-2 border-yellow-500">
+            <button
+              onClick={() => handleRecipientTypeChange("all")}
+              className={`${
+                recipientType === "all"
+                  ? "text-yellow-500 border-b-2 border-yellow-500"
+                  : "text-gray-500"
+              }`}
+            >
               All
             </button>
-            <button className="text-gray-500">Passengers</button>
-            <button className="text-gray-500">Drivers</button>
+            <button
+              onClick={() => handleRecipientTypeChange("passenger")}
+              className={`${
+                recipientType === "passenger"
+                  ? "text-yellow-500 border-b-2 border-yellow-500"
+                  : "text-gray-500"
+              }`}
+            >
+              Passengers
+            </button>
+            <button
+              onClick={() => handleRecipientTypeChange("driver")}
+              className={`${
+                recipientType === "driver"
+                  ? "text-yellow-500 border-b-2 border-yellow-500"
+                  : "text-gray-500"
+              }`}
+            >
+              Drivers
+            </button>
           </div>
           <main>
-            <div className="space-y-4">
+            {isLoading && <p>Loading...</p>}
+            {isError && (
+              <p className="text-red-500">
+                Error fetching notifications: {error.message}
+              </p>
+            )}
+            {/* Notification List */}
+            {/* Empty notification list */}
+            {!isLoading && filterNotifications?.length === 0 && (
+              <p className="text-gray-500">
+                No notifications available{" "}
+                {recipientType !== "all" ? `for ${recipientType}` : ""}.
+              </p>
+            )}
+            {/* Notification Items */}
+
+            <ul className="space-y-4">
               {/* Notification Items */}
-              {[
-                {
-                  title: "Need a Ride?",
-                  message:
-                    "If you need a ride this late, go online now. Our drivers are ready to get you to your destination safely.",
-                  time: "9pm on weekends",
-                },
-                {
-                  title: "Time for a Break",
-                  message:
-                    "Hi [Passenger], you've been online for a while. Consider going offline to avoid other passengers booking a ride with you.",
-                  time: "After 2 hours of inactivity",
-                },
-                {
-                  title: "Peak Hours Alert: Go Online Now!",
-                  message:
-                    "Hi [Driver], it's peak hours and ride requests are high. Go online now to maximize your earnings!",
-                  time: "Peak hours every weekday",
-                },
-                {
-                  title: "Weather Alert: Ride Together",
-                  message:
-                    "Hi [Passenger], bad weather can make rides scarce. Consider pairing with other passengers to ensure you get a ride quickly and stay safe.",
-                  time: "Significant weather changes",
-                },
-                {
-                  title: "Weekend Rush",
-                  message:
-                    "Weekends are busy with high ride demand. Go online now to make the most of your weekend and boost your earnings!",
-                  time: "Peak hours every weekend",
-                },
-              ].map((notification, index) => (
+              {filterNotifications?.map((notification, index) => (
                 <div key={index}>
                   <div className="flex justify-between items-center p-4 bg-white rounded-lg w-full">
                     <div className="flex-1">
                       <h3 className="font-semibold text-[13.33px]">
-                        {notification.title}
+                        {notification.headline}
                       </h3>
                       <p className="text-gray-500 text-[11.33px]">
-                        {notification.message}
+                        {notification.body}
                       </p>
                     </div>
                     <div className="w-[200px] text-center">
                       <span className="bg-gray-100 text-gray-700 px-3 py-1 rounded-lg whitespace-nowrap text-[13.33px]">
-                        {notification.time}
+                        {notification?.frequency.replace("_", " ")}
                       </span>
                     </div>
                     <div className="w-[100px] flex justify-end space-x-4">
@@ -97,7 +127,7 @@ function PromptCards() {
                   <hr className="my-2" />
                 </div>
               ))}
-            </div>
+            </ul>
           </main>
         </div>
       </Layout>

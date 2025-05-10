@@ -203,7 +203,38 @@ const LeaderboardModal = ({ onClose, openModal }) => {
                   key={driver.id}
                   className="text-[11.11px] px-6 text-[#1D1E1D] border-b border-[#E2E2E2] "
                 >
-                  <td className="py-2 pl-6 text-left ">{index + 1}</td>
+                  <td className="py-2 pl-6 text-left ">
+                    <div className="flex items-center gap-1">
+                      {Math.floor(data?.data?.drivers.length / 2) > index ? (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                        >
+                          <path
+                            d="M12.4532 9.32048L10.3132 7.18048L9.00655 5.86715C8.45322 5.31382 7.55322 5.31382 6.99988 5.86715L3.54655 9.32048C3.09322 9.77381 3.41988 10.5471 4.05322 10.5471H7.79322H11.9466C12.5866 10.5471 12.9066 9.77381 12.4532 9.32048Z"
+                            fill="#28A72E"
+                          />
+                        </svg>
+                      ) : (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                        >
+                          <path
+                            d="M11.9465 5.45312H7.79316H4.05317C3.41317 5.45312 3.09317 6.22646 3.5465 6.67979L6.99983 10.1331C7.55317 10.6865 8.45317 10.6865 9.0065 10.1331L10.3198 8.81979L12.4598 6.67979C12.9065 6.22646 12.5865 5.45312 11.9465 5.45312Z"
+                            fill="#C30F0F"
+                          />
+                        </svg>
+                      )}
+                      {index + 1}
+                    </div>
+                  </td>
                   <td className="py-2 text-left">
                     <div className="flex items-center gap-2">
                       <img
