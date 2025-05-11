@@ -6,51 +6,97 @@ import { distanceCoveredIcon } from "@assets";
 import { MdAccessTime } from "react-icons/md";
 import { FaCheckDouble } from "react-icons/fa6";
 import { Link, useParams } from "react-router-dom";
+import { formatNaira } from "@/lib/money-formatter";
 
+export default function DriverProfileCard({ props }) {
+  const { driverId } = useParams();
+  console.log(props);
+  const {
+    user_picture,
+    full_name,
+    vehicle,
+    email,
+    phone_no,
+    state,
+    lga,
+    online_status,
+    total_trips,
+    total_income,
+  } = props;
 
-export default function DriverProfileCard() {
-    const { driverId } = useParams();
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins grid grid-cols-2 md:grid-cols-4 gap-4">
       <div className="flex gap-8 col-span-1 md:col-span-2">
         <div className="flex gap-4">
-          <div className="relative">
-            <img
-              src={Head}
-              width={120}
-              height={120}
-              className="rounded-[4px]"
-              alt=""
-            />
-            <div className="absolute -right-2 bottom-20 w-[26px] h-[26px] rounded-full bg-[#28A72E] border-[3px] border-[#F3F3F3]"></div>
+          <div className="relative w-[120px] h-[120px] ">
+            {user_picture ? (
+              <img
+                src={user_picture}
+                className="w-full h-full object-fit rounded-[4px]"
+                alt={full_name}
+              />
+            ) : (
+              <img
+                src={Head}
+                width={120}
+                height={120}
+                className="rounded-[4px]"
+                alt=""
+              />
+            )}
+
+            <div
+              className={`absolute -right-2 bottom-0 z-40 w-[26px] h-[26px] rounded-full ${
+                online_status === true ? "bg-[#28A72E]" : "bg-[#F3F3F3]"
+              } border-[3px] border-[#F3F3F3]`}
+            ></div>
           </div>
           <div className="mt-4">
-            <p className="text-[13.33px] text-[#1D1E1D]">Babatunde Williams</p>
-            <p className="text-[9.26px] text-[#B9B9B9]">
-              babatundewilliams@email.com
-            </p>
-            <p className="text-[9.26px] text-[#B9B9B9]">+234 12 345 678</p>
+            {full_name && (
+              <p className="text-[13.33px] text-[#1D1E1D]">{full_name}</p>
+            )}
+            {email && <p className="text-[9.26px] text-[#B9B9B9]">{email}</p>}
+            {phone_no && (
+              <p className="text-[9.26px] text-[#B9B9B9]">{phone_no}</p>
+            )}
             <div className="mt-4 flex gap-1 text-[10px] items-center">
               <MapPin className="h-4 w-4 fill-black stroke-white" />
-              <p>Lagos</p>
+              {state && (
+                <p>
+                  {lga}, {state}
+                </p>
+              )}
             </div>
           </div>
         </div>
         <div>
-          <div className="bg-[#F3F3F3] w-[113px] h-[72px] rounded-[10px] pt-1">
-            <img src={Car} alt="" className="mx-auto" />
-            <p className="text-[9.26px] text-center mt-1">Toyoto Camry</p>
-            <p className="text-[7px] text-[#B09E19] text-center">4 seats</p>
-          </div>
+          {vehicle && (
+            <div className="bg-[#F3F3F3] flex flex-col justify-center items-center w-[113px] h-[72px] rounded-[10px] py-2">
+              {vehicle?.car_pic ? (
+                <img
+                  src={vehicle?.car_pic}
+                  height={60}
+                  width={60}
+                  alt={vehicle?.plate_no}
+                />
+              ) : (
+                <img src={Car} alt="" className="mx-auto" />
+              )}
+              <p className="text-[9.26px] text-center mt-1">{vehicle?.brand}</p>
+              <p className="text-[7px] text-[#B09E19] text-center">
+                {vehicle?.seat_cap} seat{vehicle?.seat_cap > 1 ? "s" : ""}
+              </p>
+            </div>
+          )}
 
-          <div className="flex gap-2 mt-4 items-center">
+          {/* <div className="flex gap-2 mt-4 items-center">
             <img src={distanceCoveredIcon} alt="" />
             <div>
               <p className="text-[11.11px] text-[#343434]">32 km</p>
               <p className="text-[7px] text-[#b1b1b1]">Distance Covered</p>
             </div>
-          </div>
-          <div className="flex gap-2 mt-4 items-center">
+          </div> */}
+          {/* <div className="flex gap-2 mt-4 items-center">
             <MdAccessTime
               size={20}
               className="text-[#4f4e4e] bg-[#F8F1BA] rounded-lg"
@@ -59,7 +105,7 @@ export default function DriverProfileCard() {
               <p className="text-xs text-[#343434]">28hr 40mins</p>
               <p className="text-[7px] text-[#b1b1b1]">Time active</p>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -130,7 +176,11 @@ export default function DriverProfileCard() {
       <div>
         <div className="bg-[#F3F3F3] w-[172px] h-[72px] rounded-[10px] flex justify-between p-4">
           <div>
-            <p className="text-[#343434] font-bold text-[13.33px]">129</p>
+            {total_trips && (
+              <p className="text-[#343434] font-bold text-[13.33px]">
+                {total_trips}
+              </p>
+            )}
             <p className="text-[#343434] text-[9.26px]">Rides Completed</p>
           </div>
           <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
@@ -140,22 +190,26 @@ export default function DriverProfileCard() {
 
         <div>
           <p className="text-[#B9B9B9] text-[11.11px] mt-3">Total Earnings</p>
-
+          {/* 
           <div className="flex gap-4 items-center">
             <div className="bg-[#F3F3F3] w-[90px] h-[24px] rounded-[4px] flex justify-between items-center p-2 mt-2">
               <p className="text-[#343434] text-[10px]">Bonuses</p>
             </div>
             <p className="text-[14.33px] text-[#1D1E1D] mt-[10px]">12k</p>
-          </div>
+          </div> */}
 
           <div className="flex gap-4 items-center">
             <div className="bg-[#F8F1BA] w-[183px] h-[24px] rounded-[4px] flex justify-between items-center p-2 mt-2">
               <p className="text-[#343434] text-[10px]">Ride Fares</p>
             </div>
-            <p className="text-[14.33px] text-[#695E0F] mt-[10px]">32k</p>
+            <p className="text-[14.33px] text-[#695E0F] mt-[10px]">
+              {total_income ? formatNaira(total_income) : "0.00"}
+            </p>
           </div>
           <p className="text-end text-[13.33px] mt-4 text-[#8C7E14] mr-3">
-            <Link to={`/admin/driver-analytics/${driverId}/all-rides`}>See all rides</Link>
+            <Link to={`/admin/driver-analytics/${driverId}/all-rides`}>
+              See all rides
+            </Link>
           </p>
         </div>
       </div>

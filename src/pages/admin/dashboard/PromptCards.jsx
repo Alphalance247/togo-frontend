@@ -1,8 +1,21 @@
 import React from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { Layout } from "./components";
-
+import { useSelector } from "react-redux";
+import { getPromptsNotifications } from "@/services/admin";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 function PromptCards() {
+  const { token } = useSelector((state) => state.user);
+  const {
+    data: notifications,
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["notifications"],
+    queryFn: () => getPromptsNotifications(token),
+  });
   return (
     <div>
       <Layout
@@ -12,7 +25,12 @@ function PromptCards() {
         <div className="p-8 bg-white w-[990px] h-[780px] poppins rounded-lg">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-semibold">Scheduled Notifications</h2>
-            <button className="text-yellow-500">Set up a prompt card</button>
+            <Link
+              to={"/admin/prompt-cards/set-prompt"}
+              className="text-yellow-500"
+            >
+              Set up a prompt card
+            </Link>
           </div>
           <div className="flex space-x-4 mb-4">
             <button className="text-yellow-500 border-b-2 border-yellow-500">

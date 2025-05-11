@@ -8,7 +8,7 @@ import {
   FaCogs,
   FaFileAlt,
 } from "react-icons/fa";
-import { MdSecurity, MdOutlineMarkEmailUnread } from "react-icons/md";
+import { MdSecurity, MdOutlineMarkEmailUnread, MdEvent } from "react-icons/md";
 import { TbBrandGoogleAnalytics } from "react-icons/tb";
 import { BsCardText } from "react-icons/bs";
 
@@ -43,6 +43,11 @@ function Sidebar() {
       name: "Reports",
       icon: <TbBrandGoogleAnalytics />,
       path: "/admin/reports",
+    },
+    {
+      name: "Events",
+      icon: <MdEvent />,
+      path: "/admin/events",
     },
     { name: "Prompt Cards", icon: <BsCardText />, path: "/admin/prompt-cards" },
     {

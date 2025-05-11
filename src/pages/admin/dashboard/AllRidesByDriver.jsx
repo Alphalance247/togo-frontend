@@ -1,8 +1,13 @@
-import React from "react";
-import { Layout } from "./components";
+import React, { useState } from "react";
+import { Layout, SearchPopover } from "./components";
 import Funnel from "../../../../assets/Funnel.png";
-import { CiSearch } from "react-icons/ci";
-
+import { useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
+import { getDriverRide } from "@/services/admin";
+import LoadingTableRows from "./components/LoadingTableRows";
+import { Pagination } from "./components/Pagination";
+import EmptyTableRows from "./components/EmptyTableRows";
+import usePagination from "@mui/material/usePagination/usePagination";
 const AllRidesByDriver = () => {
   const rides = [
     {
@@ -126,6 +131,35 @@ const AllRidesByDriver = () => {
       status: "Completed",
     },
   ];
+  const { token } = useSelector((state) => state.user);
+  const { driverId } = useParams();
+  const [filter, setFilter] = useState("");
+  const [query, setQuery] = useState("");
+  const {
+    data,
+    pagination,
+    isLoading,
+    isError,
+    error,
+    nextPage,
+    previousPage,
+    goToPage,
+    showType,
+    handleShowType,
+  } = usePagination(
+    ["allRidesByDriver", token, driverId, filter, query],
+    (queryParams) => {
+      const { page, pageSize } = queryParams;
+      return getDriverRide(token, driverId, filter, query, page, pageSize);
+    },
+    {
+      initialPageSize: 10,
+      queryOptions: {
+        keepPreviousData: true,
+        staleTime: 5 * 60 * 1000,
+      },
+    }
+  );
   return (
     <div>
       <Layout
@@ -140,12 +174,16 @@ const AllRidesByDriver = () => {
                   <h2 className="text-lg font-semibold">Rides</h2>
 
                   <div className="flex items-center gap-5">
-                    <select className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10">
+                    <select
+                      onChange={(e) => setFilter(e.target.value.toLowerCase())}
+                      className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10"
+                    >
                       <option>Recent</option>
                       <option>Older</option>
                     </select>
-                    <div>
-                      <CiSearch className="w-7 h-7 text-[#B1B1B1]" />
+                    <div className="relative">
+                      <SearchPopover query={query} setQuery={setQuery} />
+                      {/* <CiSearch className="w-7 h-7 text-[#B1B1B1]" /> */}
                     </div>
                     <div>
                       <img src={Funnel} alt="" />
@@ -157,19 +195,15 @@ const AllRidesByDriver = () => {
             <tr className="w-full text-gray-300 uppercase text-[8.11px] leading-normal">
               <th className="py-3 px-4 text-left whitespace-nowrap">Ride ID</th>
               <th className="py-3 px-4 text-left whitespace-nowrap">Date</th>
-              <th className="py-3 px-4 text-left whitespace-nowrap">
-                Pick-up
-              </th>
+              <th className="py-3 px-4 text-left whitespace-nowrap">Pick-up</th>
               <th className="py-3 px-4 text-left whitespace-nowrap">
                 Drop-off
               </th>
-              
+
               <th className="py-3 px-4 text-left whitespace-nowrap">
                 Ride Type
               </th>
-              <th className="py-3 px-4 text-left whitespace-nowrap">
-                Payment
-              </th>
+              <th className="py-3 px-4 text-left whitespace-nowrap">Payment</th>
               <th className="py-3 px-4 text-left whitespace-nowrap">
                 Vehicle Type
               </th>
@@ -178,54 +212,88 @@ const AllRidesByDriver = () => {
               </th>
             </tr>
           </thead>
-          <tbody className="text-gray-600 text-[10.26px] font-light">
-            {rides.map((rider, index) => (
-              <tr
-                key={index}
-                className="border-b border-gray-200 hover:bg-gray-100"
-              >
-                <td className="py-2 px-4 text-left whitespace-nowrap">
-                  {rider.id}
-                </td>
-                <td className="py-2 px-4 text-left whitespace-nowrap">
-                  <div>{rider.rideDate.date}</div>
-                  <div>{rider.rideDate.time}</div>
-                </td>
-                <td className="py-2 px-4 text-left whitespace-nowrap">
-                  {rider.pickup}
-                </td>
-                <td className="py-2 px-4 text-left whitespace-nowrap">
-                  {rider.dropOff}
-                </td>
-                <td className="py-2 px-4 text-left whitespace-nowrap">
-                  {rider.rideType}
-                </td>
-                <td className="py-2 px-4 text-left whitespace-nowrap">
-                  {rider.payment}
-                </td>
-                <td className="py-2 px-4 text-left whitespace-nowrap">
-                  {rider.vehicleType}
-                </td>
-                <td
-                  className={`px-4 text-center  h-[20px] whitespace-nowrap`}
+          {isLoading && (
+            <tbody>
+              <LoadingTableRows />
+            </tbody>
+          )}
+          <tbody className="text-gray-600 text-[10.26px] font-light relative">
+            {data?.drivers?.orders.length > 0 ? (
+              data?.drivers?.orders.map((rider, index) => (
+                <tr
+                  key={index}
+                  className="border-b border-gray-200 hover:bg-gray-100"
                 >
-                  <p className={`h-7 w-[70px] rounded-lg flex items-center justify-center ${
-                    rider.status === "Completed" ? "bg-[#DFF5E0] text-[#218B26]" : "bg-[#FCF8DE] text-[#B09E19]"
-                  }`} >{rider.status}</p>
-                </td>
-              </tr>
-            ))}
+                  <td className="py-2 px-4 text-left whitespace-nowrap">
+                    {rider?.id}
+                  </td>
+                  <td className="py-2 px-4 text-left whitespace-nowrap">
+                    {rider?.order_datetime}
+                    {/* <div>{rider.r}</div>
+                    <div>{rider.rideDate.time}</div> */}
+                  </td>
+                  <td className="py-2 px-4 text-left whitespace-nowrap">
+                    {rider?.route_from}
+                  </td>
+                  <td className="py-2 px-4 text-left whitespace-nowrap">
+                    {rider?.route_to}
+                  </td>
+                  <td className="py-2 px-4 text-left whitespace-nowrap">
+                    {/* What is for ride_type */}
+                    {rider?.rideType}
+                  </td>
+                  <td className="py-2 px-4 text-left whitespace-nowrap">
+                    {rider?.ride_price}
+                  </td>
+                  <td className="py-2 px-4 text-left whitespace-nowrap">
+                    {rider?.vehicle?.type}
+                  </td>
+                  <td
+                    className={`px-4 text-center  h-[20px] whitespace-nowrap`}
+                  >
+                    <p
+                      className={`h-7 w-[70px] rounded-lg flex items-center justify-center ${
+                        rider.status === "Completed"
+                          ? "bg-[#DFF5E0] text-[#218B26]"
+                          : "bg-[#FCF8DE] text-[#B09E19]"
+                      }`}
+                    >
+                      {rider?.rider_order_status}
+                    </p>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <div className="absolute top-0 bottom-0 right-0 left-0 flex items-center justify-center text-gray-500">
+                <p className="text-[20px] text-center w-full font-normal">
+                  No data available
+                </p>
+              </div>
+            )}
+            {pagination && pagination?.total > 0 && (
+              <EmptyTableRows
+                totalItems={data?.drivers?.orders.length}
+                showType={showType}
+              />
+            )}
           </tbody>
 
           <tfoot>
             <tr>
               <td colSpan="8">
-                <div className="w-full flex justify-between items-center bg-white py-3 px-4">
-                  <button className="border border-gray-300 rounded-lg p-2 text-sm">
-                    Scroll
-                  </button>
-                  <div className="text-right text-[11.11px]">1902 results</div>
-                </div>
+                <Pagination
+                  showType={showType}
+                  handleShowType={handleShowType}
+                  total={pagination?.total}
+                  per_page={data?.drivers?.orders.length}
+                  totalPages={pagination?.totalPages}
+                  gotoPage={goToPage}
+                  nextPage={nextPage}
+                  previousPage={previousPage}
+                  hasNextPage={pagination?.hasNextPage}
+                  hasPreviousPage={pagination?.hasPreviousPage}
+                  currentPage={pagination?.currentPage}
+                />
               </td>
             </tr>
           </tfoot>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 // import Search from "@/assets/search-normal.png";
 import Funnel from "@assets/Funnel.png";
 import { CiSearch } from "react-icons/ci";
@@ -12,21 +12,42 @@ import ScrollMenu from "./ScrollMenu";
 import LoadingTableRows from "./LoadingTableRows";
 import EmptyTableRows from "./EmptyTableRows";
 import { formatLastLogin } from "@/utils";
+import SearchPopover from "./SearchPopover";
+import { usePagination } from "@/hooks/useQueryPagination";
+import { Pagination } from "./Pagination";
 
 const ListOfDrivers = () => {
   const navigate = useNavigate();
   const { token } = useSelector((state) => state.user);
-
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["driversData"],
-    queryFn: () => getListOfDrivers(token),
-  });
-
-  let drivers = [];
-
-  if (data) {
-    drivers = data.drivers;
-  }
+  const [query, setQuery] = useState("");
+  const [order, setOrder] = useState("");
+  const [type, setType] = useState("drivers");
+  const {
+    data,
+    pagination,
+    isLoading,
+    isError,
+    error,
+    nextPage,
+    previousPage,
+    goToPage,
+    changePageSize,
+    showType,
+    handleShowType,
+  } = usePagination(
+    ["drivers", token, order, query, type],
+    (queryParams) => {
+      const { page, pageSize } = queryParams;
+      return getListOfDrivers(token, order, query, type, page, pageSize);
+    },
+    {
+      initialPageSize: 10,
+      // queryOptions: {
+      //   keepPreviousData: true,
+      //   staleTime: 5 * 60 * 1000,
+      // },
+    }
+  );
 
   // const drivers = [
   //   {
@@ -187,9 +208,6 @@ const ListOfDrivers = () => {
   //   },
   // ];
 
-  const { currentItems, currentPage, totalPages, handleNext, handlePrevious } =
-    useScrollPagination(drivers);
-
   return (
     <div>
       <table className="min-w-full bg-white rounded-[11px] ">
@@ -199,27 +217,49 @@ const ListOfDrivers = () => {
               <div className="flex justify-between items-center">
                 <div className="flex gap-4 items-end">
                   <h2 className="text-lg font-semibold">List of drivers</h2>
-                  <p className="text-green-400 text-[10px]">{data && data.summary.active_drivers} active</p>
+                  <p className="text-green-400 text-[10px]">
+                    {data && data.summary?.active_drivers} active
+                  </p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <Button className="bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]">
+                  <Button
+                    onClick={() => setType("drivers")}
+                    className={
+                      type === "drivers"
+                        ? "bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]"
+                        : "bg-transparent shadow-transparent  text-[#B9B9B9] border-none outline-none hover:bg-[#FCF8DE]"
+                    }
+                  >
                     Profile
                   </Button>
-                  <Button className="bg-transparent shadow-transparent  text-[#B9B9B9] border-none outline-none hover:bg-[#FCF8DE]">
+                  <Button
+                    onClick={() => setType("performance")}
+                    className={
+                      type === "performance"
+                        ? "bg-[#FCF8DE] text-[#1D1E1D] hover:bg-[#FFF]"
+                        : "bg-transparent shadow-transparent  text-[#B9B9B9] border-none outline-none hover:bg-[#FCF8DE]"
+                    }
+                    // className="bg-transparent shadow-transparent  text-[#B9B9B9] border-none outline-none hover:bg-[#FCF8DE]"
+                  >
                     Performance
                   </Button>
                 </div>
                 <div className="flex items-center gap-5">
-                  <select className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10">
+                  <select
+                    onChange={(e) => setOrder(e.target.value.toLowerCase())}
+                    className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10"
+                  >
                     <option>Recent</option>
                     <option>Older</option>
+                    <option>A-Z</option>
+                    <option>Z-A</option>
                   </select>
-                  <div>
-                    <CiSearch className="w-7 h-7 text-[#B1B1B1]" />
+                  <div className="relative">
+                    <SearchPopover query={query} setQuery={setQuery} />
                   </div>
-                  <div>
+                  {/* <div>
                     <img src={Funnel} alt="" />
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </th>
@@ -251,8 +291,8 @@ const ListOfDrivers = () => {
         )}
         {!isLoading && (
           <tbody className="text-gray-600 text-[10.26px] font-light relative">
-            {currentItems.length > 0 ? (
-              currentItems.map((driver) => (
+            {data?.drivers?.length > 0 ? (
+              data?.drivers?.map((driver) => (
                 <tr
                   key={driver.id}
                   className="border-b border-gray-200 hover:bg-gray-100 cursor-pointer"
@@ -304,8 +344,11 @@ const ListOfDrivers = () => {
               </div>
             )}
 
-            {currentItems.length > 0 && (
-              <EmptyTableRows totalItems={currentItems.length} />
+            {pagination && pagination?.total > 0 && (
+              <EmptyTableRows
+                totalItems={data?.drivers?.length || 0}
+                showType={showType}
+              />
             )}
           </tbody>
         )}
@@ -313,15 +356,30 @@ const ListOfDrivers = () => {
         <tfoot>
           <tr>
             <td colSpan="8">
-              <div className="w-full flex justify-between items-center bg-white py-3 px-4">
+              <Pagination
+                showType={showType}
+                handleShowType={handleShowType}
+                total={pagination?.total}
+                per_page={data?.drivers?.length}
+                totalPages={pagination?.totalPages}
+                gotoPage={goToPage}
+                nextPage={nextPage}
+                previousPage={previousPage}
+                hasNextPage={pagination?.hasNextPage}
+                hasPreviousPage={pagination?.hasPreviousPage}
+                currentPage={pagination?.currentPage}
+              />
+              {/*<div className="w-full flex justify-between items-center bg-white py-3 px-4">
                 <ScrollMenu
                   onNext={handleNext}
                   onPrevious={handlePrevious}
                   canGoNext={currentPage < totalPages}
                   canGoPrevious={currentPage > 1}
                 />
-                <div className="text-right text-[11.11px]">{data && data.summary.total_drivers} results</div>
-              </div>
+                <div className="text-right text-[11.11px]">
+                  {data && data.data?.summary?.total_drivers} results
+                </div>
+              </div>*/}
             </td>
           </tr>
         </tfoot>

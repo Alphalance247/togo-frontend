@@ -6,31 +6,50 @@ import { Layout, ScrollMenu, LoadingTableRows } from "./components";
 import { useSelector } from "react-redux";
 import { getUserAnalyticsData } from "@/services/admin";
 import { Skeleton } from "@mui/material";
-
+import { usePagination } from "@/hooks/useQueryPagination";
 import { SearchPopover } from "./components";
 import { formatLastLogin } from "@/utils";
 import useScrollPagination from "@/hooks/usePagination";
 import EmptyTableRows from "./components/EmptyTableRows";
+import { Pagination } from "./components/Pagination";
+import { useNavigate } from "react-router-dom";
 
 function UserAnalyticsTable() {
   const { token } = useSelector((state) => state.user);
   const [order, setOrder] = useState("recent");
   const [query, setQuery] = useState("");
 
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["userAnalyticsData", order, query],
-    queryFn: () => getUserAnalyticsData(token, order, query),
-  });
+  const navigate = useNavigate();
 
+  const {
+    data,
+    pagination,
+    isLoading,
+    isError,
+    error,
+    nextPage,
+    previousPage,
+    goToPage,
+
+    showType,
+    handleShowType,
+  } = usePagination(
+    ["userAnalytics", token, order, query],
+
+    (queryParams) => {
+      const { page, pageSize } = queryParams;
+
+      return getUserAnalyticsData(token, order, query, page, pageSize);
+    },
+    {
+      initialPageSize: 10,
+      queryOptions: {
+        keepPreviousData: true,
+        staleTime: 5 * 60 * 1000,
+      },
+    }
+  );
   let users = [];
-
-  if (data) {
-    users = data.results;
-  }
-
-  const {currentItems, currentPage, totalPages, handleNext, handlePrevious} = useScrollPagination(users)
-
- 
 
   return (
     <div className="w-full poppins ">
@@ -94,17 +113,21 @@ function UserAnalyticsTable() {
           </thead>
           {isLoading && (
             <tbody>
-             <LoadingTableRows />
+              <LoadingTableRows />
             </tbody>
           )}
           {!isLoading && (
             <tbody className="text-gray-600 text-[10.26px] font-light relative">
-              {currentItems.length > 0 ? (
-                currentItems.map((user, index) => (
+              {data?.passengers?.length > 0 ? (
+                data?.passengers?.map((user, index) => (
                   <>
                     <tr
                       key={index}
-                      className="border-b border-gray-200 hover:bg-gray-100 h-[60px]"
+                      type="link"
+                      onClick={() =>
+                        navigate(`/admin/user-analytics/${user?.id}`)
+                      }
+                      className="border-b border-gray-200 hover:bg-gray-100 h-[60px] hover:cursor-pointer"
                     >
                       <td className="py-2 px-4 text-left w-[30%]">
                         {user.name}
@@ -152,24 +175,46 @@ function UserAnalyticsTable() {
                   </p>
                 </div>
               )}
-              {currentItems.length > 0 && <EmptyTableRows totalItems={currentItems.length}/>}
+              {pagination && pagination?.total > 0 && (
+                <EmptyTableRows
+                  totalItems={data?.passengers?.length || 0}
+                  showType={showType}
+                />
+              )}
             </tbody>
           )}
 
           <tfoot>
             <tr>
               <td colSpan="8">
-                <div className="w-full flex justify-between items-center bg-white py-3 px-4">
+                <Pagination
+                  showType={showType}
+                  handleShowType={handleShowType}
+                  total={pagination?.total}
+                  per_page={data?.passengers?.length}
+                  totalPages={pagination?.totalPages}
+                  gotoPage={goToPage}
+                  nextPage={nextPage}
+                  previousPage={previousPage}
+                  hasNextPage={pagination?.hasNextPage}
+                  hasPreviousPage={pagination?.hasPreviousPage}
+                  currentPage={pagination?.currentPage}
+                />
+                {/* <div className="w-full flex justify-between items-center bg-white py-3 px-4">
                   <ScrollMenu
-                    onNext={handleNext}
-                    onPrevious={handlePrevious}
-                    canGoNext={currentPage < totalPages}
-                    canGoPrevious={currentPage > 1}
+                    onNext={nextPage}
+                    onPrevious={previousPage}
+                    currentPage={pagination?.currentPage}
+                    totalPages={pagination?.totalPages}
+                    canGoNext={pagination?.hasNextPage}
+                    canGoPrevious={pagination?.hasPreviousPage}
+                    goToPage={goToPage}
+                    changePageSize={changePageSize}
                   />
                   <div className="text-right text-[11.11px]">
-                    {data && data.count} results
+                    {pagination && pagination?.total} results
                   </div>
-                </div>
+                </div> */}
               </td>
             </tr>
           </tfoot>
