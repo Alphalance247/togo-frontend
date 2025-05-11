@@ -61,7 +61,7 @@ export const tourBookingSlice = createSlice({
     },
     toggleExperience: (state, action) => {
       const { tourId, experienceIndex } = action.payload;
-      const tour = state.tours.find(t => t.id === tourId);
+      const tour = state.tours.results.find(t => t.id === tourId);
       if (!tour) return;
 
       const experience = tour.experiences.experiences[experienceIndex];
