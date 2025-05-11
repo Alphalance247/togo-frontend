@@ -38,7 +38,7 @@ export default function TourList() {
   }, [status, dispatch]);
 
 
-  if (tours.length === 0) {
+  if (tours?.results?.length === 0) {
     return (
       <div className="flex justify-center ml-4">
         <EmptyPage text={"Tours not available. Coming soon."} />
@@ -46,15 +46,17 @@ export default function TourList() {
     );
   }
 
+  console.log(`tours?.results: ${JSON.stringify(tours?.results)}`)
+
 
   return (
     <div className="max-w-5xl p-4 mx-auto my-16 space-y-8">
       <h1 className="mb-8 text-3xl font-bold">Available Tours</h1>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {/* Displaying only the last created tour */}
-        {tours.length > 0 && tours[0].experiences.experiences?.length > 0 && (
+        {tours?.results?.length > 0 && tours?.results[0]?.experiences?.experiences?.length > 0 && (
           <Card
-            key={tours[0].id}
+            key={tours?.results[0]?.id} 
             className="relative overflow-hidden text-white bg-black"
           >
             <img
@@ -87,7 +89,7 @@ export default function TourList() {
               </div>
               <div className="relative z-20 justify-end">
                 <Link
-                  to={`/register-tour/${tours[0].id}`}
+                  to={`/register-tour/${tours?.results[0]?.id}`}
                   className="text-white bg-[#343434] text-nowrap p-3 rounded-lg hover:bg-black font-normal"
                 >
                   Book For Event

@@ -95,37 +95,131 @@ const ExperienceInput = ({
   </div>
 );
 
-const TimeInput = ({ label, time, onTimeChange, onPeriodChange }) => (
-  <div className="flex items-center justify-between px-6 py-3 bg-gray-100 rounded-xl basis-1/2">
-    <input
-      type="time"
-      value={formatTime(time)}
-      onChange={(e) => onTimeChange(e.target.value)}
-      className="bg-transparent w-[4.5rem] outline-none text-lg appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-inner-spin-button]:hidden [&::-webkit-clear-button]:hidden [&::-webkit-datetime-edit-ampm-field]:hidden"
-    />
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="ghost" className="p-0">
-          <span className="mr-2">{getTimePeriod(time)}</span>
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-24 p-0">
-        <Button
-          className="w-full rounded-t-lg rounded-b-none"
-          onClick={() => onPeriodChange("AM")}
-        >
-          AM
-        </Button>
-        <Button
-          className="w-full rounded-t-none rounded-b-lg"
-          onClick={() => onPeriodChange("PM")}
-        >
-          PM
-        </Button>
-      </PopoverContent>
-    </Popover>
-  </div>
-);
+const TimeInput = ({ label, time, onTimeChange, onPeriodChange }) => {
+  const [showTimeModal, setShowTimeModal] = useState(false);
+  const [localHours, setLocalHours] = useState(parseInt(time.split(":")[0]) % 12 || 12);
+  const [localMinutes, setLocalMinutes] = useState(parseInt(time.split(":")[1]));
+  const period = getTimePeriod(time);
+
+  const handleModalSubmit = () => {
+    // Convert to 24-hour format based on period
+    let hours24 = localHours;
+    if (period === "PM" && localHours < 12) hours24 += 12;
+    if (period === "AM" && localHours === 12) hours24 = 0;
+    
+    const newTime = `${hours24.toString().padStart(2, "0")}:${localMinutes.toString().padStart(2, "0")}`;
+    onTimeChange(newTime);
+    setShowTimeModal(false);
+  };
+
+  // Generate hours and minutes options
+  const hoursOptions = Array.from({ length: 12 }, (_, i) => i + 1);
+  const minutesOptions = Array.from({ length: 60 }, (_, i) => i);
+
+  // Format for display
+  const displayHours = localHours.toString().padStart(2, "0");
+  const displayMinutes = localMinutes.toString().padStart(2, "0");
+
+  return (
+    <>
+      <div 
+        className="flex items-center justify-between px-6 py-3 bg-gray-100 rounded-xl basis-1/2 cursor-pointer"
+        onClick={() => setShowTimeModal(true)}
+      >
+        <div className="text-lg">
+          {displayHours}:{displayMinutes}
+        </div>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" className="p-0">
+              <span className="mr-2">{period}</span>
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-24 p-0">
+            <Button
+              className="w-full rounded-t-lg rounded-b-none"
+              onClick={() => onPeriodChange("AM")}
+            >
+              AM
+            </Button>
+            <Button
+              className="w-full rounded-t-none rounded-b-lg"
+              onClick={() => onPeriodChange("PM")}
+            >
+              PM
+            </Button>
+          </PopoverContent>
+        </Popover>
+      </div>
+
+      {showTimeModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="w-[300px] p-6 bg-white rounded-xl">
+            <h3 className="mb-4 text-xl font-semibold text-center">Select Time</h3>
+            
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <div className="flex flex-col items-center">
+                <label className="mb-2 text-sm text-gray-500">Hour</label>
+                <select
+                  value={localHours}
+                  onChange={(e) => setLocalHours(parseInt(e.target.value))}
+                  className="w-20 p-2 text-center border border-gray-200 rounded"
+                >
+                  {hoursOptions.map(hour => (
+                    <option key={`hour-${hour}`} value={hour}>
+                      {hour.toString().padStart(2, "0")}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              
+              <span className="text-2xl">:</span>
+              
+              <div className="flex flex-col items-center">
+                <label className="mb-2 text-sm text-gray-500">Minute</label>
+                <select
+                  value={localMinutes}
+                  onChange={(e) => setLocalMinutes(parseInt(e.target.value))}
+                  className="w-20 p-2 text-center border border-gray-200 rounded"
+                >
+                  {minutesOptions.map(minute => (
+                    <option key={`minute-${minute}`} value={minute}>
+                      {minute.toString().padStart(2, "0")}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <label className="mb-2 text-sm text-gray-500">Period</label>
+                <select
+                  value={period}
+                  onChange={(e) => onPeriodChange(e.target.value)}
+                  className="w-20 p-2 text-center border border-gray-200 rounded"
+                >
+                  <option value="AM">AM</option>
+                  <option value="PM">PM</option>
+                </select>
+              </div>
+            </div>
+            
+            <div className="flex justify-end gap-2">
+              <Button 
+                variant="outline"
+                onClick={() => setShowTimeModal(false)}
+              >
+                Cancel
+              </Button>
+              <Button onClick={handleModalSubmit}>
+                Save
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
 
 export default function TourSetup() {
   const dispatch = useDispatch();
@@ -504,7 +598,7 @@ export default function TourSetup() {
           className="w-full py-6 mt-8 bg-transparent border border-black"
           onClick={() => {
             navigate(
-              tours && tours.length > 0 && `/update-tour/${tours[0].id}`
+              tours && tours?.results.length > 0 && `/update-tour/${tours?.results[0]?.id}`
             );
           }}
         >

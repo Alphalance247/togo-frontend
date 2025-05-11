@@ -95,37 +95,131 @@ const ExperienceInput = ({
   </div>
 );
 
-const TimeInput = ({ label, time, onTimeChange, onPeriodChange }) => (
-  <div className="flex items-center justify-between px-6 py-3 bg-gray-100 rounded-xl basis-1/2">
-    <input
-      type="time"
-      value={formatTime(time)}
-      onChange={(e) => onTimeChange(e.target.value)}
-      className="bg-transparent w-[4.5rem] outline-none text-lg appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-inner-spin-button]:hidden [&::-webkit-clear-button]:hidden [&::-webkit-datetime-edit-ampm-field]:hidden"
-    />
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="ghost" className="p-0">
-          <span className="mr-2">{getTimePeriod(time)}</span>
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-24 p-0">
-        <Button
-          className="w-full rounded-t-lg rounded-b-none"
-          onClick={() => onPeriodChange("AM")}
-        >
-          AM
-        </Button>
-        <Button
-          className="w-full rounded-t-none rounded-b-lg"
-          onClick={() => onPeriodChange("PM")}
-        >
-          PM
-        </Button>
-      </PopoverContent>
-    </Popover>
-  </div>
-);
+const TimeInput = ({ label, time, onTimeChange, onPeriodChange }) => {
+  const [showTimeModal, setShowTimeModal] = useState(false);
+  const [localHours, setLocalHours] = useState(parseInt(time.split(":")[0]) % 12 || 12);
+  const [localMinutes, setLocalMinutes] = useState(parseInt(time.split(":")[1]));
+  const period = getTimePeriod(time);
+
+  const handleModalSubmit = () => {
+    // Convert to 24-hour format based on period
+    let hours24 = localHours;
+    if (period === "PM" && localHours < 12) hours24 += 12;
+    if (period === "AM" && localHours === 12) hours24 = 0;
+    
+    const newTime = `${hours24.toString().padStart(2, "0")}:${localMinutes.toString().padStart(2, "0")}`;
+    onTimeChange(newTime);
+    setShowTimeModal(false);
+  };
+
+  // Generate hours and minutes options
+  const hoursOptions = Array.from({ length: 12 }, (_, i) => i + 1);
+  const minutesOptions = Array.from({ length: 60 }, (_, i) => i);
+
+  // Format for display
+  const displayHours = localHours.toString().padStart(2, "0");
+  const displayMinutes = localMinutes.toString().padStart(2, "0");
+
+  return (
+    <>
+      <div 
+        className="flex items-center justify-between px-6 py-3 bg-gray-100 rounded-xl basis-1/2 cursor-pointer"
+        onClick={() => setShowTimeModal(true)}
+      >
+        <div className="text-lg">
+          {displayHours}:{displayMinutes}
+        </div>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" className="p-0">
+              <span className="mr-2">{period}</span>
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-24 p-0">
+            <Button
+              className="w-full rounded-t-lg rounded-b-none"
+              onClick={() => onPeriodChange("AM")}
+            >
+              AM
+            </Button>
+            <Button
+              className="w-full rounded-t-none rounded-b-lg"
+              onClick={() => onPeriodChange("PM")}
+            >
+              PM
+            </Button>
+          </PopoverContent>
+        </Popover>
+      </div>
+
+      {showTimeModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="w-[300px] p-6 bg-white rounded-xl">
+            <h3 className="mb-4 text-xl font-semibold text-center">Select Time</h3>
+            
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <div className="flex flex-col items-center">
+                <label className="mb-2 text-sm text-gray-500">Hour</label>
+                <select
+                  value={localHours}
+                  onChange={(e) => setLocalHours(parseInt(e.target.value))}
+                  className="w-20 p-2 text-center border border-gray-200 rounded"
+                >
+                  {hoursOptions.map(hour => (
+                    <option key={`hour-${hour}`} value={hour}>
+                      {hour.toString().padStart(2, "0")}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              
+              <span className="text-2xl">:</span>
+              
+              <div className="flex flex-col items-center">
+                <label className="mb-2 text-sm text-gray-500">Minute</label>
+                <select
+                  value={localMinutes}
+                  onChange={(e) => setLocalMinutes(parseInt(e.target.value))}
+                  className="w-20 p-2 text-center border border-gray-200 rounded"
+                >
+                  {minutesOptions.map(minute => (
+                    <option key={`minute-${minute}`} value={minute}>
+                      {minute.toString().padStart(2, "0")}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <label className="mb-2 text-sm text-gray-500">Period</label>
+                <select
+                  value={period}
+                  onChange={(e) => onPeriodChange(e.target.value)}
+                  className="w-20 p-2 text-center border border-gray-200 rounded"
+                >
+                  <option value="AM">AM</option>
+                  <option value="PM">PM</option>
+                </select>
+              </div>
+            </div>
+            
+            <div className="flex justify-end gap-2">
+              <Button 
+                variant="outline"
+                onClick={() => setShowTimeModal(false)}
+              >
+                Cancel
+              </Button>
+              <Button onClick={handleModalSubmit}>
+                Save
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
 
 export default function UpdateTour() {
   const dispatch = useDispatch();
@@ -133,6 +227,20 @@ export default function UpdateTour() {
   const { token } = useSelector((state) => state.user);
   const { tours, status, error } = useSelector((state) => state.booking);
   const navigate = useNavigate();
+
+  // Add debugging for tours data structure
+  useEffect(() => {
+    if (tours) {
+      console.log('Tours data structure:', tours);
+      if (tours.results && tours.results.length > 0) {
+        console.log('First tour ID:', tours.results[0].id);
+      } else {
+        console.log('No tours found in the results array');
+      }
+    } else {
+      console.log('Tours data is not available');
+    }
+  }, [tours]);
 
   useEffect(() => {
     if (status === "idle") {
@@ -158,8 +266,8 @@ export default function UpdateTour() {
   }, [status, dispatch]);
 
   useEffect(() => {
-    if (tours && tours.length > 0) {
-      const tourData = tours[0];
+    if (tours && tours?.results?.length > 0) {
+      const tourData = tours?.results[0];
 
       dispatch(resetForm());
 
@@ -299,8 +407,10 @@ export default function UpdateTour() {
 
   const handleUpdate = async (e) => {
     e.preventDefault();
+    console.log("handleUpdate called, tour data:", tour);
 
     if (!tour.date || !isDateInFuture(new Date(tour.date))) {
+      console.log("Invalid date or date not in future");
       dispatch(
         newNotification({
           message: "Tour date must be in the future",
@@ -311,6 +421,7 @@ export default function UpdateTour() {
     }
 
     if (!isEndTimeAfterStartTime(tour.start_time, tour.end_time)) {
+      console.log("End time is not after start time");
       dispatch(
         newNotification({
           message: "End time must be after start time",
@@ -328,6 +439,7 @@ export default function UpdateTour() {
     ];
     for (const field of requiredFields) {
       if (!tour[field]) {
+        console.log(`Missing required field: ${field}`);
         dispatch(
           newNotification({
             message: `${field.replace("_", " ")} is required`,
@@ -339,6 +451,7 @@ export default function UpdateTour() {
     }
 
     if (!tour.pick_day || tour.pick_day.days.length === 0) {
+      console.log("No days selected");
       dispatch(
         newNotification({
           message: "At least one day must be selected",
@@ -349,11 +462,11 @@ export default function UpdateTour() {
     }
 
     setIsUpdating(true);
+    console.log("All validations passed, sending update request");
 
     try {
       const formDataToSend = new FormData();
       formDataToSend.append("tour_guide", 1);
-
 
       if (tour.pick_day && tour.pick_day.days.length > 0) {
         formDataToSend.append("pick_day", JSON.stringify(tour.pick_day));
@@ -376,12 +489,36 @@ export default function UpdateTour() {
           }
         }
       });
+      
+      // Log the form data being sent
+      console.log("FormData entries:");
+      for (let [key, value] of formDataToSend.entries()) {
+        console.log(`${key}: ${value}`);
+      }
+      
+      // Make sure we have a valid tour ID
+      if (!tours || !tours.results || !tours.results[0] || !tours.results[0].id) {
+        console.error("No valid tour ID found:", tours);
+        dispatch(
+          newNotification({
+            message: "Cannot update tour: No valid tour ID found",
+            type: "error",
+          })
+        );
+        setIsUpdating(false);
+        return;
+      }
+      
+      const tourId = tours.results[0].id;
+      console.log(`Updating tour with ID: ${tourId}`);
 
       const response = await tourService.updateTour(
-        tours[0].id,
+        tourId,
         token,
         formDataToSend
       );
+      console.log("Update response:", response);
+      
       if (response.status === 200) {
         dispatch(
           newNotification({
@@ -390,11 +527,11 @@ export default function UpdateTour() {
           })
         );
         setIsUpdating(false);
-        dispatch(fetchTours())
+        dispatch(fetchTours());
         navigate("/create-tour");
       }
-
     } catch (error) {
+      console.error("Error updating tour:", error);
       if (error.response && error.response.data) {
         const errorMessages = Object.entries(error.response.data)
           .map(([field, messages]) => `${field}: ${messages.join(", ")}`)
@@ -402,7 +539,15 @@ export default function UpdateTour() {
 
         dispatch(
           newNotification({
-            message: `Failed to create Tour. Please correct the following errors:\n${errorMessages}`,
+            message: `Failed to update Tour. Please correct the following errors:\n${errorMessages}`,
+            type: "error",
+          })
+        );
+      } else {
+        // Handle case when there's no response data
+        dispatch(
+          newNotification({
+            message: `Failed to update Tour: ${error.message || "Unknown error"}`,
             type: "error",
           })
         );
@@ -578,6 +723,7 @@ export default function UpdateTour() {
           className="w-full py-6 mt-8"
           onClick={handleUpdate}
           disabled={isUpdating}
+          type="button"
         >
           {isUpdating ? "Updating..." : "Update Tour"}
         </Button>
@@ -587,6 +733,7 @@ export default function UpdateTour() {
           onClick={() => {
             navigate("/create-tour");
           }}
+          type="button"
         >
           Create new Tour
         </Button>
