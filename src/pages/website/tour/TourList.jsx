@@ -73,7 +73,7 @@ export default function TourList() {
                     ExploreFest 2025 - Tour By To Go
                   </span>
                 </div>
-                <p className="mt-2 font-medium text-md">Tour Experiences</p>
+                {/* <p className="mt-2 font-medium text-md">Tour Experiences</p>
                 {tours[0]?.experiences?.experiences?.map((experience, index) => (
                   <div
                     className="flex items-center justify-between"
@@ -85,7 +85,7 @@ export default function TourList() {
                       </p>
                     </div>
                   </div>
-                ))}
+                ))} */}
               </div>
               <div className="relative z-20 justify-end">
                 <Link
