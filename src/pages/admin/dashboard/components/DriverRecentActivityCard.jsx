@@ -1,6 +1,10 @@
 import React from "react";
 
 import { FileText, User } from "lucide-react";
+import { useSelector } from "react-redux";
+import { useQuery } from "@tanstack/react-query";
+import { getDriverActivities } from "@/services/admin";
+import { useParams } from "react-router-dom";
 
 const activities = [
   {
@@ -38,6 +42,16 @@ const activities = [
 ];
 
 const DriverRecentActivityCard = () => {
+  const { token } = useSelector((state) => state.user);
+  const { driverId } = useParams();
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["driverActivities", driverId],
+    queryFn: () => getDriverActivities(token, driverId),
+    onError: (error) => {
+      console.error("Error fetching driver activities:", error);
+    },
+  });
+
   return (
     <div className="py-3 px-4 bg-white rounded-[10px] w-full">
       <h3 className="text-[#0D0D0D]">Recent Activity </h3>

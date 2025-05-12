@@ -2,8 +2,6 @@ import { Card } from "@/components/ui/card";
 import { MapPin, Star } from "lucide-react";
 import Head from "@assets/Head-Square.png";
 import Car from "@assets/carPlaceholder.png";
-import { distanceCoveredIcon } from "@assets";
-import { MdAccessTime } from "react-icons/md";
 import { FaCheckDouble } from "react-icons/fa6";
 import { Link, useParams } from "react-router-dom";
 import { formatNaira } from "@/lib/money-formatter";

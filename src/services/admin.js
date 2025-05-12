@@ -291,6 +291,25 @@ export const getDriverRide = async (token, id, filter, query) => {
     throw error;
   }
 };
+
+export const getDriverActivities = async (token, id) => {
+  try {
+    const response = await api.get(`/drivers/activities/${id}/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch driver data"
+      );
+    }
+    throw error;
+  }
+};
+
 export const getDriversLeaderboardList = async (token, order, query = null) => {
   let path = `/drivers/leaderboard/`;
   try {
@@ -414,5 +433,79 @@ export const getPromptsNotifications = async (token) => {
   }
 };
 
+export const getPromptNotification = async (token, id) => {
+  try {
+    const response = await api.get(`/prompt/notifications/${id}/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch prompt data"
+      );
+    }
+    throw error;
+  }
+};
+
+export const createPromptNotification = async (token, data) => {
+  console.log(data);
+  try {
+    const response = await api.post("/prompt/notifications/create/", data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to create prompt notification"
+      );
+    }
+    throw error;
+  }
+};
+export const deletePromptNotification = async (token, id) => {
+  try {
+    const response = await api.delete(`/prompt/notifications/${id}/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to delete prompt notification"
+      );
+    }
+    throw error;
+  }
+};
+export const updatePromptNotification = async (token, id, data) => {
+  try {
+    const response = await api.put(
+      `/prompt/notifications/${id}/update/`,
+      data,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to update prompt notification"
+      );
+    }
+    throw error;
+  }
+};
 
 
