@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 import { useMutation } from "@tanstack/react-query";
 import { createPromptNotification } from "@/services/admin";
 import moment from "moment";
+import { Link, useNavigate } from "react-router-dom";
 
 const SetPrompt = () => {
   const [recipient, setRecipient] = useState([]); // Default to "all"
@@ -19,6 +20,7 @@ const SetPrompt = () => {
   const [timeOption, setTimeOption] = useState("specific"); // "specific" or "inactivity"
   const [frequency, setFrequency] = useState("rush_hour");
   const { token } = useSelector((state) => state.user);
+  const navigate = useNavigate();
   const handleDriverCheckboxChange = (e) => {
     if (e.target.checked) {
       setRecipient((prev) => {
@@ -65,6 +67,8 @@ const SetPrompt = () => {
     promptMutate.mutate(data, {
       onSuccess: (response) => {
         console.log("Mutation successful:", response);
+        // Optionally, navigate to another page or show a success message
+        navigate("/admin/prompt-cards");
       },
       onError: (error) => {
         console.error("Mutation failed:", error);
@@ -78,10 +82,18 @@ const SetPrompt = () => {
         pageTitle="Set Prompt"
         pageSubtitle="Set Up Automated and Scheduled Notifications"
       >
-        <div className="p-8 bg-white w-[990px] h-[780px] poppins rounded-lg">
-          <h2 className="text-xl font-semibold">
-            Customize a prompt notification
-          </h2>
+        <div className="p-8 bg-white w-full h-full poppins rounded-lg">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-xl font-semibold">
+              Customize a prompt notification
+            </h2>
+            <Link
+              to={"/admin/prompt-cards"}
+              className="text-yellow-500 font-bold text-[13.33px] !leading-4 "
+            >
+              Scheduled Notifications
+            </Link>
+          </div>
           <form className="mt-4 flex gap-10" onSubmit={submitHandler}>
             <div className="w-[400px]">
               <h3 className="text-[#b1b1b1] px-5 text-base font-bold !leading-6">

@@ -82,12 +82,14 @@ import OperationMetrics from "./pages/admin/dashboard/OperationMetrics";
 import Reports from "./pages/admin/dashboard/Reports";
 import PromptCards from "./pages/admin/dashboard/PromptCards";
 import SetPrompt from "./pages/admin/dashboard/SetPrompt";
+import PromptCardEdit from "./pages/admin/dashboard/PromptCardEdit";
 import EmailAds from "./pages/admin/dashboard/EmailAds";
 import DriverProfile from "./pages/admin/dashboard/DriverProfile";
 import Leaderboard from "./pages/admin/dashboard/Leaderboard";
 import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
 import TotalRides from "./pages/admin/dashboard/TotalRides";
 import AdminEvents from "./pages/admin/dashboard/AdminEvents";
+import TourByTogo from "./pages/admin/dashboard/TourByTogo";
 
 // import PromptCart from "./pages/admin/dashboard/PromptCards";
 
@@ -320,14 +322,14 @@ const App = () => {
           }
         />
 
-        <Route
+        {/* <Route
           path="/admin/permissions"
           element={
             <ProtectedRoute role="admin">
               <Permission />
             </ProtectedRoute>
           }
-        />
+        /> */}
 
         <Route
           path="/admin/user-analytics"
@@ -362,14 +364,14 @@ const App = () => {
             </ProtectedRoute>
           }
         />
-        <Route
+        {/* <Route
           path="/admin/driver-analytics/leaderboard"
           element={
             <ProtectedRoute role="admin">
               <Leaderboard />
             </ProtectedRoute>
           }
-        />
+        /> */}
 
         <Route
           path="/admin/driver-analytics/:driverId"
@@ -389,23 +391,23 @@ const App = () => {
           }
         />
 
-        <Route
+        {/* <Route
           path="/admin/operation-metrics"
           element={
             <ProtectedRoute role="admin">
               <OperationMetrics />
             </ProtectedRoute>
           }
-        />
+        /> */}
 
-        <Route
+        {/* <Route
           path="/admin/reports"
           element={
             <ProtectedRoute role="admin">
               <Reports />
             </ProtectedRoute>
           }
-        />
+        /> */}
 
         <Route
           path="/admin/prompt-cards"
@@ -423,15 +425,31 @@ const App = () => {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/admin/prompt-cards/:id"
+          element={
+            <ProtectedRoute role="admin">
+              <PromptCardEdit />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
+          path="/admin/tour-by-togo"
+          element={
+            <ProtectedRoute role="admin">
+              <TourByTogo />
+            </ProtectedRoute>
+          }
+        />
+        {/* <Route
           path="/admin/email-ads"
           element={
             <ProtectedRoute role="admin">
               <EmailAds />
             </ProtectedRoute>
           }
-        />
+        /> */}
 
         <Route
           path="/signup/passenger/verification/:userId"

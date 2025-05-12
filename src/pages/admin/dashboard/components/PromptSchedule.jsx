@@ -36,9 +36,16 @@ export default function PromptSchedule({
   frequency,
   setFrequency,
 }) {
+  // Ensure startDate and endDate are Date objects
+  const safeStartDate =
+    startDate instanceof Date ? startDate : new Date(startDate);
+  const safeEndDate = endDate instanceof Date ? endDate : new Date(endDate);
+
   return (
-    <div className="w-full max-w-md space-y-8 bg-white rounded-lg">
-      <h2 className="text-xl font-medium text-gray-700">Schedule</h2>
+    <div className="w-full max-w-md space-y-8 bg-white mt-10 rounded-lg">
+      <h2 className="text-base font-bold !leading-6 text-[#b1b1b1]">
+        Schedule
+      </h2>
 
       <div className="space-y-6">
         {/* Date Selection */}
@@ -61,8 +68,8 @@ export default function PromptSchedule({
                       variant="outline"
                       className="w-full justify-start text-left font-normal bg-gray-100"
                     >
-                      {startDate
-                        ? startDate.toLocaleDateString("en-GB")
+                      {safeStartDate && !isNaN(safeStartDate)
+                        ? safeStartDate.toLocaleDateString("en-GB")
                         : "Select date"}
                       <LucideIcons.Calendar className="ml-auto h-4 w-4 opacity-50" />
                     </Button>
@@ -70,8 +77,11 @@ export default function PromptSchedule({
                   <PopoverContent className="w-auto p-0" align="start">
                     <Calendar
                       mode="single"
-                      selected={startDate}
-                      onSelect={setStartDate}
+                      selected={safeStartDate}
+                      onSelect={(date) => {
+                        // Ensure date is a valid Date object
+                        setStartDate(date || new Date());
+                      }}
                       initialFocus
                     />
                   </PopoverContent>
@@ -86,8 +96,8 @@ export default function PromptSchedule({
                       className="w-full justify-start text-left font-normal bg-gray-100"
                       disabled={!hasEndDate}
                     >
-                      {endDate
-                        ? endDate.toLocaleDateString("en-GB")
+                      {safeEndDate && !isNaN(safeEndDate)
+                        ? safeEndDate.toLocaleDateString("en-GB")
                         : "Select date"}
                       <LucideIcons.Calendar className="ml-auto h-4 w-4 opacity-50" />
                     </Button>
@@ -95,10 +105,13 @@ export default function PromptSchedule({
                   <PopoverContent className="w-auto p-0" align="start">
                     <Calendar
                       mode="single"
-                      selected={endDate}
-                      onSelect={setEndDate}
+                      selected={safeEndDate}
+                      onSelect={(date) => {
+                        // Ensure date is a valid Date object
+                        setEndDate(date || new Date());
+                      }}
                       initialFocus
-                      disabled={(date) => date < startDate}
+                      disabled={(date) => date < safeStartDate}
                     />
                   </PopoverContent>
                 </Popover>
@@ -120,7 +133,7 @@ export default function PromptSchedule({
 
         {/* Time Selection */}
         <div className="space-y-4">
-          <p className="text-sm font-medium text-gray-700">Time</p>
+          <p className="text-sm mt-8 font-medium text-gray-700">Time</p>
           <RadioGroup
             className="flex flex-col space-y-4"
             value={timeOption}
@@ -160,6 +173,7 @@ export default function PromptSchedule({
                 <Input
                   type="number"
                   value={inactivityHours}
+                  min={0}
                   onChange={(e) =>
                     setInactivityHours(parseInt(e.target.value) || 0)
                   }

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { Layout } from "./components";
 import { useSelector } from "react-redux";
@@ -20,9 +20,11 @@ function PromptCards() {
   });
 
   const [recipientType, setRecipientType] = useState("all");
-  const [filterNotifications, setFilterNotifications] = useState([]);
+  const [filterNotifications, setFilterNotifications] = useState(
+    notifications ? notifications : []
+  );
   const filterByRecipientType = (type) => {
-    if (type === "all") {
+    if (type === "all" || type === "") {
       setFilterNotifications(notifications);
     } else {
       const filtered = notifications.filter(
@@ -36,30 +38,41 @@ function PromptCards() {
     setRecipientType(type);
     filterByRecipientType(type);
   };
+  useEffect(() => {
+    if (notifications) {
+      setFilterNotifications(notifications);
+    }
+  }, [notifications]);
+  useEffect(() => {
+    filterByRecipientType(recipientType);
+  }, [recipientType]);
+
   return (
     <div>
       <Layout
         pageTitle="Prompt Cards"
         pageSubtitle="Set Up Automated and Scheduled Notifications"
       >
-        <div className="p-8 bg-white w-[990px] h-[780px] poppins rounded-lg">
+        <div className="p-6 bg-white w-full h-full poppins rounded-lg">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-semibold">Scheduled Notifications</h2>
+            <h2 className="text-base !leading-6 capitalize  font-bold">
+              Scheduled Notifications
+            </h2>
             <Link
               to={"/admin/prompt-cards/set-prompt"}
-              className="text-yellow-500"
+              className="text-yellow-500 font-bold text-[13.33px] !leading-4 "
             >
               Set up a prompt card
             </Link>
           </div>
-          <div className="flex space-x-4 mb-4">
+          <div className="flex space-x-5 gap-5 mb-4  border-b border-b-gray-300 ">
             <button
               onClick={() => handleRecipientTypeChange("all")}
               className={`${
                 recipientType === "all"
-                  ? "text-yellow-500 border-b-2 border-yellow-500"
+                  ? "text-yellow-500 border-b-[3px] border-yellow-500"
                   : "text-gray-500"
-              }`}
+              }  px-4 text-center py-2`}
             >
               All
             </button>
@@ -67,9 +80,9 @@ function PromptCards() {
               onClick={() => handleRecipientTypeChange("passenger")}
               className={`${
                 recipientType === "passenger"
-                  ? "text-yellow-500 border-b-2 border-yellow-500"
+                  ? "text-yellow-500 border-b-[3px] border-yellow-500"
                   : "text-gray-500"
-              }`}
+              }  px-4 text-center py-2`}
             >
               Passengers
             </button>
@@ -77,9 +90,9 @@ function PromptCards() {
               onClick={() => handleRecipientTypeChange("driver")}
               className={`${
                 recipientType === "driver"
-                  ? "text-yellow-500 border-b-2 border-yellow-500"
+                  ? "text-yellow-500 border-b-[3px] border-yellow-500"
                   : "text-gray-500"
-              }`}
+              }  px-4 text-center py-2`}
             >
               Drivers
             </button>
@@ -120,7 +133,12 @@ function PromptCards() {
                       </span>
                     </div>
                     <div className="w-[100px] flex justify-end space-x-4">
-                      <FaPen className="text-gray-500 cursor-pointer" />
+                      <Link
+                        to={`/admin/prompt-cards/${notification.id}`}
+                        className="text-gray-500 cursor-pointer"
+                      >
+                        <FaPen className="text-gray-500 cursor-pointer" />
+                      </Link>
                       <FaTrash className="text-red-500 cursor-pointer" />
                     </div>
                   </div>

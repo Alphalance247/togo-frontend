@@ -5,11 +5,13 @@ import {
   FaUsers,
   FaChartLine,
   FaDollarSign,
-  FaCogs,
+  // FaCogs,
   FaFileAlt,
+  FaMapMarkedAlt,
 } from "react-icons/fa";
 import { MdSecurity, MdOutlineMarkEmailUnread, MdEvent } from "react-icons/md";
-import { TbBrandGoogleAnalytics } from "react-icons/tb";
+
+// import { TbBrandGoogleAnalytics } from "react-icons/tb";
 import { BsCardText } from "react-icons/bs";
 
 import { logo } from "@assets";
@@ -18,7 +20,7 @@ function Sidebar() {
   const location = useLocation(); // Get the current location
   const menuItems = [
     { name: "Dashboard", icon: <FaTachometerAlt />, path: "/admin/dashboard" },
-    { name: "Permissions", icon: <MdSecurity />, path: "/admin/permissions" },
+    // { name: "Permissions", icon: <MdSecurity />, path: "/admin/permissions" },
     {
       name: "User Analytics",
       icon: <FaUsers />,
@@ -34,27 +36,33 @@ function Sidebar() {
       icon: <FaChartLine />,
       path: "/admin/driver-analytics",
     },
+
+    // {
+    //   name: "Operation Metrics",
+    //   icon: <FaCogs />,
+    //   path: "/admin/operation-metrics",
+    // },
+    // {
+    //   name: "Reports",
+    //   icon: <TbBrandGoogleAnalytics />,
+    //   path: "/admin/reports",
+    // },
     {
-      name: "Operation Metrics",
-      icon: <FaCogs />,
-      path: "/admin/operation-metrics",
-    },
-    {
-      name: "Reports",
-      icon: <TbBrandGoogleAnalytics />,
-      path: "/admin/reports",
-    },
-    {
-      name: "Events",
+      name: "Events Analytics",
       icon: <MdEvent />,
       path: "/admin/events",
     },
     { name: "Prompt Cards", icon: <BsCardText />, path: "/admin/prompt-cards" },
     {
-      name: "Email Ads",
-      icon: <MdOutlineMarkEmailUnread />,
-      path: "/admin/email-ads",
+      name: "Tour by togo",
+      icon: <FaMapMarkedAlt />,
+      path: "/admin/tour-by-togo",
     },
+    // {
+    //   name: "Email Ads",
+    //   icon: <MdOutlineMarkEmailUnread />,
+    //   path: "/admin/email-ads",
+    // },
   ];
 
   return (
