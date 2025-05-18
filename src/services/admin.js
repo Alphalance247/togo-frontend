@@ -397,7 +397,7 @@ export const getFinanceData = async (token, order, query = null) => {
     //   params.search = query;
     // }
 
-    const response = await api.get("/finance/summary/", {
+    const response = await api.get("/finance/transactions/list/", {
       // params,
       headers: {
         Authorization: `Bearer ${token}`,

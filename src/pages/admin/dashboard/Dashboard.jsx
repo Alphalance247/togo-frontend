@@ -42,7 +42,7 @@ function Dashboard() {
       title: "Active Users",
       value: data?.total_active_users,
       percentageChange: 3.5,
-      link: "/active-users",
+      link: "/admin/user-analytics",
       lineColor: "#82ca9d",
       chartData: [
         { name: "Page A", uv: 3000, pv: 1500, amt: 2400 },
