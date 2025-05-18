@@ -1,11 +1,13 @@
 import { Layout } from "./components"
 import { useQuery,useMutation } from "@tanstack/react-query"
-import { useSelector } from "react-redux"
+import { useSelector, useDispatch } from "react-redux";
 import { getPromptNotification,updatePromptNotification } from "@/services/admin"
 import { useParams,useNavigate,Link } from "react-router-dom"
 import { useState, useEffect } from "react"
 import PromptSchedule from "./components/PromptSchedule"
 import moment from "moment"
+import { toggleLoader } from "@/reducers/loaderReducer";
+import { newNotification } from "@/reducers/notificationReducer";
 const PromptCardEdit = () => { 
     const { id } = useParams()
     const { token } = useSelector((state) => state.user)
@@ -18,107 +20,117 @@ const PromptCardEdit = () => {
         queryKey: ["notification", id],
         queryFn: () => getPromptNotification(token, id),
     })
-    const navigate = useNavigate()
-     const [recipient, setRecipient] = useState([]); // Default to "all"
-      const [headline, setHeadline] = useState("");
-      const [body, setBody] = useState("");
-      const [startDate, setStartDate] = useState(new Date());
-      const [endDate, setEndDate] = useState(new Date());
-      const [hasEndDate, setHasEndDate] = useState(true);
-      const [startTime, setStartTime] = useState("09:00");
-      const [endTime, setEndTime] = useState("17:00");
-      const [inactivityHours, setInactivityHours] = useState(0);
-      const [timeOption, setTimeOption] = useState("specific"); // "specific" or "inactivity"
-      const [frequency, setFrequency] = useState("rush_hour");
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const [recipient, setRecipient] = useState([]); // Default to "all"
+    const [headline, setHeadline] = useState("");
+    const [body, setBody] = useState("");
+    const [startDate, setStartDate] = useState(new Date());
+    const [endDate, setEndDate] = useState(new Date());
+    const [hasEndDate, setHasEndDate] = useState(true);
+    const [startTime, setStartTime] = useState("09:00");
+    const [endTime, setEndTime] = useState("17:00");
+    const [inactivityHours, setInactivityHours] = useState(0);
+    const [timeOption, setTimeOption] = useState("specific"); // "specific" or "inactivity"
+    const [frequency, setFrequency] = useState("rush_hour");
     useEffect(() => {
-        if (notification) {
-            const notificationRecipient = notification?.recipient;
+      if (notification) {
+        const notificationRecipient = notification?.recipient;
+        setRecipient((prev) => {
+          // If recipient is already "all"
+          if (notificationRecipient === "all") {
+            return ["all"];
+          }
+          if (
+            notificationRecipient === "driver" ||
+            notificationRecipient === "passenger"
+          ) {
+            return [notificationRecipient];
+          }
+          return prev;
+        });
+        setHeadline(notification?.headline);
+        setBody(notification?.body);
 
-            setRecipient((prev) => {
-              // If recipient is already "all"
-              if (notificationRecipient === "all") {
-                return ["all"];
-              }
-
-              // If recipient is a specific type
-              if (
-                notificationRecipient === "driver" ||
-                notificationRecipient === "passenger"
-              ) {
-                return [notificationRecipient];
-              }
-
-              // Default to previous state if no clear recipient
-              return prev;
-            });
-            setHeadline(notification?.headline)
-            setBody(notification?.body)
-            // setStartDate(notification?.start_date)
-            // setEndDate(notification?.end_date)
-            setStartDate(new Date(notification?.start_date));
-            setEndDate(
-              notification?.end_date
-                ? new Date(notification?.end_date)
-                : new Date()
-            );
-            setHasEndDate(notification?.no_end_date)
-            setStartTime(notification?.start_time)
-            setEndTime(notification?.end_time)
-            setInactivityHours(notification?.hours_of_inactivity)
-            setTimeOption(notification?.time_option)
-            setFrequency(notification?.frequency)
-        }
-    }
-    , [notification])
+        setStartDate(new Date(notification?.start_date));
+        setEndDate(
+          notification?.end_date ? new Date(notification?.end_date) : new Date()
+        );
+        setHasEndDate(notification?.no_end_date);
+        setStartTime(notification?.start_time);
+        setEndTime(notification?.end_time);
+        setInactivityHours(notification?.hours_of_inactivity);
+        setTimeOption(notification?.time_option);
+        setFrequency(notification?.frequency);
+      }
+    }, [notification]);
     const handleDriverCheckboxChange = (e) => {
-        setRecipient((prev) => {
-            if (e.target.checked) {
-                // If passenger is already in prev, go to all
-                if (prev.includes('passenger')) {
-                    return ['all'];
-                }
-                // If driver is not already in prev, add it
-                if (!prev.includes('driver')) {
-                    return [...prev, 'driver'];
-                }
-            } else {
-                // Remove driver, and if 'all' was selected, remove 'all'
-                return prev.filter(item => item !== 'driver' && item !== 'all');
-            }
-            return prev;
-        });
+      setRecipient((prev) => {
+        if (e.target.checked) {
+          if (prev.includes("passenger")) {
+            return ["all"];
+          }
+
+          if (!prev.includes("driver")) {
+            return [...prev, "driver"];
+          }
+        } else {
+          return prev.filter((item) => item !== "driver" && item !== "all");
+        }
+        return prev;
+      });
     };
-    
+
     const handlePassengerCheckboxChange = (e) => {
-        setRecipient((prev) => {
-            if (e.target.checked) {
-                // If driver is already in prev, go to all
-                if (prev.includes('driver')) {
-                    return ['all'];
-                }
-                // If passenger is not already in prev, add it
-                if (!prev.includes('passenger')) {
-                    return [...prev, 'passenger'];
-                }
-            } else {
-                // Remove passenger, and if 'all' was selected, remove 'all'
-                return prev.filter(item => item !== 'passenger' && item !== 'all');
-            }
-            return prev;
-        });
+      setRecipient((prev) => {
+        if (e.target.checked) {
+          // If driver is already in prev, go to all
+          if (prev.includes("driver")) {
+            return ["all"];
+          }
+          // If passenger is not already in prev, add it
+          if (!prev.includes("passenger")) {
+            return [...prev, "passenger"];
+          }
+        } else {
+          // Remove passenger, and if 'all' was selected, remove 'all'
+          return prev.filter((item) => item !== "passenger" && item !== "all");
+        }
+        return prev;
+      });
     };
     const promptMutate = useMutation({
-        mutationFn: (data) => updatePromptNotification(token, id, data), // Pass only the function reference
-        onSuccess: (response) => {
-            console.log(response)
-            navigate("/admin/prompt-cards")
-            // Handle success, e.g., show a success message or redirect
-        },
-        onError: (error) => {
-            console.error("Error updating prompt notification:", error);
-            // Handle error, e.g., show an error message
-        },  
+      mutationFn: (data) => updatePromptNotification(token, id, data),
+      onMutate: () => {
+        dispatch(toggleLoader(true));
+      },
+      onSuccess: (response) => {
+        console.log(response);
+        dispatch(
+          newNotification({
+            message: "Prompt notification updated successfully",
+            extraMessage: "",
+            type: "success",
+          })
+        );
+        navigate("/admin/prompt-cards");
+        // Handle success, e.g., show a success message or redirect
+      },
+      onError: (error) => {
+        dispatch(
+          newNotification({
+            message: error.response?.data?.message || error.message,
+            type: "error",
+          })
+        );
+        console.error("Error updating prompt notification:", error);
+        // Handle error, e.g., show an error message
+      },
+      onSettled: () => {
+        dispatch(toggleLoader(false));
+      },
     });
+  
     useEffect(() => {
         console.log("Recipient:", recipient);
      },[recipient]);

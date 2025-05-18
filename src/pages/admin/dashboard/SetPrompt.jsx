@@ -6,9 +6,13 @@ import { useMutation } from "@tanstack/react-query";
 import { createPromptNotification } from "@/services/admin";
 import moment from "moment";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { toggleLoader } from "@/reducers/loaderReducer";
+import { newNotification } from "@/reducers/notificationReducer";
 
 const SetPrompt = () => {
-  const [recipient, setRecipient] = useState([]); // Default to "all"
+  const dispatch = useDispatch();
+  const [recipient, setRecipient] = useState([]);
   const [headline, setHeadline] = useState("");
   const [body, setBody] = useState("");
   const [startDate, setStartDate] = useState(new Date());
@@ -17,7 +21,7 @@ const SetPrompt = () => {
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("17:00");
   const [inactivityHours, setInactivityHours] = useState(0);
-  const [timeOption, setTimeOption] = useState("specific"); // "specific" or "inactivity"
+  const [timeOption, setTimeOption] = useState("specific");
   const [frequency, setFrequency] = useState("rush_hour");
   const { token } = useSelector((state) => state.user);
   const navigate = useNavigate();
@@ -25,7 +29,7 @@ const SetPrompt = () => {
     if (e.target.checked) {
       setRecipient((prev) => {
         const updated = [...prev, "driver"];
-        return updated.length === 2 ? ["all"] : updated; // If both are selected, set to "all"
+        return updated.length === 2 ? ["all"] : updated;
       });
     } else {
       setRecipient((prev) => prev.filter((item) => item !== "driver"));
@@ -36,20 +40,43 @@ const SetPrompt = () => {
     if (e.target.checked) {
       setRecipient((prev) => {
         const updated = [...prev, "passenger"];
-        return updated.length === 2 ? ["all"] : updated; // If both are selected, set to "all"
+        return updated.length === 2 ? ["all"] : updated;
       });
     } else {
       setRecipient((prev) => prev.filter((item) => item !== "passenger"));
     }
   };
   const promptMutate = useMutation({
-    mutationFn: (data) => createPromptNotification(token, data), // Pass only the function reference
+    mutationFn: (data) => createPromptNotification(token, data),
+    onMutate: () => {
+      dispatch(toggleLoader(true));
+    },
+    onSuccess: () => {
+      dispatch(
+        newNotification({
+          message: "New prompt successfully added",
+          extraMessage: "",
+          type: "success",
+        })
+      );
+    },
+    onError: () => {
+      dispatch(
+        newNotification({
+          message: "Failed to add prompt notification",
+          type: "error",
+        })
+      );
+    },
+    onSettled: () => {
+      dispatch(toggleLoader(false));
+    },
   });
   const submitHandler = (e) => {
     e.preventDefault();
 
     const data = {
-      recipient: recipient.includes("all") ? "all" : recipient[0] || null, // Send "all" or the single recipient
+      recipient: recipient.includes("all") ? "all" : recipient[0] || null,
       headline,
       body,
       start_date: moment(startDate).format("YYYY-MM-DD"),
