@@ -389,22 +389,26 @@ export const getEventsData = async (
 
 export const getFinanceData = async (token, order, query = null) => {
   try {
-    // const params = {
-    //   order,
-    // };
-
-    // if (query) {
-    //   params.search = query;
-    // }
-
+    const params = {
+      order,
+      page: 1,
+      page_size: 10,
+    };
+    if (query) {
+      params.q = query;
+    }
+    if (order) {
+      params.filter = order;
+    }
     const response = await api.get("/finance/transactions/list/", {
-      // params,
+      params,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
-    console.log("response", response.data);
     return response.data;
+    
+
   } catch (error) {
     if (error instanceof AxiosError) {
       throw new Error(
@@ -414,6 +418,41 @@ export const getFinanceData = async (token, order, query = null) => {
     throw error;
   }
 };
+export const getRevenueTracking = async (token) => {
+  try {
+    // revenue-tracking/
+    const response = await api.get("/finance/revenue-tracking/", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch revenue data"
+      );
+    }
+    throw error;
+  }
+}
+export const getRevenueByState = async (token) => { 
+  try {
+    const response = await api.get("/finance/revenue/by-state/", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch revenue data"
+      );
+    }
+    throw error;
+  }
+}
 
 export const getPromptsNotifications = async (token) => {
   try {
