@@ -1,14 +1,17 @@
 import React, { useEffect } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { Layout } from "./components";
-import { useSelector } from "react-redux";
-import { getPromptsNotifications } from "@/services/admin";
-import { useQuery } from "@tanstack/react-query";
+import { useSelector,useDispatch } from "react-redux";
+import { getPromptsNotifications,deletePromptNotification } from "@/services/admin";
+import { useQuery,useMutation,useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { newNotification } from "@/reducers/notificationReducer";
+import { toggleLoader } from "@/reducers/loaderReducer";
 
 function PromptCards() {
   const { token } = useSelector((state) => state.user);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const {
     data: notifications,
     isLoading,
@@ -46,6 +49,38 @@ function PromptCards() {
   useEffect(() => {
     filterByRecipientType(recipientType);
   }, [recipientType]);
+  const queryClient = useQueryClient();
+  const dispatch = useDispatch();
+  const deleteNotificationMutation = useMutation({
+    mutationFn: (id) => deletePromptNotification(token, id),
+    onMutate: () => {
+      dispatch(toggleLoader(true));
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(["notifications"]);
+      dispatch(
+        newNotification({
+          message: "Notification deleted successfully",
+          type: "success",
+        })
+      );
+      dispatch(toggleLoader(false));
+
+    },
+    onError: (error) => {
+      dispatch(toggleLoader(false));
+      dispatch(
+        newNotification({
+          message: error.message,
+          type: "error",
+        })
+      );
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries(["notifications"]);
+      setDeleteModalOpen(false);
+    }
+  });
 
   return (
     <div>
@@ -139,7 +174,14 @@ function PromptCards() {
                       >
                         <FaPen className="text-gray-500 cursor-pointer" />
                       </Link>
-                      <FaTrash className="text-red-500 cursor-pointer" />
+                      <FaTrash className="text-red-500 cursor-pointer" onClick={() => setDeleteModalOpen(true)} />
+                      {/* Delete Modal */}
+                      <DeleteModal
+                        isOpen={deleteModalOpen}
+                        onClose={() => setDeleteModalOpen(false)}
+                        onDelete={() => deleteNotificationMutation.mutate(notification.id)}
+                        title={notification.headline}
+                      />
                     </div>
                   </div>
                   <hr className="my-2" />
@@ -154,3 +196,37 @@ function PromptCards() {
 }
 
 export default PromptCards;
+const DeleteModal = ({ isOpen, onClose, onDelete,title }) => {
+  
+  
+
+  return (
+    <div
+      className={`fixed inset-0 flex items-center justify-center 
+        bg-[#00000040] z-50 
+        transition-opacity ${
+        isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+      }`}
+    >
+      <div className="bg-white rounded-lg p-6 w-[450px]">
+        <h3 className="text-lg font-semibold mb-4">Delete Notification</h3>
+        <p>Are you sure you want to delete this notification
+          <span className="font-semibold"> "{title}"</span>?</p>
+        <div className="flex justify-end mt-4">
+          <button
+            onClick={onClose}
+            className="bg-gray-300 text-gray-700 px-4 py-2 rounded mr-2"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={onDelete}
+            className="bg-red-500 text-white px-4 py-2 rounded"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

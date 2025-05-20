@@ -1,6 +1,24 @@
 import { Layout } from "./components";
-
+import { useSelector } from "react-redux";
+import { usePagination } from "@/hooks/useQueryPagination";
+import { getToursList } from "@/services/admin";
+import { useState } from "react";
 const TourByTogo = () => {
+    const { token } = useSelector((state) => state.user);
+    const [order, setOrder] = useState("recent");
+    const [query, setQuery] = useState("");
+    const {} = usePagination(["tours", token, order, query], (queryParams) => {
+        const { page, pageSize } = queryParams;
+        return getToursList(token, order, query, page, pageSize);
+    }
+    , {
+        initialPageSize: 10,
+        // queryOptions: {
+        //     keepPreviousData: true,
+        //     staleTime: 5 * 60 * 1000,
+        // },
+    });
+
     return (
         <Layout
             pageTitle="Tour By Togo"

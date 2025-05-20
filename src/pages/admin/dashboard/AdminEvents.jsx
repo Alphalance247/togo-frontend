@@ -83,13 +83,16 @@ const AdminEvents = () => {
           </tr>
           <tr className="w-full text-gray-300 uppercase text-[8.11px] leading-normal">
             <th className="py-3 px-4 text-left whitespace-nowrap">
-              Name of the Organiser
+              Event Organizer
             </th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Contact</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Location</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">
-              Name of the event
+              Event Type
             </th>
+            <th className="py-3 px-4 text-left whitespace-nowrap">
+              Start Time
+              </th>
             <th className="py-3 px-4 text-left whitespace-nowrap">End Time</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">
               Estimated Attendees
@@ -98,9 +101,9 @@ const AdminEvents = () => {
               Date of Event
             </th>
 
-            <th className="py-3 px-4 text-left whitespace-nowrap">
+            {/* <th className="py-3 px-4 text-left whitespace-nowrap">
               Event Status
-            </th>
+            </th> */}
           </tr>
         </thead>
         {isLoading && (
@@ -131,6 +134,9 @@ const AdminEvents = () => {
                     </div>
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
+                    {event?.event_type}
+                  </td>
+                  <td className="py-3 px-4 whitespace-nowrap">
                     {moment(event?.event_start_time).format("h:mm A")}
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
@@ -142,17 +148,7 @@ const AdminEvents = () => {
                   <td className="py-3 px-4 whitespace-nowrap">
                     {moment(event?.event_date).format("DD MMM YYYY")}
                   </td>
-                  <td
-                    className={`py-3 px-4 whitespace-nowrap
-                  ${
-                    event?.is_active === "active"
-                      ? "text-green-500"
-                      : "text-red-500"
-                  }
-                  `}
-                  >
-                    {event?.is_active ? "Active" : "Inactive"}
-                  </td>
+                 
                 </tr>
               ))}
             {pagination && pagination?.total > 0 && (

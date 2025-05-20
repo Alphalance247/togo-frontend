@@ -8,8 +8,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { checkMarkIconGold, pieChartIconColored } from "@assets";
-import { PiSteeringWheelFill } from "react-icons/pi";
+;
 import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
 import { getRevenueByState } from "@/services/admin";

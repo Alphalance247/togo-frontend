@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo,useState } from "react";
 import {
   LineChart,
   Line,
@@ -12,17 +12,34 @@ import DatePickerWithRange from "./DatePickerWithRange";
 import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 import { getRevenueTracking } from "@/services/admin";
+import moment from "moment";
 
 const RevenueStreamsCard = () => {
   const { token } = useSelector((state) => state.user);
+  const today = new Date();
+    const oneMonthAgo = new Date();
+  oneMonthAgo.setMonth(today.getMonth() - 1);
+  
+  const [selectedDateRange, setSelectedDateRange] = useState({
+    from: oneMonthAgo,
+    to: today,
+  });
+ useEffect(() => {
+    if (selectedDateRange.from && selectedDateRange.to) {
+      // Fetch your data based on date range
+      console.log("Date range selected:", selectedDateRange);
+      // fetchRevenueData(selectedDateRange.from, selectedDateRange.to);
+    }
+  }, [selectedDateRange]);
+  
   const { data, isLoading, error } = useQuery({
-    queryKey: ["revenueTracking", token],
-    queryFn: () => getRevenueTracking(token),
+    queryKey: ["revenueTracking", token, moment(selectedDateRange.from).format("YYYY-MM-DD"), moment(selectedDateRange.to).format("YYYY-MM-DD")],
+    queryFn: () => getRevenueTracking(token, moment(selectedDateRange.from).format("YYYY-MM-DD"), moment(selectedDateRange.to).format("YYYY-MM-DD")),
     onError: (error) => {
       console.error("Error fetching revenue tracking data:", error);
     },
   });
-
+  
   // Process the revenue data for the chart
   const chartData = useMemo(() => {
     if (!data || !data.revenue_by_payment_method) {
@@ -95,7 +112,10 @@ const RevenueStreamsCard = () => {
       <div className="flex justify-between items-center">
         <p>Earnings Analysis</p>
         <div className="">
-          <DatePickerWithRange className={"opacity-50 px-0"} />
+          <DatePickerWithRange className={"opacity-50 px-0"}
+          value={selectedDateRange}
+          onChange={setSelectedDateRange}
+          />
         </div>
       </div>
       <div className="mt-8 flex w-full">
@@ -125,8 +145,8 @@ const RevenueStreamsCard = () => {
                 }}
               />
               <Tooltip content={<CustomTooltip />} />
-              <Legend content={<CustomLegend />} />
-              
+              <Legend content={<CustomLegend selectedDateRange={selectedDateRange} />} />
+
               {/* Dynamically generate Line components based on available payment methods */}
               {paymentMethods.map(method => (
                 <Line
@@ -163,11 +183,15 @@ const CustomTooltip = ({ active, payload }) => {
   return null;
 };
 
-const CustomLegend = ({ payload }) => {
+const CustomLegend = ({ payload,selectedDateRange }) => {
   return (
     <div className="flex items-end">
-      <span className="flex-1 text-center ml-16 text-[8px] text-[#B9B9B9]">
-        20th January 2024 to 10th December 2024
+      <span className="flex-1 text-center ml-16 text-[8px] text-[#343434]">
+        {selectedDateRange.from && selectedDateRange.to && (
+          < >
+            Showing data from {moment(selectedDateRange.from).format("DD MMM YYYY")} to {moment(selectedDateRange.to).format("DD MMM YYYY")}
+          </>
+        )}
       </span>
       <ul className="flex space-x-4">
         {payload && payload.map((entry, index) => (
