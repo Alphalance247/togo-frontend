@@ -140,11 +140,12 @@ const PromptCardEdit = () => {
             recipient: recipient.includes("all") ? "all" : recipient[0] || null, // Send "all" or the single recipient
             headline,
             body,
+            
             start_date: moment(startDate).format("YYYY-MM-DD"),
             end_date: !hasEndDate ? moment(endDate).format("YYYY-MM-DD") : null,
             no_end_date: hasEndDate,
-            start_time: startTime,
-            end_time: endTime,
+            start_time: moment(startTime, ["HH:mm", "h:mm A"]).format("HH:mm"),
+end_time: moment(endTime, ["HH:mm", "h:mm A"]).format("HH:mm"),
             hours_of_inactivity: inactivityHours,
             after: timeOption === "inactivity" ? true : false,
             frequency,

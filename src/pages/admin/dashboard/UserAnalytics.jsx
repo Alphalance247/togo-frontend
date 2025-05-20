@@ -43,10 +43,7 @@ function UserAnalyticsTable() {
     },
     {
       initialPageSize: 10,
-      queryOptions: {
-        keepPreviousData: true,
-        staleTime: 5 * 60 * 1000,
-      },
+      
     }
   );
   let users = [];
@@ -81,9 +78,9 @@ function UserAnalyticsTable() {
 
                     </div> */}
                     <SearchPopover query={query} setQuery={setQuery} />
-                    <div>
+                    {/* <div>
                       <img src={Funnel} alt="" />
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </th>

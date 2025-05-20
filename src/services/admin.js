@@ -50,8 +50,42 @@ export const getDashboardData = async (token, view, startDate, dateCount) => {
     throw error;
   }
 };
+export const getTotalRides = async (
+  token,
 
-export const getTotalRidesData = async token => {
+  query = null,
+  order,
+  page,
+  pageSize
+) => {
+  try {
+    const params = {
+      order,
+      page,
+      page_size: pageSize,
+    };
+
+    if (query) {
+      params.search = query;
+    }
+
+    const response = await api.get("/dashboard/rides/", {
+      params,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch user-analytics data"
+      );
+    }
+    throw error;
+  }
+};
+export const getTotalRidesData = async (token) => {
   try {
     // const params = {
     //   order,
@@ -137,7 +171,14 @@ export const getPassengerData = async (token, id, search, page, pageSize) => {
   }
 };
 
-export const getPassengerRide = async (token, id, search, page, pageSize, status) => {
+export const getPassengerRide = async (
+  token,
+  id,
+  search,
+  page,
+  pageSize,
+  status
+) => {
   let path = `/user-analytics/${id}/rides/`;
 
   try {
@@ -389,26 +430,24 @@ export const getEventsData = async (
 
 export const getFinanceData = async (token, order, query = null) => {
   try {
+    let path = `/finance/transactions/list/`;
     const params = {
-      order,
       page: 1,
       page_size: 10,
     };
     if (query) {
-      params.q = query;
+      params.search = query;
     }
     if (order) {
       params.filter = order;
     }
-    const response = await api.get("/finance/transactions/list/", {
+    const response = await api.get(path, {
       params,
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
     return response.data;
-    
-
   } catch (error) {
     if (error instanceof AxiosError) {
       throw new Error(
@@ -418,12 +457,16 @@ export const getFinanceData = async (token, order, query = null) => {
     throw error;
   }
 };
-export const getRevenueTracking = async (token) => {
+export const getRevenueTracking = async (token, start_date, end_date) => {
   try {
     // revenue-tracking/
     const response = await api.get("/finance/revenue-tracking/", {
       headers: {
         Authorization: `Bearer ${token}`,
+      },
+      params: {
+        start_date,
+        end_date,
       },
     });
     return response.data;
@@ -435,8 +478,8 @@ export const getRevenueTracking = async (token) => {
     }
     throw error;
   }
-}
-export const getRevenueByState = async (token) => { 
+};
+export const getRevenueByState = async (token) => {
   try {
     const response = await api.get("/finance/revenue/by-state/", {
       headers: {
@@ -452,7 +495,7 @@ export const getRevenueByState = async (token) => {
     }
     throw error;
   }
-}
+};
 
 export const getPromptsNotifications = async (token) => {
   try {
@@ -510,7 +553,7 @@ export const createPromptNotification = async (token, data) => {
 };
 export const deletePromptNotification = async (token, id) => {
   try {
-    const response = await api.delete(`/prompt/notifications/${id}/`, {
+    const response = await api.delete(`/prompt/notifications/${id}/delete/`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -547,4 +590,38 @@ export const updatePromptNotification = async (token, id, data) => {
   }
 };
 
-
+export const getToursList = async (
+  token,
+  order,
+  query = null,
+  page,
+  pageSize
+) => {
+  try {
+    let path = `/tour/bookings/`;
+    const params = {
+      page,
+      page_size: pageSize,
+    };
+    if (query) {
+      params.search = query;
+    }
+    if (order) {
+      params.filter = order;
+    }
+    const response = await api.get(path, {
+      params,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch tours data"
+      );
+    }
+    throw error;
+  }
+};

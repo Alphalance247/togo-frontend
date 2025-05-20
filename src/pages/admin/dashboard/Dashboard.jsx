@@ -58,7 +58,7 @@ function Dashboard() {
       title: "Ride Bookings",
       value: data?.total_ride_bookings,
       percentageChange: -3.2,
-      link: "/bookings",
+      link: "/admin/dashboard/rides",
       lineColor: "#ff7300",
       chartData: [
         { name: "Page A", uv: 6000, pv: 4000, amt: 3000 },
@@ -74,7 +74,7 @@ function Dashboard() {
       title: "Total Revenue",
       value: `N${data?.total_revenue}`,
       percentageChange: -3.1,
-      link: "/revenue",
+      link: "/admin/financial-analytics",
       lineColor: "#387908",
       chartData: [
         { name: "Page A", uv: 5000, pv: 8000, amt: 2900 },

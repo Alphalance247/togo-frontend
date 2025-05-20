@@ -7,49 +7,58 @@ export const Pagination = ({
   hasPreviousPage,
   hasNextPage,
   totalPages,
-  gotoPage,
+  goToPage,
   nextPage,
   previousPage,
   currentPage,
 }) => {
   const [showDropdown, setShowDropdown] = useState(false);
+  
   const generatePageNumber = () => {
     const pages = [];
     if (totalPages <= 7) {
       for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
+        pages.push({ value: i, isNumber: true });
       }
     } else {
-      if (gotoPage <= 4) {
+      if (currentPage <= 4) {
         for (let i = 1; i <= 5; i++) {
-          pages.push(i);
+          pages.push({ value: i, isNumber: true });
         }
-        pages.push("...");
-        pages.push(totalPages);
-      } else if (gotoPage >= totalPages - 3) {
-        pages.push(1);
-        pages.push("...");
+        pages.push({ value: "...", isNumber: false, jumpTo: Math.min(currentPage + 3, totalPages - 2) });
+        pages.push({ value: totalPages, isNumber: true });
+      } else if (currentPage >= totalPages - 3) {
+        pages.push({ value: 1, isNumber: true });
+        pages.push({ value: "...", isNumber: false, jumpTo: Math.max(totalPages - 6, 2) });
         for (let i = totalPages - 4; i <= totalPages; i++) {
-          pages.push(i);
+          pages.push({ value: i, isNumber: true });
         }
       } else {
-        pages.push(1);
-        pages.push("...");
-        for (let i = gotoPage - 1; i <= gotoPage + 1; i++) {
-          pages.push(i);
+        pages.push({ value: 1, isNumber: true });
+        pages.push({ value: "...", isNumber: false, jumpTo: Math.max(currentPage - 3, 2) });
+        for (let i = currentPage - 1; i <= currentPage + 1; i++) {
+          pages.push({ value: i, isNumber: true });
         }
-        pages.push("...");
-        pages.push(totalPages);
+        pages.push({ value: "...", isNumber: false, jumpTo: Math.min(currentPage + 3, totalPages - 1) });
+        pages.push({ value: totalPages, isNumber: true });
       }
     }
     return pages;
+  };
+
+  const handlePageClick = (page) => {
+    if (page.isNumber) {
+      goToPage(page.value);
+    } else if (page.jumpTo) {
+      goToPage(page.jumpTo);
+    }
   };
 
   return (
     <>
       {showDropdown && (
         <div
-          className="fixed  bg-transparent top-0 left-0 z-40 w-full h-screen border"
+          className="fixed bg-transparent top-0 left-0 z-40 w-full h-screen border"
           onClick={() => setShowDropdown(false)}
         ></div>
       )}
@@ -59,7 +68,7 @@ export const Pagination = ({
           className="p-3 flex rounded-[10px] relative bg-[#f3f3f3] gap-2.5 items-center !w-[132px] justify-between "
         >
           {showDropdown && (
-            <div className="w-full absolute z-50  h-fit  p-3 rounded-[10px] flex flex-col gap-2.5 bottom-[110%] left-0 bg-[#f3f3f3] shadow-sm">
+            <div className="w-full absolute z-50 h-fit p-3 rounded-[10px] flex flex-col gap-2.5 bottom-[110%] left-0 bg-[#f3f3f3] shadow-sm">
               {["Scroll", "Pagination"].map((item, index) => (
                 <button
                   key={index}
@@ -130,12 +139,12 @@ export const Pagination = ({
               {generatePageNumber()?.map((page, index) => (
                 <button
                   key={index}
-                  onClick={() => gotoPage(page)}
+                  onClick={() => handlePageClick(page)}
                   className={`px-3 py-2 text-base flex rounded-[10px] text-[rgba(0,_0,_0,_0.5)] font-normal gap-2.5 items-center justify-center ${
-                    page === currentPage ? "!text-[#292D32] bg-[#f3f3f3]" : ""
+                    page.isNumber && page.value === currentPage ? "!text-[#292D32] bg-[#f3f3f3]" : ""
                   }`}
                 >
-                  {page}
+                  {page.value}
                 </button>
               ))}
             </div>

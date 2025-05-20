@@ -1,8 +1,6 @@
-
 import * as React from "react"
-import { addDays, format } from "date-fns"
+import { format, isAfter } from "date-fns"
 import { CalendarIcon } from "lucide-react"
-// import { DateRange } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -15,11 +13,38 @@ import {
 
 export default function DatePickerWithRange({
   className,
-}) {
-  const [date, setDate] = React.useState({
+  value,
+  onChange,
+  defaultValue = {
     from: new Date(2024, 0, 20),
-    to: new Date(2024, 11, 10),
-  })
+    to: new Date(),
+  },
+  maxDate = new Date(), 
+}) {
+  // Use controlled component if value and onChange are provided
+  // Otherwise use internal state with defaultValue
+  const [internalDate, setInternalDate] = React.useState(defaultValue)
+  
+  // Determine if we're using controlled or uncontrolled mode
+  const isControlled = value !== undefined && onChange !== undefined
+  const date = isControlled ? value : internalDate
+  
+  // Handle date selection with validation
+  const handleSelect = (newDate) => {
+    // Apply validation rules
+    let validatedDate = { ...newDate }
+    
+    // Prevent selecting end date beyond today/maxDate
+    if (validatedDate.to && isAfter(validatedDate.to, maxDate)) {
+      validatedDate.to = maxDate
+    }
+    
+    if (isControlled) {
+      onChange(validatedDate)
+    } else {
+      setInternalDate(validatedDate)
+    }
+  }
 
   return (
     <div className={cn("", className)}>
@@ -46,7 +71,6 @@ export default function DatePickerWithRange({
               <span>Pick a date</span>
             )}
             <CalendarIcon />
-
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
@@ -55,8 +79,10 @@ export default function DatePickerWithRange({
             mode="range"
             defaultMonth={date?.from}
             selected={date}
-            onSelect={setDate}
+            onSelect={handleSelect}
             numberOfMonths={2}
+            disabled={(date) => isAfter(date, maxDate)}
+            toDate={maxDate}
           />
         </PopoverContent>
       </Popover>

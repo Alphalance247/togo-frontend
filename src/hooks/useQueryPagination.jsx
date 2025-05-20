@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+
 export const usePagination = (
   queryKey,
   fetchFn,
@@ -14,10 +15,10 @@ export const usePagination = (
   const [page, setPage] = useState(initialPage);
   const [pageSize, setPageSize] = useState(initialPageSize);
   const [showType, setShowType] = useState(initialShowType);
+  
   const handleShowType = (type) => {
     setShowType(type);
     if (type === "Scroll") {
-      console.log("Scroll");
       setPageSize(999);
     } else {
       setPageSize(initialPageSize);
@@ -27,8 +28,8 @@ export const usePagination = (
 
   const queryParams =
     showType === "Pagination"
-      ? { page, pageSize, ...additionalQueryParams }
-      : { page: 1, pageSize: 999, ...additionalQueryParams };
+      ? { page, page_size: pageSize, ...additionalQueryParams }
+      : { page: 1, page_size: 999, ...additionalQueryParams };
 
   const fullQueryKey = [...queryKey, { showType, ...queryParams }];
 
@@ -37,29 +38,33 @@ export const usePagination = (
     queryFn: () => fetchFn(queryParams),
     ...queryOptions,
   });
+  
   const { data, isLoading, isError, error } = queryResult;
 
-  const totalItems = data?.pagination?.total;
+  const totalItems = data?.pagination?.total || 0;
+  const totalPages = data?.pagination?.total_pages || 1;
+  const currentPage = parseInt(data?.pagination?.current_page || page);
+  const hasNextPage = data?.pagination?.next || false;
+  const hasPreviousPage = data?.pagination?.previous || false;
 
-  const totalPages = data?.pagination?.total_pages;
-  const currentPage = page;
-  const hasNextPage = currentPage < totalPages;
-  const hasPreviousPage = currentPage > 1;
   const goToPage = (newPage) => {
     if (showType === "Pagination") {
-      setPage(Math.min(Math.max(1, newPage), totalPages || 1));
+      const pageNumber = parseInt(newPage);
+      if (!isNaN(pageNumber)) {
+        setPage(Math.min(Math.max(1, pageNumber), totalPages || 1));
+      }
     }
   };
 
   const nextPage = () => {
     if (hasNextPage && showType === "Pagination") {
-      goToPage(page + 1);
+      goToPage(currentPage + 1);
     }
   };
 
   const previousPage = () => {
     if (hasPreviousPage && showType === "Pagination") {
-      goToPage(page - 1);
+      goToPage(currentPage - 1);
     }
   };
 
@@ -69,14 +74,15 @@ export const usePagination = (
       setPage(1);
     }
   };
+
   return {
     data: data?.data,
     pagination: {
-      total: data?.pagination?.total,
-      totalPages: data?.pagination?.total_pages,
-      currentPage: data?.pagination?.current_page,
-      hasNextPage: data?.pagination?.next,
-      hasPreviousPage: data?.pagination?.previous,
+      total: totalItems,
+      totalPages: totalPages,
+      currentPage: currentPage,
+      hasNextPage: hasNextPage,
+      hasPreviousPage: hasPreviousPage,
       pageSize: data?.pagination?.page_size,
       perPage: data?.pagination?.per_page,
     },
