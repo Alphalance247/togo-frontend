@@ -7,8 +7,7 @@ import EmptyTableRows from "./EmptyTableRows";
 import { Pagination } from "./Pagination";
 import  SearchPopover  from "./SearchPopover";
 import Funnel from "@assets/Funnel.png";
-import { CiSearch } from "react-icons/ci";
-import { formatLastLogin } from "@/utils";
+
 import moment from "moment";
 const RideList = () => {
     const {token} = useSelector((state) => state.user);
@@ -122,7 +121,7 @@ const RideList = () => {
                       </td>
                       {/* <td className="py-2 px-4 text-left w-[20%]">
                         Ride type
-                        
+                      {ride?.ride_type}
                       </td> */}
                       <td className="py-2 px-4 text-left w-[20%]">
                         {ride.payment_type}
@@ -138,7 +137,11 @@ const RideList = () => {
                             ? "text-blue-500"
                             : ride?.rider_order_status === "Pending"
                             ? "text-orange-500"
-                            : ride?.rider_order_status === "Cancelled"
+                            : ride?.rider_order_status === "On Transit"
+                            ? "text-yellow-500"
+                            : ride?.rider_order_status === "Pick Up"
+                            ? "text-blue-500"
+                            : ride?.rider_order_status === "Declined"
                             ? "text-red-500"
                             : "text-gray-500"
                         } w-[5%]`}

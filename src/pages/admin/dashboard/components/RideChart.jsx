@@ -10,8 +10,8 @@ import {
   Cell
 } from "recharts";
 
-export const RideChart = ({ data, isLoading }) => {
-  const [year, setYear] = useState(new Date().getFullYear());
+export const RideChart = ({ data, isLoading, year, setYear }) => {
+
   const [activeBar, setActiveBar] = useState(null);
 
  
