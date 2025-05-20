@@ -39,7 +39,7 @@ export default function TourBooking() {
     return <div className="p-8 text-center">Loading tours...</div>;
   }
 
-  const tour = tours?.length ? tours.find((tour) => tour.id == id) : null
+  const tour = tours?.results?.length ? tours?.results?.find((tour) => tour.id == id) : null
 
   const isExperienceSelected = (experienceIndex) => {
     if (!tour || !tour.experiences?.experiences) {
