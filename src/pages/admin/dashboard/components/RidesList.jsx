@@ -42,7 +42,7 @@ const RideList = () => {
      <table className="min-w-full font-poppins bg-white rounded-[11px] h-[120vh]">
           <thead>
             <tr className="w-full text-gray-600 text-sm leading-normal">
-              <th colSpan="9" className="py-3 px-4 text-left">
+              <th colSpan="8" className="py-3 px-4 text-left">
                 <div className="flex justify-between items-center">
                   <h2 className="text-lg font-semibold">Rides</h2>
                   <div className="flex items-center">
@@ -77,9 +77,9 @@ const RideList = () => {
               <th className="py-3 px-4 text-left whitespace-nowrap">
                 Drop-off
               </th>
-              <th className="py-3 px-4 text-left whitespace-nowrap">
+              {/* <th className="py-3 px-4 text-left whitespace-nowrap">
                 Ride Type
-              </th>
+              </th> */}
               <th className="py-3 px-4 text-left whitespace-nowrap">Payment Type</th>
               <th className="py-3 px-4 text-left whitespace-nowrap">
                 Vehicle Type
@@ -120,10 +120,10 @@ const RideList = () => {
                       <td className="py-2 px-4 text-left w-[20%]">
                         <div>{ride?.route_to}</div>
                       </td>
-                      <td className="py-2 px-4 text-left w-[20%]">
+                      {/* <td className="py-2 px-4 text-left w-[20%]">
                         Ride type
-                        {/* {ride.ride_type} */}
-                      </td>
+                        
+                      </td> */}
                       <td className="py-2 px-4 text-left w-[20%]">
                         {ride.payment_type}
                       </td>
