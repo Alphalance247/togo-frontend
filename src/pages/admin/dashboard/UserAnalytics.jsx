@@ -184,34 +184,21 @@ function UserAnalyticsTable() {
           <tfoot>
             <tr>
               <td colSpan="8">
-                <Pagination
-                  showType={showType}
-                  handleShowType={handleShowType}
-                  total={pagination?.total}
-                  per_page={data?.passengers?.length}
-                  totalPages={pagination?.totalPages}
-                  gotoPage={goToPage}
-                  nextPage={nextPage}
-                  previousPage={previousPage}
-                  hasNextPage={pagination?.hasNextPage}
-                  hasPreviousPage={pagination?.hasPreviousPage}
-                  currentPage={pagination?.currentPage}
-                />
-                {/* <div className="w-full flex justify-between items-center bg-white py-3 px-4">
-                  <ScrollMenu
-                    onNext={nextPage}
-                    onPrevious={previousPage}
-                    currentPage={pagination?.currentPage}
+                {pagination && pagination?.total > 0 && (
+                  <Pagination
+                    showType={showType}
+                    handleShowType={handleShowType}
+                    total={pagination?.total}
+                    per_page={data?.passengers?.length}
                     totalPages={pagination?.totalPages}
-                    canGoNext={pagination?.hasNextPage}
-                    canGoPrevious={pagination?.hasPreviousPage}
                     goToPage={goToPage}
-                    changePageSize={changePageSize}
-                  />
-                  <div className="text-right text-[11.11px]">
-                    {pagination && pagination?.total} results
-                  </div>
-                </div> */}
+                    nextPage={nextPage}
+                    previousPage={previousPage}
+                    hasNextPage={pagination?.hasNextPage}
+                    hasPreviousPage={pagination?.hasPreviousPage}
+                  currentPage={pagination?.currentPage}
+                />)}
+                
               </td>
             </tr>
           </tfoot>

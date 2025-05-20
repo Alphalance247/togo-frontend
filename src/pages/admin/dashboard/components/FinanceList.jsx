@@ -190,14 +190,18 @@ const FinanceList = () => {
               {pagination && pagination?.total > 0 && (
                 <Pagination
                   total={pagination?.total}
-                  pageSize={pagination?.pageSize}
+                 
                   currentPage={pagination?.currentPage}
                   per_page={data?.finance?.length}
                   totalPages={pagination?.totalPages}
-                  onPageChange={goToPage}
-                  onPageSizeChange={changePageSize}
                   showType={showType}
                   handleShowType={handleShowType}
+                  goToPage={goToPage}
+                  nextPage={nextPage}
+                  previousPage={previousPage}
+                  hasNextPage={pagination?.hasNextPage}
+                  hasPreviousPage={pagination?.hasPreviousPage}
+                  
                 />
               )}
             </td>

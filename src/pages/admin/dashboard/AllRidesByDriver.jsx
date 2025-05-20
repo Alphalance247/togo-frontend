@@ -287,7 +287,7 @@ const AllRidesByDriver = () => {
                   total={pagination?.total}
                   per_page={data?.drivers?.orders.length}
                   totalPages={pagination?.totalPages}
-                  gotoPage={goToPage}
+                  goToPage={goToPage}
                   nextPage={nextPage}
                   previousPage={previousPage}
                   hasNextPage={pagination?.hasNextPage}

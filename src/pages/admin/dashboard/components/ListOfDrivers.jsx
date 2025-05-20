@@ -1,14 +1,9 @@
 import React, { useState } from "react";
-// import Search from "@/assets/search-normal.png";
-import Funnel from "@assets/Funnel.png";
-import { CiSearch } from "react-icons/ci";
+
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { getListOfDrivers } from "@/services/admin";
 import { useSelector } from "react-redux";
-import useScrollPagination from "@/hooks/usePagination";
-import ScrollMenu from "./ScrollMenu";
 import LoadingTableRows from "./LoadingTableRows";
 import EmptyTableRows from "./EmptyTableRows";
 import { formatLastLogin } from "@/utils";
@@ -198,19 +193,20 @@ const ListOfDrivers = () => {
         <tfoot>
           <tr>
             <td colSpan="8">
-              <Pagination
-                showType={showType}
-                handleShowType={handleShowType}
-                total={pagination?.total}
-                per_page={data?.drivers?.length}
-                totalPages={pagination?.totalPages}
-                gotoPage={goToPage}
-                nextPage={nextPage}
-                previousPage={previousPage}
+              {pagination&&pagination.total>0 && (
+                <Pagination
+                  showType={showType}
+                  handleShowType={handleShowType}
+                  total={pagination?.total}
+                  per_page={data?.drivers?.length}
+                  totalPages={pagination?.totalPages}
+                  goToPage={goToPage}
+                  nextPage={nextPage}
+                  previousPage={previousPage}
                 hasNextPage={pagination?.hasNextPage}
                 hasPreviousPage={pagination?.hasPreviousPage}
                 currentPage={pagination?.currentPage}
-              />
+              />)}
               {/*<div className="w-full flex justify-between items-center bg-white py-3 px-4">
                 <ScrollMenu
                   onNext={handleNext}

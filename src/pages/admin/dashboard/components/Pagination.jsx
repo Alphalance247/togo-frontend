@@ -47,6 +47,7 @@ export const Pagination = ({
   };
 
   const handlePageClick = (page) => {
+  
     if (page.isNumber) {
       goToPage(page.value);
     } else if (page.jumpTo) {

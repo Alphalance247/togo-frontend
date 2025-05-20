@@ -38,7 +38,7 @@ const AdminEvents = () => {
       initialPageSize: 10,
       queryOptions: {
         keepPreviousData: true,
-        staleTime: 5 * 60 * 1000,
+        staleTime: 1 * 60 * 1000,
       },
     }
   );
@@ -162,19 +162,20 @@ const AdminEvents = () => {
         <tfoot>
           <tr>
             <td colSpan="8">
-              <Pagination
+              {pagination && pagination?.total > 0 && (
+                <Pagination
                 showType={showType}
                 handleShowType={handleShowType}
                 total={pagination?.total}
                 per_page={data?.events?.length}
                 totalPages={pagination?.totalPages}
-                gotoPage={goToPage}
+                goToPage={goToPage}
                 nextPage={nextPage}
                 previousPage={previousPage}
                 hasNextPage={pagination?.hasNextPage}
                 hasPreviousPage={pagination?.hasPreviousPage}
                 currentPage={pagination?.currentPage}
-              />
+              />)}
             </td>
           </tr>
         </tfoot>
