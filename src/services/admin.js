@@ -85,20 +85,17 @@ export const getTotalRides = async (
     throw error;
   }
 };
-export const getTotalRidesData = async (token) => {
+export const getTotalRidesData = async (token, year) => {
   try {
-    // const params = {
-    //   order,
-    // };
-
-    // if (query) {
-    //   params.search = query;
-    // }
+    const params = {
+      year,
+    };
 
     const response = await api.get("/dashboard/total-rides", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
+      params,
     });
     return response.data;
   } catch (error) {

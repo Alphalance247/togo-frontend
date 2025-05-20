@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Sector } from "recharts";
 
-export const TransportModesChart = ({ data, isLoading }) => {
+export const TransportModesChart = ({ data, isLoading, year, setYear }) => {
   console.log("Transport Modes Chart Data:", data);
-  const [year, setYear] = useState(new Date().getFullYear());
+ 
   const [activeIndex, setActiveIndex] = useState(null);
 
   // Process and filter data to only show non-zero values
