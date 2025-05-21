@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 // import { useDisclosure } from "../../../hooks/useDisclosure";
 import SearchPopover from "./SearchPopover";
+import FilterPopover from "./FilterPopover";
 import Funnel from "@assets/Funnel.png";
 import { getFinanceData } from "@/services/admin";
 import { useSelector } from "react-redux";
@@ -10,10 +11,70 @@ import LoadingTableRows from "./LoadingTableRows";
 import EmptyTableRows from "./EmptyTableRows";
 import moment from "moment";
 import { formatNaira } from "@/lib/money-formatter";
+
 const FinanceList = () => {
   const { token } = useSelector((state) => state.user);
   const [order, setOrder] = useState("recent");
   const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState([
+    {
+      id: "start_date",
+      label: "Start Date",
+      type: "date",
+      selected: null
+    },
+    {
+      id: "end_date",
+      label: "End Date",
+      type: "date",
+      selected: null
+    },
+    {
+      id: "revenue_by_payment_method",
+      label: "Payment Method",
+      type: "select",
+      options: [
+        { value: "card", label: "Card" },
+        { value: "cash", label: "Cash" }
+      ],
+      selected: "",
+      placeholder: "Sort by payment method"
+    },
+    {
+      id:"revenue_by_city",
+      label: "City",
+      type:"text",
+      selected: "",
+      placeholder: "Sort by city"
+    }
+  ]);
+const handleFilterChange = (updatedFilters) => {
+    setFilters(updatedFilters);
+    // You could process the filters here before passing to the API
+  };
+
+  // Build filter query params for API call
+  const getFilterParams = () => {
+    const params = {};
+    
+    filters.forEach(filter => {
+      if (filter.selected) {
+        // Handle date differently
+        if (filter.type === 'date') {
+          params[filter.id] = moment(filter.selected).format("YYYY-MM-DD");
+        } else {
+          params[filter.id] = filter.selected;
+        }
+      }
+    });
+    
+    return params;
+  };
+useEffect(() => {
+  getFilterParams();
+  console.log("Filters updated:", filters);
+  console.log("Filter params for API:", getFilterParams());
+}, [filters]);
   const {
     data,
     pagination,
@@ -27,17 +88,14 @@ const FinanceList = () => {
     showType,
     handleShowType,
   } = usePagination(
-    ["finance", token, order, query],
+    ["finance", token, query,getFilterParams()],
     (queryParams) => {
       const { page, pageSize } = queryParams;
-      return getFinanceData(token, order, query, page, pageSize);
+      return getFinanceData(token,  query, page, pageSize, getFilterParams());
     },
     {
       initialPageSize: 10,
-      // queryOptions: {
-      //   keepPreviousData: true,
-      //   staleTime: 5 * 60 * 1000,
-      // },
+     
     }
   );
  
@@ -53,7 +111,7 @@ const FinanceList = () => {
                 </div>
 
                 <div className="flex items-center gap-5">
-                  <select
+                  {/* <select
                     onChange={(e) => setOrder(e.target.value.toLowerCase())}
                     className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10"
                   >
@@ -61,12 +119,15 @@ const FinanceList = () => {
                     <option>Older</option>
                     <option>A-Z</option>
                     <option>Z-A</option>
-                  </select>
+                  </select> */}
                   <div className="relative">
                     <SearchPopover query={query} setQuery={setQuery} />
                   </div>
-                  <div>
-                    <img src={Funnel} alt="" />
+                  <div className="relative">
+                    <FilterPopover 
+                      filters={filters} 
+                      onFilterChange={handleFilterChange} 
+                    />
                   </div>
                 </div>
               </div>

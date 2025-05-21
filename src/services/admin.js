@@ -56,15 +56,19 @@ export const getTotalRides = async (
   query = null,
   order,
   page,
-  pageSize
+  pageSize,
+  filters
 ) => {
   try {
     const params = {
       order,
       page,
       page_size: pageSize,
+      ...filters,
     };
-
+    if (order) {
+      params.recent = order;
+    }
     if (query) {
       params.search = query;
     }
@@ -230,7 +234,9 @@ export const getListOfDrivers = async (
   token,
   order,
   query = null,
-  type = "drivers"
+  type = "drivers",
+  page,
+  pageSize
 ) => {
   let path =
     type === "drivers"
@@ -247,8 +253,8 @@ export const getListOfDrivers = async (
     // }
     const params = {
       order,
-      page: 1,
-      page_size: 10,
+      page,
+      page_size: pageSize,
     };
     if (query) {
       params.q = query;
@@ -372,7 +378,23 @@ export const getDriversLeaderboardList = async (token, order, query = null) => {
     throw error;
   }
 };
-
+export const getDriverDocuments = async (token, id) => {
+  try {
+    const response = await api.get(`/drivers/${id}/documents/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch driver documents"
+      );
+    }
+    throw error;
+  }
+};
 export const getEventsData = async (
   token,
   order,
@@ -425,19 +447,27 @@ export const getEventsData = async (
   }
 };
 
-export const getFinanceData = async (token, order, query = null) => {
+export const getFinanceData = async (
+  token,
+  query = null,
+  page,
+  pageSize,
+  filters
+) => {
   try {
     let path = `/finance/transactions/list/`;
     const params = {
-      page: 1,
-      page_size: 10,
+      page,
+      page_size: pageSize,
+      ...filters,
     };
     if (query) {
       params.search = query;
     }
-    if (order) {
-      params.filter = order;
-    }
+    // if (order) {
+    //   params.filter = order;
+    // }
+
     const response = await api.get(path, {
       params,
       headers: {

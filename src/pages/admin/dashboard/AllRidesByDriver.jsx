@@ -264,7 +264,7 @@ const AllRidesByDriver = () => {
                 </tr>
               ))
             ) : (
-              <div className="absolute top-0 bottom-0 right-0 left-0 flex items-center justify-center text-gray-500">
+              <div className="absolute top-0 bottom-0 right-0 left-0 flex items-center justify-center text-gray-500 pb-6">
                 <p className="text-[20px] text-center w-full font-normal">
                   No data available
                 </p>
@@ -281,7 +281,8 @@ const AllRidesByDriver = () => {
           <tfoot>
             <tr>
               <td colSpan="8">
-                <Pagination
+                {pagination && pagination?.total > 0 && (
+                  <Pagination
                   showType={showType}
                   handleShowType={handleShowType}
                   total={pagination?.total}
@@ -293,7 +294,7 @@ const AllRidesByDriver = () => {
                   hasNextPage={pagination?.hasNextPage}
                   hasPreviousPage={pagination?.hasPreviousPage}
                   currentPage={pagination?.currentPage}
-                />
+                />)}
               </td>
             </tr>
           </tfoot>

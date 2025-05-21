@@ -1,10 +1,21 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { IoIosMore } from "react-icons/io";
+import { useQuery } from "@tanstack/react-query";
+import { getDriverDocuments } from "@/services/admin";
 
+const DriverDocumentsCard = ({ driverId, token }) => {
+  console.log("Driver ID:", driverId);
+  console.log("Token:", token);
 
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["driverDocuments", driverId],
+    queryFn: () => getDriverDocuments(token, driverId),
+    onError: (error) => {
+      console.error("Error fetching driver documents:", error);
+    },
+  });
 
-const DriverDocumentsCard = () => {
   const documents = [
     {
       id: 0,

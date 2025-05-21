@@ -73,9 +73,9 @@ export default function DriverProfileCard({ props }) {
               {vehicle?.car_pic ? (
                 <img
                   src={vehicle?.car_pic}
-                  height={60}
-                  width={60}
+                 className="w-[60px] h-[40px] object-cover"
                   alt={vehicle?.plate_no}
+
                 />
               ) : (
                 <img src={Car} alt="" className="mx-auto" />
