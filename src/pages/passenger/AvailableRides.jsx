@@ -24,7 +24,7 @@ const AvailableRides = () => {
 
           {trips.length === 0 && (
             <div className="relative h-[50px]">
-              <EmptyPage text={"No Ride matches your search"} />
+              <EmptyPage text={"You can make a Ride Request to get a Ride"} />
             </div>
           )}
 
