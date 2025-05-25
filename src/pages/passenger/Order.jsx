@@ -9,7 +9,7 @@ import GooglePlacesSearch from "../common/GooglePlacesSearch";
 import { RidePreference } from "./components/RidePreference";
 import AvailableRides from "./AvailableRides";
 import AvailableDrivers from "./AvailableDrivers";
-
+import { Link } from "react-router-dom";
 const Order = () => {
   const { token } = useSelector((state) => state.user);
   const [pickupValue, setPickupValue] = useState("");
@@ -154,7 +154,7 @@ const Order = () => {
           <AvailableRides />
         )}
 
-        <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex">
+        <div className="w-full mx-auto justify-center items-start gap-2 mt-8 mb-32 flex flex-col">
           <button
             onClick={handleSearchTrips}
             className="w-full mx-auto mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-sm font-medium font-['Poppins'] leading-normal disabled:bg-opacity-50"
@@ -162,6 +162,16 @@ const Order = () => {
           >
             Proceed
           </button>
+
+          <Link
+            to={"/passenger/request-ride"}
+            className="w-full mx-auto flex-col justify-center items-start gap-2 flex"
+          >
+            <button className="w-full mx-auto mt-[1rem] text-center px-4 py-3 border border-stone-900 hover:bg-stone-900 hover:text-white rounded-[10px] text-stone-900 text-sm sm:text-base xs:text-[13px] font-medium font-['Poppins'] leading-normal">
+              Request a Ride and Driver
+            </button>
+          </Link>
+
         </div>
         <div className="w-full mb-24">
           <NavBar currentRoute={"order"} />
