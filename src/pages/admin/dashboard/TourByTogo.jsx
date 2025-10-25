@@ -43,7 +43,7 @@ const TourByTogo = () => {
     return (
         <Layout
             pageTitle="Tour By Togo"
-            pageSubtitle="View all your tours"
+            pageSubtitle="Set Up Automated and Scheduled Notifications"
         >
            <div>
             <table className="min-w-full font-poppins bg-white rounded-[11px] h-[120vh]">

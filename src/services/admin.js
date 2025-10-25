@@ -625,7 +625,7 @@ export const getToursList = async (
   pageSize
 ) => {
   try {
-    let path = `/tour/bookings/`;
+    let path = `/tour/lists/`;
     const params = {
       page,
       page_size: pageSize,

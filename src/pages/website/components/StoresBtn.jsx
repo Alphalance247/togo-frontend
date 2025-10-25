@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { google, apple, ArrowIcon } from "../../../../assets";
 import { useState } from "react";
 
-const StoresBtn = () => {
+const StoresBtn = ({isDriver,driverLink}) => {
   const [showMessage, setShowMessage] = useState(false);
 
   return (
@@ -10,7 +10,8 @@ const StoresBtn = () => {
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-4 md:gap-6 relative">
           <Link
-            to="https://play.google.com/store/apps/details?id=com.ToGo.Mobility"
+            // to="https://play.google.com/store/apps/details?id=com.ToGo.Mobility"
+            to={isDriver ? driverLink : "https://wa.me/2349058775818"}
             target="_blank"
             aria-label="Download from Google Play Store"
             className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:font-semibold custom-button"
@@ -26,7 +27,8 @@ const StoresBtn = () => {
             </span>
           </Link>
           <Link
-            to="https://apps.apple.com/us/app/to-go-mobility/id6680193427"
+            // to="https://apps.apple.com/us/app/to-go-mobility/id6680193427"
+            to={isDriver ? driverLink : "https://wa.me/2349058775818"}
             target="_blank"
             aria-label="Download from Apple Store"
             className="relative z-10 flex w-full gap-3 p-3 text-white bg-gray-900 rounded-lg md:w-[47%] hover:bg-gray-800 hover:text-gray-950 hover:bg-blend-darken hover:font-semibold custom-button"
@@ -53,7 +55,9 @@ const StoresBtn = () => {
       </div>
 
       <Link
-        to="/onboarding"
+        // to="/onboarding"
+        to={isDriver ? driverLink : "https://wa.me/2349058775818"}
+        target="_blank"
         aria-label="Get the Web App"
         className="z-10 flex items-center justify-center w-full gap-3  py-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg group hover:bg-gold-500 hover:text-white hover:bg-blend-darken"
       >

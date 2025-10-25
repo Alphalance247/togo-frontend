@@ -2,10 +2,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowIcon } from "../../../../assets";
 
-const ArrowButton = ({ title, className }) => {
+const ArrowButton = ({ title, className,link }) => {
   return (
     <Link
-      to={"/register-events"}
+      to={link?link:"/register-events"}
+      target={link?"_blank":""}
+      // {"/register-events"}
       className="z-10 flex hover:bg-gold-500 hover:text-white items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg md:w-[72%] hover:bg-blend-darken"
     >
       <span className={`${className && className} text-xl whitespace-nowrap`}>{title}</span>
