@@ -115,6 +115,7 @@ import { toggleLoader } from "./reducers/loaderReducer";
 import UpdateTour from "./pages/website/tour/UpdateTour";
 import DriverRideRequestPopup from "./pages/Rider/DriverRideRequestPopup";
 import DriverCounterOfferPopup from "./pages/Rider/DriverCounterOfferPopup";
+import PrivacyPolicy from "./pages/website/privacy-policy";
 
 const App = () => {
   useHttpErrorInterceptor();
@@ -164,14 +165,14 @@ const App = () => {
               "decline"
           ) {
             console.log(
-              `pendingPaymentsResponse: ${pendingPaymentsResponse.data}`
+              `pendingPaymentsResponse: ${pendingPaymentsResponse.data}`,
             );
             if (
               pendingPaymentsResponse.data.pending_orders[0]?.rider_order_status?.toLowerCase() ===
               "pending"
             ) {
               setIsWaitForRiderMessage(
-                "Please, wait for driver to accept your ride order, then, proceed to pay."
+                "Please, wait for driver to accept your ride order, then, proceed to pay.",
               );
               setIsWaitForRider(true);
             } else if (
@@ -194,7 +195,7 @@ const App = () => {
 
                 if (transactionReference)
                   navigate(
-                    `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}&orderId=${orderId}&tripId=${tripId}`
+                    `/passenger/confirm_payment_status/?trxref=${transactionReference}&reference=${transactionReference}&orderId=${orderId}&tripId=${tripId}`,
                   );
                 else navigate(`/passenger/proceed_to_pay/${tripId}`);
               }
@@ -280,6 +281,7 @@ const App = () => {
           path="/tour/confirm_payment_status"
           element={<TourPaymentStatus />}
         />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/tour/tour_ticket/:trxref" element={<TicketPreview />} />
         <Route path="/drive-and-earn" element={<DriveAndEarn />} />
         <Route path="/onboarding" element={<OnBoarding />} />

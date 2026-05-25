@@ -34,7 +34,7 @@ const socialMediaLinks = [
 const footerLinks = [
   { text: "Customer Support & FAQ", href: "#" },
   { text: "About Us", href: "#" },
-  { text: "Terms and Condition", href: "#" },
+  { text: "Privacy Policy", href: "/privacy-policy" },
   { text: "Updates", href: "#" },
 ];
 

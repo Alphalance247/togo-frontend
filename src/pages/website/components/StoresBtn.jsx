@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import { google, apple, ArrowIcon } from "../../../../assets";
 import { useState } from "react";
 
-const StoresBtn = ({isDriver,driverLink}) => {
+const StoresBtn = ({ isDriver, driverLink }) => {
   const [showMessage, setShowMessage] = useState(false);
 
   return (
     <div className="lg:w-[80%] ">
-      <div className="flex flex-col gap-2">
+      {/* <div className="flex flex-col gap-2">
         <div className="flex items-center gap-4 md:gap-6 relative">
           <Link
             // to="https://play.google.com/store/apps/details?id=com.ToGo.Mobility"
@@ -45,14 +45,13 @@ const StoresBtn = ({isDriver,driverLink}) => {
               </span>
             </span>
           </Link>
-       
         </div>
         {showMessage && (
-            <div className=" text-sm text-center text-red-500 transition-opacity duration-300 ease-in-out">
-              Under maintenance, use the Web App
-            </div>
-          )}
-      </div>
+          <div className=" text-sm text-center text-red-500 transition-opacity duration-300 ease-in-out">
+            Under maintenance, use the Web App
+          </div>
+        )}
+      </div> */}
 
       <Link
         // to="/onboarding"
@@ -62,7 +61,7 @@ const StoresBtn = ({isDriver,driverLink}) => {
         className="z-10 flex items-center justify-center w-full gap-3  py-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg group hover:bg-gold-500 hover:text-white hover:bg-blend-darken"
       >
         <span className="text-base md:text-lg whitespace-nowrap lg:text-xl">
-          Get the Web App
+          Chat To Ride
         </span>
         <img
           src={ArrowIcon}
