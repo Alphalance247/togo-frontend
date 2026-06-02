@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Data Deletion Instructions — To Go Mobility Systems Ltd</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link
+		href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+		rel="stylesheet">
+	<style>
+		:root {
+			--black: #0A0A0A;
+			--yellow: #F5C800;
+			--yellow-d: #C9A200;
+			--grey: #F4F4F0;
+			--mid: #6B6B6B;
+			--rule: #E0E0DC;
+			--white: #FFF;
+			--ink: #1A1A1A;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0
+		}
+
+		body {
+			font-family: 'IBM Plex Sans', sans-serif;
+			font-size: 15px;
+			line-height: 1.8;
+			color: var(--ink)
+		}
+
+		header {
+			background: var(--black)
+		}
+
+		.header-inner {
+			max-width: 1080px;
+			margin: auto;
+			padding: 48px 40px 56px
+		}
+
+		.header-badge {
+			display: inline-block;
+			background: var(--yellow);
+			padding: 6px 14px;
+			font: 500 10px 'IBM Plex Mono';
+			letter-spacing: .14em;
+			text-transform: uppercase;
+			margin-bottom: 28px
+		}
+
+		.brand {
+			font: 500 22px 'IBM Plex Mono';
+			color: var(--yellow);
+			margin-bottom: 20px
+		}
+
+		h1 {
+			font-family: 'IBM Plex Serif', serif;
+			font-weight: 300;
+			font-size: clamp(32px, 4vw, 52px);
+			color: #fff;
+			line-height: 1.15
+		}
+
+		.header-meta {
+			display: flex;
+			gap: 32px;
+			flex-wrap: wrap;
+			border-top: 1px solid rgba(255, 255, 255, .1);
+			margin-top: 24px;
+			padding-top: 24px
+		}
+
+		.meta-item-label {
+			font: 9px 'IBM Plex Mono';
+			letter-spacing: .14em;
+			text-transform: uppercase;
+			color: rgba(255, 255, 255, .35)
+		}
+
+		.meta-item-value {
+			font-size: 13px;
+			color: rgba(255, 255, 255, .75)
+		}
+
+		.page {
+			display: grid;
+			grid-template-columns: 260px 1fr;
+			gap: 60px;
+			max-width: 1080px;
+			margin: auto;
+			padding: 0 40px
+		}
+
+		.toc {
+			position: sticky;
+			top: 32px;
+			padding: 40px 0
+		}
+
+		.toc-label {
+			font: 9px 'IBM Plex Mono';
+			letter-spacing: .16em;
+			text-transform: uppercase;
+			color: var(--mid);
+			margin-bottom: 16px
+		}
+
+		.toc-list {
+			list-style: none
+		}
+
+		.toc-list li {
+			border-top: 1px solid var(--rule)
+		}
+
+		.toc-list li:last-child {
+			border-bottom: 1px solid var(--rule)
+		}
+
+		.toc-list a {
+			text-decoration: none;
+			color: var(--mid);
+			display: block;
+			padding: 10px 0;
+			font-size: 12px
+		}
+
+		.content {
+			padding: 56px 0 120px;
+			max-width: 680px
+		}
+
+		.preamble,
+		.callout {
+			background: var(--grey);
+			border-left: 4px solid var(--yellow);
+			padding: 24px 28px;
+			margin-bottom: 56px
+		}
+
+		.policy-section {
+			margin-bottom: 64px
+		}
+
+		.section-num {
+			font: 500 10px 'IBM Plex Mono';
+			letter-spacing: .14em;
+			text-transform: uppercase;
+			color: var(--yellow-d);
+			margin-bottom: 8px
+		}
+
+		h2 {
+			font-family: 'IBM Plex Serif', serif;
+			font-size: 26px;
+			font-weight: 400;
+			border-bottom: 1px solid var(--rule);
+			padding-bottom: 14px;
+			margin-bottom: 20px
+		}
+
+		h3 {
+			font-size: 14px;
+			font-weight: 600;
+			text-transform: uppercase;
+			margin: 24px 0 10px
+		}
+
+		p {
+			margin-bottom: 16px
+		}
+
+		ul {
+			list-style: none
+		}
+
+		.content li {
+			padding: 6px 0 6px 20px;
+			border-bottom: 1px solid var(--rule);
+			position: relative
+		}
+
+		.content li:before {
+			content: '—';
+			position: absolute;
+			left: 0;
+			color: var(--yellow-d)
+		}
+
+		.ret-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 20px 0
+		}
+
+		.ret-table th {
+			background: var(--black);
+			color: var(--yellow);
+			padding: 10px;
+			text-align: left;
+			font: 500 10px 'IBM Plex Mono'
+		}
+
+		.ret-table td {
+			padding: 10px;
+			border-bottom: 1px solid var(--rule)
+		}
+
+		.contact-card {
+			border: 1px solid var(--rule);
+			padding: 24px
+		}
+
+		.contact-row {
+			display: flex;
+			gap: 12px;
+			padding: 10px 0;
+			border-bottom: 1px solid var(--rule)
+		}
+
+		.contact-label {
+			min-width: 140px;
+			font: 10px 'IBM Plex Mono';
+			text-transform: uppercase;
+			color: var(--mid)
+		}
+
+		footer {
+			background: var(--black);
+			padding: 40px;
+			text-align: center;
+			color: rgba(255, 255, 255, .5)
+		}
+
+		@media(max-width:860px) {
+			.page {
+				grid-template-columns: 1fr;
+				padding: 0 20px
+			}
+
+			.toc {
+				display: none
+			}
+
+			.header-inner {
+				padding: 32px 20px
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		<div class="header-inner">
+			<div class="header-badge">Data Deletion Instructions · Legal Document</div>
+			<div class="brand">to·go</div>
+			<h1>Data Deletion Instructions<br>To Go Mobility Systems Ltd</h1>
+			<div class="header-meta">
+				<div>
+					<div class="meta-item-label">Effective Date</div>
+					<div class="meta-item-value">23 May 2025</div>
+				</div>
+				<div>
+					<div class="meta-item-label">Version</div>
+					<div class="meta-item-value">1.0</div>
+				</div>
+				<div>
+					<div class="meta-item-label">Compliance</div>
+					<div class="meta-item-value">NDPA 2023 · Meta WhatsApp</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<div class="page">
+		<aside class="toc">
+			<div class="toc-label">Contents</div>
+			<ul class="toc-list">
+				<li><a href="#s1">01 Overview</a></li>
+				<li><a href="#s2">02 Request Process</a></li>
+				<li><a href="#s3">03 Sample Email</a></li>
+				<li><a href="#s4">04 Scope of Deletion</a></li>
+				<li><a href="#s5">05 Timelines</a></li>
+				<li><a href="#s6">06 Contact Channels</a></li>
+				<li><a href="#s7">07 After Deletion</a></li>
+				<li><a href="#s8">08 Data Rights</a></li>
+				<li><a href="#s9">09 Complaints</a></li>
+				<li><a href="#s10">10 Document Information</a></li>
+			</ul>
+		</aside>
+
+		<main class="content">
+			<div class="preamble"><strong>Important Notice.</strong> This document explains the official procedure for
+				requesting permanent deletion of personal data from To Go Mobility Systems Ltd in accordance with the
+				Nigeria Data Protection Act (NDPA) 2023.</div>
+
+			<div class="policy-section" id="s1">
+				<div class="section-num">Section 01</div>
+				<h2>Overview</h2>
+				<p>This procedure applies to passengers, drivers, fleet operators, tour operators, event organisers,
+					NYSC corps members, and any individual whose personal data has been collected by To Go.</p>
+			</div>
+
+			<div class="policy-section" id="s2">
+				<div class="section-num">Section 02</div>
+				<h2>How to Submit a Request</h2>
+				<ul>
+					<li>Send an email to privacy@togomobility.com.</li>
+					<li>Use the subject line “Data Deletion Request”.</li>
+					<li>Include your full name, registered phone number and account email.</li>
+					<li>Identity verification may be required before processing.</li>
+					<li>Approved requests are processed within statutory timelines.</li>
+				</ul>
+			</div>
+
+			<div class="policy-section" id="s3">
+				<div class="section-num">Section 03</div>
+				<h2>Sample Email</h2>
+				<div class="callout">
+					To: privacy@togomobility.com<br>
+					Subject: Data Deletion Request<br><br>
+					I request permanent deletion of all personal data associated with my To Go account.<br>
+					Full Name: [Name]<br>
+					Phone Number: [Number]<br>
+					Email: [Email]<br>
+					Account Type: [Passenger / Driver]
+				</div>
+			</div>
+
+			<div class="policy-section" id="s4">
+				<div class="section-num">Section 04</div>
+				<h2>Scope of Data Deletion</h2>
+				<table class="ret-table">
+					<tr>
+						<th>Category</th>
+						<th>Examples</th>
+					</tr>
+					<tr>
+						<td>Identity Data</td>
+						<td>Name, phone number, email address</td>
+					</tr>
+					<tr>
+						<td>Ride History</td>
+						<td>Bookings, trips, timestamps</td>
+					</tr>
+					<tr>
+						<td>Location Data</td>
+						<td>Pickup and drop-off locations</td>
+					</tr>
+					<tr>
+						<td>Payment Data</td>
+						<td>Payout records and payment methods</td>
+					</tr>
+					<tr>
+						<td>Communication Data</td>
+						<td>Support messages and WhatsApp history</td>
+					</tr>
+				</table>
+				<p>Certain financial and regulatory records may be retained where required by law.</p>
+			</div>
+
+			<div class="policy-section" id="s5">
+				<div class="section-num">Section 05</div>
+				<h2>Processing Timelines</h2>
+				<table class="ret-table">
+					<tr>
+						<th>Milestone</th>
+						<th>Timeframe</th>
+					</tr>
+					<tr>
+						<td>Acknowledgement</td>
+						<td>48 business hours</td>
+					</tr>
+					<tr>
+						<td>Verification</td>
+						<td>5 business days</td>
+					</tr>
+					<tr>
+						<td>Deletion</td>
+						<td>30 calendar days</td>
+					</tr>
+					<tr>
+						<td>Backup Purge</td>
+						<td>90 calendar days</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="policy-section" id="s6">
+				<div class="section-num">Section 06</div>
+				<h2>Contact Channels</h2>
+				<div class="contact-card">
+					<div class="contact-row"><span class="contact-label">Privacy
+							Team</span><span>privacy@togomobility.com</span></div>
+					<div class="contact-row"><span class="contact-label">General
+							Email</span><span>hello@togomobility.com</span></div>
+					<div class="contact-row"><span class="contact-label">Phone</span><span>+234 802 313 9125</span>
+					</div>
+					<div class="contact-row"><span
+							class="contact-label">Website</span><span>www.togomobility.com/data-deletion</span></div>
+				</div>
+			</div>
+
+			<div class="policy-section" id="s7">
+				<div class="section-num">Section 07</div>
+				<h2>What Happens After Deletion</h2>
+				<ul>
+					<li>Your account is permanently deactivated.</li>
+					<li>Ride history and booking records become inaccessible.</li>
+					<li>Active bookings may be cancelled.</li>
+					<li>A final confirmation email is issued.</li>
+				</ul>
+			</div>
+
+			<div class="policy-section" id="s8">
+				<div class="section-num">Section 08</div>
+				<h2>Your Data Protection Rights</h2>
+				<ul>
+					<li>Right of Access</li>
+					<li>Right to Rectification</li>
+					<li>Right to Erasure</li>
+					<li>Right to Restrict Processing</li>
+					<li>Right to Data Portability</li>
+					<li>Right to Object</li>
+					<li>Right to Withdraw Consent</li>
+				</ul>
+			</div>
+
+			<div class="policy-section" id="s9">
+				<div class="section-num">Section 09</div>
+				<h2>Complaints and Escalation</h2>
+				<p>Escalations may be directed to dpo@togomobility.com. You may also lodge a complaint with the Nigeria
+					Data Protection Commission (NDPC) if you are dissatisfied with our response.</p>
+			</div>
+
+			<div class="policy-section" id="s10">
+				<div class="section-num">Section 10</div>
+				<h2>Document Information</h2>
+				<table class="ret-table">
+					<tr>
+						<th>Field</th>
+						<th>Value</th>
+					</tr>
+					<tr>
+						<td>Document Title</td>
+						<td>Data Deletion Instructions</td>
+					</tr>
+					<tr>
+						<td>Issued By</td>
+						<td>To Go Mobility Systems Ltd</td>
+					</tr>
+					<tr>
+						<td>Version</td>
+						<td>1.0</td>
+					</tr>
+					<tr>
+						<td>Published URL</td>
+						<td>www.togomobility.com/data-deletion</td>
+					</tr>
+				</table>
+			</div>
+		</main>
+	</div>
+
+	<footer>
+		To Go Mobility Systems Ltd · Data Deletion Instructions · Version 1.0
+	</footer>
+</body>
+
+</html>
