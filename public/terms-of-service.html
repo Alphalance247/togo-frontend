@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — To Go Mobility Systems Ltd</title>
+<meta name="description" content="Terms of Service for To Go Mobility — a WhatsApp-first transportation and mobility platform operating in Nigeria. Compliant with NDPA 2023, Meta WhatsApp Business Platform, and CBN requirements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#ead11f;
+    --yellow-deep:#d4bd0f;
+    --yellow-soft:#fcf6cf;
+    --yellow-tint:#fdfae6;
+    --ink:#1e1e1e;
+    --ink-soft:#3a3a36;
+    --ink-mute:#71716a;
+    --white:#ffffff;
+    --paper:#faf9f4;
+    --line:#e5e3d6;
+    --line-ink:#2a2a26;
+    --shadow:0 1px 2px rgba(30,30,30,.05),0 10px 34px rgba(30,30,30,.07);
+    --shadow-hard:6px 6px 0 var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Sora",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.68;
+    font-size:17px;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--ink);color:var(--yellow)}
+
+  /* ---- top status bar ---- */
+  .statusbar{
+    background:var(--ink);color:var(--yellow);
+    font-family:"Space Grotesk",monospace;
+    font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
+    text-align:center;padding:.5rem 1rem;
+  }
+  .statusbar b{color:var(--white)}
+  .statusbar .sep{opacity:.45;margin:0 .5rem}
+
+  /* ---- masthead ---- */
+  header.mast{
+    background:var(--yellow);
+    color:var(--ink);
+    padding:2.6rem 1.5rem 3rem;
+    position:relative;overflow:hidden;
+    border-bottom:3px solid var(--ink);
+  }
+  header.mast::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);
+    background-size:34px 34px;opacity:.05;pointer-events:none;
+  }
+  .mast-inner{max-width:920px;margin:0 auto;position:relative;z-index:1}
+
+  /* logo lockup */
+  .logo{
+    display:inline-flex;align-items:center;gap:.6rem;
+    background:var(--white);border:2.5px solid var(--ink);
+    padding:.5rem .95rem .5rem .65rem;border-radius:12px;
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  .logo .glyph{
+    width:30px;height:30px;display:grid;
+    grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;
+  }
+  .logo .glyph i{background:var(--ink);border-radius:1px}
+  .logo .glyph i.y{background:var(--yellow)}
+  .logo .glyph i.o{background:transparent}
+  .logo .word{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
+  .logo .word .dot{color:var(--yellow-deep)}
+
+  .eyebrow{
+    font-family:"Space Grotesk",monospace;
+    font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;
+    font-weight:600;margin:2.2rem 0 .8rem;color:var(--ink-soft);
+  }
+  h1.title{
+    font-family:"Sora",sans-serif;font-weight:800;
+    font-size:clamp(2.6rem,8vw,5rem);line-height:.96;letter-spacing:-.03em;
+  }
+  .subtitle{font-size:1.15rem;font-weight:500;margin-top:1rem;color:var(--ink-soft)}
+
+  .meta-cards{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.2rem}
+  .meta-cards .mc{
+    background:var(--white);border:2px solid var(--ink);border-radius:10px;
+    padding:.7rem 1.1rem;box-shadow:3px 3px 0 rgba(30,30,30,.9);
+  }
+  .meta-cards .mc span{display:block;font-family:"Space Grotesk",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:.15rem}
+  .meta-cards .mc b{font-size:.98rem;font-weight:700}
+
+  .compliance{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
+  .pill{
+    font-family:"Space Grotesk",monospace;font-size:.74rem;font-weight:600;letter-spacing:.04em;
+    background:var(--ink);color:var(--yellow);padding:.42rem .9rem;border-radius:100px;
+    display:inline-flex;align-items:center;gap:.45rem;
+  }
+  .pill::before{content:"";width:7px;height:7px;background:var(--yellow);border-radius:1px}
+
+  .disclaimer-note{
+    margin-top:2rem;font-size:.9rem;font-style:italic;color:var(--ink-soft);
+    border-left:3px solid var(--ink);padding-left:1rem;max-width:62ch;
+  }
+
+  /* ---- layout ---- */
+  .wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:250px 1fr;gap:3.4rem;align-items:start}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr;gap:0}}
+
+  /* ---- TOC ---- */
+  nav.toc{position:sticky;top:1.2rem;align-self:start;margin-top:2.8rem;font-size:.86rem}
+  nav.toc .toc-head{
+    font-family:"Space Grotesk",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:700;color:var(--ink);margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:2px solid var(--ink);
+  }
+  nav.toc ol{list-style:none;counter-reset:t}
+  nav.toc a{
+    display:block;counter-increment:t;color:var(--ink-soft);text-decoration:none;
+    padding:.34rem .7rem;border-left:2px solid var(--line);transition:all .18s ease;line-height:1.3;
+  }
+  nav.toc a::before{content:counter(t) ".";color:var(--ink-mute);font-family:"Space Grotesk",monospace;font-weight:600;margin-right:.45rem;font-size:.8rem}
+  nav.toc a:hover{color:var(--ink);border-left-color:var(--yellow-deep);background:var(--yellow-soft);padding-left:.95rem}
+  @media(max-width:900px){nav.toc{display:none}}
+
+  /* ---- article ---- */
+  main{padding:2.8rem 0 4rem;min-width:0}
+  .preamble{
+    background:var(--white);border:2px solid var(--ink);border-radius:14px;
+    padding:1.8rem 2rem;margin-bottom:2.6rem;box-shadow:var(--shadow-hard);
+  }
+  .preamble p{margin-bottom:1rem}
+  .preamble p:last-child{margin-bottom:0;font-weight:500}
+
+  section{margin-bottom:2.8rem;scroll-margin-top:1.2rem}
+  .sec-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
+  .sec-num{
+    flex:none;font-family:"Space Grotesk",monospace;font-weight:700;font-size:1rem;
+    background:var(--yellow);color:var(--ink);border:2px solid var(--ink);
+    width:auto;min-width:2.4rem;height:2.4rem;padding:0 .6rem;border-radius:8px;
+    display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink);
+  }
+  h2{font-family:"Sora",sans-serif;font-weight:700;font-size:1.55rem;line-height:1.15;letter-spacing:-.02em}
+  h3{font-family:"Sora",sans-serif;font-weight:600;font-size:1.12rem;margin:1.6rem 0 .7rem;color:var(--ink)}
+  h3::before{content:"";display:inline-block;width:14px;height:3px;background:var(--yellow-deep);margin-right:.55rem;vertical-align:middle;border-radius:2px}
+  p{margin-bottom:1rem;color:var(--ink-soft)}
+  p strong,li strong{color:var(--ink);font-weight:600}
+  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--yellow-deep);text-underline-offset:2px;transition:.15s;font-weight:500}
+  a:hover{background:var(--yellow);text-decoration-color:var(--ink)}
+
+  ul.clean,ul.alpha{list-style:none;margin:.9rem 0}
+  ul.clean li{position:relative;padding-left:1.6rem;margin-bottom:.6rem;color:var(--ink-soft)}
+  ul.clean li::before{content:"";position:absolute;left:.1rem;top:.62rem;width:8px;height:8px;background:var(--yellow);border:1.5px solid var(--ink);border-radius:2px}
+  ul.alpha{counter-reset:al}
+  ul.alpha li{position:relative;padding-left:2.1rem;margin-bottom:.55rem;counter-increment:al;color:var(--ink-soft)}
+  ul.alpha li::before{
+    content:"("counter(al,lower-alpha)")";position:absolute;left:0;top:0;
+    font-family:"Space Grotesk",monospace;font-weight:600;font-size:.85rem;color:var(--ink-mute);
+  }
+
+  .defs{list-style:none;margin:.9rem 0;display:grid;gap:.5rem}
+  .defs li{padding:.85rem 1.1rem;background:var(--white);border:1.5px solid var(--line);border-radius:9px}
+  .defs .term{font-weight:700;color:var(--ink)}
+
+  /* callout */
+  .callout{
+    background:var(--ink);color:var(--paper);border-radius:14px;
+    padding:1.5rem 1.7rem;margin:1.5rem 0;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .callout::after{content:"";position:absolute;top:0;right:0;width:120px;height:120px;background:var(--yellow);opacity:.12;border-radius:50%;transform:translate(40%,-40%)}
+  .callout .co-title{
+    font-family:"Space Grotesk",monospace;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:700;color:var(--yellow);margin-bottom:.6rem;
+  }
+  .callout p{color:#dededa;margin-bottom:0}
+  .callout.soft{background:var(--yellow-soft);color:var(--ink);border:2px solid var(--ink)}
+  .callout.soft::after{background:var(--ink);opacity:.05}
+  .callout.soft .co-title{color:var(--ink-soft)}
+  .callout.soft p{color:var(--ink-soft)}
+
+  /* tables */
+  .tablewrap{overflow-x:auto;margin:1.2rem 0;border:2px solid var(--ink);border-radius:12px;box-shadow:var(--shadow-hard)}
+  table{width:100%;border-collapse:collapse;font-size:.94rem;background:var(--white)}
+  th{
+    text-align:left;font-family:"Space Grotesk",monospace;font-weight:700;font-size:.74rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--yellow);
+    padding:.85rem 1.15rem;border-bottom:2px solid var(--ink);
+  }
+  td{padding:.8rem 1.15rem;border-top:1px solid var(--line);color:var(--ink-soft);vertical-align:top}
+  td strong{color:var(--ink)}
+  tbody tr:nth-child(even){background:var(--yellow-tint)}
+
+  .placeholder{
+    display:inline-block;background:var(--yellow-soft);color:var(--ink);
+    border:1px dashed var(--yellow-deep);border-radius:5px;padding:.02rem .4rem;font-size:.9rem;
+  }
+
+  .rule{height:3px;background:var(--ink);margin:2.6rem 0;border-radius:3px;position:relative}
+  .rule::after{content:"";position:absolute;left:0;top:0;width:60px;height:3px;background:var(--yellow-deep)}
+
+  /* footer */
+  footer{background:var(--ink);color:#cfcfca;padding:2.8rem 1.5rem 2rem}
+  .foot-inner{max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
+  .foot-brand{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--white);font-size:1.3rem;letter-spacing:-.02em;margin-bottom:.5rem}
+  .foot-brand .dot{color:var(--yellow)}
+  .foot-col p{font-size:.88rem;color:#a5a59f;max-width:42ch;margin-bottom:0}
+  .foot-col.right{text-align:right;font-size:.9rem}
+  .foot-col.right a{color:var(--yellow);text-decoration:none;font-weight:500}
+  .foot-col.right a:hover{background:none;text-decoration:underline}
+  .foot-col.right .ph{color:#a5a59f}
+  .foot-tag{
+    max-width:1140px;margin:1.8rem auto 0;padding-top:1.4rem;border-top:1px solid #333;
+    font-family:"Space Grotesk",monospace;font-size:.72rem;letter-spacing:.08em;color:#85857f;text-align:center;
+  }
+
+  @media(max-width:560px){
+    body{font-size:16px}
+    .preamble{padding:1.4rem}
+    .sec-head{gap:.7rem}
+    h2{font-size:1.3rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <b>To&nbsp;Go Mobility Systems Ltd</b><span class="sep">/</span>Terms of Service<span class="sep">/</span>v1.0<span class="sep">/</span><b>Public</b>
+</div>
+
+<header class="mast">
+  <div class="mast-inner">
+    <div class="logo">
+      <span class="glyph">
+        <i class="o"></i><i></i><i class="o"></i>
+        <i></i><i class="y"></i><i></i>
+        <i class="o"></i><i></i><i class="o"></i>
+      </span>
+      <span class="word">to<span class="dot">·</span>go</span>
+    </div>
+
+    <div class="eyebrow">Passenger · Driver · Platform Agreement</div>
+    <h1 class="title">Terms of<br>Service</h1>
+    <p class="subtitle">The agreement governing your use of the To&nbsp;Go WhatsApp-first mobility platform in Nigeria.</p>
+
+    <div class="meta-cards">
+      <div class="mc"><span>Effective Date</span><b>1 June 2026</b></div>
+      <div class="mc"><span>Version</span><b>1.0</b></div>
+      <div class="mc"><span>Classification</span><b>Public</b></div>
+      <div class="mc"><span>Governing Law</span><b>Nigeria</b></div>
+    </div>
+
+    <div class="compliance">
+      <span class="pill">Meta Business Verification</span>
+      <span class="pill">WhatsApp Business Platform</span>
+      <span class="pill">NDPA 2023</span>
+      <span class="pill">CBN</span>
+    </div>
+
+    <p class="disclaimer-note">This document is intended for website publication, Meta platform review, investor due diligence, and external legal review. It is a draft prepared for internal review and is not legal advice.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <div class="toc-head">Contents</div>
+    <ol>
+      <li><a href="#s1">Definitions</a></li>
+      <li><a href="#s2">Acceptance of Terms</a></li>
+      <li><a href="#s3">Eligibility Requirements</a></li>
+      <li><a href="#s4">Passenger Responsibilities</a></li>
+      <li><a href="#s5">Driver Responsibilities</a></li>
+      <li><a href="#s6">Booking Process</a></li>
+      <li><a href="#s7">Payment Terms</a></li>
+      <li><a href="#s8">OTP Verification Process</a></li>
+      <li><a href="#s9">Ride Completion Rules</a></li>
+      <li><a href="#s10">Cancellation &amp; Refund</a></li>
+      <li><a href="#s11">Safety Requirements</a></li>
+      <li><a href="#s12">Prohibited Activities</a></li>
+      <li><a href="#s13">Driver Verification</a></li>
+      <li><a href="#s14">Platform Rights</a></li>
+      <li><a href="#s15">Suspension &amp; Termination</a></li>
+      <li><a href="#s16">Limitation of Liability</a></li>
+      <li><a href="#s17">Dispute Resolution</a></li>
+      <li><a href="#s18">Privacy Policy Reference</a></li>
+      <li><a href="#s19">Intellectual Property</a></li>
+      <li><a href="#s20">Governing Law</a></li>
+      <li><a href="#s21">Contact Information</a></li>
+      <li><a href="#s22">Amendment &amp; Updates</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <div class="preamble">
+      <p>These Terms of Service (the “Terms”) constitute a legally binding agreement between you and <strong>To Go Mobility Systems Ltd</strong> (“To Go,” “To Go AI,” “we,” “us,” or “our”), a company incorporated in the Federal Republic of Nigeria, governing your access to and use of the To Go mobility platform delivered primarily through the WhatsApp Business Platform, together with our website, mobile applications, and related services (collectively, the “Platform”).</p>
+      <p>Please read these Terms carefully. By accessing or using the Platform, you agree to be bound by these Terms and by our Privacy Policy and Data Deletion Instructions, each of which is incorporated by reference. If you do not agree, you must not use the Platform.</p>
+    </div>
+
+    <!-- 1 -->
+    <section id="s1">
+      <div class="sec-head"><span class="sec-num">1</span><h2>Definitions</h2></div>
+      <p>In these Terms, the following words have the meanings set out below. Other capitalised terms are defined where they first appear.</p>
+      <ul class="defs">
+        <li><span class="term">“Platform”</span> means the To Go mobility service, including the WhatsApp Business agent, website at www.togomobility.com, any mobile application, APIs, and all related features through which transportation matching and booking are offered.</li>
+        <li><span class="term">“Passenger”</span> means any User who requests, books, or takes a ride through the Platform.</li>
+        <li><span class="term">“Driver”</span> means any independent driver, owner-operator, or fleet operator who has been onboarded and verified by To Go to provide transportation services through the Platform.</li>
+        <li><span class="term">“User”</span> means any person who accesses or uses the Platform in any capacity, including Passengers, Drivers, tour operators, event organisers, and NYSC corps members.</li>
+        <li><span class="term">“Ride”</span> means a single transportation journey requested by a Passenger and fulfilled by a Driver through the Platform, including event, tourism, NYSC, and intercity journeys.</li>
+        <li><span class="term">“Booking”</span> means a confirmed request for a Ride created through the Platform, identified by a unique Booking ID.</li>
+        <li><span class="term">“WhatsApp Business Platform”</span> means the messaging services provided by WhatsApp LLC and Meta Platforms, Inc. through which Users may interact with the To Go agent.</li>
+        <li><span class="term">“OTP”</span> means a One-Time Passcode generated by the Platform and used to verify the identity of a Passenger and Driver and to confirm the commencement and completion of a Ride.</li>
+        <li><span class="term">“Paystack”</span> means the third-party payment processor engaged by To Go to process electronic payments, and any successor or additional licensed payment service provider.</li>
+        <li><span class="term">“Fare”</span> means the total amount payable by a Passenger for a Ride, including base fare, distance and time components, applicable surcharges, and taxes.</li>
+        <li><span class="term">“Content”</span> means any text, data, images, location information, ratings, reviews, or other material submitted, transmitted, or generated through the Platform.</li>
+        <li><span class="term">“NDPA”</span> means the Nigeria Data Protection Act 2023 and any regulation, directive, or guidance issued under it.</li>
+        <li><span class="term">“Personal Data”</span> has the meaning given in the NDPA and includes any information relating to an identified or identifiable User.</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <div class="sec-head"><span class="sec-num">2</span><h2>Acceptance of Terms</h2></div>
+      <p>By creating an account, sending a Booking request through WhatsApp or the website, accepting a Ride request as a Driver, or otherwise using the Platform, you confirm that you have read, understood, and agree to be bound by these Terms.</p>
+      <p>Where you use the Platform through the WhatsApp Business Platform, your continued interaction with the To Go agent after these Terms are made available to you constitutes acceptance. You may be asked to confirm your acceptance by replying to a prompt within the WhatsApp conversation.</p>
+      <p>If you use the Platform on behalf of an organisation (for example, an event organiser, tour operator, or NYSC coordinating body), you represent that you are authorised to bind that organisation to these Terms.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <div class="sec-head"><span class="sec-num">3</span><h2>Eligibility Requirements</h2></div>
+      <p>To use the Platform, you must:</p>
+      <ul class="alpha">
+        <li>be at least 18 years of age, or the age of majority in your jurisdiction, and capable of forming a legally binding contract under Nigerian law;</li>
+        <li>provide accurate, current, and complete information during registration and keep it updated;</li>
+        <li>hold a valid Nigerian mobile telephone number capable of receiving WhatsApp messages and SMS;</li>
+        <li>not be barred from using the Platform under any applicable law or by a prior suspension or termination by To Go; and</li>
+        <li>if registering as a Driver, satisfy the additional verification requirements set out in Section 13.</li>
+      </ul>
+      <p>Unaccompanied minors may not book or take Rides. A Passenger travelling with a minor is responsible for that minor for the duration of the Ride.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <div class="sec-head"><span class="sec-num">4</span><h2>Passenger Responsibilities</h2></div>
+      <p>As a Passenger, you agree to:</p>
+      <ul class="alpha">
+        <li>provide accurate pickup and drop-off locations and any information reasonably required to complete the Ride;</li>
+        <li>be ready at the agreed pickup point at the scheduled time;</li>
+        <li>treat the Driver, the vehicle, and other Users with respect and refrain from abusive, threatening, or unlawful conduct;</li>
+        <li>keep your OTP confidential and disclose it only to the assigned Driver at the appropriate point in the Ride, as described in Section 8;</li>
+        <li>pay the applicable Fare and any lawful charges through the approved payment channels;</li>
+        <li>comply with all safety instructions, including the use of seatbelts and lawful occupancy limits; and</li>
+        <li>not request or encourage any Driver to act unlawfully, including exceeding speed limits or carrying prohibited items.</li>
+      </ul>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <div class="sec-head"><span class="sec-num">5</span><h2>Driver Responsibilities</h2></div>
+      <p>As a Driver, you are an independent service provider and not an employee of To Go. You agree to:</p>
+      <ul class="alpha">
+        <li>hold and maintain a valid driver’s licence, vehicle registration, roadworthiness certificate, and motor insurance as required by Nigerian law;</li>
+        <li>operate only the vehicle(s) registered and approved on your Driver profile;</li>
+        <li>accept and complete Rides in a safe, lawful, and professional manner;</li>
+        <li>verify the Passenger’s OTP before commencing or completing the Ride, as described in Section 8;</li>
+        <li>not discriminate against any Passenger on any ground prohibited by law;</li>
+        <li>maintain the cleanliness, safety, and roadworthiness of the vehicle; and</li>
+        <li>remit any amounts owed to To Go and accept payouts solely through the approved payment channels.</li>
+      </ul>
+      <p>Drivers are responsible for their own tax obligations, including any liability to the Federal Inland Revenue Service (FIRS) and relevant State Internal Revenue Services, arising from income earned through the Platform.</p>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <div class="sec-head"><span class="sec-num">6</span><h2>Booking Process</h2></div>
+      <p>A Passenger may request a Ride through the WhatsApp Business agent or the To Go website by providing pickup and drop-off details and any required Ride preferences. The Platform performs route-based matching to identify an available Driver.</p>
+      <p>A Booking is confirmed only when the Platform issues a Booking ID and a Driver accepts the request. To Go does not guarantee the availability of a Driver at any particular time or location.</p>
+      <p>The Platform supports several Ride categories, including standard point-to-point Rides, event transportation, tourism transportation, NYSC transportation coordination, and intercity transportation. Additional terms, scheduling rules, or minimum-notice requirements may apply to specific categories and will be communicated at the time of Booking.</p>
+      <div class="callout">
+        <div class="co-title">Role of To Go</div>
+        <p>To Go provides a technology platform that connects Passengers with independent Drivers. To Go does not itself provide transportation services and is not a party to the transportation contract formed between a Passenger and a Driver, except where expressly stated. To Go is responsible for operating the Platform, processing payments through Paystack, and applying these Terms.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <div class="sec-head"><span class="sec-num">7</span><h2>Payment Terms</h2></div>
+      <p>Fares are calculated based on factors that may include distance, estimated time, Ride category, demand, and applicable surcharges and taxes. The estimated Fare is presented before a Booking is confirmed; the final Fare may vary where the route, waiting time, or stops change during the Ride.</p>
+      <p>Payments are processed securely through Paystack or another licensed payment service provider. By making a payment, you authorise To Go and its payment processor to charge the applicable Fare and any agreed charges to your selected payment method.</p>
+      <ul class="clean">
+        <li>To Go does not store full card or bank credentials; these are handled by the payment processor in accordance with applicable card-scheme and Central Bank of Nigeria (CBN) requirements.</li>
+        <li>Driver payouts are remitted to the Driver’s verified account after deduction of the applicable Platform service fee, on the schedule communicated to the Driver.</li>
+        <li>Receipts and transaction summaries are made available through WhatsApp or the website following completion of a Ride.</li>
+      </ul>
+      <p>To Go may retain financial transaction records for the periods required under CBN regulations and FIRS tax-compliance requirements, as described in our Data Deletion Instructions.</p>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8">
+      <div class="sec-head"><span class="sec-num">8</span><h2>OTP Verification Process</h2></div>
+      <p>To protect both Passengers and Drivers, the Platform uses One-Time Passcodes (OTPs) to verify identity and to confirm the commencement and completion of Rides.</p>
+      <h3>8.1 &nbsp;Start-of-Ride verification</h3>
+      <p>Before a Ride begins, the Platform issues an OTP to the Passenger. The Passenger discloses this OTP to the assigned Driver, who enters or confirms it through the Platform. This step confirms that the Passenger has been matched with the correct Driver and vehicle.</p>
+      <h3>8.2 &nbsp;Completion verification</h3>
+      <p>On completion of a Ride, a completion OTP or confirmation step may be required from the Passenger, the Driver, or both, to confirm that the journey has ended at the agreed destination. Fare settlement and Driver payout are triggered only after the Ride is confirmed complete.</p>
+      <div class="callout">
+        <div class="co-title">OTP Security</div>
+        <p>OTPs are confidential. A Passenger must never share a start-of-Ride OTP with anyone other than the assigned Driver, and only at the point of boarding. To Go staff will never request your OTP, password, or full payment credentials. Sharing an OTP prematurely or with an unverified person may compromise your safety and is done at your own risk.</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section id="s9">
+      <div class="sec-head"><span class="sec-num">9</span><h2>Ride Completion Rules</h2></div>
+      <p>A Ride is considered complete when the Passenger has been conveyed to the agreed destination and the completion verification under Section 8.2 has been satisfied, or when the Ride is otherwise lawfully terminated under these Terms.</p>
+      <ul class="clean">
+        <li>Where a Passenger requests additional stops or a change of destination during a Ride, the Fare may be recalculated and the Driver may decline changes that are unsafe or unlawful.</li>
+        <li>Where a Ride cannot be completed due to the conduct of a User, the Platform may apply the cancellation and Fare rules in Section 10.</li>
+        <li>Lost items reported after completion will be handled on a best-efforts basis through To Go support; To Go is not liable for items left in a vehicle.</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <div class="sec-head"><span class="sec-num">10</span><h2>Cancellation and Refund Policy</h2></div>
+      <p>A Passenger may cancel a Booking through the Platform. A cancellation fee may apply where a Driver has already been dispatched or has arrived at the pickup point, in order to compensate the Driver for time and fuel.</p>
+      <p>A Driver may decline or cancel a Ride request for safety, legal, or operational reasons. Repeated unjustified cancellations by a Driver may affect the Driver’s standing on the Platform.</p>
+      <h3>Refunds</h3>
+      <ul class="clean">
+        <li>Where a Passenger has been charged and the Ride does not take place through no fault of the Passenger, To Go will arrange a refund of the affected amount through the original payment method, subject to verification.</li>
+        <li>Refunds are processed through Paystack and the timing of receipt depends on the Passenger’s bank or card issuer.</li>
+        <li>Disputed charges should be raised through To Go support within a reasonable period and will be handled under Section 17.</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section id="s11">
+      <div class="sec-head"><span class="sec-num">11</span><h2>Safety Requirements</h2></div>
+      <p>Safety is central to the Platform. All Users agree to comply with the following:</p>
+      <ul class="clean">
+        <li>Drivers must observe all Nigerian traffic laws, speed limits, and Federal Road Safety Corps (FRSC) requirements;</li>
+        <li>Passengers and Drivers must use seatbelts where fitted and must not permit unlawful overloading of the vehicle;</li>
+        <li>The carriage of weapons, illegal drugs, hazardous materials, or any prohibited item is strictly forbidden;</li>
+        <li>Users should use the in-Platform OTP and support features to verify identity and report concerns; and</li>
+        <li>Any User who feels unsafe should prioritise their personal safety, contact the appropriate emergency services, and report the incident to To Go.</li>
+      </ul>
+      <p>To Go may provide safety features such as trip records, support contact channels, and the ability to share Ride details with a trusted contact, but To Go cannot guarantee the conduct of any independent User.</p>
+    </section>
+
+    <!-- 12 -->
+    <section id="s12">
+      <div class="sec-head"><span class="sec-num">12</span><h2>Prohibited Activities</h2></div>
+      <p>You must not, and must not permit any third party to:</p>
+      <ul class="clean">
+        <li>use the Platform for any unlawful, fraudulent, or harmful purpose;</li>
+        <li>impersonate any person, create accounts using false information, or manipulate OTP or verification processes;</li>
+        <li>harass, threaten, defraud, or endanger any other User;</li>
+        <li>use the Platform to transport prohibited or illegal goods or persons;</li>
+        <li>interfere with, disrupt, reverse-engineer, or attempt to gain unauthorised access to the Platform or its systems;</li>
+        <li>scrape, harvest, or misuse Personal Data of other Users;</li>
+        <li>circumvent the Platform to arrange off-Platform payment for a Ride matched through the Platform; or</li>
+        <li>breach the WhatsApp Business Platform or Meta policies in the course of using the To Go agent.</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section id="s13">
+      <div class="sec-head"><span class="sec-num">13</span><h2>Driver Verification Requirements</h2></div>
+      <p>Before a Driver may accept Rides, and on an ongoing basis, To Go may require verification of the following:</p>
+      <ul class="clean">
+        <li>a valid government-issued identity document and National Identification Number (NIN);</li>
+        <li>a valid Nigerian driver’s licence;</li>
+        <li>vehicle registration documents, roadworthiness certificate, and a current motor insurance policy;</li>
+        <li>vehicle details, including make, model, colour, and plate number;</li>
+        <li>a recent photograph and contact details; and</li>
+        <li>any further checks reasonably required for safety or regulatory compliance, which may include background screening where permitted by law.</li>
+      </ul>
+      <p>To Go may suspend or remove a Driver whose documents expire, are found to be invalid, or who no longer meets these requirements. Verification by To Go does not constitute a warranty of the Driver’s conduct, and To Go conducts checks on a reasonable-efforts basis.</p>
+    </section>
+
+    <!-- 14 -->
+    <section id="s14">
+      <div class="sec-head"><span class="sec-num">14</span><h2>Platform Rights</h2></div>
+      <p>To Go reserves the right, at its reasonable discretion and in accordance with applicable law, to:</p>
+      <ul class="clean">
+        <li>modify, suspend, or discontinue any feature of the Platform;</li>
+        <li>set, adjust, and apply Fares, service fees, and surcharges;</li>
+        <li>match Passengers and Drivers using route, location, and availability data;</li>
+        <li>verify the identity of any User and request additional information;</li>
+        <li>moderate Content and remove material that breaches these Terms; and</li>
+        <li>take measures to detect, prevent, and investigate fraud, abuse, and safety incidents.</li>
+      </ul>
+    </section>
+
+    <!-- 15 -->
+    <section id="s15">
+      <div class="sec-head"><span class="sec-num">15</span><h2>Suspension and Termination</h2></div>
+      <p>To Go may suspend or terminate your access to the Platform, with or without notice, where you breach these Terms, where required by law, or where necessary to protect the safety of Users or the integrity of the Platform.</p>
+      <p>You may stop using the Platform at any time and may request closure of your account. Closure of an account does not relieve you of obligations accrued before closure, including outstanding Fares, payouts, or liabilities.</p>
+      <p>On termination, the provisions that by their nature should survive — including those on payment, liability, dispute resolution, intellectual property, and governing law — will continue to apply. Requests to delete Personal Data are handled under our Data Deletion Instructions and the NDPA.</p>
+    </section>
+
+    <!-- 16 -->
+    <section id="s16">
+      <div class="sec-head"><span class="sec-num">16</span><h2>Limitation of Liability</h2></div>
+      <p>To the fullest extent permitted by Nigerian law:</p>
+      <ul class="clean">
+        <li>the Platform is provided on an “as is” and “as available” basis, and To Go does not warrant that it will be uninterrupted, error-free, or that any Driver or Ride will meet your expectations;</li>
+        <li>To Go is not liable for the acts, omissions, or conduct of any independent Driver or Passenger, the condition of any vehicle, or events occurring during a Ride that are outside To Go’s reasonable control;</li>
+        <li>To Go is not liable for indirect, incidental, special, or consequential loss, or for loss of profit, data, or goodwill; and</li>
+        <li>where liability cannot lawfully be excluded, To Go’s total aggregate liability arising out of or in connection with a Ride is limited to the amount of the Fare paid for that Ride.</li>
+      </ul>
+      <p>Nothing in these Terms excludes or limits liability that cannot be excluded or limited under Nigerian law, including liability for death or personal injury caused by negligence, or for fraud.</p>
+    </section>
+
+    <!-- 17 -->
+    <section id="s17">
+      <div class="sec-head"><span class="sec-num">17</span><h2>Dispute Resolution</h2></div>
+      <p>If a dispute arises, you agree first to contact To Go support so that we may attempt to resolve the matter informally. Most disputes can be resolved at this stage.</p>
+      <ul class="clean">
+        <li>If the dispute is not resolved within thirty (30) days of being raised, the parties agree to attempt resolution through good-faith negotiation, and thereafter through mediation or arbitration in Lagos, Nigeria, in accordance with the Arbitration and Mediation Act 2023.</li>
+        <li>Nothing in this Section prevents either party from seeking urgent injunctive or equitable relief from a competent court, or from approaching a relevant regulator.</li>
+        <li>Where the dispute concerns Personal Data, you may also escalate to the Nigeria Data Protection Commission (NDPC) as described in our Data Deletion Instructions and Privacy Policy.</li>
+      </ul>
+    </section>
+
+    <!-- 18 -->
+    <section id="s18">
+      <div class="sec-head"><span class="sec-num">18</span><h2>Privacy Policy Reference</h2></div>
+      <p>Your use of the Platform is also governed by the <strong>To Go Privacy Policy</strong> and the <strong>To Go Data Deletion Instructions</strong>, which explain how we collect, use, store, and protect Personal Data in accordance with the NDPA 2023, the NDPR 2019, and the Meta WhatsApp Business Platform policies. These documents are incorporated into these Terms by reference and are available at <a href="https://www.togomobility.com/privacy-policy">www.togomobility.com/privacy</a> and <a href="https://www.togomobility.com/data-deletion">www.togomobility.com/data-deletion</a>.</p>
+      <p>By using the Platform you consent to the processing of your Personal Data as described in the Privacy Policy, including the use of location, contact, transaction, and WhatsApp interaction data necessary to provide the service.</p>
+    </section>
+
+    <!-- 19 -->
+    <section id="s19">
+      <div class="sec-head"><span class="sec-num">19</span><h2>Intellectual Property</h2></div>
+      <p>The Platform, including its software, design, the To Go name and logo, and all related intellectual property, is owned by or licensed to To Go Mobility Systems Ltd. You are granted a limited, non-exclusive, non-transferable, revocable licence to use the Platform solely for its intended purpose.</p>
+      <p>You must not copy, modify, distribute, sell, or create derivative works from any part of the Platform without our prior written consent. WhatsApp, Meta, and Paystack marks are the property of their respective owners and are used under the applicable platform terms.</p>
+      <p>Where you submit Content, you grant To Go a non-exclusive, royalty-free licence to use that Content to the extent necessary to operate the Platform and comply with legal obligations.</p>
+    </section>
+
+    <!-- 20 -->
+    <section id="s20">
+      <div class="sec-head"><span class="sec-num">20</span><h2>Governing Law</h2></div>
+      <p>These Terms are governed by and construed in accordance with the laws of the Federal Republic of Nigeria. Subject to Section 17, the courts of Nigeria have jurisdiction over any matter arising out of or in connection with these Terms.</p>
+      <p>The Platform operates in compliance with applicable Nigerian law, including the Nigeria Data Protection Act 2023, relevant Central Bank of Nigeria payment regulations, and electronic-transaction principles recognised under Nigerian law.</p>
+    </section>
+
+    <!-- 21 -->
+    <section id="s21">
+      <div class="sec-head"><span class="sec-num">21</span><h2>Contact Information</h2></div>
+      <p>For questions about these Terms, support, or to raise a dispute, you may contact To Go through the following channels:</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Channel</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td><strong>General Support</strong></td><td><a href="mailto:partnership@togomobility.com">partnership@togomobility.com</a></td></tr>
+            <tr><td><strong>Privacy &amp; Data Requests</strong></td><td><a href="mailto:privacy@togomobility.com">privacy@togomobility.com</a></td></tr>
+            <tr><td><strong>Data Protection Officer</strong></td><td><a href="mailto:privacy@togomobility.com">privacy@togomobility.com</a></td></tr>
+            <tr><td><strong>Telephone</strong></td><td>+234 905 887 5818 &nbsp;(Mon–Fri, 9am–6pm WAT)</td></tr>
+            <tr><td><strong>WhatsApp Support</strong></td><td>Message the To Go agent via the official support link</td></tr>
+            <tr><td><strong>Website</strong></td><td><a href="https://www.togomobility.com">www.togomobility.com</a></td></tr>
+            <tr><td><strong>Registered Entity</strong></td><td>To Go Mobility Systems Ltd, Nigeria</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 22 -->
+    <section id="s22">
+      <div class="sec-head"><span class="sec-num">22</span><h2>Amendment and Update Clauses</h2></div>
+      <p>To Go may amend these Terms from time to time to reflect changes in the Platform, the law, or regulatory requirements. The current version and its effective date will always be shown at the top of this document and published at <a href="https://www.togomobility.com/terms">www.togomobility.com/terms</a>.</p>
+      <ul class="clean">
+        <li>Where changes are material, we will provide reasonable notice through the Platform, the WhatsApp agent, or the website before they take effect.</li>
+        <li>Your continued use of the Platform after the effective date of an amendment constitutes acceptance of the amended Terms.</li>
+        <li>If you do not agree to an amendment, you should stop using the Platform and may request closure of your account and deletion of your Personal Data.</li>
+      </ul>
+    </section>
+
+    <div class="rule"></div>
+
+    <section id="docinfo">
+      <div class="sec-head"><span class="sec-num">§</span><h2>Document Information</h2></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Field</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Document Title</strong></td><td>Terms of Service</td></tr>
+            <tr><td><strong>Issued By</strong></td><td>To Go Mobility Systems Ltd</td></tr>
+            <tr><td><strong>Effective Date</strong></td><td>1 June 2026</td></tr>
+            <tr><td><strong>Version</strong></td><td>1.0</td></tr>
+            <tr><td><strong>Regulatory Basis</strong></td><td>NDPA 2023 │ NDPR 2019 │ Meta WhatsApp Business Platform │ CBN</td></tr>
+            <tr><td><strong>Review Frequency</strong></td><td>Annually or upon material change in applicable law</td></tr>
+            <tr><td><strong>Published URL</strong></td><td>www.togomobility.com/terms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <div class="foot-brand">to<span class="dot">·</span>go</div>
+      <p>WhatsApp-first transportation and mobility platform operating in Nigeria. Built for Passengers, Drivers, events, tourism, NYSC coordination, and intercity travel.</p>
+    </div>
+    <div class="foot-col right">
+      <a href="https://www.togomobility.com">www.togomobility.com</a><br>
+      <a href="mailto:partnership@togomobility.com">partnership@togomobility.com</a><br>
+      <span class="ph">+234 905 887 5818</span>
+    </div>
+  </div>
+  <div class="foot-tag">Confidential — Public Use&nbsp;&nbsp;·&nbsp;&nbsp;© 2026 To Go Mobility Systems Ltd&nbsp;&nbsp;·&nbsp;&nbsp;NDPA 2023 · Meta WhatsApp Business Platform · CBN</div>
+</footer>
+
+</body>
+</html>

@@ -116,6 +116,7 @@ import UpdateTour from "./pages/website/tour/UpdateTour";
 import DriverRideRequestPopup from "./pages/Rider/DriverRideRequestPopup";
 import DriverCounterOfferPopup from "./pages/Rider/DriverCounterOfferPopup";
 import PrivacyPolicy from "./pages/website/privacy-policy";
+import PaymentCallback from "./pages/passenger/PaymentCallback";
 
 const App = () => {
   useHttpErrorInterceptor();
@@ -297,6 +298,12 @@ const App = () => {
           element={<AdminForgotPassword />}
         />
         <Route path="/admin/reset-password" element={<AdminResetPassword />} />
+
+        {/* NEW PAYMENT CALLBACK URL */}
+
+        <Route path="/payment/callback" element={<PaymentCallback />} />
+
+        {/* NEW PAYMENT CALLBACK URL */}
 
         <Route
           path="/admin/dashboard"
