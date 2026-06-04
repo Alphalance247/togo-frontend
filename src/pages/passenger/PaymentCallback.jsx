@@ -19,7 +19,7 @@ const PaymentCallback = () => {
     const verifyPayment = async () => {
       try {
         const response = await axios.get(
-            `https://togo-development.togomobility.com/api/v1/payments/callback/?reference=${reference}&trxref=${trxref}`
+          `https://togo-development.togomobility.com/api/v1/payments/callback/?reference=${reference}&trxref=${trxref}`
         );
 
         setData(response.data);
@@ -89,11 +89,15 @@ const PaymentCallback = () => {
         We could not verify your payment.
       </p>
 
-      <Link to="/">
-        <button className="w-full mt-6 px-4 py-3 border rounded-lg">
-          Go Home
-        </button>
-      </Link>
+      <a
+          href="https://wa.me/+15556410542"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <button className="w-full mt-6 px-4 py-3 bg-green-600 text-white rounded-lg">
+            Proceed to WhatsApp
+          </button>
+      </a>
     </div>
   );
 };
