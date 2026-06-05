@@ -43,6 +43,14 @@ const PaymentCallback = () => {
     );
   }
 
+  if (state === "pending") {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        Verifying payment...
+      </div>
+    );
+  }
+
   if (state === "success") {
     return (
       <div className="max-w-[390px] mx-auto mt-24 text-center">
@@ -61,7 +69,7 @@ const PaymentCallback = () => {
         </p>
 
         <a
-            href="https://wa.me/+15556410542"
+            href="https://wa.me/+2348143912540"
             target="_blank"
             rel="noopener noreferrer"
             >
@@ -90,7 +98,7 @@ const PaymentCallback = () => {
       </p>
 
       <a
-          href="https://wa.me/+15556410542"
+          href="https://wa.me/+2348143912540"
           target="_blank"
           rel="noopener noreferrer"
         >
