@@ -27,7 +27,7 @@ const Tour = () => {
           paragraph="Effortlessly book your rides and stay in eco-friendly modular apartments, tailored for the modern tourist, traveler, explorer and you."
           buttonsComponent={
             <Link
-              to="https://forms.gle/j17jpkZTspU9XmGh9"
+              to="https://wa.me/message/RYV4SUA2AFILN1"
               target="_blank"
               title="Secure Your Experience Today"
               className="z-10 flex hover:bg-gold-500 hover:text-white items-center justify-center w-full gap-3 p-3 px-10 mt-6 text-black bg-white border-2 border-black rounded-lg md:w-[90%] hover:bg-blend-darken"
@@ -54,7 +54,7 @@ const Tour = () => {
           <Link
             title="Secure Your Experience Today"
             // to="/tour-list"
-            to="https://forms.gle/j17jpkZTspU9XmGh9"
+            to="https://wa.me/message/RYV4SUA2AFILN1"
             target="_blank"
             className="block w-full px-5 py-4 text-base font-semibold text-white transition-colors rounded-lg bg-zinc-900 hover:bg-zinc-800 sm:px-8 sm:text-lg md:w-fit"
           >
