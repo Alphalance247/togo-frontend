@@ -36,7 +36,7 @@ const DriveAndEarn = () => {
             </>
           }
           paragraph="Whether you provide rides for inter state, inter city, estates and streets, To Go lets you design rides that fit everyone's needs, set up different bus stops and routes to ensure you earn as much."
-          buttonsComponent={<StoresBtn driverLink={"https://forms.gle/MM2TmKhYEFXSXnsaA"} isDriver={true} />}
+          buttonsComponent={<StoresBtn driverLink={"https://wa.me/message/RYV4SUA2AFILN1"} isDriver={true} />}
           image={{
             src: EarnHero,
             alt: "Hero Image",
@@ -56,7 +56,7 @@ const DriveAndEarn = () => {
               </>
             }
             paragraph="No matter your state, city, or town in Nigeria, you can make as much money From bus parks to bus stops, embrace technology and stay ahead with To Go as the future of transport unfolds."
-            buttonsComponent={<StoresBtn driverLink={"https://forms.gle/MM2TmKhYEFXSXnsaA"} isDriver={true} />}
+            buttonsComponent={<StoresBtn driverLink={"https://wa.me/message/RYV4SUA2AFILN1"} isDriver={true} />}
             classNameHeading={false}
             image={{
               src: VehicleHero,
@@ -69,7 +69,7 @@ const DriveAndEarn = () => {
           <Hero
             head="Businesses Is Made Simple with To-Go With Your Automobiles"
             paragraph="Whether you own a private car fleet company, manage bus parks, run campus shuttles, or drive your car, To Go makes it easy to offer rides and connect passengers from bus stops to destinations with ease and efficiency."
-            buttonsComponent={<StoresBtn driverLink={"https://forms.gle/MM2TmKhYEFXSXnsaA"} isDriver={true} />}
+            buttonsComponent={<StoresBtn driverLink={"https://wa.me/message/RYV4SUA2AFILN1"} isDriver={true} />}
             classNameHeading={false}
             image={{
               src: AutomobileHero,

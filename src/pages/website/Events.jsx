@@ -30,7 +30,7 @@ const Events = () => {
             </>
           }
           paragraph="With To Go, you get assured reliable ride services for your events. From concerts to hangouts, we connect events attendees to their destinations with ease, convenience, and affordability."
-          buttonsComponent={<ArrowButton title="Register  Event, Get Rides" link={"https://forms.gle/j17jpkZTspU9XmGh9"} />}
+          buttonsComponent={<ArrowButton title="Register  Event, Get Rides" link={"https://wa.me/message/RYV4SUA2AFILN1"} />}
           image={{
             src: AboutHero,
             alt: "Hero Image",
