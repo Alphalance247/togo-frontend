@@ -3,25 +3,25 @@ import Head from "@assets/Head-Square.png";
 import { MapPin } from "lucide-react";
 import { useState,useEffect } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip,XAxis,YAxis } from "recharts";
-const PassengerProfileCard = ({ props }) => {
+const PassengerProfileCard = ({ data = {} }) => {
   const {
-    full_name,
+    full_name = "",
     profile_pic,
-    phone_no,
-    email,
-    state,
-    lga,
-    total_hours_spent,
-    average_rides_per_week,
-    total_amount_spent,
-    popular_routes,
-    total_rides_booked,
-    total_rides_completed,
-    total_rides_cancelled,
-    hourly_booking_trends,
-  } = props;
+    phone_no = "",
+    email = "",
+    state = "",
+    lga = "",
+    total_hours_spent = 0,
+    average_rides_per_week = 0,
+    total_amount_spent = 0,
+    popular_routes = [],
+    total_rides_booked = 0,
+    total_rides_completed = 0,
+    total_rides_cancelled = 0,
+    hourly_booking_trends = {},
+  } = data;
   const transformData = () => {
-    const originalData = Object.entries(hourly_booking_trends)?.map(
+    const originalData = Object.entries(hourly_booking_trends || {}).map(
       ([key, value]) => ({
         [key]: value,
       })

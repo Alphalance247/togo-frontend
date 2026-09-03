@@ -5,6 +5,8 @@ import { resetAuthImage } from '@assets';
 import { FaRegEyeSlash } from 'react-icons/fa';
 import { IoEyeOutline } from 'react-icons/io5';
 import { resetPasswordSchema } from '@/schemas/admin/authSchema';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { resetPassword } from '@/services/admin';
 
 function ResetPassword() {
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -13,10 +15,30 @@ function ResetPassword() {
   const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: yupResolver(resetPasswordSchema),
   });
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const token = searchParams.get("token");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const onSubmit = (data) => {
-    console.log('Form Data:', data);
-    // Implement your password reset logic here
+  const onSubmit = async (data) => {
+    if (!token) {
+      setErrorMessage("This reset link is missing or invalid.");
+      return;
+    }
+    setLoading(true);
+    setErrorMessage("");
+    setSuccessMessage("");
+    try {
+      await resetPassword(token, data.newPassword);
+      setSuccessMessage("Password reset successful. You can now sign in.");
+      setTimeout(() => navigate("/admin/signin"), 1500);
+    } catch (error) {
+      setErrorMessage(error.message || "Failed to reset password");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -78,9 +100,19 @@ function ResetPassword() {
               </div>
             </div>
 
+            {errorMessage && (
+              <p className="mt-3 text-sm text-red-500">{errorMessage}</p>
+            )}
+            {successMessage && (
+              <p className="mt-3 text-sm text-green-600">{successMessage}</p>
+            )}
             {/* Submit Button */}
-            <button type="submit" className="w-full p-3 mt-4 text-white bg-black rounded-lg hover:bg-gray-900">
-              Reset Password
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full p-3 mt-4 text-white bg-black rounded-lg hover:bg-gray-900 disabled:opacity-60"
+            >
+              {loading ? "Resetting..." : "Reset Password"}
             </button>
           </form>
         </div>

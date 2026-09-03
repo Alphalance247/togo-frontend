@@ -1,15 +1,25 @@
 import axios, { AxiosError } from "axios";
 
-const devBaseURL = "https://togo-backend-development-app.azurewebsites.net";
+// const devBaseURL = "https://togo-backend-development-app.azurewebsites.net/api/v1";
+// const productionBaseURL =
+//   "https://togo-backend-production-app.azurewebsites.net/api/v1";
+
+const devBaseURL = "http://localhost:8005/api/v1";
 const productionBaseURL =
-  "https://togo-backend-production-app.azurewebsites.net";
+  "https://togo-development.togomobility.com/api/v1";
 
 let baseURL;
 
-if (import.meta.env.DEV || process.env.ENV === "dev") {
+if (import.meta.env.VITE_API_BASE_URL) {
+  baseURL = import.meta.env.VITE_API_BASE_URL;
+} else if (import.meta.env.DEV || process.env.ENV === "dev") {
   baseURL = devBaseURL;
 } else {
   baseURL = productionBaseURL;
+}
+
+if (!baseURL.endsWith("/api/v1")) {
+  baseURL = baseURL.replace(/\/+$/, "") + "/api/v1";
 }
 
 const api = axios.create({
@@ -18,11 +28,15 @@ const api = axios.create({
 
 export const adminSignin = async (data) => {
   try {
-    const response = await api.post("dashboard/login/", data);
+    const response = await api.post("/auth/login/", data);
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {
-      throw new Error(error.response?.data?.message || "Login failed");
+      throw new Error(
+        error.response?.data?.detail ||
+          error.response?.data?.message ||
+          "Login failed"
+      );
     }
     throw error;
   }
@@ -647,6 +661,146 @@ export const getToursList = async (
     if (error instanceof AxiosError) {
       throw new Error(
         error.response?.data?.message || "Failed to fetch tours data"
+      );
+    }
+    throw error;
+  }
+};
+
+
+export const forgotPassword = async (email) => {
+  try {
+    const response = await api.post("/auth/forgot-password/", { email });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.detail ||
+          error.response?.data?.message ||
+          "Failed to send reset link"
+      );
+    }
+    throw error;
+  }
+};
+
+export const resetPassword = async (token, new_password) => {
+  try {
+    const response = await api.post("/auth/reset-password/", {
+      token,
+      new_password,
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.detail ||
+          error.response?.data?.message ||
+          "Failed to reset password"
+      );
+    }
+    throw error;
+  }
+};
+
+export const getRegulatorAnalytics = async (token) => {
+  try {
+    const response = await api.get("/regulator/analytics/", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch regulator analytics"
+      );
+    }
+    throw error;
+  }
+};
+
+
+export const inviteRegulator = async (token, payload) => {
+  try {
+    const response = await api.post("/admin/regulators/invite/", payload, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message ||
+          error.response?.data?.detail ||
+          "Failed to invite regulator"
+      );
+    }
+    throw error;
+  }
+};
+
+export const getRegulatorsList = async (token, params = {}) => {
+  try {
+    const response = await api.get("/admin/regulators/", {
+      params,
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch regulators"
+      );
+    }
+    throw error;
+  }
+};
+
+export const updateRegulator = async (token, id, data) => {
+  try {
+    const response = await api.patch(`/admin/regulators/${id}/`, data, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to update regulator"
+      );
+    }
+    throw error;
+  }
+};
+
+export const deleteRegulator = async (token, id) => {
+  try {
+    const response = await api.delete(`/admin/regulators/${id}/delete/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to delete regulator"
+      );
+    }
+    throw error;
+  }
+};
+
+export const setRegulatorActive = async (token, id, isActive) => {
+  try {
+    const response = await api.post(
+      `/admin/regulators/${id}/set-active/`,
+      { is_active: isActive },
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to update regulator status"
       );
     }
     throw error;

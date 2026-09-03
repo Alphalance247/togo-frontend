@@ -49,7 +49,7 @@ export const getCurrentTime = () => {
   return timeString;
 };
 
-export const signout = (navigate, dispatch, message = null) => {
+export const signout = (navigate, dispatch, message = null, redirectTo = "/signin") => {
   dispatch(
     newNotification({
       message: !message
@@ -61,7 +61,7 @@ export const signout = (navigate, dispatch, message = null) => {
       type: "warning",
     })
   );
-  navigate("/signin");
+  navigate(redirectTo);
   window.localStorage.removeItem("TogoUserData");
   dispatch(updateUser({ token: "", user: "" }));
 };
@@ -74,14 +74,17 @@ export const useHttpErrorInterceptor = () => {
   axios.interceptors.response.use(
     (response) => response,
     (error) => {
-      if (
-        error.response &&
-        error.response.status === 401 &&
-        error.response?.data?.messages &&
-        error.response?.data?.messages[0].message ===
-          "Token is invalid or expired"
-      ) {
-        signout(navigate, dispatch, message);
+      if (error.response && error.response.status === 401) {
+        const data = error.response?.data;
+        const isExpired =
+          data?.detail === "Token is invalid or expired" ||
+          data?.code === "token_not_valid" ||
+          data?.messages?.[0]?.message === "Token is invalid or expired";
+
+        if (isExpired) {
+          const isAdminPage = window.location.pathname.startsWith("/admin");
+          signout(navigate, dispatch, message, isAdminPage ? "/admin/signin" : "/signin");
+        }
       }
 
       return Promise.reject(error);

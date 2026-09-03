@@ -6,21 +6,20 @@ import { FaCheckDouble } from "react-icons/fa6";
 import { Link, useParams } from "react-router-dom";
 import { formatNaira } from "@/lib/money-formatter";
 
-export default function DriverProfileCard({ props }) {
+export default function DriverProfileCard({ data = {} }) {
   const { driverId } = useParams();
-  console.log(props);
   const {
     user_picture,
-    full_name,
-    vehicle,
-    email,
-    phone_no,
-    state,
-    lga,
-    online_status,
-    total_trips,
-    total_income,
-  } = props;
+    full_name = "",
+    vehicle = null,
+    email = "",
+    phone_no = "",
+    state = "",
+    lga = "",
+    online_status = false,
+    total_trips = 0,
+    total_income = 0,
+  } = data;
 
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins grid grid-cols-2 md:grid-cols-4 gap-4">
