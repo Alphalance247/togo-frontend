@@ -12,7 +12,10 @@ function Dashboard() {
   const [view, setView] = useState("daily");
   const [startDate, setStartDate] = useState("2024-12-01");
   const [dateCount, setDateCount] = useState(25);
-  const { token } = useSelector((state) => state.user);
+  const { token, user } = useSelector((state) => state.user);
+  // Total Platform Revenue is confidential: admins only, never regulators.
+  // (Same admin gate as Sidebar.jsx.)
+  const isAdmin = Boolean(user?.is_staff || user?.is_superuser);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["dashboardData", view, startDate, dateCount],
@@ -86,6 +89,27 @@ function Dashboard() {
         { name: "Page G", uv: 8000, pv: 7000, amt: 3000 },
       ],
     },
+    
+    // ...(isAdmin
+    //   ? [
+    //       {
+    //         title: "Total Platform Revenue",
+    //         value: `N${data?.total_driver_payout}`,
+    //         percentageChange: 4.2,
+    //         link: "/admin/financial-analytics",
+    //         lineColor: "#7c3aed",
+    //         chartData: [
+    //           { name: "Page A", uv: 4000, pv: 6000, amt: 2400 },
+    //           { name: "Page B", uv: 7000, pv: 5000, amt: 2600 },
+    //           { name: "Page C", uv: 3000, pv: 9000, amt: 3000 },
+    //           { name: "Page D", uv: 9000, pv: 4000, amt: 2800 },
+    //           { name: "Page E", uv: 6000, pv: 8000, amt: 3200 },
+    //           { name: "Page F", uv: 11000, pv: 6000, amt: 3000 },
+    //           { name: "Page G", uv: 8000, pv: 10000, amt: 3400 },
+    //         ],
+    //       },
+    //     ]
+    //   : []),
   ];
 
   const revenueChartData = {
@@ -103,7 +127,7 @@ function Dashboard() {
         <div>
           {/* Display skeletons while loading */}
           <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
-            {[...Array(4)].map((_, index) => (
+            {[...Array(cards.length)].map((_, index) => (
               <Skeleton
                 key={index}
                 variant="rounded"

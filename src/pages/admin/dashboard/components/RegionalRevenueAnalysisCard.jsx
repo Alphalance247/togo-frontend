@@ -181,12 +181,16 @@ const RegionalRevenueAnalysisCard = () => {
 
 // Format number with K, M suffix for thousands and millions
 const formatNumber = (num) => {
-  if (num >= 1000000) {
-    return `₦${(num / 1000000).toFixed(1)}M`;
-  } else if (num >= 1000) {
-    return `₦${(num / 1000).toFixed(1)}K`;
+  const value = Number(num);
+  if (!isFinite(value)) {
+    return "₦0";
   }
-  return `₦${num.toFixed(0)}`;
+  if (value >= 1000000) {
+    return `₦${(value / 1000000).toFixed(1)}M`;
+  } else if (value >= 1000) {
+    return `₦${(value / 1000).toFixed(1)}K`;
+  }
+  return `₦${value.toFixed(0)}`;
 };
 
 // Custom tooltip to show the full state name on hover

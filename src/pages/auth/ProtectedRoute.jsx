@@ -3,10 +3,13 @@ import { useSelector, useDispatch } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
 import { newNotification } from "../../reducers/notificationReducer";
 
-const ProtectedRoute = ({ children, role }) => {
+const ProtectedRoute = ({ children, role, roles }) => {
   const { token, user } = useSelector((state) => state.user);
   const dispatch = useDispatch();
-  const location = useLocation()
+  const location = useLocation();
+
+  const allowedRoles = roles || (role ? [role] : []);
+
   if (!token) {
     dispatch(
       newNotification({
@@ -15,15 +18,23 @@ const ProtectedRoute = ({ children, role }) => {
         type: "error",
       })
     );
+    const redirectTo = allowedRoles.includes("admin") ? "/admin/signin" : "/signin";
     return (
       <Navigate
-        to="/signin"
-        state={{ from: location}}
+        to={redirectTo}
+        state={{ from: location }}
         replace={true}
       />
     );
-  } 
-  if (user.user_type !== role) {
+  }
+
+  const userRole = user?.user_type;
+  const isAllowed =
+    allowedRoles.includes(userRole) ||
+    (allowedRoles.includes("admin") &&
+      (user?.is_staff || user?.is_superuser));
+
+  if (!isAllowed) {
     dispatch(
       newNotification({
         message: "Unauthorized!",
@@ -34,7 +45,7 @@ const ProtectedRoute = ({ children, role }) => {
     return (
       <Navigate
         to="/404"
-        state={{ from: location}}
+        state={{ from: location }}
         replace={true}
       />
     );

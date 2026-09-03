@@ -8,10 +8,11 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { newNotification } from "@/reducers/notificationReducer";
 import { toggleLoader } from "@/reducers/loaderReducer";
+import ConfirmModal from "@/components/ui/confirm-modal";
 
 function PromptCards() {
   const { token } = useSelector((state) => state.user);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const {
     data: notifications,
     isLoading,
@@ -78,7 +79,6 @@ function PromptCards() {
     },
     onSettled: () => {
       queryClient.invalidateQueries(["notifications"]);
-      setDeleteModalOpen(false);
     }
   });
 
@@ -174,14 +174,7 @@ function PromptCards() {
                       >
                         <FaPen className="text-gray-500 cursor-pointer" />
                       </Link>
-                      <FaTrash className="text-red-500 cursor-pointer" onClick={() => setDeleteModalOpen(true)} />
-                      {/* Delete Modal */}
-                      <DeleteModal
-                        isOpen={deleteModalOpen}
-                        onClose={() => setDeleteModalOpen(false)}
-                        onDelete={() => deleteNotificationMutation.mutate(notification.id)}
-                        title={notification.headline}
-                      />
+                      <FaTrash className="text-red-500 cursor-pointer" onClick={() => setDeleteTarget(notification)} />
                     </div>
                   </div>
                   <hr className="my-2" />
@@ -191,42 +184,24 @@ function PromptCards() {
           </main>
         </div>
       </Layout>
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+        title="Delete Notification"
+        description={
+          deleteTarget
+            ? `Are you sure you want to delete the notification "${deleteTarget.headline}"? This action cannot be undone.`
+            : ""
+        }
+        confirmLabel="Delete"
+        loadingLabel="Deleting..."
+        onConfirm={() => deleteNotificationMutation.mutateAsync(deleteTarget.id)}
+      />
     </div>
   );
 }
 
 export default PromptCards;
-const DeleteModal = ({ isOpen, onClose, onDelete,title }) => {
-  
-  
-
-  return (
-    <div
-      className={`fixed inset-0 flex items-center justify-center 
-        bg-[#00000040] z-50 
-        transition-opacity ${
-        isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-      }`}
-    >
-      <div className="bg-white rounded-lg p-6 w-[450px]">
-        <h3 className="text-lg font-semibold mb-4">Delete Notification</h3>
-        <p>Are you sure you want to delete this notification
-          <span className="font-semibold"> "{title}"</span>?</p>
-        <div className="flex justify-end mt-4">
-          <button
-            onClick={onClose}
-            className="bg-gray-300 text-gray-700 px-4 py-2 rounded mr-2"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onDelete}
-            className="bg-red-500 text-white px-4 py-2 rounded"
-          >
-            Delete
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};

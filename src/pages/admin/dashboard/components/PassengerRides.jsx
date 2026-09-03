@@ -40,7 +40,8 @@ export const PassengerRides = () => {
   );
 
   return (
-    <div className="bg-white rounded-[11px] rounded-t-3xl pb-6">
+    <div className="bg-white rounded-[11px] rounded-t-3xl pb-6 overflow-hidden">
+      <div className="overflow-x-auto">
       <table className="min-w-full">
         <thead>
           <tr className="w-full text-gray-600 text-sm leading-normal ">
@@ -93,8 +94,8 @@ export const PassengerRides = () => {
             <th className="py-3 px-4 text-left whitespace-nowrap">Date</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Pick-up</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Drop-off</th>
-            <th className="py-3 px-4 text-left whitespace-nowrap">Ride Type</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Payment</th>
+            <th className="py-3 px-4 text-left whitespace-nowrap">Method</th>
           </tr>
         </thead>
 
@@ -162,6 +163,7 @@ export const PassengerRides = () => {
           </tr>
         </tfoot>
       </table>
+      </div>
     </div>
   );
 };

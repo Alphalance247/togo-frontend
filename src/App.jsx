@@ -88,6 +88,8 @@ import DriverProfile from "./pages/admin/dashboard/DriverProfile";
 import Leaderboard from "./pages/admin/dashboard/Leaderboard";
 import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
 import TotalRides from "./pages/admin/dashboard/TotalRides";
+import RideAnalytics from "./pages/admin/dashboard/RideAnalytics";
+import RegulatorAnalytics from "./pages/admin/dashboard/RegulatorAnalytics";
 import AdminEvents from "./pages/admin/dashboard/AdminEvents";
 import TourByTogo from "./pages/admin/dashboard/TourByTogo";
 
@@ -308,7 +310,7 @@ const App = () => {
         <Route
           path="/admin/dashboard"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <Dashboard />
             </ProtectedRoute>
           }
@@ -317,15 +319,23 @@ const App = () => {
         <Route
           path="/admin/dashboard/rides"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <TotalRides />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/ride-analytics"
+          element={
+            <ProtectedRoute roles={["admin", "regulator"]}>
+              <RideAnalytics />
             </ProtectedRoute>
           }
         />
         <Route
           path="/admin/events"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <AdminEvents />
             </ProtectedRoute>
           }
@@ -343,7 +353,7 @@ const App = () => {
         <Route
           path="/admin/user-analytics"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <UserAnalytics />
             </ProtectedRoute>
           }
@@ -351,7 +361,7 @@ const App = () => {
         <Route
           path="/admin/user-analytics/:userId"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <PassengerProfile />
             </ProtectedRoute>
           }
@@ -359,7 +369,7 @@ const App = () => {
         <Route
           path="/admin/financial-analytics"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <FinancialAnalytics />
             </ProtectedRoute>
           }
@@ -368,7 +378,7 @@ const App = () => {
         <Route
           path="/admin/driver-analytics"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <DriverAnalytics />
             </ProtectedRoute>
           }
@@ -385,7 +395,7 @@ const App = () => {
         <Route
           path="/admin/driver-analytics/:driverId"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <DriverProfile />
             </ProtectedRoute>
           }
@@ -394,7 +404,7 @@ const App = () => {
         <Route
           path="/admin/driver-analytics/:driverId/all-rides"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <AllRidesByDriver />
             </ProtectedRoute>
           }
@@ -446,8 +456,16 @@ const App = () => {
         <Route
           path="/admin/tour-by-togo"
           element={
-            <ProtectedRoute role="admin">
+            <ProtectedRoute roles={["admin", "regulator"]}>
               <TourByTogo />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/regulator-analytics"
+          element={
+            <ProtectedRoute role="admin">
+              <RegulatorAnalytics />
             </ProtectedRoute>
           }
         />

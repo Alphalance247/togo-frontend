@@ -145,7 +145,7 @@ const ListOfDrivers = () => {
                     <div>{driver.phone_no}</div>
                   </td>
                   <td className="py-2 px-4 text-left w-[15%]">
-                    {driver.lga || "Null"}, {driver.state || "Null"}
+                     {driver.state || "Null"}
                   </td>
                   <td className="py-2 px-4 text-left w-[11%]">
                     <div>{driver.created_at.split("T")[0]}</div>

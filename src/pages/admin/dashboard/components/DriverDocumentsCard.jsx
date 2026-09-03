@@ -16,7 +16,7 @@ const DriverDocumentsCard = ({ driverId, token }) => {
     },
   });
 
-  const documents = [
+  const fallbackDocuments = [
     {
       id: 0,
       name: "Driver License",
@@ -82,6 +82,9 @@ const DriverDocumentsCard = ({ driverId, token }) => {
       verificationStatus: "Verified",
     },
   ];
+
+  const documents =
+    data && Array.isArray(data) && data.length ? data : fallbackDocuments;
 
   return (
     <div className="bg-white rounded-[11px] rounded-t-3xl pb-6">

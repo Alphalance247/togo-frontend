@@ -14,7 +14,10 @@ import RideChart from "./components/RideChart";
 import TransportModesChart from "./components/TransportModesChart";
 import RideList from "./components/RidesList";
 
-const TotalRides = () => {
+const TotalRides = ({
+  pageTitle = "Total Rides",
+  pageSubtitle = "Insights and Metrics on Ride Performance",
+}) => {
   const { token } = useSelector((state) => state.user);
 
   const [year, setYear] = useState(new Date().getFullYear());
@@ -31,10 +34,7 @@ const TotalRides = () => {
 
   return (
     <div>
-      <Layout
-        pageTitle="Total Rides"
-        pageSubtitle="Insights and Metrics on Ride Performance"
-      >
+      <Layout pageTitle={pageTitle} pageSubtitle={pageSubtitle}>
         {/* [
         { type: "Cars", count: 6745, percentage: "70" },
         { type: "2-wheels", count: 987, percentage: "13" },

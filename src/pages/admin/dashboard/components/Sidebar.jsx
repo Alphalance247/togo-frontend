@@ -1,5 +1,6 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom"; // Import Link and useLocation
+import { Link, useLocation, useNavigate } from "react-router-dom"; // Import Link and useLocation
+import { useSelector, useDispatch } from "react-redux";
 import {
   FaTachometerAlt,
   FaUsers,
@@ -8,6 +9,9 @@ import {
   // FaCogs,
   FaFileAlt,
   FaMapMarkedAlt,
+  FaRoute,
+  FaUserShield,
+  FaSignOutAlt,
 } from "react-icons/fa";
 import { MdSecurity, MdOutlineMarkEmailUnread, MdEvent } from "react-icons/md";
 
@@ -15,26 +19,50 @@ import { MdSecurity, MdOutlineMarkEmailUnread, MdEvent } from "react-icons/md";
 import { BsCardText } from "react-icons/bs";
 
 import { logo } from "@assets";
+import { signout } from "@/utils";
 
 function Sidebar() {
   const location = useLocation(); // Get the current location
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { user } = useSelector((state) => state.user);
+  const isAdmin = Boolean(user?.is_staff || user?.is_superuser);
+
+  const handleLogout = () => {
+    signout(navigate, dispatch, null, "/admin/signin");
+  };
+
   const menuItems = [
     { name: "Dashboard", icon: <FaTachometerAlt />, path: "/admin/dashboard" },
     // { name: "Permissions", icon: <MdSecurity />, path: "/admin/permissions" },
     {
-      name: "User Analytics",
+      name: "Passenger Analytics",
       icon: <FaUsers />,
       path: "/admin/user-analytics",
     },
+    {
+      name: "Driver Analytics",
+      icon: <FaChartLine />,
+      path: "/admin/driver-analytics",
+    },
+    ...(isAdmin
+      ? [
+          {
+            name: "Regulator Analytics",
+            icon: <FaUserShield />,
+            path: "/admin/regulator-analytics",
+          },
+        ]
+      : []),
     {
       name: "Financial Analytics",
       icon: <FaDollarSign />,
       path: "/admin/financial-analytics",
     },
     {
-      name: "Driver Analytics",
-      icon: <FaChartLine />,
-      path: "/admin/driver-analytics",
+      name: "Ride Analytics",
+      icon: <FaRoute />,
+      path: "/admin/ride-analytics",
     },
 
     // {
@@ -52,7 +80,7 @@ function Sidebar() {
       icon: <MdEvent />,
       path: "/admin/events",
     },
-    { name: "Prompt Cards", icon: <BsCardText />, path: "/admin/prompt-cards" },
+    // { name: "Prompt Cards", icon: <BsCardText />, path: "/admin/prompt-cards" },
     {
       name: "Tour by togo",
       icon: <FaMapMarkedAlt />,
@@ -68,7 +96,7 @@ function Sidebar() {
   return (
     <aside className="w-1/5 p-5 pr-0 bg-gray-100 min-h-dvh min-w-64">
       {/* Sidebar Header with Logo */}
-      <div className="h-full px-4 pt-10 pb-32 bg-white rounded-lg shadow-lg">
+      <div className="h-full px-4 pt-10 pb-6 bg-white rounded-lg shadow-lg flex flex-col">
         <div className="mb-6">
           <img src={logo} alt="Company Logo" />
         </div>
@@ -95,6 +123,18 @@ function Sidebar() {
             ))}
           </ul>
         </nav>
+
+        {/* Logout */}
+        <div className="mt-auto pt-8">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex w-full items-center gap-3 p-3 text-sm font-medium text-red-600 rounded-lg cursor-pointer hover:bg-red-50 transition-colors"
+          >
+            <FaSignOutAlt className="text-lg" />
+            <span>Logout</span>
+          </button>
+        </div>
       </div>
     </aside>
   );

@@ -3,10 +3,13 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { forgotAuthImage } from '@assets';
 import ResentLink from './components/AdminResentLink';
+import { forgotPassword } from "@/services/admin";
 import { ForgetPasswordSchema } from '@/schemas/admin/authSchema';
 
 function ForgotPassword() {
   const [showResentLink, setShowResentLink] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // Form setup with react-hook-form and yup for validation
   const {
@@ -18,9 +21,17 @@ function ForgotPassword() {
   });
 
   // Form submit handler
-  const onSubmit = (data) => {
-    console.log(data); 
-    setShowResentLink(true);
+  const onSubmit = async (data) => {
+    setLoading(true);
+    setErrorMessage("");
+    try {
+      await forgotPassword(data.email);
+      setShowResentLink(true);
+    } catch (error) {
+      setErrorMessage(error.message || "Failed to send reset link");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -53,11 +64,15 @@ function ForgotPassword() {
               {errors.email && <span className="mt-1 text-sm text-red-500">{errors.email.message}</span>}
             </div>
 
+            {errorMessage && (
+              <p className="mt-3 text-sm text-red-500">{errorMessage}</p>
+            )}
             <button 
               type="submit"
-              className="mt-10 p-3 text-lg bg-black text-white rounded-[10px] hover:bg-gray-900 w-full"
+              disabled={loading}
+              className="mt-10 p-3 text-lg bg-black text-white rounded-[10px] hover:bg-gray-900 w-full disabled:opacity-60"
             >
-              Send Reset Link
+              {loading ? "Sending..." : "Send Reset Link"}
             </button>
           </form>
         </div>

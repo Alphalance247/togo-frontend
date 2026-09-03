@@ -11,7 +11,7 @@ const PassengerProfile = () => {
     const { userId } = useParams();
 
     const { token } = useSelector((state) => state.user);
-    const { data, isLoading, error } = useQuery({
+    const { data, isLoading, isError, error } = useQuery({
         queryKey: ["passengerProfile", userId],
         queryFn: () => getPassengerData(token, userId),
         onError: (error) => {
@@ -26,12 +26,22 @@ const PassengerProfile = () => {
                 pageSubtitle="Overview of Passenger Information"
             >
                 
-                {!isLoading && <PassengerProfileCard props={data} />}
-                <div className="grid grid-cols-1 md:grid-cols-4 mt-8 gap-4">
-                    <div className="md:col-span-3">
+                {isError && (
+                    <div className="mb-3 rounded-md bg-red-50 p-3 text-sm text-red-700">
+                        {error?.message || "Failed to load passenger data"}
+                    </div>
+                )}
+                {!isLoading && data && <PassengerProfileCard data={data} />}
+                {!isLoading && !isError && !data && (
+                    <div className="rounded-[10px] bg-white p-8 text-center text-sm text-gray-400">
+                        No passenger data available.
+                    </div>
+                )}
+                <div className="grid grid-cols-1 md:grid-cols-4 mt-8 gap-4 min-w-0">
+                    <div className="md:col-span-3 min-w-0">
                         <PassengerRides/>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                        <PassengerActivities/>
                     </div>
                 </div>

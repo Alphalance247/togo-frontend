@@ -1,0 +1,170 @@
+/* eslint-disable react/prop-types */
+import React, { useEffect, useState } from "react";
+import NaijaStates from "naija-state-local-government";
+import { ChevronDown } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuCheckboxItem,
+} from "@/components/ui/dropdown-menu";
+import VehicleGroupSelect from "./VehicleGroupSelect";
+
+const MultiSelect = ({ label, placeholder, options, selected, onToggle }) => {
+  const count = selected.length;
+  return (
+    <div className="space-y-1.5">
+      <span className="text-sm font-medium">{label}</span>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            className="flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
+          >
+            <span className="truncate text-left">
+              {count ? `${count} selected` : placeholder}
+            </span>
+            <ChevronDown className="h-4 w-4 shrink-0 opacity-50" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="start"
+          className="max-h-64 w-[--radix-dropdown-menu-trigger-width] overflow-y-auto"
+        >
+          <DropdownMenuLabel>{label}</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          {options.map((option) => (
+            <DropdownMenuCheckboxItem
+              key={option}
+              checked={selected.includes(option)}
+              onCheckedChange={() => onToggle(option)}
+            >
+              {option}
+            </DropdownMenuCheckboxItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+};
+
+const RegulatorEditModal = ({ open, onOpenChange, regulator, onSaved }) => {
+  const [name, setName] = useState("");
+  const [alias, setAlias] = useState("");
+  const [selectedStates, setSelectedStates] = useState([]);
+  const [selectedVehicles, setSelectedVehicles] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [states, setStates] = useState([]);
+
+  useEffect(() => {
+    setStates(NaijaStates.states() || []);
+  }, []);
+
+  useEffect(() => {
+    if (regulator && open) {
+      setName(regulator.name || "");
+      setAlias(regulator.alias || "");
+      setSelectedStates(regulator.allowed_pickup_states || []);
+      setSelectedVehicles(regulator.allowed_vehicle_types || []);
+      setError("");
+    }
+  }, [regulator, open]);
+
+  const toggle = (list, setList, value) => {
+    setList(
+      list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
+    );
+  };
+
+  const toggleVehicleGroup = (group) => {
+    const allSelected = group.types.every((t) => selectedVehicles.includes(t));
+    setSelectedVehicles(
+      allSelected
+        ? selectedVehicles.filter((t) => !group.types.includes(t))
+        : [...new Set([...selectedVehicles, ...group.types])]
+    );
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!regulator) return;
+    setLoading(true);
+    setError("");
+    try {
+      await onSaved({
+        name: name.trim(),
+        alias: alias.trim(),
+        vehicle_types: selectedVehicles,
+        pickup_states: selectedStates,
+      });
+      onOpenChange(false);
+    } catch (err) {
+      setError(err.message || "Failed to update regulator");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Edit Regulator</DialogTitle>
+          <DialogDescription>
+            Update the identity and access scope for this regulator.
+          </DialogDescription>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor="edit-name" className="text-sm font-medium">Name</label>
+              <input id="edit-name" type="text" value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Lagos State Transport Authority"
+                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring" />
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="edit-alias" className="text-sm font-medium">Alias</label>
+              <input id="edit-alias" type="text" value={alias}
+                onChange={(e) => setAlias(e.target.value)}
+                placeholder="e.g. LASTMA"
+                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring" />
+            </div>
+          </div>
+          <MultiSelect label="Allowed states" placeholder="Select states..."
+            options={states} selected={selectedStates}
+            onToggle={(value) => toggle(selectedStates, setSelectedStates, value)} />
+          <VehicleGroupSelect
+            label="Allowed vehicle types"
+            selected={selectedVehicles}
+            onToggleGroup={toggleVehicleGroup}
+          />
+          {error && <p className="text-sm text-red-500">{error}</p>}
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button type="submit" disabled={loading}>
+              {loading ? "Saving..." : "Save Changes"}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default RegulatorEditModal;
