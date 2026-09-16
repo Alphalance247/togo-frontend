@@ -26,6 +26,10 @@ const api = axios.create({
   baseURL,
 });
 
+// Exported so the session/401 handling in `src/utils.js` can be attached to
+// the very same instance every admin request goes through.
+export const adminApi = api;
+
 export const adminSignin = async (data) => {
   try {
     const response = await api.post("/auth/login/", data);
@@ -131,7 +135,10 @@ export const getUserAnalyticsData = async (
   order,
   query = null,
   page,
-  pageSize
+  pageSize,
+  month = null,
+  year = null,
+  timeframe = null
 ) => {
   try {
     const params = {
@@ -142,6 +149,15 @@ export const getUserAnalyticsData = async (
 
     if (query) {
       params.search = query;
+    }
+    if (month) {
+      params.month = month;
+    }
+    if (year) {
+      params.year = year;
+    }
+    if (timeframe) {
+      params.timeframe = timeframe;
     }
 
     const response = await api.get("/user-analytics", {

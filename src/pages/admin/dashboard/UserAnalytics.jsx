@@ -1,23 +1,24 @@
 import React, { useState } from "react";
-import Funnel from "../../../../assets/Funnel.png";
-import { CiSearch } from "react-icons/ci";
-import { useQuery } from "@tanstack/react-query";
-import { Layout, ScrollMenu, LoadingTableRows } from "./components";
+import { Layout, LoadingTableRows } from "./components";
 import { useSelector } from "react-redux";
 import { getUserAnalyticsData } from "@/services/admin";
-import { Skeleton } from "@mui/material";
 import { usePagination } from "@/hooks/useQueryPagination";
 import { SearchPopover } from "./components";
 import { formatLastLogin } from "@/utils";
-import useScrollPagination from "@/hooks/usePagination";
 import EmptyTableRows from "./components/EmptyTableRows";
 import { Pagination } from "./components/Pagination";
 import { useNavigate } from "react-router-dom";
+import UserStatsCards from "./components/UserStatsCards";
+import NewUsersChartCard from "./components/NewUsersChartCard";
+import TopPerformersCard from "./components/TopPerformersCard";
 
 function UserAnalyticsTable() {
   const { token } = useSelector((state) => state.user);
   const [order, setOrder] = useState("recent");
   const [query, setQuery] = useState("");
+  const [month, setMonth] = useState("");
+  const [year, setYear] = useState("");
+  const [timeframe, setTimeframe] = useState("Monthly");
 
   const navigate = useNavigate();
 
@@ -34,26 +35,61 @@ function UserAnalyticsTable() {
     showType,
     handleShowType,
   } = usePagination(
-    ["userAnalytics", token, order, query],
+    ["userAnalytics", token, order, query, month, year, timeframe],
 
     (queryParams) => {
-      const { page, pageSize } = queryParams;
+      const { page, page_size } = queryParams;
 
-      return getUserAnalyticsData(token, order, query, page, pageSize);
+      return getUserAnalyticsData(
+        token,
+        order,
+        query,
+        page,
+        page_size,
+        month,
+        year,
+        timeframe.toLowerCase()
+      );
     },
     {
       initialPageSize: 10,
-      
     }
   );
-  let users = [];
+
+  const users = data?.passengers || [];
+  const summary = data?.summary;
 
   return (
-    <div className="w-full poppins ">
+    <div className="w-full poppins">
       <Layout
         pageTitle="User Analytics"
         pageSubtitle="Comprehensive Insights into User Behaviour"
       >
+        {/* Stats row */}
+        <UserStatsCards summary={summary} isLoading={isLoading} />
+
+        {/* Chart + top performers: equal width, equal height, top aligned */}
+        <div className="flex flex-col lg:flex-row gap-4 mt-4 mb-6 items-stretch">
+          <div className="flex-1 min-w-0 flex">
+            <NewUsersChartCard
+              data={summary?.new_users_chart || []}
+              isLoading={isLoading}
+              timeframe={timeframe}
+              setTimeframe={setTimeframe}
+            />
+          </div>
+          <div className="flex-1 min-w-0 flex">
+            <TopPerformersCard
+              topPerformers={summary?.top_performing_users || []}
+              isLoading={isLoading}
+              month={month}
+              year={year}
+              setMonth={setMonth}
+              setYear={setYear}
+            />
+          </div>
+        </div>
+
         <table className="min-w-full bg-white rounded-[11px] h-[120vh]">
           <thead>
             <tr className="w-full text-gray-600 text-sm leading-normal">
