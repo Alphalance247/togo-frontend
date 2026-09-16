@@ -29,6 +29,10 @@ const DriverRecentActivityCard = () => {
     },
   });
 
+  // The API returns a list; guard against null/!array so the feed can never
+  // blow up the page on `data.map(...)`.
+  const activities = Array.isArray(data) ? data : [];
+
   return (
    <div className="py-3 px-4 bg-white rounded-[10px] w-full">
             <h3 className="text-[#0D0D0D]">Recent Activity </h3>
@@ -45,10 +49,10 @@ const DriverRecentActivityCard = () => {
           </div>
          )}
              <div className="ml-2 mt-4 space-y-2">
-               {!isLoading &&!error && data?.map((activity, index) => (
+               {!isLoading &&!error && activities.map((activity, index) => (
                  <div key={index} className="relative flex">
                    {/* Timeline connector */}
-                   {index !== data.length - 1 && (
+                   {index !== activities.length - 1 && (
                      <div className="absolute -ml-1 w-0 h-[calc(100%+16px)] border-l-2 border-dashed border-gray-200" />
                    )}
        

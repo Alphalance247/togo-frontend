@@ -12,4 +12,7 @@ import RegionalRevenueAnalysisCard from "./RegionalRevenueAnalysisCard";
 import ScrollMenu from "./ScrollMenu";
 import SearchPopover from "./SearchPopover"
 import LoadingTableRows from "./LoadingTableRows"
-export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard, RegionalRevenueAnalysisCard, ScrollMenu, SearchPopover, LoadingTableRows };
+import UserStatsCards from "./UserStatsCards";
+import NewUsersChartCard from "./NewUsersChartCard";
+import TopPerformersCard from "./TopPerformersCard";
+export { Card, Layout, Sidebar, TopBar, RevenueChart, DriverOperationsCard, DriverEarningsCard, ListOfDrivers, DriverProfileCard, RevenueStreamsCard, RegionalRevenueAnalysisCard, ScrollMenu, SearchPopover, LoadingTableRows, UserStatsCards, NewUsersChartCard, TopPerformersCard };

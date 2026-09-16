@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import axios from "axios";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
@@ -6,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { newNotification } from "./reducers/notificationReducer";
 import { updateUser } from "./reducers/userReducer";
+import { adminApi } from "./services/admin";
 
 export const isValidEmail = (email) => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,35 +63,80 @@ export const signout = (navigate, dispatch, message = null, redirectTo = "/signi
       type: "warning",
     })
   );
-  navigate(redirectTo);
   window.localStorage.removeItem("TogoUserData");
   dispatch(updateUser({ token: "", user: "" }));
+  if (typeof navigate === "function") navigate(redirectTo, { replace: true });
+};
+
+const SESSION_EXPIRED_MESSAGES = [
+  "Token is invalid or expired",
+  "Given token not valid for any token type",
+];
+
+const getRequestToken = (error) => {
+  const headers = error?.config?.headers || {};
+  const authorization = headers.Authorization || headers.authorization || "";
+  const match = /^Bearer\s+(\S+)$/i.exec(`${authorization}`);
+  const requestToken = match ? match[1] : "";
+
+  return requestToken && requestToken !== "undefined" && requestToken !== "null"
+    ? requestToken
+    : "";
+};
+
+export const isSessionExpiredError = (error) => {
+  if (error?.response?.status !== 401) return false;
+
+  const data = error.response?.data;
+  const message = data?.messages?.[0]?.message;
+
+  if (
+    data?.code === "token_not_valid" ||
+    SESSION_EXPIRED_MESSAGES.includes(data?.detail) ||
+    SESSION_EXPIRED_MESSAGES.includes(message)
+  ) {
+    return true;
+  }
+
+ 
+  return Boolean(getRequestToken(error));
 };
 
 export const useHttpErrorInterceptor = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const message = true;
 
-  axios.interceptors.response.use(
-    (response) => response,
-    (error) => {
-      if (error.response && error.response.status === 401) {
-        const data = error.response?.data;
-        const isExpired =
-          data?.detail === "Token is invalid or expired" ||
-          data?.code === "token_not_valid" ||
-          data?.messages?.[0]?.message === "Token is invalid or expired";
+  useEffect(() => {
+    const handleResponseError = (error) => {
+      if (isSessionExpiredError(error)) {
+        const isAdminPage = window.location.pathname.startsWith("/admin");
 
-        if (isExpired) {
-          const isAdminPage = window.location.pathname.startsWith("/admin");
-          signout(navigate, dispatch, message, isAdminPage ? "/admin/signin" : "/signin");
-        }
+        signout(
+          navigate,
+          dispatch,
+          true,
+          isAdminPage ? "/admin/signin" : "/signin"
+        );
       }
 
       return Promise.reject(error);
-    }
-  );
+    };
+
+    
+    const registered = [axios, adminApi].map((instance) => ({
+      instance,
+      interceptorId: instance.interceptors.response.use(
+        (response) => response,
+        handleResponseError
+      ),
+    }));
+
+    return () => {
+      registered.forEach(({ instance, interceptorId }) =>
+        instance.interceptors.response.eject(interceptorId)
+      );
+    };
+  }, [navigate, dispatch]);
 };
 
 const token = JSON.parse(window.localStorage.getItem("TogoUserData"))?.token;
