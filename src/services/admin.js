@@ -6,7 +6,7 @@ import axios, { AxiosError } from "axios";
 
 const devBaseURL = "http://localhost:8005/api/v1";
 const productionBaseURL =
-  "https://togo-development.togomobility.com/api/v1";
+  "https://togo-production.togomobility.com/api/v1";
 
 let baseURL;
 
