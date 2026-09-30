@@ -109,7 +109,7 @@ const RevenueStreamsCard = () => {
 
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <p>Earnings Analysis</p>
         <div className="">
           <DatePickerWithRange className={"opacity-50 px-0"}

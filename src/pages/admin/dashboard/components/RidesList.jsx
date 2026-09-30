@@ -162,11 +162,12 @@ const RideList = () => {
 
   return (
     <div>
-      <table className="min-w-full font-poppins bg-white rounded-[11px] h-[120vh]">
+      <div className="overflow-x-auto rounded-[11px] bg-white">
+      <table className="min-w-full font-poppins h-[120vh]">
         <thead>
           <tr className="w-full text-gray-600 text-sm leading-normal">
             <th colSpan="8" className="py-3 px-4 text-left">
-              <div className="flex justify-between items-center">
+              <div className="flex flex-wrap justify-between items-center gap-2">
                 <h2 className="text-lg font-semibold">
                   Rides
                   <span className="text-green-500 text-[10px] ml-2 ">
@@ -178,7 +179,7 @@ const RideList = () => {
                     View Growth & Retention Rate
                   </button>
                 </div>
-                <div className="flex items-center gap-5">
+                <div className="flex flex-wrap items-center gap-5">
                   <select
                     onChange={(e) => setOrder(e.target.value.toLowerCase())}
                     className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10"
@@ -324,6 +325,7 @@ const RideList = () => {
           </tr>
         </tfoot>
       </table>
+      </div>
     </div>
   );
 };

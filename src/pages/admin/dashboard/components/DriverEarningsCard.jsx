@@ -43,14 +43,14 @@ const DriverEarningsCard = () => {
   const [modal, setModal] = useState(false);
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <p>Earnings Analysis</p>
         <div className="">
           <DatePickerWithRange className={"opacity-50 px-0"} />
         </div>
       </div>
-      <div className="mt-8 flex w-full">
-        <div className="w-[75%] driver-analytics-chart">
+      <div className="mt-8 flex w-full flex-col md:flex-row">
+        <div className="w-full md:w-[75%] driver-analytics-chart">
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={sampleData} maxLineSize={16}>
               <XAxis
@@ -78,8 +78,8 @@ const DriverEarningsCard = () => {
           </ResponsiveContainer>
         </div>
 
-        <div className="flex flex-col gap-4 w-[25%] relative">
-          <div className="absolute right-0  h-[80px] flex flex-col justify-between bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[10px] w-[145px]">
+        <div className="flex flex-wrap md:flex-col gap-4 w-full md:w-[25%] relative mt-4 md:mt-0">
+          <div className="md:absolute md:right-0  h-[80px] flex flex-col justify-between bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[10px] w-[145px]">
             <div>
               <p>Top 5 Performers</p>
               <p className="text-[6.5px] mt-3">
@@ -96,7 +96,7 @@ const DriverEarningsCard = () => {
             </div>
           </div>
 
-          <div className="absolute right-0 top-24  h-[90px] flex flex-col justify-between bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[10px] w-[145px]">
+          <div className="md:absolute md:right-0 top-24  h-[90px] flex flex-col justify-between bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[10px] w-[145px]">
             <div>
               <p>Low Earners</p>
               <p className="text-[6.5px] mt-1">
@@ -113,7 +113,7 @@ const DriverEarningsCard = () => {
           </div>
           <button
             onClick={() => setModal(true)}
-            className="text-[9.26px] text-[#8C7E14] absolute bottom-2 "
+            className="text-[9.26px] text-[#8C7E14] md:absolute md:bottom-2 "
           >
             View Leaderboard
           </button>
@@ -160,7 +160,7 @@ const LeaderboardModal = ({ onClose, openModal }) => {
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">
       <Backdrop onClose={onClose} />
-      <div className="bg-white rounded-[10px] py-8 shadow-lg z-50 min-w-[600px] h-fit overflow-y-auto">
+      <div className="bg-white rounded-[10px] py-8 shadow-lg z-50 w-[92vw] max-w-[95vw] md:w-auto md:max-w-none md:min-w-[600px] h-fit overflow-auto">
         <div className="flex justify-between w-full px-6">
           <h2 className="text-base text-[#0d0d0d] ">Leaderboard</h2>
           <button type="button" onClick={onClose}>

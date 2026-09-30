@@ -87,14 +87,14 @@ const DriverDocumentsCard = ({ driverId, token }) => {
     data && Array.isArray(data) && data.length ? data : fallbackDocuments;
 
   return (
-    <div className="bg-white rounded-[11px] rounded-t-3xl pb-6">
+    <div className="bg-white rounded-[11px] rounded-t-3xl pb-6 overflow-x-auto">
       <table className="min-w-full">
         <thead>
           <tr className="w-full text-gray-600 text-sm leading-normal">
             <th colSpan="8" className="py-3 px-4 text-left">
-              <div className="flex justify-between items-center">
+              <div className="flex flex-wrap justify-between items-center gap-2">
               <h2 className="text-lg font-semibold">Documents</h2>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   <Button className="bg-[#1D1E1D] text-[#fff] hover:bg-[#FFF] hover:text-[#1D1E1D]">
                     Approve Driver
                   </Button>

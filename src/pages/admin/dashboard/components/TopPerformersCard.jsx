@@ -23,7 +23,7 @@ const YEARS = (() => {
 })();
 
 const STAT_CARD_CLASS =
-  "absolute right-0 h-[80px] flex flex-col justify-between bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[10px] w-[145px]";
+  "md:absolute md:right-0 h-[80px] flex flex-col justify-between bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[10px] w-[145px]";
 
 const TopPerformersCard = ({
   topPerformers = [],
@@ -55,9 +55,9 @@ const TopPerformersCard = ({
 
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins w-full h-full flex flex-col">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <p>Top Performing Users</p>
-        <div className="flex gap-4 items-center">
+        <div className="flex flex-wrap gap-4 items-center">
           <select
             value={month}
             onChange={(e) => setMonth(e.target.value)}
@@ -86,8 +86,8 @@ const TopPerformersCard = ({
       </div>
 
       {/* Chart + stat pills — DriverEarningsCard template style */}
-      <div className="mt-8 flex w-full flex-1">
-        <div className="w-[75%] driver-analytics-chart">
+      <div className="mt-8 flex w-full flex-1 flex-col md:flex-row">
+        <div className="w-full md:w-[75%] driver-analytics-chart">
           {isLoading ? (
             <div className="h-[250px] flex items-center justify-center">
               <Skeleton
@@ -128,7 +128,7 @@ const TopPerformersCard = ({
           )}
         </div>
 
-        <div className="flex flex-col gap-4 w-[25%] relative">
+        <div className="flex flex-wrap md:flex-col gap-4 w-full md:w-[25%] relative mt-4 md:mt-0">
           <div className={STAT_CARD_CLASS}>
             <div>
               <p>Top Performers</p>
@@ -142,7 +142,7 @@ const TopPerformersCard = ({
             </div>
           </div>
 
-          <div className="absolute right-0 top-24 h-[90px] flex flex-col justify-between bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[10px] w-[145px]">
+          <div className="md:absolute md:right-0 top-24 h-[90px] flex flex-col justify-between bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[10px] w-[145px]">
             <div>
               <p>Peak Performer</p>
               <p className="text-[6.5px] mt-1">{peakPeriod}</p>

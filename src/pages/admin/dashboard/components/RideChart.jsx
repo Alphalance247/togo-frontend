@@ -86,7 +86,7 @@ const YearSelector = () => {
 
   return (
     <div className="bg-white rounded-lg p-4 font-sans w-full">
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
         <h2 className="text-xl font-bold">Rides Over Time</h2>
         <YearSelector />
       </div>

@@ -46,9 +46,9 @@ export const PassengerRides = () => {
         <thead>
           <tr className="w-full text-gray-600 text-sm leading-normal ">
             <th colSpan="6" className="py-3 px-4 text-left">
-              <div className="flex justify-between items-center">
+              <div className="flex flex-wrap justify-between items-center gap-2">
                 <h2 className="text-lg font-semibold">Passenger Rides</h2>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   <Button
                     className={`${
                       status === "all"

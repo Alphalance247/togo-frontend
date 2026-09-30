@@ -61,11 +61,11 @@ const RegionalRevenueAnalysisCard = () => {
 
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <p>Regional Revenue Analysis</p>
       </div>
-      <div className="mt-8 flex w-full">
-        <div className="w-[88%] driver-analytics-chart">
+      <div className="mt-8 flex w-full flex-col md:flex-row">
+        <div className="w-full md:w-[88%] driver-analytics-chart">
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={chartData} maxBarSize={16}>
               <XAxis
@@ -99,8 +99,8 @@ const RegionalRevenueAnalysisCard = () => {
           </ResponsiveContainer>
         </div>
 
-        <div className="flex flex-col justify-end gap-4 w-[12%] relative">
-          <div className="absolute bottom-20 right-0 h-[72px] flex flex-col gap-2 py-2 bg-[#FDFBE9] outline-none rounded-lg px-3 text-[#343434] font-normal text-[7.5px] w-[128px]">
+        <div className="flex flex-wrap md:flex-col justify-end gap-4 w-full md:w-[12%] relative mt-4 md:mt-0">
+          <div className="md:absolute md:bottom-20 md:right-0 h-[72px] flex flex-col gap-2 py-2 bg-[#FDFBE9] outline-none rounded-lg px-3 text-[#343434] font-normal text-[7.5px] w-[128px]">
             <div className="flex justify-between">
               <div>
                 <p className="text-[#B1B1B1] text-[6.43px] ">Most Profitable</p>
@@ -126,7 +126,7 @@ const RegionalRevenueAnalysisCard = () => {
               </span>
             </p>
           </div>
-          <div className="absolute bottom-0 right-0 h-[72px] flex flex-col gap-2 py-2 bg-[#F3F3F3] outline-none rounded-lg px-3 text-[#343434] font-normal text-[7.5px] w-[128px]">
+          <div className="md:absolute md:bottom-0 md:right-0 h-[72px] flex flex-col gap-2 py-2 bg-[#F3F3F3] outline-none rounded-lg px-3 text-[#343434] font-normal text-[7.5px] w-[128px]">
             <div className="flex justify-between">
               <div>
                 <p className="text-[#B1B1B1] text-[6.43px] ">Least Profitable</p>

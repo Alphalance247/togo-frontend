@@ -63,7 +63,7 @@ export const Pagination = ({
           onClick={() => setShowDropdown(false)}
         ></div>
       )}
-      <div className="w-full flex justify-between items-center mt-4 bg-white py-3 px-4">
+      <div className="w-full flex flex-wrap justify-between items-center gap-y-2 mt-4 bg-white py-3 px-4">
         <button
           onClick={() => setShowDropdown(!showDropdown)}
           className="p-3 flex rounded-[10px] relative bg-[#f3f3f3] gap-2.5 items-center !w-[132px] justify-between "
@@ -136,7 +136,7 @@ export const Pagination = ({
           )}
 
           {showType === "Pagination" && (
-            <div className="flex gap-2.5">
+            <div className="flex flex-wrap gap-2.5">
               {generatePageNumber()?.map((page, index) => (
                 <button
                   key={index}

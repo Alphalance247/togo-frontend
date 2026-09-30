@@ -89,7 +89,7 @@ function PromptCards() {
         pageSubtitle="Set Up Automated and Scheduled Notifications"
       >
         <div className="p-6 bg-white w-full h-full poppins rounded-lg">
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
             <h2 className="text-base !leading-6 capitalize  font-bold">
               Scheduled Notifications
             </h2>
@@ -100,7 +100,7 @@ function PromptCards() {
               Set up a prompt card
             </Link>
           </div>
-          <div className="flex space-x-5 gap-5 mb-4  border-b border-b-gray-300 ">
+          <div className="flex flex-wrap space-x-5 gap-x-5 gap-y-2 mb-4  border-b border-b-gray-300 ">
             <button
               onClick={() => handleRecipientTypeChange("all")}
               className={`${
@@ -153,8 +153,8 @@ function PromptCards() {
               {/* Notification Items */}
               {filterNotifications?.map((notification, index) => (
                 <div key={index}>
-                  <div className="flex justify-between items-center p-4 bg-white rounded-lg w-full">
-                    <div className="flex-1">
+                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 md:gap-0 p-4 bg-white rounded-lg w-full">
+                    <div className="flex-1 min-w-0">
                       <h3 className="font-semibold text-[13.33px]">
                         {notification.headline}
                       </h3>
@@ -162,12 +162,12 @@ function PromptCards() {
                         {notification.body}
                       </p>
                     </div>
-                    <div className="w-[200px] text-center">
+                    <div className="w-full md:w-[200px] text-center">
                       <span className="bg-gray-100 text-gray-700 px-3 py-1 rounded-lg whitespace-nowrap text-[13.33px]">
                         {notification?.frequency.replace("_", " ")}
                       </span>
                     </div>
-                    <div className="w-[100px] flex justify-end space-x-4">
+                    <div className="w-full md:w-[100px] flex justify-start md:justify-end space-x-4">
                       <Link
                         to={`/admin/prompt-cards/${notification.id}`}
                         className="text-gray-500 cursor-pointer"

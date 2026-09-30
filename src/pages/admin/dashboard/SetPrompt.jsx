@@ -110,7 +110,7 @@ end_time: moment(endTime, ["HH:mm", "h:mm A"]).format("HH:mm"),
         pageSubtitle="Set Up Automated and Scheduled Notifications"
       >
         <div className="p-8 bg-white w-full h-full poppins rounded-lg">
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
             <h2 className="text-xl font-semibold">
               Customize a prompt notification
             </h2>
@@ -121,8 +121,8 @@ end_time: moment(endTime, ["HH:mm", "h:mm A"]).format("HH:mm"),
               Scheduled Notifications
             </Link>
           </div>
-          <form className="mt-4 flex gap-10" onSubmit={submitHandler}>
-            <div className="w-[400px]">
+          <form className="mt-4 flex flex-col md:flex-row gap-6 md:gap-10" onSubmit={submitHandler}>
+            <div className="w-full md:w-[400px]">
               <h3 className="text-[#b1b1b1] px-5 text-base font-bold !leading-6">
                 Recipients
               </h3>
@@ -194,7 +194,7 @@ end_time: moment(endTime, ["HH:mm", "h:mm A"]).format("HH:mm"),
                 </button>
               </div>
             </div>
-            <div className="w-[400px]">
+            <div className="w-full md:w-[400px]">
               <h3 className="text-[#b1b1b1] px-5 text-base font-bold !leading-6">
                 Configure message
               </h3>

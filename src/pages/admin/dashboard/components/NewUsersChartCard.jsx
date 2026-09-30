@@ -39,7 +39,7 @@ const NewUsersChartCard = ({
 
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins w-full h-full flex flex-col">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <p>New Users Registered</p>
         <div className="flex gap-4 items-center">
           <select
@@ -55,8 +55,8 @@ const NewUsersChartCard = ({
           </select>
         </div>
       </div>
-      <div className="mt-8 flex w-full flex-1">
-        <div className="w-[88%] driver-analytics-chart">
+      <div className="mt-8 flex w-full flex-1 flex-col md:flex-row">
+        <div className="w-full md:w-[88%] driver-analytics-chart">
           {isLoading ? (
             <div className="h-[250px] flex items-center justify-center">
               <Skeleton
@@ -93,15 +93,15 @@ const NewUsersChartCard = ({
           )}
         </div>
 
-        <div className="flex flex-col gap-4 w-[12%] relative">
-          <div className="absolute right-0 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[7.5px] w-[92px]">
+        <div className="flex flex-wrap md:flex-col gap-4 w-full md:w-[12%] relative mt-4 md:mt-0">
+          <div className="md:absolute md:right-0 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[7.5px] w-[92px]">
             <img src={checkMarkIconGold} alt="" />
             <div className="flex flex-col">
               <p>Total New Users</p>
               <p className="text-[10px]">{totalNewUsers}</p>
             </div>
           </div>
-          <div className="absolute right-0 top-16 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[6.8px] w-[92px]">
+          <div className="md:absolute md:right-0 top-16 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[6.8px] w-[92px]">
             <img src={pieChartIconColored} alt="" />
             <div className="flex flex-col">
               <p>{peakLabel}</p>
