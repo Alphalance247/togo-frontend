@@ -166,14 +166,15 @@ const AllRidesByDriver = () => {
         pageTitle="All Rides By Driver"
         pageSubtitle="Insight Into Driver Activities"
       >
-        <table className="min-w-full bg-white rounded-[11px] ">
+        <div className="overflow-x-auto rounded-[11px] bg-white">
+        <table className="min-w-full">
           <thead>
             <tr className="w-full text-gray-600 text-sm leading-normal">
               <th colSpan="8" className="py-3 px-4 text-left">
-                <div className="flex justify-between items-center">
+                <div className="flex flex-wrap justify-between items-center gap-2">
                   <h2 className="text-lg font-semibold">Rides</h2>
 
-                  <div className="flex items-center gap-5">
+                  <div className="flex flex-wrap items-center gap-5">
                     <select
                       onChange={(e) => setFilter(e.target.value.toLowerCase())}
                       className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10"
@@ -299,6 +300,7 @@ const AllRidesByDriver = () => {
             </tr>
           </tfoot>
         </table>
+        </div>
       </Layout>
     </div>
   );

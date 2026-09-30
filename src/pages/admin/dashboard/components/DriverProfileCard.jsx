@@ -22,9 +22,9 @@ export default function DriverProfileCard({ data = {} }) {
   } = data;
 
   return (
-    <div className="bg-white rounded-[10px] p-4 font-poppins grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div className="flex gap-8 col-span-1 md:col-span-2">
-        <div className="flex gap-4">
+    <div className="bg-white rounded-[10px] p-4 font-poppins grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="flex flex-wrap gap-8 md:col-span-2">
+        <div className="flex flex-wrap gap-4">
           <div className="relative w-[120px] h-[120px] ">
             {user_picture ? (
               <img
@@ -195,8 +195,8 @@ export default function DriverProfileCard({ data = {} }) {
             <p className="text-[14.33px] text-[#1D1E1D] mt-[10px]">12k</p>
           </div> */}
 
-          <div className="flex gap-4 items-center">
-            <div className="bg-[#F8F1BA] w-[183px] h-[24px] rounded-[4px] flex justify-between items-center p-2 mt-2">
+          <div className="flex flex-wrap gap-4 items-center">
+            <div className="bg-[#F8F1BA] w-[183px] max-w-full h-[24px] rounded-[4px] flex justify-between items-center p-2 mt-2">
               <p className="text-[#343434] text-[10px]">Ride Fares</p>
             </div>
             <p className="text-[14.33px] text-[#695E0F] mt-[10px]">

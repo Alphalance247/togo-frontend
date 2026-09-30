@@ -21,7 +21,7 @@ import { BsCardText } from "react-icons/bs";
 import { logo } from "@assets";
 import { signout } from "@/utils";
 
-function Sidebar() {
+function Sidebar({ isOpen = false, onClose = () => {} }) {
   const location = useLocation(); // Get the current location
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -94,11 +94,15 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="w-1/5 p-5 pr-0 bg-gray-100 min-h-dvh min-w-64">
+    <aside
+      className={`fixed inset-y-0 left-0 z-40 w-[260px] max-w-[85vw] p-5 pr-0 bg-gray-100 min-h-dvh transition-transform duration-300 ease-in-out md:static md:z-auto md:translate-x-0 md:w-1/5 md:max-w-none md:min-w-64 ${
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
+    >
       {/* Sidebar Header with Logo */}
       <div className="h-full px-4 pt-10 pb-6 bg-white rounded-lg shadow-lg flex flex-col">
         <div className="mb-6">
-          <img src={logo} alt="Company Logo" />
+          <img src={logo} alt="Company Logo" className="max-w-full h-auto" />
         </div>
 
         {/* Navigation Menu */}
@@ -115,7 +119,7 @@ function Sidebar() {
                   } 
                   focus:bg-gold-300 focus:outline-none focus:ring-2 focus:ring-black`}
               >
-                <Link to={item.path} className="flex items-center w-full">
+                <Link to={item.path} className="flex items-center w-full" onClick={onClose}>
                   <span className="mr-3 text-lg">{item.icon}</span>
                   <span>{item.name}</span>
                 </Link>

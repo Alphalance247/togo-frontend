@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaDownload } from 'react-icons/fa';
-import TopBar from './topbar';
+import TopBar from './components/Topbar';
 
 function Notification() {
   return (
@@ -9,10 +9,10 @@ function Notification() {
               pageTitle="Activity"
               pageSubtitle="Set Up Automated and Scheduled Notifications"
             />
-    <div className="p-8 bg-white w-[980px] h-[780px] poppins text-[11.33px]">
+    <div className="p-4 md:p-8 bg-white w-full max-w-[980px] h-auto md:h-[780px] poppins text-[11.33px]">
       {/* Top Filters and Download */}
-      <div className="flex justify-between items-center mb-4">
-        <div className="flex space-x-4">
+      <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div className="flex flex-wrap space-x-4 gap-y-2">
           <input
             type="text"
             placeholder="Search activity..."
@@ -189,7 +189,7 @@ function Notification() {
       </div>
 
       {/* Pagination */}
-      <div className="flex justify-between items-center mt-4">
+      <div className="flex flex-wrap justify-between items-center gap-2 mt-4">
         <div className="flex items-center space-x-2">
           <span>Pagination</span>
           <select className="border border-gray-300 p-2 rounded-lg w-24">

@@ -108,13 +108,13 @@ const RegulatorAnalytics = () => {
       >
         <main>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <input
                 type="text"
                 value={search}
                 onChange={handleSearch}
                 placeholder="Search by name, alias or email..."
-                className="h-9 w-64 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
+                className="h-9 w-full sm:w-64 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
               />
               <select
                 value={statusFilter}
@@ -142,7 +142,7 @@ const RegulatorAnalytics = () => {
             <div className="mb-3 rounded-md bg-green-50 p-3 text-sm text-green-700">{actionSuccess}</div>
           )}
 
-          <div className="overflow-hidden rounded-[11px] bg-white">
+          <div className="overflow-x-auto rounded-[11px] bg-white">
             <table className="min-w-full">
               <thead>
                 <tr className="text-gray-500 uppercase text-[10px] leading-normal border-b border-gray-200">

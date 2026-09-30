@@ -53,9 +53,9 @@ const DriverOperationsCard = () => {
   ];
   return (
     <div className="bg-white rounded-[10px] p-4 font-poppins">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <p>Driver Operations</p>
-        <div className="flex gap-4 items-center">
+        <div className="flex flex-wrap gap-4 items-center">
           <select className="bg-[#F3F3F3] outline-none rounded-lg px-2 text-[#B1B1B1] font-normal h-8 text-opacity-50 text-xs">
             <option>This week</option>
             <option>Last week</option>
@@ -69,8 +69,8 @@ const DriverOperationsCard = () => {
           </select>
         </div>
       </div>
-      <div className="mt-8 flex w-full">
-        <div className="w-[88%] driver-analytics-chart">
+      <div className="mt-8 flex w-full flex-col md:flex-row">
+        <div className="w-full md:w-[88%] driver-analytics-chart">
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={sampleData} maxBarSize={16}>
               <XAxis
@@ -103,15 +103,15 @@ const DriverOperationsCard = () => {
           </ResponsiveContainer>
         </div>
 
-        <div className="flex flex-col gap-4 w-[12%] relative">
-          <div className="absolute right-0 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[7.5px] w-[92px] ">
+        <div className="flex flex-wrap md:flex-col gap-4 w-full md:w-[12%] relative mt-4 md:mt-0">
+          <div className="md:absolute md:right-0 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[7.5px] w-[92px] ">
             <img src={checkMarkIconGold} alt="" />
             <div className="flex flex-col">
                 <p>Total Active Drivers</p>
                 <p className="text-[10px]">340</p>
             </div>
           </div>
-          <div className="absolute right-0 top-16 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[7.5px] w-[92px] ">
+          <div className="md:absolute md:right-0 top-16 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[7.5px] w-[92px] ">
             {/* <img src={averageAvailabilityIcon} alt="" /> */}
             <PiSteeringWheelFill size={30} />
             <div className="flex flex-col">
@@ -119,7 +119,7 @@ const DriverOperationsCard = () => {
                 <p className="text-[10px]">65</p>
             </div>
           </div>
-          <div className="absolute right-0 top-32 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[6.8px] w-[92px] ">
+          <div className="md:absolute md:right-0 top-32 h-12 flex gap-2 items-center bg-[#F3F3F3] outline-none rounded-lg p-2 text-[#343434] font-normal text-[6.8px] w-[92px] ">
             <img src={pieChartIconColored} alt=""  />
             <div className="flex flex-col">
                 <p>Peak Demand Coverage</p>

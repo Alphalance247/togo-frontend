@@ -16,7 +16,7 @@ const StatCard = ({ label, value, valueClass, isLoading }) => (
 
 const UserStatsCards = ({ summary, isLoading }) => {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <StatCard
         label="Active Users"
         value={summary?.active_users}

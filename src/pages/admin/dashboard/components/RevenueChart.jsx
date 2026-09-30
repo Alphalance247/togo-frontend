@@ -73,7 +73,7 @@ console.log(data);
 
   return (
     <div className="p-4 bg-white rounded-lg shadow-md max-h-[80vh]">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-3">
         <div className="flex gap-4 items-end">
           <h2 className="font-semibold">Revenue Earned over time</h2>
         </div>

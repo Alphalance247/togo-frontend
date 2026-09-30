@@ -47,11 +47,12 @@ const ListOfDrivers = () => {
 
   return (
     <div>
-      <table className="min-w-full bg-white rounded-[11px] ">
+      <div className="overflow-x-auto rounded-[11px] bg-white">
+      <table className="min-w-full">
         <thead>
           <tr className="w-full text-gray-600 text-sm leading-normal">
             <th colSpan="8" className="py-3 px-4 text-left">
-              <div className="flex justify-between items-center">
+              <div className="flex flex-wrap justify-between items-center gap-2">
                 <div className="flex gap-4 items-end">
                   <h2 className="text-lg font-semibold">List of drivers</h2>
                   <p className="text-green-400 text-[10px]">
@@ -222,6 +223,7 @@ const ListOfDrivers = () => {
           </tr>
         </tfoot>
       </table>
+      </div>
     </div>
   );
 };

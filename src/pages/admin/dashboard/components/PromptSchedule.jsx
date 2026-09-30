@@ -55,7 +55,7 @@ export default function PromptSchedule({
             value={hasEndDate ? "endDate" : "noEndDate"}
             onValueChange={(value) => setHasEndDate(value === "endDate")}
           >
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-y-2 space-x-2">
               <RadioGroupItem
                 value="endDate"
                 id="endDate"
@@ -118,7 +118,7 @@ export default function PromptSchedule({
               </div>
             </div>
 
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-y-2 space-x-2">
               <RadioGroupItem
                 value="noEndDate"
                 id="noEndDate"
@@ -139,13 +139,13 @@ export default function PromptSchedule({
             value={timeOption}
             onValueChange={setTimeOption}
           >
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-y-2 space-x-2">
               <RadioGroupItem
                 value="specific"
                 id="specific"
                 className="h-5 w-5 border-yellow-500 text-yellow-500"
               />
-              <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center gap-y-2 space-x-2">
                 <Input
                   type="time"
                   value={startTime}
@@ -162,13 +162,13 @@ export default function PromptSchedule({
               </div>
             </div>
 
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-y-2 space-x-2">
               <RadioGroupItem
                 value="inactivity"
                 id="inactivity"
                 className="h-5 w-5 border-gray-200"
               />
-              <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center gap-y-2 space-x-2">
                 <span className="text-gray-700">After</span>
                 <Input
                   type="number"

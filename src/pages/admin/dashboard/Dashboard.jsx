@@ -75,7 +75,7 @@ function Dashboard() {
     },
     {
       title: "Total Revenue",
-      value: `N${data?.total_revenue}`,
+      value: data?.total_revenue,
       percentageChange: -3.1,
       link: "/admin/financial-analytics",
       lineColor: "#387908",
@@ -126,7 +126,7 @@ function Dashboard() {
       {isLoading && (
         <div>
           {/* Display skeletons while loading */}
-          <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 md:grid-cols-4">
             {[...Array(cards.length)].map((_, index) => (
               <Skeleton
                 key={index}
@@ -138,7 +138,7 @@ function Dashboard() {
         </div>
       )}
       {!isLoading && (
-        <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 md:grid-cols-4">
           {cards.map((card, index) => (
             <Card
               key={index}

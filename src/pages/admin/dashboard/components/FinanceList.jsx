@@ -100,17 +100,17 @@ useEffect(() => {
   );
  
   return (
-    <div>
-      <table className="min-w-full bg-white rounded-[11px] ">
+    <div className="overflow-x-auto rounded-[11px] bg-white">
+      <table className="min-w-full">
         <thead>
           <tr className="w-full text-gray-600 text-sm leading-normal">
             <th colSpan="6" className="py-3 px-4 text-left">
-              <div className="flex justify-between items-center">
+              <div className="flex flex-wrap justify-between items-center gap-2">
                 <div className="flex gap-4 items-end">
                   <h2 className="text-lg font-semibold">Transaction History</h2>
                 </div>
 
-                <div className="flex items-center gap-5">
+                <div className="flex flex-wrap items-center gap-5">
                   {/* <select
                     onChange={(e) => setOrder(e.target.value.toLowerCase())}
                     className="bg-[#F3F3F3] outline-none rounded-lg p-2 text-sm text-[#B1B1B1] font-normal w-[120px] h-10"

@@ -60,9 +60,9 @@ const PassengerProfileCard = ({ data = {} }) => {
    return null;
  };
   return (
-    <div className="bg-white rounded-[10px] p-4 font-poppins grid grid-cols-2 md:grid-cols-8 gap-4">
-      <div className="flex gap-2 col-span-1 md:col-span-3">
-        <div className="flex gap-2">
+      <div className="bg-white rounded-[10px] p-4 font-poppins grid grid-cols-2 md:grid-cols-8 gap-4">
+      <div className="flex flex-wrap gap-2 col-span-2 md:col-span-3">
+        <div className="flex flex-wrap gap-2">
           <div className="relative w-[120px] h-[120px] ">
             {profile_pic ? (
               <img

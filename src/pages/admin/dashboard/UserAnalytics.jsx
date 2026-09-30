@@ -90,11 +90,12 @@ function UserAnalyticsTable() {
           </div>
         </div>
 
-        <table className="min-w-full bg-white rounded-[11px] h-[120vh]">
+        <div className="overflow-x-auto rounded-[11px] bg-white">
+        <table className="min-w-full h-[120vh]">
           <thead>
             <tr className="w-full text-gray-600 text-sm leading-normal">
               <th colSpan="8" className="py-3 px-4 text-left">
-                <div className="flex justify-between items-center">
+                <div className="flex flex-wrap justify-between items-center gap-2">
                   <h2 className="text-lg font-semibold">List of Users</h2>
                   <div className="flex items-center">
                     <button className="text-yellow-600 mr-4">
@@ -239,6 +240,7 @@ function UserAnalyticsTable() {
             </tr>
           </tfoot>
         </table>
+        </div>
       </Layout>
     </div>
   );
