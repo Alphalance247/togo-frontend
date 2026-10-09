@@ -33,6 +33,8 @@
     "embla-carousel-react": "^8.5.2",
     "framer-motion": "^11.13.1",
     "input-otp": "^1.2.4",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
     "lucide-react": "^0.468.0",
     "moment": "^2.30.1",
     "naija-state-local-government": "^1.1.2",

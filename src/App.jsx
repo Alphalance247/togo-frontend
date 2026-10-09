@@ -90,6 +90,12 @@ import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
 import TotalRides from "./pages/admin/dashboard/TotalRides";
 import RideAnalytics from "./pages/admin/dashboard/RideAnalytics";
 import RegulatorAnalytics from "./pages/admin/dashboard/RegulatorAnalytics";
+import NyscOverview from "./pages/admin/dashboard/nysc/NyscOverview";
+import NyscBookings from "./pages/admin/dashboard/nysc/NyscBookings";
+import NyscRoutes from "./pages/admin/dashboard/nysc/NyscRoutes";
+import NyscRevenue from "./pages/admin/dashboard/nysc/NyscRevenue";
+import NyscSchedules from "./pages/admin/dashboard/nysc/NyscSchedules";
+import NyscScheduleDetail from "./pages/admin/dashboard/nysc/NyscScheduleDetail";
 import AdminEvents from "./pages/admin/dashboard/AdminEvents";
 import TourByTogo from "./pages/admin/dashboard/TourByTogo";
 
@@ -466,6 +472,56 @@ const App = () => {
           element={
             <ProtectedRoute role="admin">
               <RegulatorAnalytics />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* NYSC Analytics */}
+        <Route
+          path="/admin/nysc-analytics"
+          element={
+            <ProtectedRoute roles={["admin"]}>
+              <NyscOverview />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/nysc-analytics/bookings"
+          element={
+            <ProtectedRoute roles={["admin"]}>
+              <NyscBookings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/nysc-analytics/routes"
+          element={
+            <ProtectedRoute roles={["admin"]}>
+              <NyscRoutes />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/nysc-analytics/schedules"
+          element={
+            <ProtectedRoute roles={["admin"]}>
+              <NyscSchedules />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/nysc-analytics/schedules/:scheduleId"
+          element={
+            <ProtectedRoute roles={["admin"]}>
+              <NyscScheduleDetail />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/nysc-analytics/revenue"
+          element={
+            <ProtectedRoute roles={["admin"]}>
+              <NyscRevenue />
             </ProtectedRoute>
           }
         />
