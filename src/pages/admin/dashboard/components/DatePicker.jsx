@@ -18,6 +18,7 @@ import {
     <Popover>
       <PopoverTrigger asChild>
         <Button
+          type="button"
           variant={"outline"}
           disabled={isLoading}
           className={cn(
