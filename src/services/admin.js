@@ -822,3 +822,63 @@ export const setRegulatorActive = async (token, id, isActive) => {
     throw error;
   }
 };
+
+export const getRegulatorApiKeys = async (token, regulatorId) => {
+  try {
+    const response = await api.get(
+      `/admin/regulators/${regulatorId}/api-keys/`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch API keys"
+      );
+    }
+    throw error;
+  }
+};
+
+export const createRegulatorApiKey = async (token, regulatorId, name) => {
+  try {
+    const response = await api.post(
+      `/admin/regulators/${regulatorId}/api-keys/`,
+      { name },
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message ||
+          error.response?.data?.detail ||
+          "Failed to create API key"
+      );
+    }
+    throw error;
+  }
+};
+
+export const revokeRegulatorApiKey = async (token, regulatorId, keyId) => {
+  try {
+    const response = await api.delete(
+      `/admin/regulators/${regulatorId}/api-keys/${keyId}/`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(
+        error.response?.data?.message || "Failed to revoke API key"
+      );
+    }
+    throw error;
+  }
+};

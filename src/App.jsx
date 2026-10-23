@@ -90,6 +90,7 @@ import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
 import TotalRides from "./pages/admin/dashboard/TotalRides";
 import RideAnalytics from "./pages/admin/dashboard/RideAnalytics";
 import RegulatorAnalytics from "./pages/admin/dashboard/RegulatorAnalytics";
+import RegulatorApiIntegration from "./pages/admin/dashboard/RegulatorApiIntegration";
 import NyscOverview from "./pages/admin/dashboard/nysc/NyscOverview";
 import NyscBookings from "./pages/admin/dashboard/nysc/NyscBookings";
 import NyscRoutes from "./pages/admin/dashboard/nysc/NyscRoutes";
@@ -472,6 +473,14 @@ const App = () => {
           element={
             <ProtectedRoute role="admin">
               <RegulatorAnalytics />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/api-integration"
+          element={
+            <ProtectedRoute role="regulator">
+              <RegulatorApiIntegration />
             </ProtectedRoute>
           }
         />

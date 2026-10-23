@@ -29,6 +29,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
   const isAdmin = Boolean(user?.is_staff || user?.is_superuser);
+  const isRegulator = user?.user_type === "regulator";
 
   const handleLogout = () => {
     signout(navigate, dispatch, null, "/admin/signin");
@@ -66,18 +67,23 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
       icon: <FaRoute />,
       path: "/admin/ride-analytics",
     },
-    {
-      name: "NYSC Analytics",
-      icon: <FaBus />,
-      path: "/admin/nysc-analytics",
-      children: [
-        { name: "Overview", path: "/admin/nysc-analytics" },
-        { name: "Bookings", path: "/admin/nysc-analytics/bookings" },
-        { name: "Routes & Departures", path: "/admin/nysc-analytics/routes" },
-        { name: "Manage Schedules", path: "/admin/nysc-analytics/schedules" },
-        { name: "Revenue", path: "/admin/nysc-analytics/revenue" },
-      ],
-    },
+    ...(isAdmin 
+      ? [
+        {
+          name: "NYSC Analytics",
+          icon: <FaBus />,
+          path: "/admin/nysc-analytics",
+          children: [
+            { name: "Overview", path: "/admin/nysc-analytics" },
+            { name: "Bookings", path: "/admin/nysc-analytics/bookings" },
+            { name: "Routes & Departures", path: "/admin/nysc-analytics/routes" },
+            { name: "Manage Schedules", path: "/admin/nysc-analytics/schedules" },
+            { name: "Revenue", path: "/admin/nysc-analytics/revenue" },
+          ],
+        }
+      ]
+    :[]),
+
 
     // {
     //   name: "Operation Metrics",
@@ -100,6 +106,15 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
       icon: <FaMapMarkedAlt />,
       path: "/admin/tour-by-togo",
     },
+    ...(isRegulator
+      ? [
+          {
+            name: "API Integration",
+            icon: <FaRoute />,
+            path: "/admin/api-integration",
+          },
+        ]
+      : []),
     // {
     //   name: "Email Ads",
     //   icon: <MdOutlineMarkEmailUnread />,
