@@ -13,6 +13,8 @@ import NyscSettingsCard from "./components/NyscSettingsCard";
 /** NYSC analytics overview: funnel, trends, top routes and occupancy. */
 const NyscOverview = () => {
   const { token } = useSelector((state) => state.user);
+  const { user } = useSelector((state) => state.user);
+  const isAdmin = Boolean(user?.is_staff || user?.is_superuser);
   const [timeframe, setTimeframe] = useState("Monthly");
 
   const { data, isLoading } = useQuery({
@@ -30,7 +32,7 @@ const NyscOverview = () => {
         <NyscStatCards summary={data?.summary} isLoading={isLoading} />
 
         <div className="mt-4">
-          <NyscSettingsCard />
+          {isAdmin && <NyscSettingsCard />}
         </div>
 
 
