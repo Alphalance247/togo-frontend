@@ -4,9 +4,9 @@ import { useSelector } from "react-redux";
 import { Check, Copy } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  createRegulatorApiKey,
-  getRegulatorApiKeys,
-  revokeRegulatorApiKey,
+  createPartnerApiKey,
+  getPartnerApiKeys,
+  revokePartnerApiKey,
 } from "@/services/admin";
 import {
   Dialog,
@@ -26,10 +26,10 @@ const formatDateTime = (value) => {
   return date.toLocaleString();
 };
 
-const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
+const PartnerApiKeysModal = ({ open, onOpenChange, Partner }) => {
   const { token } = useSelector((state) => state.user);
   const queryClient = useQueryClient();
-  const regulatorId = regulator?.id;
+  const PartnerId = Partner?.id;
 
   const [name, setName] = useState("");
   const [creating, setCreating] = useState(false);
@@ -40,10 +40,10 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
   const [listError, setListError] = useState("");
 
   const { data, isLoading, refetch } = useQuery({
-    queryKey: ["regulator-api-keys", regulatorId],
+    queryKey: ["Partner-api-keys", PartnerId],
     queryFn: async () => {
       try {
-        const res = await getRegulatorApiKeys(token, regulatorId);
+        const res = await getPartnerApiKeys(token, PartnerId);
         setListError("");
         return res;
       } catch (err) {
@@ -51,7 +51,7 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
         throw err;
       }
     },
-    enabled: Boolean(open && regulatorId && token),
+    enabled: Boolean(open && PartnerId && token),
   });
 
   const keys = data?.api_keys || [];
@@ -77,10 +77,10 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
     setCreateError("");
     setCopied(false);
     try {
-      const res = await createRegulatorApiKey(token, regulatorId, name.trim());
+      const res = await createPartnerApiKey(token, PartnerId, name.trim());
       setNewSecret(res.api_key || "");
       setName("");
-      queryClient.invalidateQueries({ queryKey: ["regulator-api-keys", regulatorId] });
+      queryClient.invalidateQueries({ queryKey: ["Partner-api-keys", PartnerId] });
       await refetch();
     } catch (err) {
       setCreateError(err.message || "Failed to create API key.");
@@ -94,7 +94,7 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
     try {
       await navigator.clipboard.writeText(newSecret);
     } catch (err) {
-      const el = document.getElementById("regulator-new-api-key");
+      const el = document.getElementById("Partner-new-api-key");
       if (el) {
         el.select();
         document.execCommand("copy");
@@ -108,8 +108,8 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
     setRevokeKeyId(key.id);
     setCreateError("");
     try {
-      await revokeRegulatorApiKey(token, regulatorId, key.id);
-      queryClient.invalidateQueries({ queryKey: ["regulator-api-keys", regulatorId] });
+      await revokePartnerApiKey(token, PartnerId, key.id);
+      queryClient.invalidateQueries({ queryKey: ["Partner-api-keys", PartnerId] });
       await refetch();
     } catch (err) {
       setCreateError(err.message || "Failed to revoke API key.");
@@ -124,7 +124,7 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
         <DialogHeader>
           <DialogTitle>API keys</DialogTitle>
           <DialogDescription>
-            Issue integration keys for this regulator.
+            Issue integration keys for this Partner.
             Each key inherits the access scope.
             The secret is shown only once.
           </DialogDescription>
@@ -132,11 +132,11 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
 
         <form onSubmit={handleCreate} className="flex items-end gap-2">
           <div className="flex-1 space-y-1.5">
-            <label htmlFor="regulator-api-key-name" className="text-sm font-medium">
+            <label htmlFor="Partner-api-key-name" className="text-sm font-medium">
               Key name
             </label>
             <input
-              id="regulator-api-key-name"
+              id="Partner-api-key-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -156,7 +156,7 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
             <p className="font-medium">Copy this key now - it will not be shown again.</p>
             <div className="mt-2 flex items-center gap-2">
               <input
-                id="regulator-new-api-key"
+                id="Partner-new-api-key"
                 readOnly
                 value={newSecret}
                 onFocus={(e) => e.target.select()}
@@ -235,4 +235,4 @@ const RegulatorApiKeysModal = ({ open, onOpenChange, regulator }) => {
   );
 };
 
-export default RegulatorApiKeysModal;
+export default PartnerApiKeysModal;

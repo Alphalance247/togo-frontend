@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { Card, Layout, RevenueChart } from "./components";
 import { useSelector, useDispatch } from "react-redux";
 import { newNotification } from "@/reducers/notificationReducer";
+import { canViewPassengerAnalytics } from "@/utils";
 import Skeleton from '@mui/material/Skeleton';
 
 
@@ -13,7 +14,7 @@ function Dashboard() {
   const [startDate, setStartDate] = useState("2024-12-01");
   const [dateCount, setDateCount] = useState(25);
   const { token, user } = useSelector((state) => state.user);
-  // Total Platform Revenue is confidential: admins only, never regulators.
+  // Total Platform Revenue is confidential: admins only, never Partners.
   // (Same admin gate as Sidebar.jsx.)
   const isAdmin = Boolean(user?.is_staff || user?.is_superuser);
 
@@ -45,7 +46,9 @@ function Dashboard() {
       title: "Active Users",
       value: data?.total_active_users,
       percentageChange: 3.5,
-      link: "/admin/user-analytics",
+      link: canViewPassengerAnalytics(user)
+        ? "/admin/user-analytics"
+        : undefined,
       lineColor: "#82ca9d",
       chartData: [
         { name: "Page A", uv: 3000, pv: 1500, amt: 2400 },

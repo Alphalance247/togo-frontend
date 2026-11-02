@@ -73,6 +73,12 @@ import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
 
 // Admin Dashbord page
 import Dashboard from "./pages/admin/dashboard/Dashboard";
+import PartnerOverview from "./pages/admin/dashboard/partner/PartnerOverview";
+import PartnerBookings from "./pages/admin/dashboard/partner/PartnerBookings";
+import PartnerRoutes from "./pages/admin/dashboard/partner/PartnerRoutes";
+import PartnerSchedules from "./pages/admin/dashboard/partner/PartnerSchedules";
+import PartnerScheduleDetail from "./pages/admin/dashboard/partner/PartnerScheduleDetail";
+import PartnerRevenue from "./pages/admin/dashboard/partner/PartnerRevenue";
 import Permission from "./pages/admin/dashboard/Permission";
 import UserAnalytics from "./pages/admin/dashboard/UserAnalytics";
 import PassengerProfile from "./pages/admin/dashboard/PassengerProfile";
@@ -89,8 +95,9 @@ import Leaderboard from "./pages/admin/dashboard/Leaderboard";
 import AllRidesByDriver from "./pages/admin/dashboard/AllRidesByDriver";
 import TotalRides from "./pages/admin/dashboard/TotalRides";
 import RideAnalytics from "./pages/admin/dashboard/RideAnalytics";
-import RegulatorAnalytics from "./pages/admin/dashboard/RegulatorAnalytics";
-import RegulatorApiIntegration from "./pages/admin/dashboard/RegulatorApiIntegration";
+import PartnerAnalytics from "./pages/admin/dashboard/PartnerAnalytics";
+import PartnerApiIntegration from "./pages/admin/dashboard/PartnerApiIntegration";
+import PartnerApiEndpoints from "./pages/admin/dashboard/PartnerApiEndpoints";
 import NyscOverview from "./pages/admin/dashboard/nysc/NyscOverview";
 import NyscBookings from "./pages/admin/dashboard/nysc/NyscBookings";
 import NyscRoutes from "./pages/admin/dashboard/nysc/NyscRoutes";
@@ -317,7 +324,7 @@ const App = () => {
         <Route
           path="/admin/dashboard"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <Dashboard />
             </ProtectedRoute>
           }
@@ -326,7 +333,7 @@ const App = () => {
         <Route
           path="/admin/dashboard/rides"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <TotalRides />
             </ProtectedRoute>
           }
@@ -334,7 +341,7 @@ const App = () => {
         <Route
           path="/admin/ride-analytics"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <RideAnalytics />
             </ProtectedRoute>
           }
@@ -342,7 +349,7 @@ const App = () => {
         <Route
           path="/admin/events"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <AdminEvents />
             </ProtectedRoute>
           }
@@ -360,7 +367,7 @@ const App = () => {
         <Route
           path="/admin/user-analytics"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]} governmentPartnerOnly>
               <UserAnalytics />
             </ProtectedRoute>
           }
@@ -368,7 +375,7 @@ const App = () => {
         <Route
           path="/admin/user-analytics/:userId"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]} governmentPartnerOnly>
               <PassengerProfile />
             </ProtectedRoute>
           }
@@ -376,7 +383,7 @@ const App = () => {
         <Route
           path="/admin/financial-analytics"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <FinancialAnalytics />
             </ProtectedRoute>
           }
@@ -385,7 +392,7 @@ const App = () => {
         <Route
           path="/admin/driver-analytics"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <DriverAnalytics />
             </ProtectedRoute>
           }
@@ -402,7 +409,7 @@ const App = () => {
         <Route
           path="/admin/driver-analytics/:driverId"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <DriverProfile />
             </ProtectedRoute>
           }
@@ -411,7 +418,7 @@ const App = () => {
         <Route
           path="/admin/driver-analytics/:driverId/all-rides"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <AllRidesByDriver />
             </ProtectedRoute>
           }
@@ -463,24 +470,32 @@ const App = () => {
         <Route
           path="/admin/tour-by-togo"
           element={
-            <ProtectedRoute roles={["admin", "regulator"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <TourByTogo />
             </ProtectedRoute>
           }
         />
         <Route
-          path="/admin/regulator-analytics"
+          path="/admin/Partner-analytics"
           element={
             <ProtectedRoute role="admin">
-              <RegulatorAnalytics />
+              <PartnerAnalytics />
             </ProtectedRoute>
           }
         />
         <Route
           path="/admin/api-integration"
           element={
-            <ProtectedRoute role="regulator">
-              <RegulatorApiIntegration />
+            <ProtectedRoute role="partner">
+              <PartnerApiIntegration />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/api-integration/endpoints"
+          element={
+            <ProtectedRoute role="partner">
+              <PartnerApiEndpoints />
             </ProtectedRoute>
           }
         />
@@ -489,15 +504,62 @@ const App = () => {
         <Route
           path="/admin/nysc-analytics"
           element={
-            <ProtectedRoute roles={["admin"]}>
-              <NyscOverview />
+            <ProtectedRoute roles={["admin", "partner"]}>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/partner-routes"
+          element={
+            <ProtectedRoute roles={["admin", "partner"]}>
+              <PartnerOverview />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/partner-routes/bookings"
+          element={
+            <ProtectedRoute roles={["admin", "partner"]}>
+              <PartnerBookings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/partner-routes/routes"
+          element={
+            <ProtectedRoute roles={["admin", "partner"]}>
+              <PartnerRoutes />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/partner-routes/schedules"
+          element={
+            <ProtectedRoute roles={["admin", "partner"]}>
+              <PartnerSchedules />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/partner-routes/schedules/:scheduleId"
+          element={
+            <ProtectedRoute roles={["admin", "partner"]}>
+              <PartnerScheduleDetail />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/partner-routes/revenue"
+          element={
+            <ProtectedRoute roles={["admin", "partner"]}>
+              <PartnerRevenue />
             </ProtectedRoute>
           }
         />
         <Route
           path="/admin/nysc-analytics/bookings"
           element={
-            <ProtectedRoute roles={["admin"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <NyscBookings />
             </ProtectedRoute>
           }
@@ -513,7 +575,7 @@ const App = () => {
         <Route
           path="/admin/nysc-analytics/schedules"
           element={
-            <ProtectedRoute roles={["admin"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <NyscSchedules />
             </ProtectedRoute>
           }
@@ -521,7 +583,7 @@ const App = () => {
         <Route
           path="/admin/nysc-analytics/schedules/:scheduleId"
           element={
-            <ProtectedRoute roles={["admin"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <NyscScheduleDetail />
             </ProtectedRoute>
           }
@@ -529,7 +591,7 @@ const App = () => {
         <Route
           path="/admin/nysc-analytics/revenue"
           element={
-            <ProtectedRoute roles={["admin"]}>
+            <ProtectedRoute roles={["admin", "partner"]}>
               <NyscRevenue />
             </ProtectedRoute>
           }

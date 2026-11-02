@@ -266,7 +266,8 @@ export const getListOfDrivers = async (
   query = null,
   type = "drivers",
   page,
-  pageSize
+  pageSize,
+  partnerId = null
 ) => {
   let path =
     type === "drivers"
@@ -286,6 +287,9 @@ export const getListOfDrivers = async (
       page,
       page_size: pageSize,
     };
+    if (partnerId) {
+      params.partner_id = partnerId;
+    }
     if (query) {
       params.q = query;
     }
@@ -719,16 +723,16 @@ export const resetPassword = async (token, new_password) => {
   }
 };
 
-export const getRegulatorAnalytics = async (token) => {
+export const getPartnerAnalytics = async (token) => {
   try {
-    const response = await api.get("/regulator/analytics/", {
+    const response = await api.get("/partner/analytics/", {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {
       throw new Error(
-        error.response?.data?.message || "Failed to fetch regulator analytics"
+        error.response?.data?.message || "Failed to fetch Partner analytics"
       );
     }
     throw error;
@@ -736,9 +740,9 @@ export const getRegulatorAnalytics = async (token) => {
 };
 
 
-export const inviteRegulator = async (token, payload) => {
+export const invitePartner = async (token, payload) => {
   try {
-    const response = await api.post("/admin/regulators/invite/", payload, {
+    const response = await api.post("/admin/partners/invite/", payload, {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data;
@@ -747,16 +751,16 @@ export const inviteRegulator = async (token, payload) => {
       throw new Error(
         error.response?.data?.message ||
           error.response?.data?.detail ||
-          "Failed to invite regulator"
+          "Failed to invite Partner"
       );
     }
     throw error;
   }
 };
 
-export const getRegulatorsList = async (token, params = {}) => {
+export const getPartnersList = async (token, params = {}) => {
   try {
-    const response = await api.get("/admin/regulators/", {
+    const response = await api.get("/admin/partners/", {
       params,
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -764,49 +768,49 @@ export const getRegulatorsList = async (token, params = {}) => {
   } catch (error) {
     if (error instanceof AxiosError) {
       throw new Error(
-        error.response?.data?.message || "Failed to fetch regulators"
+        error.response?.data?.message || "Failed to fetch Partners"
       );
     }
     throw error;
   }
 };
 
-export const updateRegulator = async (token, id, data) => {
+export const updatePartner = async (token, id, data) => {
   try {
-    const response = await api.patch(`/admin/regulators/${id}/`, data, {
+    const response = await api.patch(`/admin/partners/${id}/`, data, {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {
       throw new Error(
-        error.response?.data?.message || "Failed to update regulator"
+        error.response?.data?.message || "Failed to update Partner"
       );
     }
     throw error;
   }
 };
 
-export const deleteRegulator = async (token, id) => {
+export const deletePartner = async (token, id) => {
   try {
-    const response = await api.delete(`/admin/regulators/${id}/delete/`, {
+    const response = await api.delete(`/admin/partners/${id}/delete/`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {
       throw new Error(
-        error.response?.data?.message || "Failed to delete regulator"
+        error.response?.data?.message || "Failed to delete Partner"
       );
     }
     throw error;
   }
 };
 
-export const setRegulatorActive = async (token, id, isActive) => {
+export const setPartnerActive = async (token, id, isActive) => {
   try {
     const response = await api.post(
-      `/admin/regulators/${id}/set-active/`,
+      `/admin/partners/${id}/set-active/`,
       { is_active: isActive },
       {
         headers: { Authorization: `Bearer ${token}` },
@@ -816,17 +820,17 @@ export const setRegulatorActive = async (token, id, isActive) => {
   } catch (error) {
     if (error instanceof AxiosError) {
       throw new Error(
-        error.response?.data?.message || "Failed to update regulator status"
+        error.response?.data?.message || "Failed to update Partner status"
       );
     }
     throw error;
   }
 };
 
-export const getRegulatorApiKeys = async (token, regulatorId) => {
+export const getPartnerApiKeys = async (token, PartnerId) => {
   try {
     const response = await api.get(
-      `/admin/regulators/${regulatorId}/api-keys/`,
+      `/admin/partners/${PartnerId}/api-keys/`,
       {
         headers: { Authorization: `Bearer ${token}` },
       }
@@ -842,10 +846,10 @@ export const getRegulatorApiKeys = async (token, regulatorId) => {
   }
 };
 
-export const createRegulatorApiKey = async (token, regulatorId, name) => {
+export const createPartnerApiKey = async (token, PartnerId, name) => {
   try {
     const response = await api.post(
-      `/admin/regulators/${regulatorId}/api-keys/`,
+      `/admin/partners/${PartnerId}/api-keys/`,
       { name },
       {
         headers: { Authorization: `Bearer ${token}` },
@@ -864,10 +868,10 @@ export const createRegulatorApiKey = async (token, regulatorId, name) => {
   }
 };
 
-export const revokeRegulatorApiKey = async (token, regulatorId, keyId) => {
+export const revokePartnerApiKey = async (token, PartnerId, keyId) => {
   try {
     const response = await api.delete(
-      `/admin/regulators/${regulatorId}/api-keys/${keyId}/`,
+      `/admin/partners/${PartnerId}/api-keys/${keyId}/`,
       {
         headers: { Authorization: `Bearer ${token}` },
       }

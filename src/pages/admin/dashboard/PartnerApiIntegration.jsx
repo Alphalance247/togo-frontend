@@ -13,11 +13,8 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Layout } from "./components";
-import {
-  getMyIntegration,
-  createMyApiKey,
-  revealMyApiKey,
-} from "@/services/regulator";
+import { createMyApiKey, getMyIntegration, revealMyApiKey } from "@/services/partner";
+
 
 const formatDateTime = (value) => {
   if (!value) return "—";
@@ -31,7 +28,7 @@ const scopeLabel = (value) => {
   return value;
 };
 
-const RegulatorApiIntegration = () => {
+const PartnerApiIntegration = () => {
   const { token } = useSelector((state) => state.user);
   const queryClient = useQueryClient();
 
@@ -48,6 +45,13 @@ const RegulatorApiIntegration = () => {
   const [generating, setGenerating] = useState(false);
   const [actionError, setActionError] = useState("");
   const [success, setSuccess] = useState("");
+  const tryBaseUrl =
+    import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.DEV || process.env.ENV === "dev"
+      ? "http://localhost:8005/api/v1"
+      : "https://togo-production.togomobility.com/api/v1");
+  const [tryResponse, setTryResponse] = useState("");
+  const [tryLoading, setTryLoading] = useState(false);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["myIntegration", token],
@@ -277,45 +281,44 @@ const RegulatorApiIntegration = () => {
           </div>
         </section>
 
-        <section className="rounded-lg border p-4 space-y-3">
-          <h2 className="text-sm font-semibold">Using your key</h2>
-          <p className="text-sm text-muted-foreground">
-            Send your key in the <code className="font-mono">X-API-Key</code>{" "}
-            header of every request. All responses are limited to your access
-            scope above.
-          </p>
-          <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs">
-{`curl -H "X-API-Key: <your-key>" \\
-  https://<host>/api/v1/regulator-api/me/`}
-          </pre>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-            <li>
-              <code>/regulator-api/me/</code> — your identity and effective scope
-            </li>
-            <li>
-              <code>/regulator-api/analytics/</code> — scoped analytics summary
-            </li>
-            <li>
-              <code>/regulator-api/bookings/</code> — scoped bookings
-              (<code>?page&amp;page_size&amp;status&amp;state&amp;vehicle_type</code>
-              )
-            </li>
-            <li>
-              <code>/regulator-api/revenue/</code> — scoped revenue
-              (<code>?start_date&amp;end_date</code>)
-            </li>
-            <li>
-              <code>/regulator-api/transactions/</code> — scoped transactions
-              (<code>?search&amp;start_date&amp;end_date</code>)
-            </li>
-          </ul>
-          <p className="text-xs text-muted-foreground">
-            Store the key securely (e.g. a secrets vault) — never in frontend
-            code or a public repo. A <code>401</code> means the key was revoked or
-            your account deactivated; generate a new key if needed.
-          </p>
-        </section>
+
       </div>
+
+      <section className="rounded-lg border mt-4 p-4 space-y-3">
+        <h2 className="text-sm font-semibold">Try it yourself</h2>
+        <p className="text-xs text-muted-foreground">
+          Test endpoint: <code>/partner-api/me/</code>
+        </p>
+        <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs">
+{`curl -H "X-API-Key: ${secret || "<your-key>"}" \\
+  ${tryBaseUrl}/partner-api/me/`}
+        </pre>
+
+        <Button
+          type="button"
+          disabled={tryLoading}
+          onClick={async () => {
+            setTryLoading(true);
+            setTryResponse("");
+            try {
+              const res = await fetch(`${tryBaseUrl}/partner-api/me/`, {
+                headers: { "X-API-Key": secret },
+              });
+              const text = await res.text();
+              setTryResponse(`Status: ${res.status}\n${text}`);
+            } catch (err) {
+              setTryResponse(`Error: ${err.message}`);
+            } finally {
+              setTryLoading(false);
+            }
+          }}
+        >
+          {tryLoading ? "Sending..." : "Send request"}
+        </Button>
+        <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs whitespace-pre-wrap">
+          {tryResponse || "Response will appear here..."}
+        </pre>
+      </section>
 
       <Dialog open={passwordOpen} onOpenChange={setPasswordOpen}>
         <DialogContent>
@@ -364,5 +367,5 @@ const RegulatorApiIntegration = () => {
   );
 };
 
-export default RegulatorApiIntegration;
+export default PartnerApiIntegration;
 

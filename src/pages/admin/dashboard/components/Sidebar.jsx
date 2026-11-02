@@ -21,7 +21,7 @@ import { MdSecurity, MdOutlineMarkEmailUnread, MdEvent } from "react-icons/md";
 import { BsCardText } from "react-icons/bs";
 
 import { logo } from "@assets";
-import { signout } from "@/utils";
+import { signout, canViewPassengerAnalytics } from "@/utils";
 
 function Sidebar({ isOpen = false, onClose = () => {} }) {
   const location = useLocation(); // Get the current location
@@ -29,7 +29,13 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
   const isAdmin = Boolean(user?.is_staff || user?.is_superuser);
-  const isRegulator = user?.user_type === "regulator";
+  const isPartner = user?.user_type === "partner";
+  const partnerTypes = user?.partner_types || [];
+  const isGovernmentPartner = isPartner && canViewPassengerAnalytics(user);
+  const isTransportationPartner =
+    isPartner &&
+    (partnerTypes.includes("transportation") ||
+      !partnerTypes.includes("government"));
 
   const handleLogout = () => {
     signout(navigate, dispatch, null, "/admin/signin");
@@ -38,35 +44,48 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
   const menuItems = [
     { name: "Dashboard", icon: <FaTachometerAlt />, path: "/admin/dashboard" },
     // { name: "Permissions", icon: <MdSecurity />, path: "/admin/permissions" },
-    {
-      name: "Passenger Analytics",
-      icon: <FaUsers />,
-      path: "/admin/user-analytics",
-    },
-    {
-      name: "Driver Analytics",
-      icon: <FaChartLine />,
-      path: "/admin/driver-analytics",
-    },
-    ...(isAdmin
+    ...(isGovernmentPartner || isAdmin
       ? [
           {
-            name: "Regulator Analytics",
-            icon: <FaUserShield />,
-            path: "/admin/regulator-analytics",
+            name: "Passenger Analytics",
+            icon: <FaUsers />,
+            path: "/admin/user-analytics",
           },
         ]
       : []),
-    {
-      name: "Financial Analytics",
-      icon: <FaDollarSign />,
-      path: "/admin/financial-analytics",
-    },
-    {
-      name: "Ride Analytics",
-      icon: <FaRoute />,
-      path: "/admin/ride-analytics",
-    },
+      
+    ...((isGovernmentPartner || isTransportationPartner || isAdmin)
+      ? [
+          {
+            name: "Driver Analytics",
+            icon: <FaChartLine />,
+            path: "/admin/driver-analytics",
+          },
+        ]
+      : []),
+    ...(isAdmin
+      ? [
+          {
+            name: "Partner Analytics",
+            icon: <FaUserShield />,
+            path: "/admin/Partner-analytics",
+          },
+        ]
+      : []),
+    ...((isGovernmentPartner || isTransportationPartner || isAdmin)
+      ? [
+          {
+            name: "Financial Analytics",
+            icon: <FaDollarSign />,
+            path: "/admin/financial-analytics",
+          },
+          {
+            name: "Ride Analytics",
+            icon: <FaRoute />,
+            path: "/admin/ride-analytics",
+          },
+        ]
+      : []),
     ...(isAdmin 
       ? [
         {
@@ -83,6 +102,40 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
         }
       ]
     :[]),
+    
+    ...(isTransportationPartner && !isAdmin
+      ? [
+        {
+          name: "NYSC",
+          icon: <FaBus />,
+          path: "/admin/nysc-analytics",
+          children: [
+            { name: "Overview", path: "/admin/nysc-analytics" },
+            { name: "Bookings", path: "/admin/nysc-analytics/bookings" },
+            { name: "Manage Schedules", path: "/admin/nysc-analytics/schedules" },
+            { name: "Revenue", path: "/admin/nysc-analytics/revenue" },
+          ],
+        }
+      ]
+      :[]),
+
+
+    ...(isTransportationPartner || isAdmin
+      ? [
+          {
+            name: "Partner Routes",
+            icon: <FaRoute />,
+            path: "/admin/partner-routes",
+            children: [
+              { name: "Overview", path: "/admin/partner-routes" },
+              { name: "Bookings", path: "/admin/partner-routes/bookings" },
+              { name: "Routes & Departures", path: "/admin/partner-routes/routes" },
+              { name: "Manage Schedules", path: "/admin/partner-routes/schedules" },
+              { name: "Revenue", path: "/admin/partner-routes/revenue" },
+            ],
+          },
+        ]
+      : []),
 
 
     // {
@@ -95,26 +148,41 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
     //   icon: <TbBrandGoogleAnalytics />,
     //   path: "/admin/reports",
     // },
-    {
-      name: "Events Analytics",
-      icon: <MdEvent />,
-      path: "/admin/events",
-    },
+    ...( isAdmin
+      ? [
+          {
+            name: "Events Analytics",
+            icon: <MdEvent />,
+            path: "/admin/events",
+          },
+        ]
+      : []),
+    
     // { name: "Prompt Cards", icon: <BsCardText />, path: "/admin/prompt-cards" },
-    {
-      name: "Tour by togo",
-      icon: <FaMapMarkedAlt />,
-      path: "/admin/tour-by-togo",
-    },
-    ...(isRegulator
+    ...( isAdmin
+      ? [
+          {
+            name: "Tour by togo",
+            icon: <FaMapMarkedAlt />,
+            path: "/admin/tour-by-togo",
+          },
+        ]
+      : []),
+    
+    ...(isPartner
       ? [
           {
             name: "API Integration",
             icon: <FaRoute />,
             path: "/admin/api-integration",
+            children: [
+              { name: "Try it Yourself", path: "/admin/api-integration" },
+              { name: "Endpoints", path: "/admin/api-integration/endpoints" },
+            ],
           },
         ]
       : []),
+    
     // {
     //   name: "Email Ads",
     //   icon: <MdOutlineMarkEmailUnread />,
@@ -264,3 +332,4 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
 }
 
 export default Sidebar;
+

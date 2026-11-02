@@ -2,8 +2,9 @@
 import { useSelector, useDispatch } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
 import { newNotification } from "../../reducers/notificationReducer";
+import { canViewPassengerAnalytics } from "../../utils";
 
-const ProtectedRoute = ({ children, role, roles }) => {
+const ProtectedRoute = ({ children, role, roles, governmentPartnerOnly = false }) => {
   const { token, user } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const location = useLocation();
@@ -49,6 +50,19 @@ const ProtectedRoute = ({ children, role, roles }) => {
         replace={true}
       />
     );
+  }
+
+  if (governmentPartnerOnly && user?.user_type === "partner") {
+    if (!canViewPassengerAnalytics(user)) {
+      dispatch(
+        newNotification({
+          message: "Unauthorized!",
+          extraMessage: "",
+          type: "error",
+        })
+      );
+      return <Navigate to="/admin/dashboard" replace />;
+    }
   }
 
   return children;
