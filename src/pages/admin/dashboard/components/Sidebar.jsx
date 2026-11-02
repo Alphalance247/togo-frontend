@@ -169,7 +169,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
         ]
       : []),
     
-    ...(isPartner || isAdmin
+    ...(isPartner
       ? [
           {
             name: "API Integration",
