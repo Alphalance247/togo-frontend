@@ -33,23 +33,25 @@ const PartnerBookings = () => {
                 <th className='py-2'>Seats</th>
                 <th className='py-2'>Total</th>
                 <th className='py-2'>Status</th>
-                <th className='py-2'>Actions</th>
+                {/* <th className='py-2'>Actions</th> */}
               </tr>
             </thead>
             <tbody>
               {list.map((b) => (
                 <tr key={b.id} className='border-t'>
                   <td className='py-2'>{b.booking_id || b.id}</td>
-                  <td className='py-2'>{b.passenger_name || b.passenger}</td>
+                  <td className='py-2'>
+                    {`${b.passenger.first_name || ''} ${b.passenger.last_name || ''}`.trim()}
+                  </td>
                   <td className='py-2'>{b.schedule?.booking_code || b.schedule}</td>
                   <td className='py-2'>{b.seats}</td>
                   <td className='py-2'>{b.total_price}</td>
                   <td className='py-2'>{b.status}</td>
-                  <td className='py-2'>
+                  {/* <td className='py-2'>
                     {(b.status === 'PENDING_PAYMENT' || b.status === 'CONFIRMED') && (
                       <button onClick={() => setPendingCancel(b)} className='text-red-600 border px-2 py-1 rounded text-xs'>Cancel</button>
                     )}
-                  </td>
+                  </td> */}
                 </tr>
               ))}
             </tbody>
