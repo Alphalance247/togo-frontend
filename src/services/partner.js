@@ -197,6 +197,28 @@ export const verifyBankAccount = async (token, data) => {
   }
 };
 
+export const getPartnerDrivers = async (
+  token,
+  order = "recent",
+  query = null,
+  page = 1,
+  pageSize = 10
+) => {
+  try {
+    const params = { order, page, page_size: pageSize };
+    if (query) {
+      params.q = query;
+    }
+    const r = await api.get("/drivers", {
+      params,
+      ...authHeaders(token),
+    });
+    return r.data;
+  } catch (e) {
+    handleError(e, "Failed to fetch drivers");
+  }
+};
+
 export const lookupDriverByPhone = async (token, phoneNumber) => {
   try {
     const r = await api.post("/partner/driver/lookup/", { phone_number: phoneNumber }, authHeaders(token));
@@ -204,6 +226,38 @@ export const lookupDriverByPhone = async (token, phoneNumber) => {
   } catch (e) {
     if (e instanceof AxiosError) {
       throw new Error(e.response?.data?.error || "Driver lookup failed");
+    }
+    throw e;
+  }
+};
+
+export const removeDriverFromPartner = async (token, driverId) => {
+  try {
+    const r = await api.post(
+      `/partner/driver/remove/${driverId}/`,
+      {},
+      authHeaders(token)
+    );
+    return r.data;
+  } catch (e) {
+    if (e instanceof AxiosError) {
+      throw new Error(e.response?.data?.error || "Failed to remove driver");
+    }
+    throw e;
+  }
+};
+
+export const addDriverToPartner = async (token, phoneNumber) => {
+  try {
+    const r = await api.post(
+      "/partner/driver/add/",
+      { phone_number: phoneNumber },
+      authHeaders(token)
+    );
+    return r.data;
+  } catch (e) {
+    if (e instanceof AxiosError) {
+      throw new Error(e.response?.data?.error || "Failed to add driver");
     }
     throw e;
   }
