@@ -120,7 +120,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
       :[]),
 
 
-    ...(isTransportationPartner || isAdmin
+    ...(isTransportationPartner
       ? [
           {
             name: "Partner Routes",
@@ -169,7 +169,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
         ]
       : []),
     
-    ...(isPartner
+    ...(isPartner || isAdmin
       ? [
           {
             name: "API Integration",
