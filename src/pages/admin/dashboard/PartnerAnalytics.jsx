@@ -46,7 +46,7 @@ const PartnerAnalytics = () => {
     onError: (err) => setActionError(err.message),
   });
 
-  const Partners = data?.Partners || [];
+  const Partners = data?.partners || [];
   const pagination = data?.pagination || {};
 
   const handleUpdate = async (payload) => {
