@@ -1,9 +1,7 @@
 /* eslint-disable react/prop-types */
 import React, { useEffect, useState } from "react";
 import NaijaStates from "naija-state-local-government";
-import { useSelector } from "react-redux";
 import { ChevronDown } from "lucide-react";
-import { inviteRegulator } from "@/services/admin";
 import {
   Dialog,
   DialogContent,
@@ -62,34 +60,35 @@ const MultiSelect = ({ label, placeholder, options, selected, onToggle }) => {
   );
 };
 
-const RegulatorInviteModal = ({ open, onOpenChange }) => {
-  const { token } = useSelector((state) => state.user);
-  const [states, setStates] = useState([]);
-  const [email, setEmail] = useState("");
+const PartnerEditModal = ({ open, onOpenChange, partner, onSaved }) => {
   const [name, setName] = useState("");
   const [alias, setAlias] = useState("");
   const [selectedStates, setSelectedStates] = useState([]);
   const [selectedVehicles, setSelectedVehicles] = useState([]);
+  const [selectedPartnerTypes, setSelectedPartnerTypes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [result, setResult] = useState(null);
+  const [states, setStates] = useState([]);
 
   useEffect(() => {
     setStates(NaijaStates.states() || []);
   }, []);
 
-  const reset = () => {
-    setEmail("");
-    setName("");
-    setAlias("");
-    setSelectedStates([]);
-    setSelectedVehicles([]);
-    setError("");
-    setResult(null);
-  };
+  useEffect(() => {
+    if (partner && open) {
+      setName(partner.name || "");
+      setAlias(partner.alias || "");
+      setSelectedStates(partner.allowed_pickup_states || []);
+      setSelectedVehicles(partner.allowed_vehicle_types || []);
+      setSelectedPartnerTypes(partner.partner_types || []);
+      setError("");
+    }
+  }, [partner, open]);
 
   const toggle = (list, setList, value) => {
-    setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+    setList(
+      list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
+    );
   };
 
   const toggleVehicleGroup = (group) => {
@@ -103,125 +102,70 @@ const RegulatorInviteModal = ({ open, onOpenChange }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email.trim()) {
-      setError("Email address is required.");
-      return;
-    }
+    if (!partner) return;
     setLoading(true);
     setError("");
-    setResult(null);
     try {
-      const data = await inviteRegulator(token, {
-        email: email.trim(),
+      await onSaved({
         name: name.trim(),
         alias: alias.trim(),
         vehicle_types: selectedVehicles,
         pickup_states: selectedStates,
+        partner_types: selectedPartnerTypes,
       });
-      setResult(data);
+      onOpenChange(false);
     } catch (err) {
-      setError(err.message || "Failed to invite regulator");
+      setError(err.message || "Failed to update partner");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (!next) reset();
-        onOpenChange(next);
-      }}
-    >
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Invite a Regulator</DialogTitle>
+          <DialogTitle>Edit Partner</DialogTitle>
           <DialogDescription>
-            Create a regulator account with an access scope. Credentials are
-            emailed automatically to the invitee.
+            Update the identity and access scope for this partner.
           </DialogDescription>
         </DialogHeader>
-
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <label htmlFor="regulator-email" className="text-sm font-medium">
-              Email address
-            </label>
-            <input
-              id="regulator-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="regulator@example.com"
-              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
-            />
-          </div>
-
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="regulator-name" className="text-sm font-medium">
-                Name
-              </label>
-              <input
-                id="regulator-name"
-                type="text"
-                value={name}
+              <label htmlFor="edit-name" className="text-sm font-medium">Name</label>
+              <input id="edit-name" type="text" value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Lagos State Transport Authority"
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
-              />
+                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring" />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="regulator-alias" className="text-sm font-medium">
-                Alias
-              </label>
-              <input
-                id="regulator-alias"
-                type="text"
-                value={alias}
+              <label htmlFor="edit-alias" className="text-sm font-medium">Alias</label>
+              <input id="edit-alias" type="text" value={alias}
                 onChange={(e) => setAlias(e.target.value)}
                 placeholder="e.g. LASTMA"
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
-              />
+                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring" />
             </div>
           </div>
-
-          <MultiSelect
-            label="Allowed states"
-            placeholder="Select states..."
-            options={states}
-            selected={selectedStates}
-            onToggle={(value) => toggle(selectedStates, setSelectedStates, value)}
-          />
-
+          <MultiSelect label="Partner types" placeholder="Select partner types..."
+            options={["government", "transportation", "event_organiser", "tour_guide"]}
+            selected={selectedPartnerTypes}
+            onToggle={(value) => toggle(selectedPartnerTypes, setSelectedPartnerTypes, value)} />
+          <MultiSelect label="Allowed states" placeholder="Select states..."
+            options={states} selected={selectedStates}
+            onToggle={(value) => toggle(selectedStates, setSelectedStates, value)} />
           <VehicleGroupSelect
             label="Allowed vehicle types"
             selected={selectedVehicles}
             onToggleGroup={toggleVehicleGroup}
           />
-
           {error && <p className="text-sm text-red-500">{error}</p>}
-
-          {result && (
-            <div className="rounded-md bg-green-50 p-3 text-sm text-green-800">
-              <p>{result.message}</p>
-              {result.raw_password && (
-                <p className="mt-1 break-all">
-                  Generated password: <strong>{result.raw_password}</strong>
-                </p>
-              )}
-            </div>
-          )}
-
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" variant="outline">
-                Cancel
-              </Button>
+              <Button type="button" variant="outline">Cancel</Button>
             </DialogClose>
             <Button type="submit" disabled={loading}>
-              {loading ? "Inviting..." : "Invite Regulator"}
+              {loading ? "Saving..." : "Save Changes"}
             </Button>
           </DialogFooter>
         </form>
@@ -230,4 +174,4 @@ const RegulatorInviteModal = ({ open, onOpenChange }) => {
   );
 };
 
-export default RegulatorInviteModal;
+export default PartnerEditModal;

@@ -6,7 +6,7 @@ import { adminApi as api } from "./admin";
  * dashboard requests go through the same base URL resolution and the same
  * session/401 interceptors as every other admin request.
  *
- * All endpoints are `admin/regulator` scoped on the backend.
+ * All endpoints are `admin/Partner` scoped on the backend.
  */
 
 const authHeaders = (token) => ({

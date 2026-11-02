@@ -11,9 +11,9 @@ import SearchPopover from "./SearchPopover";
 import { usePagination } from "@/hooks/useQueryPagination";
 import { Pagination } from "./Pagination";
 
-const ListOfDrivers = () => {
+const ListOfDrivers = ({ isPartnerView = false }) => {
   const navigate = useNavigate();
-  const { token } = useSelector((state) => state.user);
+  const { token, user } = useSelector((state) => state.user);
   const [query, setQuery] = useState("");
   const [order, setOrder] = useState("");
   const [type, setType] = useState("drivers");
@@ -33,7 +33,8 @@ const ListOfDrivers = () => {
     ["drivers", token, order, query, type],
     (queryParams) => {
       const { page, pageSize } = queryParams;
-      return getListOfDrivers(token, order, query, type, page, pageSize);
+      const partnerId = isPartnerView ? user?.id : undefined;
+      return getListOfDrivers(token, order, query, type, page, pageSize, partnerId);
     },
     {
       initialPageSize: 10,

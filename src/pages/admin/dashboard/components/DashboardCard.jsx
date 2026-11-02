@@ -26,12 +26,14 @@ function DashboardCard({ title, value, percentageChange, chartData, link, lineCo
           <Line type="monotone" dataKey="pv" stroke={lineColor} dot={false} />
         </LineChart >
       </ResponsiveContainer>
-      <Link
-        to={link}
-        className="block mt-2 text-sm text-gold-800 hover:underline"
-      >
-        See All
-      </Link>
+      {link && (
+        <Link
+          to={link}
+          className="block mt-2 text-sm text-gold-800 hover:underline"
+        >
+          See All
+        </Link>
+      )}
     </div>
   );
 }

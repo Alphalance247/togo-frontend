@@ -9,6 +9,7 @@ import NyscStatusBreakdownCard from "./components/NyscStatusBreakdownCard";
 import NyscTopRoutesCard from "./components/NyscTopRoutesCard";
 import NyscScheduleOccupancyCard from "./components/NyscScheduleOccupancyCard";
 import NyscSettingsCard from "./components/NyscSettingsCard";
+import PartnerBankAccount from "../partner/PartnerBankAccount";
 
 /** NYSC analytics overview: funnel, trends, top routes and occupancy. */
 const NyscOverview = () => {
@@ -31,6 +32,10 @@ const NyscOverview = () => {
 
         <div className="mt-4">
           <NyscSettingsCard />
+        </div>
+
+        <div className="mt-4">
+          <PartnerBankAccount />
         </div>
 
         <div className="flex flex-col lg:flex-row gap-4 mt-4 items-stretch">

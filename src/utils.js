@@ -154,6 +154,19 @@ export const truncateString = (str) => {
   return str;
 };
 
+export const canViewPassengerAnalytics = (user) => {
+  if (!user) return false;
+  if (user.is_staff || user.is_superuser) return true;
+  if (user.user_type !== "partner") return false;
+  const partnerTypes = user.partner_types || [];
+  // Mirror backend IsAdminOrGovernmentPartner / is_government_scoped:
+  // government partner, or any non-transportation (e.g. legacy/other) partner.
+  return (
+    partnerTypes.includes("government") ||
+    !partnerTypes.includes("transportation")
+  );
+};
+
 export const formatLastLogin = (timestamp) => {
   dayjs.extend(relativeTime);
   dayjs.extend(calendar);

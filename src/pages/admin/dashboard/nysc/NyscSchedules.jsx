@@ -12,13 +12,13 @@ import NyscScheduleFormModal from "./components/NyscScheduleFormModal";
 
 /**
  * Departure management: create, edit, cancel and delete NYSC schedules.
- * Only admins get the write actions - regulators get a read-only view.
+ * Only admins get the write actions - Partners get a read-only view.
  */
 const NyscSchedules = () => {
   const { token, user } = useSelector((state) => state.user);
-  // Staff/superusers are the platform admins (mirrors Sidebar.jsx); regulators
+  // Staff/superusers are the platform admins (mirrors Sidebar.jsx); Partners
   // reach this page read-only.
-  const canManage = Boolean(user?.is_staff || user?.is_superuser);
+  const canManage = Boolean(user?.is_staff || user?.is_superuser || user?.user_type === "partner");
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);

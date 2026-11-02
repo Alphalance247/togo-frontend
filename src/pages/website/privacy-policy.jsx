@@ -818,7 +818,7 @@ const PrivacyPolicy = () => {
 
                 <div className="def-term">NDPC</div>
                 <div className="def-body">
-                  The Nigeria Data Protection Commission, the regulatory body
+                  The Nigeria Data Protection Commission, the Partnery body
                   responsible for enforcing the NDPA 2023.
                 </div>
 
@@ -1090,11 +1090,11 @@ const PrivacyPolicy = () => {
               </p>
               <ul className="privacy-ul">
                 <li>
-                  Maintaining financial records for tax and regulatory
+                  Maintaining financial records for tax and Partnery
                   compliance
                 </li>
                 <li>
-                  Responding to lawful orders from courts, regulatory bodies, or
+                  Responding to lawful orders from courts, Partnery bodies, or
                   law enforcement
                 </li>
                 <li>
@@ -1190,7 +1190,7 @@ const PrivacyPolicy = () => {
               </ul>
 
               <h3 className="privacy-h3">
-                6.5 Legal and Regulatory Compliance
+                6.5 Legal and Partnery Compliance
               </h3>
               <ul className="privacy-ul">
                 <li>
@@ -1198,7 +1198,7 @@ const PrivacyPolicy = () => {
                   accounting law
                 </li>
                 <li>
-                  Respond to regulatory inquiries from the NDPC, CBN, or other
+                  Respond to Partnery inquiries from the NDPC, CBN, or other
                   authorities
                 </li>
                 <li>
@@ -1301,10 +1301,10 @@ const PrivacyPolicy = () => {
               </p>
 
               <h3 className="privacy-h3">
-                7.5 Regulatory and Law Enforcement Authorities
+                7.5 Partnery and Law Enforcement Authorities
               </h3>
               <p className="privacy-p">
-                We may disclose personal data to regulatory bodies, courts, law
+                We may disclose personal data to Partnery bodies, courts, law
                 enforcement agencies, or government authorities where we are
                 legally required to do so, or where disclosure is necessary to
                 protect the rights, property, or safety of To Go, our users, or
@@ -1935,7 +1935,7 @@ const PrivacyPolicy = () => {
               <p className="privacy-p">
                 To Go reserves the right to update or amend this Privacy Policy
                 at any time to reflect changes in our services, applicable law,
-                regulatory requirements, or business operations. All changes
+                Partnery requirements, or business operations. All changes
                 will be effective upon publication of the revised Privacy Policy
                 on our website at www.togomobility.com/privacy.
               </p>
@@ -2037,7 +2037,7 @@ const PrivacyPolicy = () => {
                   </span>
                 </div>
                 <div className="contact-row">
-                  <span className="contact-label">Regulatory Body</span>
+                  <span className="contact-label">Partnery Body</span>
                   <span className="contact-value">
                     Nigeria Data Protection Commission (NDPC) —{" "}
                     <a

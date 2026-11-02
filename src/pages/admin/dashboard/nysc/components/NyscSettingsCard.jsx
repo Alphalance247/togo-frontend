@@ -9,7 +9,7 @@ import { newNotification } from "@/reducers/notificationReducer";
 
 /**
  * NYSC feature switch: turns the WhatsApp booking entry point on/off.
- * Only platform admins (staff) may change it - regulators see it read-only.
+ * Only platform admins (staff) may change it - Partners see it read-only.
  */
 const NyscSettingsCard = () => {
   const { token, user } = useSelector((state) => state.user);
