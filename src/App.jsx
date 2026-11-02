@@ -505,6 +505,7 @@ const App = () => {
           path="/admin/nysc-analytics"
           element={
             <ProtectedRoute roles={["admin", "partner"]}>
+              <NyscOverview />
             </ProtectedRoute>
           }
         />
