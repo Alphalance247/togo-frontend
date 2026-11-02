@@ -1,13 +1,15 @@
+
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
 import { Layout } from "../components";
+
 import {
   getPartnerSchedules,
   deletePartnerSchedule,
-  lookupDriverByPhone,
+  getPartnerDrivers,
   assignDriverToSchedule,
 } from "@/services/partner";
 
@@ -29,10 +31,82 @@ import {
 } from "@/components/ui/dialog";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+// Normalize API driver responses into an array.
+const normalizeDrivers = (response) => {
+  if (Array.isArray(response)) {
+    return response;
+  }
+
+  if (!response || typeof response !== "object") {
+    return [];
+  }
+
+  if (Array.isArray(response.drivers)) {
+    return response.drivers;
+  }
+
+  if (Array.isArray(response.results)) {
+    return response.results;
+  }
+
+  if (Array.isArray(response.data)) {
+    return response.data;
+  }
+
+  if (Array.isArray(response.data?.drivers)) {
+    return response.data.drivers;
+  }
+
+  if (Array.isArray(response.data?.results)) {
+    return response.data.results;
+  }
+
+  return [];
+};
+
+const normalizeSchedules = (response) => {
+  if (Array.isArray(response)) {
+    return response;
+  }
+
+  if (!response || typeof response !== "object") {
+    return [];
+  }
+
+  if (Array.isArray(response.results)) {
+    return response.results;
+  }
+
+  if (Array.isArray(response.schedules)) {
+    return response.schedules;
+  }
+
+  if (Array.isArray(response.data)) {
+    return response.data;
+  }
+
+  if (Array.isArray(response.data?.results)) {
+    return response.data.results;
+  }
+
+  if (Array.isArray(response.data?.schedules)) {
+    return response.data.schedules;
+  }
+
+  return [];
+};
 
 const formatScheduleDays = (s) => {
   const raw =
@@ -97,33 +171,40 @@ const formatScheduleDays = (s) => {
 
 const PartnerSchedules = () => {
   const { token } = useSelector((s) => s.user);
+
   const dispatch = useDispatch();
   const qc = useQueryClient();
 
-  const { data: schedules = [] } = useQuery({
+  // Fetch partner schedules.
+  const {
+    data: schedulesResponse,
+    isLoading: schedulesLoading,
+    isError: schedulesError,
+  } = useQuery({
     queryKey: ["partnerSchedules", token],
     queryFn: () => getPartnerSchedules(token),
     enabled: Boolean(token),
   });
 
+  const schedList = normalizeSchedules(schedulesResponse);
+
+  // Schedule modal states.
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(null);
 
-  // Driver assignment states
+  // Driver assignment states.
   const [assignOpen, setAssignOpen] = useState(false);
   const [assigningSchedule, setAssigningSchedule] = useState(null);
-  const [assignPhone, setAssignPhone] = useState("");
-  const [assignSearching, setAssignSearching] = useState(false);
+  const [selectedDriver, setSelectedDriver] = useState("");
+
+  const [drivers, setDrivers] = useState([]);
+  const [driversLoading, setDriversLoading] = useState(false);
+  const [driversError, setDriversError] = useState(null);
+
   const [assignSubmitting, setAssignSubmitting] = useState(false);
-  const [assignResult, setAssignResult] = useState(null);
-  const [assignError, setAssignError] = useState(null);
 
-  const schedList = Array.isArray(schedules)
-    ? schedules
-    : schedules?.results || [];
-
-  // Delete schedule
+  // Delete schedule.
   const remove = (schedule) => {
     setPendingDelete(schedule);
   };
@@ -138,7 +219,7 @@ const PartnerSchedules = () => {
         newNotification({
           message: "Schedule deleted successfully",
           type: "success",
-        }),
+        })
       );
 
       qc.invalidateQueries({
@@ -151,54 +232,69 @@ const PartnerSchedules = () => {
         newNotification({
           message: err.message || "Failed to delete schedule",
           type: "error",
-        }),
+        })
       );
     }
   };
 
-  // Open driver assignment dialog
-  const handleAssignDriver = (schedule) => {
-    setAssigningSchedule(schedule);
-    setAssignOpen(true);
-    setAssignPhone("");
-    setAssignSearching(false);
-    setAssignSubmitting(false);
-    setAssignResult(null);
-    setAssignError(null);
-  };
-
-  // Look up driver using phone number
-  const handleLookupDriver = async () => {
-    const phone = assignPhone.trim();
-
-    if (!phone) {
-      setAssignError("Please enter a driver phone number");
-      return;
-    }
-
-    setAssignSearching(true);
-    setAssignError(null);
-    setAssignResult(null);
+  // Fetch drivers scoped to the partner.
+  const fetchDrivers = async () => {
+    setDriversLoading(true);
+    setDriversError(null);
+    setDrivers([]);
 
     try {
-      const result = await lookupDriverByPhone(token, phone);
+      const response = await getPartnerDrivers(token);
 
-      if (!result?.driver) {
-        throw new Error("No driver found with this phone number");
-      }
+      // Always convert the API response into an array.
+      const driverList = normalizeDrivers(response);
 
-      setAssignResult(result.driver);
+      console.log("Partner drivers API response:", response);
+      console.log("Normalized driver list:", driverList);
+
+      setDrivers(
+        driverList.filter(
+          (driver) =>
+            driver &&
+            driver.id != null &&
+            driver.phone_no
+        )
+      );
     } catch (err) {
-      setAssignError(err.message || "Driver lookup failed");
-      setAssignResult(null);
+      setDriversError(err.message || "Failed to load drivers");
+
+      dispatch(
+        newNotification({
+          message: err.message || "Failed to load drivers",
+          type: "error",
+        })
+      );
     } finally {
-      setAssignSearching(false);
+      setDriversLoading(false);
     }
   };
 
-  // Confirm driver assignment
+  // Open driver assignment dialog.
+  const handleAssignDriver = (schedule) => {
+    setAssigningSchedule(schedule);
+    setSelectedDriver("");
+    setDrivers([]);
+    setDriversError(null);
+    setAssignOpen(true);
+
+    fetchDrivers();
+  };
+
+  // Get selected driver from the available drivers.
+  const selectedDriverObject = drivers.find(
+    (driver) => String(driver.id) === String(selectedDriver)
+  );
+
+  // Confirm driver assignment.
   const handleConfirmAssign = async () => {
-    if (!assigningSchedule || !assignResult) return;
+    if (!assigningSchedule || !selectedDriverObject) {
+      return;
+    }
 
     setAssignSubmitting(true);
 
@@ -206,14 +302,14 @@ const PartnerSchedules = () => {
       await assignDriverToSchedule(
         token,
         assigningSchedule.id,
-        assignResult.phone_no || assignPhone.trim(),
+        selectedDriverObject.phone_no
       );
 
       dispatch(
         newNotification({
           message: "Driver assigned successfully",
           type: "success",
-        }),
+        })
       );
 
       qc.invalidateQueries({
@@ -222,14 +318,14 @@ const PartnerSchedules = () => {
 
       setAssignOpen(false);
       setAssigningSchedule(null);
-      setAssignResult(null);
-      setAssignPhone("");
+      setSelectedDriver("");
+      setDrivers([]);
     } catch (err) {
       dispatch(
         newNotification({
           message: err.message || "Failed to assign driver",
           type: "error",
-        }),
+        })
       );
     } finally {
       setAssignSubmitting(false);
@@ -263,21 +359,35 @@ const PartnerSchedules = () => {
                 <th className="py-3 px-4 text-left whitespace-nowrap">
                   Booking Code
                 </th>
-                <th className="py-3 px-4 text-left whitespace-nowrap">Route</th>
+
+                <th className="py-3 px-4 text-left whitespace-nowrap">
+                  Route
+                </th>
+
                 <th className="py-3 px-4 text-left whitespace-nowrap">
                   Day(s)
                 </th>
-                <th className="py-3 px-4 text-left whitespace-nowrap">Price</th>
+
+                <th className="py-3 px-4 text-left whitespace-nowrap">
+                  Price
+                </th>
+
                 <th className="py-3 px-4 text-left whitespace-nowrap">
                   Vehicle
                 </th>
-                <th className="py-3 px-4 text-left whitespace-nowrap">Seats</th>
+
+                <th className="py-3 px-4 text-left whitespace-nowrap">
+                  Seats
+                </th>
+
                 <th className="py-3 px-4 text-left whitespace-nowrap">
                   Status
                 </th>
+
                 <th className="py-3 px-4 text-left whitespace-nowrap">
                   Driver
                 </th>
+
                 <th className="py-3 px-4 text-left whitespace-nowrap">
                   Actions
                 </th>
@@ -285,89 +395,115 @@ const PartnerSchedules = () => {
             </thead>
 
             <tbody className="text-gray-600 text-sm font-light">
-              {schedList.length === 0 && (
+              {schedulesLoading ? (
                 <tr>
                   <td
                     colSpan={9}
-                    className="py-4 px-4 text-center text-gray-500"
+                    className="py-6 text-center text-gray-500"
+                  >
+                    Loading schedules...
+                  </td>
+                </tr>
+              ) : schedulesError ? (
+                <tr>
+                  <td
+                    colSpan={9}
+                    className="py-6 text-center text-red-500"
+                  >
+                    Failed to load schedules.
+                  </td>
+                </tr>
+              ) : schedList.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={9}
+                    className="py-6 text-center text-gray-500"
                   >
                     No schedules yet.
                   </td>
                 </tr>
-              )}
-
-              {schedList.map((s) => (
-                <tr
-                  key={s.id}
-                  className="border-b border-gray-200 hover:bg-gray-100"
-                >
-                  <td className="py-3 px-4 whitespace-nowrap">
-                    <Link
-                      to={`/admin/partner-routes/schedules/${s.id}`}
-                      className="text-blue-600 hover:underline"
-                    >
-                      {s.booking_code}
-                    </Link>
-                  </td>
-
-                  <td className="py-3 px-4 whitespace-nowrap">{s.route}</td>
-
-                  <td className="py-3 px-4 whitespace-nowrap">
-                    {formatScheduleDays(s)}{" "}
-                    {String(s.departure_time || "").slice(0, 5)}
-                  </td>
-
-                  <td className="py-3 px-4 whitespace-nowrap">{s.price}</td>
-
-                  <td className="py-3 px-4 whitespace-nowrap">
-                    {s.vehicle_type || "-"}
-                  </td>
-
-                  <td className="py-3 px-4 whitespace-nowrap">
-                    {s.booked_seats}/{s.capacity}
-                  </td>
-
-                  <td className="py-3 px-4 whitespace-nowrap">{s.status}</td>
-
-                  <td className="py-3 px-4 whitespace-nowrap">
-                    {s.driver_id ? (
-                      `Driver ${s.driver_id}`
-                    ) : (
-                      <span className="text-gray-400 text-xs">Unassigned</span>
-                    )}
-                  </td>
-
-                  <td
-                    className="py-3 px-4 whitespace-nowrap"
-                    onClick={(e) => e.stopPropagation()}
+              ) : (
+                schedList.map((s) => (
+                  <tr
+                    key={s.id}
+                    className="border-b border-gray-200 hover:bg-gray-100"
                   >
-                    <NyscRowActions
-                      title="Schedule actions"
-                      actions={[
-                        {
-                          label: "Edit",
-                          icon: Pencil,
-                          onClick: () => {
-                            setEditing(s);
-                            setModalOpen(true);
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      <Link
+                        to={`/admin/partner-routes/schedules/${s.id}`}
+                        className="text-blue-600 hover:underline"
+                      >
+                        {s.booking_code}
+                      </Link>
+                    </td>
+
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {s.route}
+                    </td>
+
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {formatScheduleDays(s)}{" "}
+                      {String(s.departure_time || "").slice(0, 5)}
+                    </td>
+
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {s.price}
+                    </td>
+
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {s.vehicle_type || "-"}
+                    </td>
+
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {s.booked_seats}/{s.capacity}
+                    </td>
+
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {s.status}
+                    </td>
+
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {s.driver_name ? (
+                        s.driver_name
+                      ) : (
+                        <span className="text-gray-400 text-xs">
+                          Unassigned
+                        </span>
+                      )}
+                    </td>
+
+                    <td
+                      className="py-3 px-4 whitespace-nowrap"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <NyscRowActions
+                        title="Schedule actions"
+                        actions={[
+                          {
+                            label: "Edit",
+                            icon: Pencil,
+                            onClick: () => {
+                              setEditing(s);
+                              setModalOpen(true);
+                            },
                           },
-                        },
-                        {
-                          label: "Assign Driver",
-                          icon: UserPlus,
-                          onClick: () => handleAssignDriver(s),
-                        },
-                        {
-                          label: "Delete",
-                          icon: Trash2,
-                          danger: true,
-                          onClick: () => remove(s),
-                        },
-                      ]}
-                    />
-                  </td>
-                </tr>
-              ))}
+                          {
+                            label: "Assign Driver",
+                            icon: UserPlus,
+                            onClick: () => handleAssignDriver(s),
+                          },
+                          {
+                            label: "Delete",
+                            icon: Trash2,
+                            danger: true,
+                            onClick: () => remove(s),
+                          },
+                        ]}
+                      />
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
@@ -408,102 +544,116 @@ const PartnerSchedules = () => {
 
             if (!open) {
               setAssigningSchedule(null);
-              setAssignPhone("");
-              setAssignResult(null);
-              setAssignError(null);
+              setSelectedDriver("");
+              setDrivers([]);
+              setDriversError(null);
             }
           }}
         >
           <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle>Assign Driver</DialogTitle>
+
               <DialogDescription>
-                Look up and assign a driver to this schedule.
+                {assigningSchedule
+                  ? `Select a driver to assign to schedule ${
+                      assigningSchedule.booking_code || assigningSchedule.id
+                    }.`
+                  : "Select a driver to assign to this schedule."}
               </DialogDescription>
             </DialogHeader>
 
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="assign-phone">Driver Phone Number</Label>
+                <Label htmlFor="assign-driver">
+                  Driver
+                </Label>
 
-                <Input
-                  id="assign-phone"
-                  type="tel"
-                  placeholder="+234XXXXXXXXXX"
-                  autoFocus
-                  value={assignPhone}
-                  onChange={(e) => {
-                    setAssignPhone(e.target.value);
-                    setAssignResult(null);
-                    setAssignError(null);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !assignSearching) {
-                      handleLookupDriver();
-                    }
-                  }}
-                />
+                <Select
+                  value={selectedDriver}
+                  onValueChange={setSelectedDriver}
+                  disabled={driversLoading || drivers.length === 0}
+                >
+                  <SelectTrigger id="assign-driver">
+                    <SelectValue
+                      placeholder={
+                        driversLoading
+                          ? "Loading drivers..."
+                          : "Select a driver"
+                      }
+                    />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    {drivers.map((driver) => (
+                      <SelectItem
+                        key={driver.id}
+                        value={String(driver.id)}
+                      >
+                        {driver.first_name} {driver.last_name}
+                        {driver.phone_no
+                          ? ` (${driver.phone_no})`
+                          : ""}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
-              {assignSearching && (
-                <div className="flex items-center gap-2 text-sm text-gray-500">
-                  <span className="animate-pulse">Looking up driver...</span>
-                </div>
+              {driversLoading && (
+                <p className="text-sm text-gray-500">
+                  Loading available drivers...
+                </p>
               )}
 
-              {assignError && (
+              {driversError && (
                 <div className="p-2 bg-red-50 border border-red-200 rounded text-red-600 text-sm">
-                  {assignError}
+                  {driversError}
+                  <button
+                    type="button"
+                    onClick={fetchDrivers}
+                    className="ml-2 underline font-medium"
+                  >
+                    Retry
+                  </button>
                 </div>
               )}
 
-              {assignResult && (
-                <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-                  <p className="text-sm font-semibold">Driver Found:</p>
-
-                  <p className="text-sm">
-                    <strong>Name:</strong> {assignResult.name}
-                  </p>
-
-                  <p className="text-sm">
-                    <strong>Vehicle:</strong>{" "}
-                    {assignResult.vehicle_type || "N/A"}
-                  </p>
-
-                  <p className="text-sm">
-                    <strong>Plate:</strong> {assignResult.plate_no || "N/A"}
-                  </p>
-
-                  <p className="text-sm">
-                    <strong>State:</strong> {assignResult.state || "N/A"}
-                  </p>
-                </div>
-              )}
+              {!driversLoading &&
+                !driversError &&
+                drivers.length === 0 && (
+                  <div className="p-2 bg-amber-50 border border-amber-200 rounded text-amber-600 text-sm">
+                    No drivers available for this partner.
+                  </div>
+                )}
             </div>
 
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button
+                  variant="outline"
+                  disabled={assignSubmitting}
+                >
+                  Cancel
+                </Button>
               </DialogClose>
 
               <Button
-                onClick={handleLookupDriver}
-                disabled={assignSearching || !assignPhone.trim()}
+                onClick={handleConfirmAssign}
+                disabled={
+                  assignSubmitting ||
+                  driversLoading ||
+                  !assigningSchedule ||
+                  !selectedDriverObject
+                }
+                className="bg-gold-300 hover:bg-gold-400 text-[#1D1E1D] font-medium"
               >
-                {assignSearching ? "Searching..." : "Search"}
+                {assignSubmitting
+                  ? "Assigning..."
+                  : selectedDriverObject
+                    ? `Assign ${selectedDriverObject.first_name} ${selectedDriverObject.last_name}`
+                    : "Assign Driver"}
               </Button>
-
-              {assignResult && (
-                <Button
-                  onClick={handleConfirmAssign}
-                  disabled={assignSubmitting || !assigningSchedule}
-                  className="bg-gold-300 hover:bg-gold-400 text-[#1D1E1D] font-medium"
-                >
-                  {assignSubmitting
-                    ? "Assigning..."
-                    : `Assign ${assignResult.name}`}
-                </Button>
-              )}
             </DialogFooter>
           </DialogContent>
         </Dialog>

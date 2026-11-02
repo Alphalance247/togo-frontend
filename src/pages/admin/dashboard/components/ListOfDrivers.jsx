@@ -1,40 +1,60 @@
 import React, { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { useNavigate } from "react-router-dom";
 import { getListOfDrivers } from "@/services/admin";
+import { addDriverToPartner, removeDriverFromPartner, getPartnerDrivers } from "@/services/partner";
 import { useSelector } from "react-redux";
+import { useQueryClient } from "@tanstack/react-query";
 import LoadingTableRows from "./LoadingTableRows";
 import EmptyTableRows from "./EmptyTableRows";
 import { formatLastLogin } from "@/utils";
 import SearchPopover from "./SearchPopover";
 import { usePagination } from "@/hooks/useQueryPagination";
 import { Pagination } from "./Pagination";
+import { Trash2, UserPlus } from "lucide-react";
+import { newNotification } from "@/reducers/notificationReducer";
+import { useDispatch } from "react-redux";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
 
 const ListOfDrivers = ({ isPartnerView = false }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const qc = useQueryClient();
   const { token, user } = useSelector((state) => state.user);
   const [query, setQuery] = useState("");
   const [order, setOrder] = useState("");
   const [type, setType] = useState("drivers");
+  const [pendingRemove, setPendingRemove] = useState(null);
+  const [removing, setRemoving] = useState(false);
+ 
   const {
     data,
     pagination,
     isLoading,
-    isError,
-    error,
     nextPage,
     previousPage,
     goToPage,
-    changePageSize,
     showType,
     handleShowType,
   } = usePagination(
-    ["drivers", token, order, query, type],
-    (queryParams) => {
+    ["drivers", token, order, query, type, isPartnerView],
+    async (queryParams) => {
       const { page, pageSize } = queryParams;
-      const partnerId = isPartnerView ? user?.id : undefined;
-      return getListOfDrivers(token, order, query, type, page, pageSize, partnerId);
+      if (isPartnerView) {
+        return getPartnerDrivers(token, order, query, page, pageSize);
+      }
+      return getListOfDrivers(token, order, query, type, page, pageSize);
     },
     {
       initialPageSize: 10,
@@ -46,13 +66,40 @@ const ListOfDrivers = ({ isPartnerView = false }) => {
   );
 
 
+  const handleRemoveDriver = async () => {
+    if (!pendingRemove) return;
+    setRemoving(true);
+    try {
+      await removeDriverFromPartner(token, pendingRemove.id);
+      dispatch(
+        newNotification({
+          message: `Driver ${pendingRemove.first_name} ${pendingRemove.last_name} removed successfully`,
+          type: "success",
+        }),
+      );
+      qc.invalidateQueries({ queryKey: ["drivers"] });
+      setPendingRemove(null);
+    } catch (err) {
+      dispatch(
+        newNotification({
+          message: err.message || "Failed to remove driver",
+          type: "error",
+        }),
+      );
+    } finally {
+      setRemoving(false);
+    }
+  };
+
+  
+  
   return (
     <div>
       <div className="overflow-x-auto rounded-[11px] bg-white">
       <table className="min-w-full">
         <thead>
           <tr className="w-full text-gray-600 text-sm leading-normal">
-            <th colSpan="8" className="py-3 px-4 text-left">
+            <th colSpan={isPartnerView ? 9 : 8} className="py-3 px-4 text-left">
               <div className="flex flex-wrap justify-between items-center gap-2">
                 <div className="flex gap-4 items-end">
                   <h2 className="text-lg font-semibold">List of drivers</h2>
@@ -121,6 +168,9 @@ const ListOfDrivers = ({ isPartnerView = false }) => {
               Total Sessions
             </th> */}
             <th className="py-3 px-4 text-left whitespace-nowrap">Status</th>
+            {isPartnerView && (
+              <th className="py-3 px-4 text-left whitespace-nowrap">Actions</th>
+            )}
           </tr>
         </thead>
         {isLoading && (
@@ -173,6 +223,20 @@ const ListOfDrivers = ({ isPartnerView = false }) => {
                   >
                     {driver.online_status === false ? "Inactive" : "Active"}
                   </td>
+                  {isPartnerView && (
+                    <td className="py-2 px-4 text-left w-[3%]">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setPendingRemove(driver);
+                        }}
+                        className="text-red-500 hover:text-red-700 p-1"
+                        title="Remove driver"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))
             ) : (
@@ -194,7 +258,7 @@ const ListOfDrivers = ({ isPartnerView = false }) => {
 
         <tfoot>
           <tr>
-            <td colSpan="8">
+            <td colSpan={isPartnerView ? 9 : 8}>
               {pagination&&pagination.total>0 && (
                 <Pagination
                   showType={showType}
@@ -225,6 +289,37 @@ const ListOfDrivers = ({ isPartnerView = false }) => {
         </tfoot>
       </table>
       </div>
+
+      {/* Remove Driver Confirmation Dialog */}
+      <Dialog
+        open={Boolean(pendingRemove)}
+        onOpenChange={(open) => !open && setPendingRemove(null)}
+      >
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Remove Driver</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to remove{" "}
+              {pendingRemove?.first_name} {pendingRemove?.last_name} from your
+              organisation?
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline" disabled={removing}>
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button
+              onClick={handleRemoveDriver}
+              disabled={removing}
+              className="bg-red-500 hover:bg-red-600 text-white font-medium"
+            >
+              {removing ? "Removing..." : "Remove"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
