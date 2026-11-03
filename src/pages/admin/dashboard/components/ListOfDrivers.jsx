@@ -153,7 +153,7 @@ const ListOfDrivers = ({ isPartnerView = false }) => {
           <tr className="w-full text-gray-300 uppercase text-[8.11px] leading-normal">
             <th className="py-3 px-4 text-left whitespace-nowrap">Name</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Contact</th>
-            <th className="py-3 px-4 text-left whitespace-nowrap">Location</th>
+            <th className="py-3 px-4 text-left whitespace-nowrap">State</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">Reg Date</th>
             <th className="py-3 px-4 text-left whitespace-nowrap">
               Vehicle Type
