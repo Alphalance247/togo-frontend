@@ -187,6 +187,19 @@ export const cancelNyscSchedule = async (token, scheduleId, reason = "") => {
   }
 };
 
+export const assignDriverToNYSCSchedule = async (token, scheduleId, driverPhone) => {
+  try {
+    const r = await api.post(`/nysc/driver/assign/${scheduleId}/`, { driver_phone: driverPhone }, authHeaders(token));
+    return r.data;
+  } catch (e) {
+    if (e instanceof AxiosError) {
+      throw new Error(e.response?.data?.error || "Failed to assign driver");
+    }
+    throw e;
+  }
+};
+
+
 /** NYSC feature switches (WhatsApp booking entry point). */
 export const getNyscSettings = async (token) => {
   try {

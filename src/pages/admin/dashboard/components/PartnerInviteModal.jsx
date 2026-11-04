@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import React, { useEffect, useState } from "react";
 import NaijaStates from "naija-state-local-government";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { ChevronDown } from "lucide-react";
 import { invitePartner } from "@/services/admin";
 import {
@@ -23,9 +23,11 @@ import {
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
 import VehicleGroupSelect from "./VehicleGroupSelect";
+import { newNotification } from "@/reducers/notificationReducer.js";
 
 const MultiSelect = ({ label, placeholder, options, selected, onToggle }) => {
   const count = selected.length;
+  
   return (
     <div className="space-y-1.5">
       <span className="text-sm font-medium">{label}</span>
@@ -73,8 +75,8 @@ const PartnerInviteModal = ({ open, onOpenChange }) => {
   const [selectedPartnerTypes, setSelectedPartnerTypes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [result, setResult] = useState(null);
-
+  const dispatch = useDispatch();
+  
   useEffect(() => {
     setStates(NaijaStates.states() || []);
   }, []);
@@ -87,31 +89,35 @@ const PartnerInviteModal = ({ open, onOpenChange }) => {
     setSelectedVehicles([]);
     setSelectedPartnerTypes([]);
     setError("");
-    setResult(null);
   };
 
   const toggle = (list, setList, value) => {
-    setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+    setList(
+      list.includes(value) ? list.filter((v) => v !== value) : [...list, value],
+    );
   };
 
   const toggleVehicleGroup = (group) => {
     const allSelected = group.types.every((t) => selectedVehicles.includes(t));
+
     setSelectedVehicles(
       allSelected
         ? selectedVehicles.filter((t) => !group.types.includes(t))
-        : [...new Set([...selectedVehicles, ...group.types])]
+        : [...new Set([...selectedVehicles, ...group.types])],
     );
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (!email.trim()) {
       setError("Email address is required.");
       return;
     }
+
     setLoading(true);
     setError("");
-    setResult(null);
+
     try {
       const data = await invitePartner(token, {
         email: email.trim(),
@@ -121,9 +127,23 @@ const PartnerInviteModal = ({ open, onOpenChange }) => {
         pickup_states: selectedStates,
         partner_types: selectedPartnerTypes,
       });
-      setResult(data);
+
+      // Show success notification
+      dispatch(
+        newNotification({
+          message: "Partner invited successfully.",
+          extraMessage: "",
+          type: "success",
+        }),
+      );
+      // Reset form and close modal
+      reset();
+      onOpenChange(false);
     } catch (err) {
-      setError(err.message || "Failed to invite partner");
+      const message = err.message || "Failed to invite partner.";
+
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -175,6 +195,7 @@ const PartnerInviteModal = ({ open, onOpenChange }) => {
                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
               />
             </div>
+
             <div className="space-y-1.5">
               <label htmlFor="Partner-alias" className="text-sm font-medium">
                 Alias
@@ -193,9 +214,16 @@ const PartnerInviteModal = ({ open, onOpenChange }) => {
           <MultiSelect
             label="Partner types"
             placeholder="Select partner types..."
-            options={["government", "transportation", "event_organiser", "tour_guide"]}
+            options={[
+              "government",
+              "transportation",
+              "event_organiser",
+              "tour_guide",
+            ]}
             selected={selectedPartnerTypes}
-            onToggle={(value) => toggle(selectedPartnerTypes, setSelectedPartnerTypes, value)}
+            onToggle={(value) =>
+              toggle(selectedPartnerTypes, setSelectedPartnerTypes, value)
+            }
           />
 
           <MultiSelect
@@ -203,7 +231,9 @@ const PartnerInviteModal = ({ open, onOpenChange }) => {
             placeholder="Select states..."
             options={states}
             selected={selectedStates}
-            onToggle={(value) => toggle(selectedStates, setSelectedStates, value)}
+            onToggle={(value) =>
+              toggle(selectedStates, setSelectedStates, value)
+            }
           />
 
           <VehicleGroupSelect
@@ -214,23 +244,13 @@ const PartnerInviteModal = ({ open, onOpenChange }) => {
 
           {error && <p className="text-sm text-red-500">{error}</p>}
 
-          {result && (
-            <div className="rounded-md bg-green-50 p-3 text-sm text-green-800">
-              <p>{result.message}</p>
-              {result.raw_password && (
-                <p className="mt-1 break-all">
-                  Generated password: <strong>{result.raw_password}</strong>
-                </p>
-              )}
-            </div>
-          )}
-
           <DialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="outline">
                 Cancel
               </Button>
             </DialogClose>
+
             <Button type="submit" disabled={loading}>
               {loading ? "Inviting..." : "Invite Partner"}
             </Button>
