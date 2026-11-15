@@ -129,9 +129,9 @@ const PartnerBookingsTable = () => {
                   >
                     <option value="">All statuses</option>
                     <option value="PENDING_PAYMENT">Pending Payment</option>
+                    <option value="IN_PROGRESS">In Progress</option>
                     <option value="CONFIRMED">Confirmed</option>
-                    <option value="CANCELLED">Cancelled</option>
-                    <option value="EXPIRED">Expired</option>
+                    <option value="COMPLETED">Completed</option>
                   </select>
                   <select
                     value={routeId}
