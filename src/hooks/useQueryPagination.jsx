@@ -39,13 +39,27 @@ export const usePagination = (
     ...queryOptions,
   });
   
-  const { data, isLoading, isError, error } = queryResult;
+  const { data: rawData, isLoading, isError, error } = queryResult;
 
-  const totalItems = data?.pagination?.total || 0;
-  const totalPages = data?.pagination?.total_pages || 1;
-  const currentPage = parseInt(data?.pagination?.current_page || page);
-  const hasNextPage = data?.pagination?.next || false;
-  const hasPreviousPage = data?.pagination?.previous || false;
+  // Handle both paginated object responses {data: [...], pagination: {...}}
+  // and plain array responses [...] from the API.
+  const isArrayResponse = Array.isArray(rawData);
+  const bookingsData = isArrayResponse ? rawData : rawData?.data;
+  const paginationInfo = isArrayResponse
+    ? {
+        total: rawData.length,
+        total_pages: 1,
+        current_page: page,
+        next: false,
+        previous: false,
+      }
+    : rawData?.pagination;
+
+  const totalItems = paginationInfo?.total || 0;
+  const totalPages = paginationInfo?.total_pages || 1;
+  const currentPage = parseInt(paginationInfo?.current_page || page);
+  const hasNextPage = paginationInfo?.next || false;
+  const hasPreviousPage = paginationInfo?.previous || false;
 
   const goToPage = (newPage) => {
     if (showType === "Pagination") {
@@ -76,15 +90,15 @@ export const usePagination = (
   };
 
   return {
-    data: data?.data,
+    data: bookingsData,
     pagination: {
       total: totalItems,
       totalPages: totalPages,
       currentPage: currentPage,
       hasNextPage: hasNextPage,
       hasPreviousPage: hasPreviousPage,
-      pageSize: data?.pagination?.page_size,
-      perPage: data?.pagination?.per_page,
+      pageSize: paginationInfo?.page_size,
+      perPage: paginationInfo?.per_page,
     },
     isLoading,
     isError,
