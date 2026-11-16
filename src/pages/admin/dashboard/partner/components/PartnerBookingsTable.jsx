@@ -164,12 +164,12 @@ const PartnerBookingsTable = () => {
           <tr className="border-b border-gray-200 text-gray-600 text-sm">
             <th className={HEAD}>Booking ID</th>
             <th className={HEAD}>Passenger</th>
-            <th className={HEAD}>Route</th>
+            <th className={HEAD}>Pickup</th>
+            <th className={HEAD}>Drop Off</th>
             <th className={HEAD}>Booked On</th>
             <th className={HEAD}>Seats</th>
             <th className={HEAD}>Amount</th>
             <th className={HEAD}>Status</th>
-            <th className={HEAD}>Schedule</th>
             <th className={HEAD}>Created</th>
             <th className={HEAD}>Actions</th>
           </tr>
@@ -186,18 +186,11 @@ const PartnerBookingsTable = () => {
           ) : (
             <>
               {bookings.map((booking) => {
-                const passengerName = [
-                  booking.passenger?.first_name || "",
-                  booking.passenger?.last_name || "",
-                ]
-                  .join(" ")
-                  .trim()
-                  || booking.passenger_name
-                  || "—";
-                const passengerEmail = booking.passenger?.email || "—";
-                const passengerPhone = booking.passenger?.phone_no || "—";
-                const schedule = booking.schedule || {};
-                const routeName = schedule.booking_code || "—";
+                const passengerName = booking.passenger_name || "—";
+                const passengerEmail = booking.passenger_email || "—";
+                const passengerPhone = booking.passenger_phone || "—";
+                const pickupLocation = booking.pickup_location || "—";
+                const dropoffLocation = booking.dropoff_location || "—";
                 return (
                   <tr
                     key={booking.booking_id || booking.id}
@@ -218,7 +211,10 @@ const PartnerBookingsTable = () => {
                       ) : null}
                     </td>
                     <td className={CELL}>
-                      <div>{routeName}</div>
+                      <div>{pickupLocation}</div>
+                    </td>
+                    <td className={CELL}>
+                      <div>{dropoffLocation}</div>
                     </td>
                     <td className={CELL}>
                       <div>{formatDate(booking.created_at)}</div>
@@ -237,9 +233,6 @@ const PartnerBookingsTable = () => {
                       >
                         {booking.status}
                       </span>
-                    </td>
-                    <td className={`${CELL} text-[11px]`}>
-                      {schedule.booking_code || "—"}
                     </td>
                     <td className={CELL}>
                       {formatDateTime(booking.created_at)}
@@ -295,12 +288,7 @@ const PartnerBookingsTable = () => {
         title="Cancel this booking?"
         description={
           pendingCancel
-            ? `Booking ${pendingCancel.booking_id || pendingCancel.id} (${[
-                pendingCancel.passenger?.first_name || "",
-                pendingCancel.passenger?.last_name || "",
-              ]
-                .join(" ")
-                .trim()}) will be cancelled.`
+            ? `Booking ${pendingCancel.booking_id || pendingCancel.id} (${pendingCancel.passenger_name || ""}) will be cancelled.`
             : ""
         }
         confirmLabel="Cancel booking"
