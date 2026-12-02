@@ -21,6 +21,10 @@ import OnBoarding from "./pages/auth/OnBoarding";
 import SignIn from "./pages/auth/SignIn";
 import PassengerSignup from "./pages/auth/PassengerSignup";
 import RiderSignup from "./pages/auth/RiderSignup";
+import EventOrganizerSignup from "./pages/auth/EventOrganizerSignup";
+import TourGuideSignup from "./pages/auth/TourGuideSignup";
+import EventOrganizerVerification from "./pages/auth/EventOrganizerVerification";
+import TourGuideVerification from "./pages/auth/TourGuideVerification";
 import PassengerVerification from "./pages/auth/PassengerVerification";
 import ForgetPassword from "./pages/auth/ForgetPassword";
 import ChangePassword from "./pages/auth/ChangePassword";
@@ -73,6 +77,7 @@ import AdminResetPassword from "./pages/admin/auth/AdminResetPassword";
 
 // Admin Dashbord page
 import Dashboard from "./pages/admin/dashboard/Dashboard";
+import EventOrganizerDashboard from "./pages/admin/dashboard/event-organizers/EventOrganizerDashboard";
 import PartnerOverview from "./pages/admin/dashboard/partner/PartnerOverview";
 import PartnerBookings from "./pages/admin/dashboard/partner/PartnerBookings";
 import PartnerRoutes from "./pages/admin/dashboard/partner/PartnerRoutes";
@@ -106,6 +111,22 @@ import NyscSchedules from "./pages/admin/dashboard/nysc/NyscSchedules";
 import NyscScheduleDetail from "./pages/admin/dashboard/nysc/NyscScheduleDetail";
 import AdminEvents from "./pages/admin/dashboard/AdminEvents";
 import TourByTogo from "./pages/admin/dashboard/TourByTogo";
+import EventOrganizers from "./pages/admin/dashboard/EventOrganizers";
+import CreateEvent from "./pages/admin/dashboard/CreateEvent";
+import CreateEventDetails from "./pages/admin/dashboard/CreateEventDetails";
+import ManageEvents from "./pages/admin/dashboard/ManageEvents";
+import EventTickets from "./pages/admin/dashboard/EventTickets";
+import EventTicketDetails from "./pages/admin/dashboard/EventTicketDetails";
+import RideBookingAnalytics from "./pages/admin/dashboard/RideBookingAnalytics";
+import PaymentHistory from "./pages/admin/dashboard/PaymentHistory";
+import EventOrganizerSettings from "./pages/admin/dashboard/EventOrganizerSettings";
+import EventOrganizerSettlement from "./pages/admin/dashboard/EventOrganizerSettlement";
+import EventAttendeesDashboard from "./pages/admin/dashboard/event-attendees/EventAttendeesDashboard";
+import EventAttendeesExplore from "./pages/admin/dashboard/event-attendees/EventAttendeesExplore";
+import EventAttendeeEventDetails from "./pages/admin/dashboard/event-attendees/EventAttendeeEventDetails";
+import EventAttendeeTicketBooking from "./pages/admin/dashboard/event-attendees/EventAttendeeTicketBooking";
+import EventAttendeeTicketPass from "./pages/admin/dashboard/event-attendees/EventAttendeeTicketPass";
+import EventAttendeeRideOptions from "./pages/admin/dashboard/event-attendees/EventAttendeeRideOptions";
 
 // import PromptCart from "./pages/admin/dashboard/PromptCards";
 
@@ -307,6 +328,19 @@ const App = () => {
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup/passenger" element={<PassengerSignup />} />
         <Route path="/signup/rider" element={<RiderSignup />} />
+        <Route
+          path="/signup/event-organizer"
+          element={<EventOrganizerSignup />}
+        />
+        <Route path="/signup/tour-guide" element={<TourGuideSignup />} />
+        <Route
+          path="/signup/event-organizer/verification"
+          element={<EventOrganizerVerification />}
+        />
+        <Route
+          path="/signup/tour-guide/verification"
+          element={<TourGuideVerification />}
+        />
 
         <Route path="/admin/signin" element={<AdminSignin />} />
         <Route
@@ -321,6 +355,37 @@ const App = () => {
 
         {/* NEW PAYMENT CALLBACK URL */}
 
+        {/* Event attendee mobile dashboard — UI only for now */}
+        <Route
+          path="/admin/dashboard/event-attendees"
+          element={<EventAttendeesDashboard />}
+        />
+        <Route
+          path="/admin/dashboard/event-attendees/explore"
+          element={<EventAttendeesExplore />}
+        />
+        <Route
+          path="/admin/dashboard/event-attendees/events/:eventId"
+          element={<EventAttendeeEventDetails />}
+        />
+        <Route
+          path="/admin/dashboard/event-attendees/events/:eventId/book"
+          element={<EventAttendeeTicketBooking />}
+        />
+        <Route
+          path="/admin/dashboard/event-attendees/events/:eventId/ticket"
+          element={<EventAttendeeTicketPass />}
+        />
+        <Route
+          path="/admin/dashboard/event-attendees/events/:eventId/book-ride"
+          element={<EventAttendeeRideOptions />}
+        />
+
+        {/* Event organiser mobile dashboard — UI only for now, not role-protected yet */}
+        <Route
+          path="/admin/dashboard/event-organizers"
+          element={<EventOrganizerDashboard />}
+        />
         <Route
           path="/admin/dashboard"
           element={
@@ -333,10 +398,50 @@ const App = () => {
         <Route
           path="/admin/dashboard/rides"
           element={
-            <ProtectedRoute roles={["admin", "partner"]}>
-              <TotalRides />
-            </ProtectedRoute>
+            // <ProtectedRoute roles={["admin", "partner"]}>
+            <TotalRides />
+            // </ProtectedRoute>
           }
+        />
+        <Route
+          path="/admin/dashboard/event-organizers"
+          element={<EventOrganizers />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/create"
+          element={<CreateEvent />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/create/details"
+          element={<CreateEventDetails />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/events"
+          element={<ManageEvents />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/tickets"
+          element={<EventTickets />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/tickets/:ticketId"
+          element={<EventTicketDetails />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/tickets/:ticketId/analytics"
+          element={<RideBookingAnalytics />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/tickets/:ticketId/commission-history"
+          element={<PaymentHistory />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/settings"
+          element={<EventOrganizerSettings />}
+        />
+        <Route
+          path="/admin/dashboard/event-organizers/settings/settlement"
+          element={<EventOrganizerSettlement />}
         />
         <Route
           path="/admin/ride-analytics"

@@ -1,0 +1,54 @@
+import { Link } from "react-router-dom";
+
+// Header, account-type switch and 2-step progress (Sign up → OTP) shared by
+// the Event Organiser and Tour Guide sign-up flows.
+const OPTIONS = [
+  {
+    key: "event-organizer",
+    label: "Event Organiser",
+    to: "/signup/event-organizer",
+  },
+  { key: "tour-guide", label: "Tour Guide", to: "/signup/tour-guide" },
+];
+
+const OrganizerGuideToggle = ({ active, step = 1 }) => {
+  return (
+    <div className="flex flex-col justify-center items-center mt-[1.5rem] mb-[1.5rem] w-full">
+      <div className="text-neutral-900 text-xl font-bold font-['Poppins'] leading-normal xs:text-[1.05rem]">
+        Create an Account
+      </div>
+      <div className="mt-2 w-64 h-8 flex justify-between bg-zinc-100 rounded-[40px] xs:w-[12rem]">
+        {OPTIONS.map((option) => {
+          const isActive = option.key === active;
+          return (
+            <Link
+              key={option.key}
+              to={option.to}
+              className={`${
+                isActive
+                  ? "bg-stone-900 text-zinc-100"
+                  : "bg-zinc-100 text-stone-900"
+              } w-[50%] flex justify-center items-center rounded-[20px] text-[0.8rem] font-normal font-['Poppins'] xs:text-[0.65rem]`}
+            >
+              {option.label}
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center w-[90%] max-w-[640px] mt-4">
+        <div className="w-1.5 h-1.5 bg-stone-900 rounded-full" />
+        <div className="flex-1 h-0.5 bg-stone-900" />
+        <div className="w-1.5 h-1.5 bg-stone-900 rounded-full" />
+        <div
+          className={`flex-1 h-0.5 ${step >= 2 ? "bg-stone-900" : "bg-zinc-300"}`}
+        />
+        <div
+          className={`w-1.5 h-1.5 rounded-full ${step >= 2 ? "bg-stone-900" : "bg-zinc-300"}`}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default OrganizerGuideToggle;
