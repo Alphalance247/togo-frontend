@@ -69,7 +69,7 @@ const ConfirmModal = ({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         {error && <p className="text-sm text-red-500">{error}</p>}
-        <DialogFooter>
+        <DialogFooter className=" gap-4">
           <Button
             type="button"
             variant="outline"

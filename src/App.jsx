@@ -87,6 +87,10 @@ import EventOrganizerDashboard from "./pages/admin/dashboard/event-organizers/Ev
 import EventTourGuideDashboard from "./pages/admin/dashboard/tour-guide/EventTourGuideDashboard";
 import TouristDashboard from "./pages/admin/dashboard/tourists/TouristDashboard";
 import PassengerDashboard from "./pages/admin/dashboard/passenger/PassengerDashboard";
+import PassengerV1Settings from "./pages/admin/dashboard/passenger/PassengerSettings";
+import PassengerV1EditProfile from "./pages/admin/dashboard/passenger/PassengerEditProfile";
+import PassengerV1Trips from "./pages/admin/dashboard/passenger/PassengerTrips";
+import PassengerV1Tickets from "./pages/admin/dashboard/passenger/PassengerTickets";
 import PassengerSectionPlaceholder from "./pages/admin/dashboard/passenger/PassengerSectionPlaceholder";
 import PartnerOverview from "./pages/admin/dashboard/partner/PartnerOverview";
 import PartnerBookings from "./pages/admin/dashboard/partner/PartnerBookings";
@@ -137,6 +141,7 @@ import EventAttendeeEventDetails from "./pages/admin/dashboard/event-attendees/E
 import EventAttendeeTicketBooking from "./pages/admin/dashboard/event-attendees/EventAttendeeTicketBooking";
 import EventAttendeeTicketPass from "./pages/admin/dashboard/event-attendees/EventAttendeeTicketPass";
 import EventAttendeeRideOptions from "./pages/admin/dashboard/event-attendees/EventAttendeeRideOptions";
+import { EVENT_ATTENDEE_NAV_ITEMS } from "./pages/admin/dashboard/event-attendees/navItems";
 
 // import PromptCart from "./pages/admin/dashboard/PromptCards";
 
@@ -188,10 +193,7 @@ const App = () => {
   // passenger payment status check
   useEffect(() => {
     const checkOrderStatus = async () => {
-      if (
-        window.location.pathname.includes("/passenger") &&
-        !window.location.pathname.includes("/signup/passenger")
-      ) {
+      if (window.location.pathname.startsWith("/passenger/")) {
         try {
           if (
             window.location.pathname.includes("/passenger/home") ||
@@ -396,6 +398,10 @@ const App = () => {
             path="events/:eventId/book-ride"
             element={<EventAttendeeRideOptions />}
           />
+          <Route
+            path="settings"
+            element={<PassengerV1Settings navItems={EVENT_ATTENDEE_NAV_ITEMS} />}
+          />
         </Route>
 
         {/* Tourist mobile dashboard — protected for Passengers */}
@@ -404,6 +410,7 @@ const App = () => {
           element={<RequireAuth allowedUserTypes={[USER_TYPES.PASSENGER]} />}
         >
           <Route index element={<TouristDashboard />} />
+          <Route path="settings" element={<PassengerV1Settings />} />
         </Route>
 
         {/* Event organiser mobile dashboard */}
@@ -439,33 +446,50 @@ const App = () => {
               />
             }
           />
+          <Route path="tickets" element={<PassengerV1Tickets />} />
+          <Route path="settings" element={<PassengerV1Settings />} />
           <Route
-            path="tickets"
+            path="settings/edit-profile"
+            element={<PassengerV1EditProfile />}
+          />
+          <Route path="settings/trips" element={<PassengerV1Trips />} />
+          <Route
+            path="settings/payment"
             element={
               <PassengerSectionPlaceholder
-                title="My Tickets"
-                description="Your ride and event tickets will appear here."
+                title="Payment Method"
+                description="Manage your saved payment methods here soon."
               />
             }
           />
           <Route
-            path="settings"
+            path="settings/promotion"
             element={
               <PassengerSectionPlaceholder
-                title="Settings"
-                description="Manage your passenger profile and preferences here."
+                title="Promotion"
+                description="View and apply promo codes here soon."
               />
             }
           />
           <Route
-            path="rides"
+            path="settings/support"
             element={
               <PassengerSectionPlaceholder
-                title="Ride History"
-                description="Your full ride history will appear here."
+                title="Support"
+                description="Contact To-Go support here soon."
               />
             }
           />
+          <Route
+            path="settings/about"
+            element={
+              <PassengerSectionPlaceholder
+                title="About"
+                description="Learn more about To-Go Mobility."
+              />
+            }
+          />
+          <Route path="rides" element={<PassengerV1Trips />} />
           <Route
             path="tours"
             element={
@@ -518,6 +542,14 @@ const App = () => {
             element={<ManageEvents />}
           />
           <Route
+            path="/admin/dashboard/event-organizers/events/:eventId/edit"
+            element={<CreateEvent />}
+          />
+          <Route
+            path="/admin/dashboard/event-organizers/events/:eventId/edit/details"
+            element={<CreateEventDetails />}
+          />
+          <Route
             path="/admin/dashboard/event-organizers/tickets"
             element={<EventTickets />}
           />
@@ -536,6 +568,12 @@ const App = () => {
           <Route
             path="/admin/dashboard/event-organizers/settings"
             element={<EventOrganizerSettings />}
+          />
+          <Route
+            path="/admin/dashboard/event-organizers/settings/edit-profile"
+            element={
+              <PassengerV1EditProfile backPath="/admin/dashboard/event-organizers/settings" />
+            }
           />
           <Route
             path="/admin/dashboard/event-organizers/settings/settlement"

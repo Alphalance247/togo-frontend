@@ -53,10 +53,10 @@ function EventOrganizerSettings() {
     );
   };
 
-  // Runs only after the user confirms in the modal. Clears the token
-  // cookies, saved profile, cached data and Redux, then goes to /login.
-  const handleLogout = () => {
-    logout();
+  // Runs only after the user confirms in the modal. Calls the logout endpoint,
+  // clears token cookies, localStorage, cached data and Redux, then goes to /login.
+  const handleLogout = async () => {
+    await logout();
     dispatch(
       newNotification({
         message: "Logged out!",
@@ -101,7 +101,9 @@ function EventOrganizerSettings() {
 
           <button
             type="button"
-            onClick={() => handleItemClick("Edit profile")}
+            onClick={() =>
+              navigate(`${EVENT_ORGANIZER_BASE_PATH}/settings/edit-profile`)
+            }
             aria-label="Edit profile"
             className="p-2.5 rounded-lg hover:bg-gray-100 transition shrink-0"
           >

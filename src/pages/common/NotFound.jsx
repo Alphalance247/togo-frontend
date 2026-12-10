@@ -1,7 +1,22 @@
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { getHomePath, LOGIN_PATH } from "@/constants/auth";
+import { useAuth } from "@/hooks/useAuth";
+
 const NotFound = () => {
-  const {user} = useSelector(state => state.user)
+  const { user: v1User } = useAuth();
+  const { user } = useSelector((state) => state.user);
+
+  const homePath = v1User
+    ? getHomePath(v1User, LOGIN_PATH)
+    : user?.user_type === "rider"
+      ? "/rider/home"
+      : user?.user_type === "passenger"
+        ? "/passenger/home"
+        : user?.user_type === "admin"
+          ? "/admin/dashboard"
+          : LOGIN_PATH;
+
   return (
     <div className="bg-gray-200 w-full px-16 md:px-0 h-screen flex items-center justify-center">
       <div className="bg-white border border-gray-200 flex flex-col items-center justify-center px-4 md:px-8 lg:px-24 py-8 rounded-lg shadow-2xl">
@@ -15,7 +30,7 @@ const NotFound = () => {
           Sorry, the page you are looking for could not be found.
         </p>
         <Link
-          to={user?.user_type === 'rider'? '/rider/home' : (user?.user_type === 'passenger'? '/passenger/home' : (user?.user_type === 'admin' ? "/admin/dashboard": '/signin'))}
+          to={homePath}
           className="flex items-center space-x-2 bg-stone-900 hover:bg-stone-700 text-gray-100 px-4 py-2 mt-6 rounded transition duration-150"
           title="Return Home"
         >

@@ -34,7 +34,9 @@ export const getCookie = (name) => {
 };
 
 export const removeCookie = (name) => {
-  document.cookie = `${name}=; path=/; max-age=0; SameSite=Strict`;
+  const parts = [`${name}=`, "path=/", "max-age=0", "SameSite=Strict"];
+  if (window.location.protocol === "https:") parts.push("Secure");
+  document.cookie = parts.join("; ");
 };
 
 // ---- Auth tokens ----------------------------------------------------------

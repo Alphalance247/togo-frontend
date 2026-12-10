@@ -19,7 +19,7 @@ const ProtectedRoute = ({ children, role, roles, governmentPartnerOnly = false }
         type: "error",
       })
     );
-    const redirectTo = allowedRoles.includes("admin") ? "/admin/signin" : "/signin";
+    const redirectTo = allowedRoles.includes("admin") ? "/admin/signin" : "/login";
     return (
       <Navigate
         to={redirectTo}

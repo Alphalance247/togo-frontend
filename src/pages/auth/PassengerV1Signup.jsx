@@ -3,8 +3,8 @@ import OrganizerGuideSignupForm from "./OrganizerGuideSignupForm.jsx";
 const PassengerV1Signup = () => (
   <OrganizerGuideSignupForm
     role="passenger"
-    profileLabel="Passenger profile"
-    submitLabel="Sign Up As Passenger"
+    profileLabel="Profile Picture"
+    submitLabel="Create Account"
     verificationPath="/signup/v1/passenger/verification"
   />
 );

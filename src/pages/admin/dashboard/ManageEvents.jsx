@@ -4,11 +4,14 @@ import { CalendarPlus, Check, ChevronLeft, Link2 } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { AboutHero } from "@assets";
+import { ConfirmModal } from "@/components/ui/confirm-modal";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
+import { useDeleteEvent } from "@/hooks/useQuery/event-organizer/useDeleteEvent";
 import { useEvents } from "@/hooks/useQuery/event-organizer/useEvents";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { EventListSkeleton } from "./event-organizers/components/EventCardSkeleton";
+import { clearCreateEventDraft } from "./event-organizers/createEventDraft";
 import {
   Dialog,
   DialogContent,
@@ -67,8 +70,12 @@ const toEventCard = (event) => {
     estimatedAttendees:
       event.estimated_attendees != null ? String(event.estimated_attendees) : "",
     venueAddress: event.venue_address || "",
+    description: event.description || "",
     eventTime: startsAt ? format(startsAt, "HH:mm") : "",
-    ticketOptions: (event.ticket_options || []).map((ticket) => ticket.name),
+    ticketOptions: (event.ticket_options || []).map((ticket) => ({
+      name: ticket?.name || "",
+      price: ticket?.price ?? "",
+    })),
     selectedDays: (event.event_days || [])
       .map((day) => DAY_NAMES[day])
       .filter(Boolean),
@@ -105,16 +112,12 @@ function ManageEvents() {
   } = useEvents();
   const [copiedId, setCopiedId] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);
-  // TODO: replace with the delete endpoint — for now it only hides the
-  // event on this screen (it comes back after a reload).
-  const [hiddenIds, setHiddenIds] = useState([]);
+  const [eventToDelete, setEventToDelete] = useState(null);
+  const deleteEventMutation = useDeleteEvent();
 
   const eventGroups = useMemo(
-    () =>
-      groupByMonth(
-        events.filter((event) => !hiddenIds.includes(event.id)).map(toEventCard)
-      ),
-    [events, hiddenIds]
+    () => groupByMonth(events.map(toEventCard)),
+    [events]
   );
 
   const handleCopyLink = async (e, eventItem) => {
@@ -149,25 +152,42 @@ function ManageEvents() {
     if (!selectedEvent) return;
     const eventToEdit = selectedEvent;
     setSelectedEvent(null);
-    navigate(`${EVENT_ORGANIZER_BASE_PATH}/create`, {
+    clearCreateEventDraft();
+    navigate(`${EVENT_ORGANIZER_BASE_PATH}/events/${eventToEdit.id}/edit`, {
       state: { editEvent: eventToEdit },
     });
   };
 
-  const handleDeleteEvent = () => {
+  const handleRequestDelete = () => {
     if (!selectedEvent) return;
-    const target = selectedEvent;
-
-    setHiddenIds((prev) => [...prev, target.id]);
+    setEventToDelete(selectedEvent);
     setSelectedEvent(null);
+  };
 
-    dispatch(
-      newNotification({
-        message: "Event deleted",
-        extraMessage: `${target.title} has been removed.`,
-        type: "success",
-      })
-    );
+  const handleConfirmDelete = async () => {
+    if (!eventToDelete) return;
+    const target = eventToDelete;
+    try {
+      await deleteEventMutation.mutateAsync(target.id);
+      dispatch(
+        newNotification({
+          message: "Event deleted",
+          extraMessage: `${target.title} has been permanently removed.`,
+          type: "success",
+        })
+      );
+      setEventToDelete(null);
+    } catch (err) {
+      const message = getApiErrorMessage(err, "Could not delete event.");
+      dispatch(
+        newNotification({
+          message: "Delete failed",
+          extraMessage: message,
+          type: "error",
+        })
+      );
+      throw new Error(message);
+    }
   };
 
   return (
@@ -328,7 +348,7 @@ function ManageEvents() {
 
             <button
               type="button"
-              onClick={handleDeleteEvent}
+              onClick={handleRequestDelete}
               className="w-full px-5 py-4 rounded-2xl bg-zinc-100 hover:bg-red-50 text-left text-red-500 text-base font-medium font-poppins transition-colors"
             >
               Delete Event
@@ -336,6 +356,22 @@ function ManageEvents() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <ConfirmModal
+        open={Boolean(eventToDelete)}
+        onOpenChange={(open) => {
+          if (!open) setEventToDelete(null);
+        }}
+        title="Delete event?"
+        description={
+          eventToDelete
+            ? `Are you sure you want to delete "${eventToDelete.title}"? This action cannot be undone.`
+            : ""
+        }
+        confirmLabel="Delete Event"
+        loadingLabel="Deleting..."
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 }

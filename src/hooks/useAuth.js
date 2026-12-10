@@ -3,8 +3,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { LOGIN_PATH } from "@/constants/auth";
+import { logoutRequest } from "@/hooks/useQuery/auth/useLogout";
 import { clearSession } from "@/lib/auth-session";
 import { clearCredentials } from "@/reducers/authReducer";
+import { updateUser } from "@/reducers/userReducer";
 
 /**
  * Access the logged-in user from anywhere:
@@ -18,18 +20,24 @@ export const useAuth = () => {
   const { user, isAuthenticated, isReady } = useSelector((state) => state.auth);
 
   /**
-   * Logs the user out right away: removes the access + refresh token
-   * cookies and the saved profile, drops all cached API data, clears Redux,
-   * then sends the user to /login.
+   * Calls the backend logout endpoint, then always clears cookies,
+   * localStorage, TanStack Query cache, and Redux state before redirecting
+   * to /login — even if the server token was already expired.
    */
   const logout = useCallback(
-    ({ redirectTo = LOGIN_PATH } = {}) => {
-      // Navigate first, so the route guard doesn't save the current page
-      // as "go back here after login".
-      navigate(redirectTo, { replace: true });
-      clearSession();
-      queryClient.clear();
-      dispatch(clearCredentials());
+    async ({ redirectTo = LOGIN_PATH } = {}) => {
+      try {
+        await logoutRequest();
+      } catch {
+        // Always finish local cleanup even if the API call fails or token expired.
+      } finally {
+        // Navigate first so RequireAuth does not save the current page as `from`.
+        navigate(redirectTo, { replace: true });
+        clearSession();
+        queryClient.clear();
+        dispatch(clearCredentials());
+        dispatch(updateUser({ token: "", user: "" }));
+      }
     },
     [dispatch, navigate, queryClient]
   );

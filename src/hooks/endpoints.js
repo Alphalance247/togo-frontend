@@ -11,6 +11,7 @@ export const ENDPOINTS = Object.freeze({
     REGISTER: "/v1/auth/register/",
     VERIFY_REGISTRATION: "/v1/auth/verify-registration/",
     LOGIN: "/v1/auth/sign-in/",
+    LOGOUT: "/v1/auth/logout/",
     RESEND_REGISTRATION_OTP: "/v1/auth/resend-registration-otp/",
     // Forgot password: request OTP -> verify OTP -> set new password
     PASSWORD_SETUP_REQUEST: "/v1/auth/password-setup/request/",
@@ -22,6 +23,7 @@ export const ENDPOINTS = Object.freeze({
   EVENTS_ORGANIZER: {
     CREATE_EVENT: "/v1/organiser/events/", // POST
     LIST_EVENTS: "/v1/events/", // GET
+    EVENT_DETAIL: (eventId) => `/v1/events/${eventId}/`, // GET, PATCH, DELETE
     MY_EVENTS_TICKETS: "/v1/my-event-tickets/", // GET (?status=active|used)
   },
 });

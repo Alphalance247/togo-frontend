@@ -42,4 +42,5 @@ export const hasSession = () => Boolean(getAccessToken() || getRefreshToken());
 export const clearSession = () => {
   clearAuthTokens();
   window.localStorage.removeItem(USER_KEY);
+  window.localStorage.removeItem("TogoUserData");
 };

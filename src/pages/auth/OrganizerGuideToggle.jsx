@@ -9,7 +9,7 @@ const OPTIONS = [
     to: "/signup/event-organizer",
   },
   { key: "tour-guide", label: "Tour Guide", to: "/signup/tour-guide" },
-  { key: "passenger", label: "Passenger", to: "/signup/v1/passenger" },
+  { key: "passenger", label: "Explorer", to: "/signup/v1/passenger" },
 ];
 
 const OrganizerGuideToggle = ({ active, step = 1 }) => {
@@ -36,6 +36,12 @@ const OrganizerGuideToggle = ({ active, step = 1 }) => {
           );
         })}
       </div>
+
+      {active === "passenger" && (
+        <p className="mt-2.5 px-4 text-center text-neutral-500 text-xs font-normal font-['Poppins'] max-w-[360px]">
+          Book rides, attend events, and explore tours — all with one account.
+        </p>
+      )}
 
       <div className="flex items-center w-[90%] max-w-[640px] mt-4">
         <div className="w-1.5 h-1.5 bg-stone-900 rounded-full" />

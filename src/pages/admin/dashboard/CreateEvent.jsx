@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useEventDetail } from "@/hooks/useQuery/event-organizer/useEventDetail";
 import { newNotification } from "@/reducers/notificationReducer";
 import { cn } from "@/lib/utils";
 import { BottomNavBar } from "./components/common";
@@ -28,15 +29,6 @@ const EVENT_CATEGORIES = [
   { value: "webinars", label: "Webinars" },
 ];
 
-const DUMMY_LOCATIONS = [
-  "Ikeja, Lagos",
-  "Lekki Phase 1, Lagos",
-  "Victoria Island, Lagos",
-  "Lagos Island, Lagos",
-  "Central Business District, Abuja",
-  "Wuse II, Abuja",
-];
-
 const ATTENDEE_RANGES = [
   { value: "500", label: "Up to 500" },
   { value: "1000", label: "1,000" },
@@ -51,38 +43,86 @@ const fieldInputClass =
 function CreateEvent() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { eventId } = useParams();
   const dispatch = useDispatch();
 
   const editEvent = location.state?.editEvent || null;
-  const draftKey = editEvent?.id ? String(editEvent.id) : "new";
+  const editEventId = eventId || (editEvent?.id ? String(editEvent.id) : null);
+  const isEditMode = Boolean(editEventId);
+  const draftKey = editEventId || "new";
   const draft = getCreateEventDraft(draftKey);
   const savedBasics = location.state?.eventBasics || draft?.basics || null;
   const savedDetails = location.state?.eventDetails || draft?.details || null;
 
+  const { data: fetchedEvent, isLoading: isLoadingEvent } =
+    useEventDetail(editEventId);
+  const hasHydratedFromApi = useRef(Boolean(savedBasics));
+
   const [formData, setFormData] = useState({
-    eventName: savedBasics?.eventName ?? editEvent?.title ?? "",
+    eventName:
+      savedBasics?.eventName ?? editEvent?.title ?? editEvent?.name ?? "",
     category: savedBasics?.category ?? editEvent?.category?.toLowerCase() ?? "",
     email: savedBasics?.email ?? editEvent?.email ?? "",
-    phoneNumber: savedBasics?.phoneNumber ?? editEvent?.phoneNumber ?? "",
+    phoneNumber:
+      savedBasics?.phoneNumber ??
+      editEvent?.phoneNumber ??
+      editEvent?.phone_no ??
+      "",
     location:
       savedBasics?.location ??
       editEvent?.location ??
       editEvent?.fullLocation ??
       "",
     estimatedAttendees:
-      savedBasics?.estimatedAttendees ?? editEvent?.estimatedAttendees ?? "",
+      savedBasics?.estimatedAttendees ??
+      (editEvent?.estimatedAttendees != null
+        ? String(editEvent.estimatedAttendees)
+        : editEvent?.estimated_attendees != null
+          ? String(editEvent.estimated_attendees)
+          : ""),
   });
+
+  // Prefill Step 1 from GET /v1/event/{event_id}/ once loaded (unless user already edited draft).
+  useEffect(() => {
+    if (!fetchedEvent || hasHydratedFromApi.current) return;
+    hasHydratedFromApi.current = true;
+    setFormData({
+      eventName: fetchedEvent.name ?? "",
+      category: fetchedEvent.category
+        ? String(fetchedEvent.category).toLowerCase()
+        : "",
+      email: fetchedEvent.email ?? "",
+      phoneNumber: fetchedEvent.phone_no ?? "",
+      location: fetchedEvent.location ?? "",
+      estimatedAttendees:
+        fetchedEvent.estimated_attendees != null
+          ? String(fetchedEvent.estimated_attendees)
+          : "",
+    });
+  }, [fetchedEvent]);
 
   useEffect(() => {
     saveCreateEventBasics(draftKey, formData);
   }, [draftKey, formData]);
+
+  const attendeeOptions =
+    formData.estimatedAttendees &&
+    !ATTENDEE_RANGES.some((opt) => opt.value === formData.estimatedAttendees)
+      ? [
+          {
+            value: formData.estimatedAttendees,
+            label: Number(formData.estimatedAttendees).toLocaleString(),
+          },
+          ...ATTENDEE_RANGES,
+        ]
+      : ATTENDEE_RANGES;
 
   const isFormComplete =
     formData.eventName.trim() !== "" &&
     formData.category !== "" &&
     formData.email.trim() !== "" &&
     formData.phoneNumber.trim() !== "" &&
-    formData.location !== "" &&
+    formData.location.trim() !== "" &&
     formData.estimatedAttendees !== "";
 
   const handleFieldChange = (field) => (event) => {
@@ -102,10 +142,17 @@ function CreateEvent() {
       return;
     }
 
-    // All inputs are submitted together in a single POST /v1/organiser/events/ call at Step 2.
+    // All inputs are submitted together at Step 2 (POST on create, PATCH on edit).
     saveCreateEventBasics(draftKey, formData);
-    navigate("/admin/dashboard/event-organizers/create/details", {
-      state: { eventBasics: formData, eventDetails: savedDetails, editEvent },
+    const nextPath = isEditMode
+      ? `/admin/dashboard/event-organizers/events/${editEventId}/edit/details`
+      : "/admin/dashboard/event-organizers/create/details";
+    navigate(nextPath, {
+      state: {
+        eventBasics: formData,
+        eventDetails: savedDetails,
+        editEvent: fetchedEvent || editEvent,
+      },
     });
   };
 
@@ -119,7 +166,7 @@ function CreateEvent() {
             onClick={() => {
               clearCreateEventDraft();
               navigate(
-                editEvent
+                isEditMode
                   ? "/admin/dashboard/event-organizers/events"
                   : "/admin/dashboard/event-organizers",
               );
@@ -130,9 +177,15 @@ function CreateEvent() {
             <ChevronLeft className="w-5 h-5 text-zinc-800" />
           </button>
           <h1 className="text-black text-xl font-semibold font-poppins">
-            {editEvent ? "Edit Event" : "Create Event"}
+            {isEditMode ? "Edit Event" : "Create Event"}
           </h1>
         </header>
+
+        {isEditMode && isLoadingEvent && !hasHydratedFromApi.current && (
+          <p className="mt-4 text-xs text-neutral-500 font-poppins">
+            Loading event details...
+          </p>
+        )}
 
         {/* Create Event Form — Step 1 */}
         <form
@@ -230,29 +283,14 @@ function CreateEvent() {
             >
               Location
             </Label>
-            <Select
+            <Input
+              id="eventLocation"
+              type="text"
               value={formData.location}
-              onValueChange={(value) =>
-                setFormData((prev) => ({ ...prev, location: value }))
-              }
-            >
-              <SelectTrigger
-                id="eventLocation"
-                className={cn(
-                  fieldInputClass,
-                  "data-[placeholder]:text-stone-400",
-                )}
-              >
-                <SelectValue placeholder="Ikeja, Lagos" />
-              </SelectTrigger>
-              <SelectContent>
-                {DUMMY_LOCATIONS.map((loc) => (
-                  <SelectItem key={loc} value={loc}>
-                    {loc}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              onChange={handleFieldChange("location")}
+              placeholder="Ikeja, Lagos"
+              className={fieldInputClass}
+            />
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -278,7 +316,7 @@ function CreateEvent() {
                 <SelectValue placeholder="2,500" />
               </SelectTrigger>
               <SelectContent>
-                {ATTENDEE_RANGES.map((option) => (
+                {attendeeOptions.map((option) => (
                   <SelectItem key={option.value} value={option.value}>
                     {option.label}
                   </SelectItem>

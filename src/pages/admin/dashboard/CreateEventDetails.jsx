@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { format } from "date-fns";
+import { format, isValid, parseISO } from "date-fns";
 import {
   Check,
   ChevronDown,
@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { useDispatch } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Dialog,
@@ -26,6 +26,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useCreateEvent } from "@/hooks/useQuery/event-organizer/useCreateEvent";
+import { useEventDetail } from "@/hooks/useQuery/event-organizer/useEventDetail";
+import { useUpdateEvent } from "@/hooks/useQuery/event-organizer/useUpdateEvent";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { cn } from "@/lib/utils";
 import { newNotification } from "@/reducers/notificationReducer";
@@ -90,57 +92,105 @@ const normalizeInitialTickets = (tickets) => {
   );
 };
 
+const parseEventDate = (event) => {
+  if (event?.event_date) {
+    const parsed = parseISO(event.event_date);
+    if (isValid(parsed)) return parsed;
+  }
+  if (event?.starts_at) {
+    const parsed = new Date(event.starts_at);
+    if (isValid(parsed)) return parsed;
+  }
+  if (event?.startsAt && isValid(new Date(event.startsAt))) {
+    return new Date(event.startsAt);
+  }
+  return undefined;
+};
+
+const parseEventTime = (event) => {
+  if (event?.event_time) {
+    return String(event.event_time).slice(0, 5);
+  }
+  if (event?.eventTime) {
+    return String(event.eventTime).slice(0, 5);
+  }
+  if (event?.starts_at) {
+    const parsed = new Date(event.starts_at);
+    if (isValid(parsed)) return format(parsed, "HH:mm");
+  }
+  return "";
+};
+
 const fieldInputClass =
   "h-14 px-4 py-2.5 rounded-[10px] border-zinc-400 bg-transparent text-base md:text-base text-black placeholder:text-stone-400 shadow-none focus-visible:ring-stone-900";
 
 function CreateEventDetails() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { eventId } = useParams();
   const dispatch = useDispatch();
   const fileInputRef = useRef(null);
 
   const editEvent = location.state?.editEvent || null;
-  const draftKey = editEvent?.id ? String(editEvent.id) : "new";
+  const editEventId = eventId || (editEvent?.id ? String(editEvent.id) : null);
+  const isEditMode = Boolean(editEventId);
+  const draftKey = editEventId || "new";
   const draft = getCreateEventDraft(draftKey);
   const stepOneData = location.state?.eventBasics || draft?.basics || null;
   const savedDetails = location.state?.eventDetails || draft?.details || null;
+
+  const { data: fetchedEvent, isLoading: isLoadingEvent } =
+    useEventDetail(editEventId);
   const createEventMutation = useCreateEvent();
+  const updateEventMutation = useUpdateEvent();
+  const hasHydratedFromApi = useRef(Boolean(savedDetails));
 
   const [venueAddress, setVenueAddress] = useState(
-    savedDetails?.venueAddress ?? editEvent?.venueAddress ?? ""
+    savedDetails?.venueAddress ?? editEvent?.venueAddress ?? editEvent?.venue_address ?? ""
   );
   const [description, setDescription] = useState(
     savedDetails?.description ?? editEvent?.description ?? ""
   );
   const [bannerPreview, setBannerPreview] = useState(
-    savedDetails?.bannerPreview ?? editEvent?.image ?? null
+    savedDetails?.bannerPreview ?? editEvent?.banner ?? editEvent?.image ?? null
   );
   const [bannerFile, setBannerFile] = useState(savedDetails?.bannerFile ?? null);
   const [eventDate, setEventDate] = useState(() =>
     savedDetails?.eventDate !== undefined
       ? savedDetails.eventDate
-      : editEvent
-        ? new Date(2025, 11, 29)
-        : undefined
+      : parseEventDate(editEvent)
   );
   const [eventTime, setEventTime] = useState(
-    savedDetails?.eventTime ?? editEvent?.eventTime ?? ""
+    savedDetails?.eventTime ?? parseEventTime(editEvent)
   );
   const [ticketOptions, setTicketOptions] = useState(() =>
     Array.isArray(savedDetails?.ticketOptions) &&
     savedDetails.ticketOptions.length > 0
       ? savedDetails.ticketOptions
-      : normalizeInitialTickets(editEvent?.ticketOptions)
+      : normalizeInitialTickets(editEvent?.ticket_options ?? editEvent?.ticketOptions)
   );
   const [selectedDays, setSelectedDays] = useState(() =>
     Array.isArray(savedDetails?.selectedDays)
       ? savedDetails.selectedDays
-      : normalizeInitialDays(editEvent?.selectedDays)
+      : normalizeInitialDays(editEvent?.event_days ?? editEvent?.selectedDays)
   );
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [copied, setCopied] = useState(false);
   const [eventLink, setEventLink] = useState("");
   const [createdEventResponse, setCreatedEventResponse] = useState(null);
+
+  // Prefill Step 2 from GET /v1/event/{event_id}/ once loaded (unless user already edited draft).
+  useEffect(() => {
+    if (!fetchedEvent || hasHydratedFromApi.current) return;
+    hasHydratedFromApi.current = true;
+    setVenueAddress(fetchedEvent.venue_address ?? "");
+    setDescription(fetchedEvent.description ?? "");
+    setBannerPreview(fetchedEvent.banner ?? null);
+    setEventDate(parseEventDate(fetchedEvent));
+    setEventTime(parseEventTime(fetchedEvent));
+    setTicketOptions(normalizeInitialTickets(fetchedEvent.ticket_options));
+    setSelectedDays(normalizeInitialDays(fetchedEvent.event_days));
+  }, [fetchedEvent]);
 
   useEffect(() => {
     saveCreateEventDetails(draftKey, {
@@ -215,11 +265,14 @@ function CreateEventDetails() {
     );
   };
 
+  const isSubmitting =
+    createEventMutation.isPending || updateEventMutation.isPending;
+
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (createEventMutation.isPending) return;
+    if (isSubmitting) return;
 
-    if (!stepOneData && !editEvent) {
+    if (!stepOneData && !isEditMode) {
       dispatch(
         newNotification({
           message: "Missing Step 1 details",
@@ -257,29 +310,64 @@ function CreateEventDetails() {
 
     const formattedDate = format(eventDate, "yyyy-MM-dd");
 
-    if (editEvent) {
-      clearCreateEventDraft();
-      dispatch(
-        newNotification({
-          message: "Event updated!",
-          extraMessage: `${stepOneData?.eventName || editEvent.title} has been updated.`,
-          type: "success",
-        })
-      );
-      navigate("/admin/dashboard/event-organizers/events", {
-        state: {
-          updatedEvent: {
-            id: editEvent.id,
-            ...stepOneData,
-            venueAddress,
-            description,
-            eventDate: formattedDate,
-            eventTime,
-            ticketOptions: validTickets,
-            selectedDays,
-          },
+    if (isEditMode) {
+      const sourceEvent = fetchedEvent || editEvent;
+      updateEventMutation.mutate(
+        {
+          eventId: editEventId,
+          name: stepOneData?.eventName ?? sourceEvent?.name ?? sourceEvent?.title ?? "",
+          category:
+            stepOneData?.category ??
+            (sourceEvent?.category ? String(sourceEvent.category).toLowerCase() : ""),
+          email: stepOneData?.email ?? sourceEvent?.email ?? "",
+          phone_no:
+            stepOneData?.phoneNumber ??
+            sourceEvent?.phone_no ??
+            sourceEvent?.phoneNumber ??
+            "",
+          location:
+            stepOneData?.location ??
+            sourceEvent?.location ??
+            sourceEvent?.fullLocation ??
+            "",
+          venue_address: venueAddress,
+          estimated_attendees:
+            stepOneData?.estimatedAttendees ??
+            sourceEvent?.estimated_attendees ??
+            sourceEvent?.estimatedAttendees ??
+            0,
+          event_date: formattedDate,
+          event_time: eventTime,
+          event_days: selectedDays,
+          description,
+          banner: bannerFile,
+          ticket_options: validTickets,
         },
-      });
+        {
+          onSuccess: () => {
+            clearCreateEventDraft();
+            dispatch(
+              newNotification({
+                message: "Event updated!",
+                extraMessage: `${stepOneData?.eventName || sourceEvent?.name || sourceEvent?.title || "Event"} has been updated.`,
+                type: "success",
+              })
+            );
+            navigate("/admin/dashboard/event-organizers/events", {
+              replace: true,
+            });
+          },
+          onError: (error) => {
+            dispatch(
+              newNotification({
+                message: "Could not update event",
+                extraMessage: getApiErrorMessage(error),
+                type: "error",
+              })
+            );
+          },
+        }
+      );
       return;
     }
 
@@ -363,8 +451,6 @@ function CreateEventDetails() {
     }
   };
 
-  const isSubmitting = createEventMutation.isPending;
-
   return (
     <div className="min-h-dvh bg-white flex flex-col">
       <main className="w-full max-w-[440px] mx-auto px-4 pt-5 pb-10 flex-1 flex flex-col">
@@ -384,11 +470,14 @@ function CreateEventDetails() {
                 selectedDays,
               };
               saveCreateEventDetails(draftKey, currentDetails);
-              navigate("/admin/dashboard/event-organizers/create", {
+              const backPath = isEditMode
+                ? `/admin/dashboard/event-organizers/events/${editEventId}/edit`
+                : "/admin/dashboard/event-organizers/create";
+              navigate(backPath, {
                 state: {
                   eventBasics: stepOneData,
                   eventDetails: currentDetails,
-                  editEvent,
+                  editEvent: fetchedEvent || editEvent,
                 },
               });
             }}
@@ -398,9 +487,15 @@ function CreateEventDetails() {
             <ChevronLeft className="w-5 h-5 text-zinc-800" />
           </button>
           <h1 className="text-black text-xl font-semibold font-poppins">
-            {editEvent ? "Edit Event" : "Create Event"}
+            {isEditMode ? "Edit Event" : "Create Event"}
           </h1>
         </header>
+
+        {isEditMode && isLoadingEvent && !hasHydratedFromApi.current && (
+          <p className="mt-4 text-xs text-neutral-500 font-poppins">
+            Loading event details...
+          </p>
+        )}
 
         <form
           onSubmit={handleSubmit}
@@ -653,7 +748,13 @@ function CreateEventDetails() {
                   : "bg-gray-400 hover:bg-gray-500"
               )}
             >
-              {isSubmitting ? "Creating Event..." : "Save and Continue"}
+              {isSubmitting
+                ? isEditMode
+                  ? "Saving Changes..."
+                  : "Creating Event..."
+                : isEditMode
+                  ? "Save Changes"
+                  : "Save and Continue"}
             </button>
           </div>
         </form>
