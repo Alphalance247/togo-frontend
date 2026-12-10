@@ -7,11 +7,13 @@ import {
   PencilLine,
   UserCog,
 } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import defaultAvatar from "@assets/message-profile-pic-2.png";
+import { ConfirmModal } from "@/components/ui/confirm-modal";
+import { useAuth } from "@/hooks/useAuth";
 import { newNotification } from "@/reducers/notificationReducer";
-import { signout } from "@/utils";
 import { BottomNavBar } from "./components/common";
 import {
   EVENT_ORGANIZER_BASE_PATH,
@@ -33,12 +35,13 @@ const SETTINGS_ITEMS = [
 function EventOrganizerSettings() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.user);
+  const { user, logout } = useAuth();
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   const displayName =
     [user?.first_name, user?.last_name].filter(Boolean).join(" ") ||
     "Teju Ifeanyiwa";
-  const displayPhone = user?.phone_number || "+234 812 345 6789";
+  const displayPhone = user?.phone_no || "+234 812 345 6789";
 
   const handleItemClick = (label) => {
     dispatch(
@@ -46,12 +49,21 @@ function EventOrganizerSettings() {
         message: label,
         extraMessage: "This settings section is coming soon.",
         type: "info",
-      })
+      }),
     );
   };
 
+  // Runs only after the user confirms in the modal. Clears the token
+  // cookies, saved profile, cached data and Redux, then goes to /login.
   const handleLogout = () => {
-    signout(navigate, dispatch, null, "/admin/signin");
+    logout();
+    dispatch(
+      newNotification({
+        message: "Logged out!",
+        extraMessage: "See you soon.",
+        type: "success",
+      }),
+    );
   };
 
   return (
@@ -120,7 +132,7 @@ function EventOrganizerSettings() {
 
           <button
             type="button"
-            onClick={handleLogout}
+            onClick={() => setShowLogoutModal(true)}
             className="w-full px-2 py-2.5 rounded-lg flex items-center gap-4 hover:bg-red-50/70 transition text-left mt-1"
           >
             <LogOut className="w-4 h-4 text-red-600 shrink-0" />
@@ -132,6 +144,16 @@ function EventOrganizerSettings() {
       </main>
 
       <BottomNavBar items={EVENT_ORGANIZER_NAV_ITEMS} />
+
+      <ConfirmModal
+        open={showLogoutModal}
+        onOpenChange={setShowLogoutModal}
+        title="Log out?"
+        description="Are you sure you want to log out of your account?"
+        confirmLabel="Logout"
+        loadingLabel="Logging out..."
+        onConfirm={handleLogout}
+      />
     </div>
   );
 }

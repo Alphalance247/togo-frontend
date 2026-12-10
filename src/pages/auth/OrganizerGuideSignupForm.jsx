@@ -2,13 +2,46 @@ import { useState } from "react";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { IoEyeOutline } from "react-icons/io5";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import Upload from "../../../assets/gallery-import.png";
 import arrowDown from "../../../assets/rider-arrow-down.png";
+import { toggleLoader } from "../../reducers/loaderReducer.js";
+import { newNotification } from "../../reducers/notificationReducer.js";
+import { USER_TYPES } from "@/constants/auth";
+import { useRegister } from "@/hooks/useQuery/auth/useRegister";
+import { getApiErrorMessage, getApiFieldErrors } from "@/lib/api-error";
 import { isValidEmail, isValidPassword } from "../../utils.js";
 import StatePicker from "../common/StatePicker.jsx";
 import LGAPicker from "../common/LGAPicker.jsx";
 import OrganizerGuideToggle from "./OrganizerGuideToggle.jsx";
+
+const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+  "image/webp",
+]);
+
+const ROLE_TO_USER_TYPE = {
+  "tour-guide": USER_TYPES.TOUR_GUIDE,
+  "event-organizer": USER_TYPES.EVENT_ORGANIZER,
+  passenger: USER_TYPES.PASSENGER,
+};
+
+// Backend field name -> form field name, for showing server-side errors.
+const SERVER_FIELD_TO_FORM_FIELD = {
+  first_name: "firstName",
+  last_name: "lastName",
+  email: "email",
+  phone_number: "phoneNum",
+  state: "location",
+  lga: "location",
+  user_picture: "profilePic",
+  password: "password",
+  password2: "confirmPassword",
+};
 
 const inputClass =
   "input-email w-full p-3 bg-zinc-100 rounded-[10px] justify-start items-center gap-2.5 inline-flex outline-none";
@@ -20,7 +53,8 @@ const pickerInputClass =
   "w-full cursor-pointer h-10 p-3 bg-zinc-100 rounded-[10px] outline-none placeholder:text-sm";
 
 // Local Nigerian number, e.g. "813 987 6543" or "0813 987 6543".
-const isValidLocalPhone = (value) => /^0?\d{10}$/.test(value.replace(/[\s-]/g, ""));
+const isValidLocalPhone = (value) =>
+  /^0?\d{10}$/.test(value.replace(/[\s-]/g, ""));
 
 const ErrorText = ({ message }) =>
   message ? (
@@ -30,7 +64,10 @@ const ErrorText = ({ message }) =>
   ) : null;
 
 const NigeriaFlag = () => (
-  <span className="flex h-3 w-[18px] overflow-hidden rounded-[2px]" aria-hidden="true">
+  <span
+    className="flex h-3 w-[18px] overflow-hidden rounded-[2px]"
+    aria-hidden="true"
+  >
     <span className="flex-1 bg-green-700" />
     <span className="flex-1 bg-white" />
     <span className="flex-1 bg-green-700" />
@@ -66,8 +103,7 @@ const PasswordInput = ({ label, value, onChange, error }) => {
 
 /**
  * Single-step sign-up form used by Event Organisers and Tour Guides.
- * No backend call yet: on successful validation it moves straight to the
- * role-specific OTP verification page.
+ * On success it moves to the role-specific OTP verification page.
  */
 const OrganizerGuideSignupForm = ({
   role,
@@ -76,6 +112,9 @@ const OrganizerGuideSignupForm = ({
   verificationPath,
 }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const userType = ROLE_TO_USER_TYPE[role] || USER_TYPES.EVENT_ORGANIZER;
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -90,15 +129,54 @@ const OrganizerGuideSignupForm = ({
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errors, setErrors] = useState({});
 
+  const registerMutation = useRegister();
+
+  const onRegisterSuccess = (data) => {
+    dispatch(
+      newNotification({
+        message: "Registration successful!",
+        extraMessage: "Kindly check your email for your verification code.",
+        type: "success",
+      }),
+    );
+    navigate(verificationPath, {
+      state: {
+        email: email.trim().toLowerCase(),
+        userId: data?.user_id || data?.id || data?.user?.id,
+        userType,
+      },
+    });
+  };
+
+  const onRegisterError = (error) => {
+    const serverErrors = {};
+    Object.entries(getApiFieldErrors(error)).forEach(([field, message]) => {
+      const formField = SERVER_FIELD_TO_FORM_FIELD[field];
+      if (formField && !serverErrors[formField])
+        serverErrors[formField] = message;
+    });
+    setErrors((prev) => ({ ...prev, ...serverErrors }));
+
+    dispatch(
+      newNotification({
+        message: "Registration failed",
+        extraMessage: getApiErrorMessage(error),
+        type: "error",
+      }),
+    );
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (registerMutation.isPending) return;
 
     const validationErrors = {};
-    if (!firstName.trim()) validationErrors.firstName = "First name is required";
+    if (!firstName.trim())
+      validationErrors.firstName = "First name is required";
     if (!lastName.trim()) validationErrors.lastName = "Last name is required";
     if (!email) {
       validationErrors.email = "Email is required";
-    } else if (!isValidEmail(email)) {
+    } else if (!isValidEmail(email.trim())) {
       validationErrors.email = "Invalid email format";
     }
     if (!phoneNum) {
@@ -109,7 +187,13 @@ const OrganizerGuideSignupForm = ({
     if (!selectedState || !selectedLGA) {
       validationErrors.location = "State and LGA are required";
     }
-    if (!profilePic) validationErrors.profilePic = "Please add a profile picture";
+    if (!profilePic) {
+      validationErrors.profilePic = "Please add a profile picture";
+    } else if (!ALLOWED_IMAGE_TYPES.has(profilePic.type)) {
+      validationErrors.profilePic = "Only JPG, PNG, or WebP images are allowed";
+    } else if (profilePic.size > MAX_AVATAR_BYTES) {
+      validationErrors.profilePic = "Profile picture must be 5MB or smaller";
+    }
     if (!password) {
       validationErrors.password = "Password is required";
     } else if (!isValidPassword(password)) {
@@ -125,8 +209,26 @@ const OrganizerGuideSignupForm = ({
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length !== 0) return;
 
-    // TODO: call the sign-up endpoint for this role once the backend is ready.
-    navigate(verificationPath, { state: { email } });
+    dispatch(toggleLoader(true));
+    registerMutation.mutate(
+      {
+        email,
+        user_type: userType,
+        first_name: firstName,
+        last_name: lastName,
+        phone_no: phoneNum,
+        state: selectedState,
+        lga: selectedLGA,
+        user_picture: profilePic,
+        password,
+        password2: confirmPassword,
+      },
+      {
+        onSuccess: onRegisterSuccess,
+        onError: onRegisterError,
+        onSettled: () => dispatch(toggleLoader(false)),
+      },
+    );
   };
 
   return (
@@ -179,7 +281,9 @@ const OrganizerGuideSignupForm = ({
               <div className="flex items-center px-3 bg-zinc-200">
                 <NigeriaFlag />
               </div>
-              <span className="flex items-center pl-3 text-zinc-400 text-base">+234</span>
+              <span className="flex items-center pl-3 text-zinc-400 text-base">
+                +234
+              </span>
               <input
                 type="tel"
                 inputMode="numeric"
@@ -271,9 +375,10 @@ const OrganizerGuideSignupForm = ({
           <div className={fieldClass}>
             <button
               type="submit"
-              className="w-full mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal"
+              disabled={registerMutation.isPending}
+              className="w-full mt-[1rem] px-4 py-3 bg-stone-900 rounded-[10px] text-white text-base font-medium font-['Poppins'] leading-normal disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {submitLabel}
+              {registerMutation.isPending ? "Creating Account..." : submitLabel}
             </button>
           </div>
         </form>
@@ -282,8 +387,8 @@ const OrganizerGuideSignupForm = ({
       <div className="flex items-center justify-center my-3 -mt-4">
         <p className="typo">
           Have an account?{" "}
-          <Link to="/signin" className="text-black font-bold underline">
-            Sign in
+          <Link to="/login" className="text-black font-bold underline">
+            Login
           </Link>
         </p>
       </div>

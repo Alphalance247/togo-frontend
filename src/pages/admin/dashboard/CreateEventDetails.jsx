@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { format } from "date-fns";
 import {
   Check,
@@ -25,9 +25,16 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useCreateEvent } from "@/hooks/useQuery/event-organizer/useCreateEvent";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { cn } from "@/lib/utils";
 import { newNotification } from "@/reducers/notificationReducer";
 import TimePicker from "./components/TimePicker";
+import {
+  clearCreateEventDraft,
+  getCreateEventDraft,
+  saveCreateEventDetails,
+} from "./event-organizers/createEventDraft";
 
 const GreenTicketIcon = () => (
   <svg
@@ -53,14 +60,35 @@ const GreenTicketIcon = () => (
 );
 
 const DAYS_OF_WEEK = [
-  { key: "Sunday", label: "S" },
-  { key: "Monday", label: "M" },
-  { key: "Tuesday", label: "T" },
-  { key: "Wednesday", label: "W" },
-  { key: "Thursday", label: "T" },
-  { key: "Friday", label: "F" },
-  { key: "Saturday", label: "S" },
+  { key: "sun", name: "Sunday", label: "S" },
+  { key: "mon", name: "Monday", label: "M" },
+  { key: "tue", name: "Tuesday", label: "T" },
+  { key: "wed", name: "Wednesday", label: "W" },
+  { key: "thu", name: "Thursday", label: "T" },
+  { key: "fri", name: "Friday", label: "F" },
+  { key: "sat", name: "Saturday", label: "S" },
 ];
+
+const normalizeInitialDays = (days) => {
+  if (!Array.isArray(days) || days.length === 0) {
+    return ["mon", "tue", "wed", "thu"];
+  }
+  return days.map((d) => String(d).slice(0, 3).toLowerCase());
+};
+
+const normalizeInitialTickets = (tickets) => {
+  if (!Array.isArray(tickets) || tickets.length === 0) {
+    return [
+      { name: "", price: "" },
+      { name: "", price: "" },
+    ];
+  }
+  return tickets.map((item) =>
+    typeof item === "string"
+      ? { name: item, price: "" }
+      : { name: item?.name || "", price: item?.price ?? "" }
+  );
+};
 
 const fieldInputClass =
   "h-14 px-4 py-2.5 rounded-[10px] border-zinc-400 bg-transparent text-base md:text-base text-black placeholder:text-stone-400 shadow-none focus-visible:ring-stone-900";
@@ -71,35 +99,88 @@ function CreateEventDetails() {
   const dispatch = useDispatch();
   const fileInputRef = useRef(null);
 
-  const stepOneData = location.state?.eventBasics || {};
   const editEvent = location.state?.editEvent || null;
+  const draftKey = editEvent?.id ? String(editEvent.id) : "new";
+  const draft = getCreateEventDraft(draftKey);
+  const stepOneData = location.state?.eventBasics || draft?.basics || null;
+  const savedDetails = location.state?.eventDetails || draft?.details || null;
+  const createEventMutation = useCreateEvent();
 
   const [venueAddress, setVenueAddress] = useState(
-    editEvent?.venueAddress || ""
+    savedDetails?.venueAddress ?? editEvent?.venueAddress ?? ""
   );
-  const [bannerPreview, setBannerPreview] = useState(editEvent?.image || null);
-  const [bannerFile, setBannerFile] = useState(null);
+  const [description, setDescription] = useState(
+    savedDetails?.description ?? editEvent?.description ?? ""
+  );
+  const [bannerPreview, setBannerPreview] = useState(
+    savedDetails?.bannerPreview ?? editEvent?.image ?? null
+  );
+  const [bannerFile, setBannerFile] = useState(savedDetails?.bannerFile ?? null);
   const [eventDate, setEventDate] = useState(() =>
-    editEvent ? new Date(2025, 11, 29) : undefined
+    savedDetails?.eventDate !== undefined
+      ? savedDetails.eventDate
+      : editEvent
+        ? new Date(2025, 11, 29)
+        : undefined
   );
-  const [eventTime, setEventTime] = useState(editEvent?.eventTime || "");
-  const [ticketOptions, setTicketOptions] = useState(
-    editEvent?.ticketOptions?.length ? editEvent.ticketOptions : ["", ""]
+  const [eventTime, setEventTime] = useState(
+    savedDetails?.eventTime ?? editEvent?.eventTime ?? ""
   );
-  const [selectedDays, setSelectedDays] = useState(
-    editEvent?.selectedDays?.length
-      ? editEvent.selectedDays
-      : ["Monday", "Tuesday", "Wednesday", "Thursday"]
+  const [ticketOptions, setTicketOptions] = useState(() =>
+    Array.isArray(savedDetails?.ticketOptions) &&
+    savedDetails.ticketOptions.length > 0
+      ? savedDetails.ticketOptions
+      : normalizeInitialTickets(editEvent?.ticketOptions)
+  );
+  const [selectedDays, setSelectedDays] = useState(() =>
+    Array.isArray(savedDetails?.selectedDays)
+      ? savedDetails.selectedDays
+      : normalizeInitialDays(editEvent?.selectedDays)
   );
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [copied, setCopied] = useState(false);
   const [eventLink, setEventLink] = useState("");
+  const [createdEventResponse, setCreatedEventResponse] = useState(null);
+
+  useEffect(() => {
+    saveCreateEventDetails(draftKey, {
+      venueAddress,
+      description,
+      bannerPreview,
+      bannerFile,
+      eventDate,
+      eventTime,
+      ticketOptions,
+      selectedDays,
+    });
+  }, [
+    draftKey,
+    venueAddress,
+    description,
+    bannerPreview,
+    bannerFile,
+    eventDate,
+    eventTime,
+    ticketOptions,
+    selectedDays,
+  ]);
+
+  const validTickets = ticketOptions.filter(
+    (t) => t.name.trim() !== "" && String(t.price).trim() !== "" && Number(t.price) >= 0
+  );
+  const hasIncompleteTicketRow = ticketOptions.some(
+    (t) =>
+      (t.name.trim() !== "" && String(t.price).trim() === "") ||
+      (t.name.trim() === "" && String(t.price).trim() !== "")
+  );
 
   const isFormComplete =
     venueAddress.trim() !== "" &&
+    description.trim() !== "" &&
     Boolean(eventDate) &&
     eventTime !== "" &&
-    ticketOptions.some((t) => t.trim() !== "") &&
+    validTickets.length > 0 &&
+    !hasIncompleteTicketRow &&
     selectedDays.length > 0;
 
   const handleBannerChange = (event) => {
@@ -109,14 +190,16 @@ function CreateEventDetails() {
     setBannerPreview(URL.createObjectURL(file));
   };
 
-  const handleTicketChange = (index, value) => {
+  const handleTicketFieldChange = (index, field, value) => {
     setTicketOptions((prev) =>
-      prev.map((item, idx) => (idx === index ? value : item))
+      prev.map((item, idx) =>
+        idx === index ? { ...item, [field]: value } : item
+      )
     );
   };
 
   const handleAddTicketOption = () => {
-    setTicketOptions((prev) => [...prev, ""]);
+    setTicketOptions((prev) => [...prev, { name: "", price: "" }]);
   };
 
   const handleRemoveTicketOption = (index) => {
@@ -134,23 +217,52 @@ function CreateEventDetails() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (!isFormComplete) {
+    if (createEventMutation.isPending) return;
+
+    if (!stepOneData && !editEvent) {
       dispatch(
         newNotification({
-          message: "Form Incomplete",
+          message: "Missing Step 1 details",
+          extraMessage: "Please complete the basic event details first.",
+          type: "error",
+        })
+      );
+      navigate("/admin/dashboard/event-organizers/create");
+      return;
+    }
+
+    if (hasIncompleteTicketRow) {
+      dispatch(
+        newNotification({
+          message: "Incomplete Ticket Option",
           extraMessage:
-            "Please fill in venue address, date, time, ticket option, and event days.",
+            "Each ticket option must include both a ticket name and a price.",
           type: "error",
         })
       );
       return;
     }
 
+    if (!isFormComplete) {
+      dispatch(
+        newNotification({
+          message: "Form Incomplete",
+          extraMessage:
+            "Please fill in venue address, description, date, time, at least one ticket option with price, and event days.",
+          type: "error",
+        })
+      );
+      return;
+    }
+
+    const formattedDate = format(eventDate, "yyyy-MM-dd");
+
     if (editEvent) {
+      clearCreateEventDraft();
       dispatch(
         newNotification({
           message: "Event updated!",
-          extraMessage: `${stepOneData.eventName || editEvent.title} has been updated.`,
+          extraMessage: `${stepOneData?.eventName || editEvent.title} has been updated.`,
           type: "success",
         })
       );
@@ -160,9 +272,10 @@ function CreateEventDetails() {
             id: editEvent.id,
             ...stepOneData,
             venueAddress,
-            eventDate: eventDate ? format(eventDate, "yyyy-MM-dd") : null,
+            description,
+            eventDate: formattedDate,
             eventTime,
-            ticketOptions: ticketOptions.filter((t) => t.trim() !== ""),
+            ticketOptions: validTickets,
             selectedDays,
           },
         },
@@ -170,16 +283,51 @@ function CreateEventDetails() {
       return;
     }
 
-    const slug = (stepOneData.eventName || "togo-event")
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-    const generatedLink = `${window.location.origin}/register-events?event=${slug || "event"}`;
+    createEventMutation.mutate(
+      {
+        name: stepOneData.eventName,
+        category: stepOneData.category,
+        email: stepOneData.email,
+        phone_no: stepOneData.phoneNumber,
+        location: stepOneData.location,
+        venue_address: venueAddress,
+        estimated_attendees: stepOneData.estimatedAttendees,
+        event_date: formattedDate,
+        event_time: eventTime,
+        event_days: selectedDays,
+        description,
+        banner: bannerFile,
+        ticket_options: validTickets,
+      },
+      {
+        onSuccess: (data) => {
+          clearCreateEventDraft();
+          const slug = (data?.slug || data?.id || stepOneData.eventName || "togo-event")
+            .toString()
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9-]+/g, "-")
+            .replace(/^-|-$/g, "");
+          const generatedLink =
+            data?.share_url ||
+            `${window.location.origin}/register-events?event=${slug || "event"}`;
 
-    setEventLink(generatedLink);
-    setCopied(false);
-    setShowSuccessModal(true);
+          setCreatedEventResponse(data);
+          setEventLink(generatedLink);
+          setCopied(false);
+          setShowSuccessModal(true);
+        },
+        onError: (error) => {
+          dispatch(
+            newNotification({
+              message: "Could not create event",
+              extraMessage: getApiErrorMessage(error),
+              type: "error",
+            })
+          );
+        },
+      }
+    );
   };
 
   const handleCopyEventLink = async () => {
@@ -209,20 +357,13 @@ function CreateEventDetails() {
     if (!open) {
       navigate("/admin/dashboard/event-organizers", {
         state: {
-          createdEvent: {
-            ...stepOneData,
-            venueAddress,
-            bannerFileName: bannerFile?.name || null,
-            eventDate: eventDate ? format(eventDate, "yyyy-MM-dd") : null,
-            eventTime,
-            ticketOptions: ticketOptions.filter((t) => t.trim() !== ""),
-            selectedDays,
-            eventLink,
-          },
+          createdEvent: createdEventResponse,
         },
       });
     }
   };
+
+  const isSubmitting = createEventMutation.isPending;
 
   return (
     <div className="min-h-dvh bg-white flex flex-col">
@@ -231,11 +372,26 @@ function CreateEventDetails() {
         <header className="flex items-center gap-4">
           <button
             type="button"
-            onClick={() =>
+            onClick={() => {
+              const currentDetails = {
+                venueAddress,
+                description,
+                bannerPreview,
+                bannerFile,
+                eventDate,
+                eventTime,
+                ticketOptions,
+                selectedDays,
+              };
+              saveCreateEventDetails(draftKey, currentDetails);
               navigate("/admin/dashboard/event-organizers/create", {
-                state: editEvent ? { editEvent } : undefined,
-              })
-            }
+                state: {
+                  eventBasics: stepOneData,
+                  eventDetails: currentDetails,
+                  editEvent,
+                },
+              });
+            }}
             aria-label="Back to previous step"
             className="w-10 h-10 rounded-[10px] border border-zinc-400 bg-white flex items-center justify-center hover:bg-gray-50 active:scale-95 transition"
           >
@@ -262,10 +418,30 @@ function CreateEventDetails() {
             <Input
               id="venueAddress"
               type="text"
+              disabled={isSubmitting}
               value={venueAddress}
               onChange={(e) => setVenueAddress(e.target.value)}
-              placeholder="Enter venue address"
+              placeholder="Landmark, Lekki Phase 1, Lagos, Nigeria"
               className={fieldInputClass}
+            />
+          </div>
+
+          {/* Description */}
+          <div className="flex flex-col gap-1.5">
+            <Label
+              htmlFor="eventDescription"
+              className="text-black text-base font-medium font-poppins"
+            >
+              Description
+            </Label>
+            <textarea
+              id="eventDescription"
+              rows={3}
+              disabled={isSubmitting}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="A conference for technology founders and investors."
+              className="w-full px-4 py-3 rounded-[10px] border border-zinc-400 bg-transparent text-base text-black placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-900 resize-none disabled:opacity-50"
             />
           </div>
 
@@ -281,14 +457,16 @@ function CreateEventDetails() {
               ref={fileInputRef}
               id="eventBannerInput"
               type="file"
-              accept="image/*"
+              disabled={isSubmitting}
+              accept="image/jpeg,image/png,image/webp"
               onChange={handleBannerChange}
               className="sr-only"
             />
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() => fileInputRef.current?.click()}
-              className="relative w-full h-48 rounded-[10px] border border-zinc-400 bg-neutral-100/50 overflow-hidden flex flex-col items-center justify-center gap-3 hover:bg-neutral-100 transition"
+              className="relative w-full h-48 rounded-[10px] border border-zinc-400 bg-neutral-100/50 overflow-hidden flex flex-col items-center justify-center gap-3 hover:bg-neutral-100 transition disabled:opacity-50"
             >
               {bannerPreview ? (
                 <>
@@ -319,7 +497,7 @@ function CreateEventDetails() {
             </button>
           </div>
 
-          {/* Date & Time Duration */}
+          {/* Event Date & Time */}
           <div className="flex flex-col gap-1.5">
             <span className="text-black text-base font-medium font-poppins">
               Date &amp; Time Duration
@@ -329,9 +507,10 @@ function CreateEventDetails() {
                 <PopoverTrigger asChild>
                   <button
                     type="button"
+                    disabled={isSubmitting}
                     aria-label="Select event date"
                     className={cn(
-                      "w-full h-14 px-4 py-2.5 rounded-[10px] border border-zinc-400 bg-transparent flex items-center justify-between text-base font-normal transition focus:outline-none focus:ring-1 focus:ring-stone-900",
+                      "w-full h-14 px-4 py-2.5 rounded-[10px] border border-zinc-400 bg-transparent flex items-center justify-between text-base font-normal transition focus:outline-none focus:ring-1 focus:ring-stone-900 disabled:opacity-50",
                       eventDate ? "text-black" : "text-stone-400"
                     )}
                   >
@@ -354,43 +533,76 @@ function CreateEventDetails() {
               <TimePicker
                 time={eventTime}
                 setTime={setEventTime}
-                placeholder="12:00 PM"
+                isLoading={isSubmitting}
+                placeholder="10:00 AM"
                 className="w-full h-14 px-4 py-2.5 rounded-[10px] border-zinc-400 bg-transparent text-base font-normal shadow-none text-black data-[placeholder]:text-stone-400"
               />
             </div>
           </div>
 
-          {/* Ticket Options */}
+          {/* Ticket Options (Name + Price) */}
           <div className="flex flex-col gap-2.5">
-            <span className="text-black text-base font-medium font-poppins">
-              Ticket options
-            </span>
+            <div className="flex items-center justify-between">
+              <span className="text-black text-base font-medium font-poppins">
+                Ticket options
+              </span>
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={handleAddTicketOption}
+                className="inline-flex items-center gap-1 text-xs font-medium text-stone-900 hover:underline disabled:opacity-50"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Add option
+              </button>
+            </div>
             <div className="flex flex-col gap-3">
               {ticketOptions.map((ticket, index) => (
-                <div key={index} className="flex items-center gap-3">
+                <div key={index} className="flex items-center gap-2">
                   <Input
                     type="text"
-                    value={ticket}
-                    onChange={(e) => handleTicketChange(index, e.target.value)}
-                    placeholder="Enter ticket name"
-                    aria-label={`Ticket option ${index + 1}`}
-                    className={cn(fieldInputClass, "flex-1")}
+                    disabled={isSubmitting}
+                    value={ticket.name}
+                    onChange={(e) =>
+                      handleTicketFieldChange(index, "name", e.target.value)
+                    }
+                    placeholder={
+                      index === 0 ? "General Admission" : index === 1 ? "VIP" : "Ticket name"
+                    }
+                    aria-label={`Ticket option ${index + 1} name`}
+                    className={cn(fieldInputClass, "flex-1 min-w-0 px-3")}
                   />
-                  {index > 1 ? (
+                  <Input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    inputMode="decimal"
+                    disabled={isSubmitting}
+                    value={ticket.price}
+                    onChange={(e) =>
+                      handleTicketFieldChange(index, "price", e.target.value)
+                    }
+                    placeholder="Price (₦)"
+                    aria-label={`Ticket option ${index + 1} price`}
+                    className={cn(fieldInputClass, "w-28 shrink-0 px-3")}
+                  />
+                  {ticketOptions.length > 1 && index > 0 ? (
                     <button
                       type="button"
+                      disabled={isSubmitting}
                       onClick={() => handleRemoveTicketOption(index)}
                       aria-label={`Remove ticket option ${index + 1}`}
-                      className="w-8 h-8 shrink-0 rounded-full bg-zinc-100 flex items-center justify-center hover:bg-zinc-200 transition"
+                      className="w-8 h-8 shrink-0 rounded-full bg-zinc-100 flex items-center justify-center hover:bg-zinc-200 transition disabled:opacity-50"
                     >
                       <X className="w-4 h-4 text-zinc-800" />
                     </button>
                   ) : (
                     <button
                       type="button"
+                      disabled={isSubmitting}
                       onClick={handleAddTicketOption}
                       aria-label="Add ticket option"
-                      className="w-8 h-8 shrink-0 rounded-full bg-zinc-100 flex items-center justify-center hover:bg-zinc-200 transition"
+                      className="w-8 h-8 shrink-0 rounded-full bg-zinc-100 flex items-center justify-center hover:bg-zinc-200 transition disabled:opacity-50"
                     >
                       <Plus className="w-4 h-4 text-zinc-800" />
                     </button>
@@ -412,11 +624,12 @@ function CreateEventDetails() {
                   <button
                     key={day.key}
                     type="button"
+                    disabled={isSubmitting}
                     onClick={() => toggleDay(day.key)}
-                    aria-label={day.key}
+                    aria-label={day.name}
                     aria-pressed={isSelected}
                     className={cn(
-                      "h-12 rounded-[5px] text-base font-medium transition-colors flex items-center justify-center",
+                      "h-12 rounded-[5px] text-base font-medium transition-colors flex items-center justify-center disabled:opacity-50",
                       isSelected
                         ? "bg-black text-white"
                         : "bg-zinc-100 text-zinc-800 hover:bg-zinc-200"
@@ -432,14 +645,15 @@ function CreateEventDetails() {
           <div className="pt-4 mt-auto">
             <button
               type="submit"
+              disabled={isSubmitting}
               className={cn(
-                "w-full h-14 px-4 rounded-[30px] text-white text-lg font-bold transition-colors",
+                "w-full h-14 px-4 rounded-[30px] text-white text-lg font-bold transition-colors disabled:opacity-60 disabled:cursor-not-allowed",
                 isFormComplete
                   ? "bg-stone-900 hover:bg-stone-800"
                   : "bg-gray-400 hover:bg-gray-500"
               )}
             >
-              Save and Continue
+              {isSubmitting ? "Creating Event..." : "Save and Continue"}
             </button>
           </div>
         </form>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
@@ -15,13 +15,26 @@ import { newNotification } from "@/reducers/notificationReducer";
 import { cn } from "@/lib/utils";
 import { BottomNavBar } from "./components/common";
 import { EVENT_ORGANIZER_NAV_ITEMS } from "./event-organizers/navItems";
+import {
+  clearCreateEventDraft,
+  getCreateEventDraft,
+  saveCreateEventBasics,
+} from "./event-organizers/createEventDraft";
+
+const EVENT_CATEGORIES = [
+  { value: "conference", label: "Conference" },
+  { value: "concerts", label: "Concerts" },
+  { value: "workshop", label: "Workshop" },
+  { value: "webinars", label: "Webinars" },
+];
 
 const DUMMY_LOCATIONS = [
-  "Landmark, Lekki Phase 1, Lagos, Nigeria",
-  "Tafawa Balewa Square (TBS), Lagos, Nigeria",
-  "Eko Convention Centre, Victoria Island, Lagos",
-  "Muri Okunola Park, Victoria Island, Lagos",
-  "Eagles Square, Central Business District, Abuja",
+  "Ikeja, Lagos",
+  "Lekki Phase 1, Lagos",
+  "Victoria Island, Lagos",
+  "Lagos Island, Lagos",
+  "Central Business District, Abuja",
+  "Wuse II, Abuja",
 ];
 
 const ATTENDEE_RANGES = [
@@ -41,17 +54,32 @@ function CreateEvent() {
   const dispatch = useDispatch();
 
   const editEvent = location.state?.editEvent || null;
+  const draftKey = editEvent?.id ? String(editEvent.id) : "new";
+  const draft = getCreateEventDraft(draftKey);
+  const savedBasics = location.state?.eventBasics || draft?.basics || null;
+  const savedDetails = location.state?.eventDetails || draft?.details || null;
 
   const [formData, setFormData] = useState({
-    eventName: editEvent?.title || "",
-    email: editEvent?.email || "",
-    phoneNumber: editEvent?.phoneNumber || "",
-    location: editEvent?.fullLocation || "",
-    estimatedAttendees: editEvent?.estimatedAttendees || "",
+    eventName: savedBasics?.eventName ?? editEvent?.title ?? "",
+    category: savedBasics?.category ?? editEvent?.category?.toLowerCase() ?? "",
+    email: savedBasics?.email ?? editEvent?.email ?? "",
+    phoneNumber: savedBasics?.phoneNumber ?? editEvent?.phoneNumber ?? "",
+    location:
+      savedBasics?.location ??
+      editEvent?.location ??
+      editEvent?.fullLocation ??
+      "",
+    estimatedAttendees:
+      savedBasics?.estimatedAttendees ?? editEvent?.estimatedAttendees ?? "",
   });
+
+  useEffect(() => {
+    saveCreateEventBasics(draftKey, formData);
+  }, [draftKey, formData]);
 
   const isFormComplete =
     formData.eventName.trim() !== "" &&
+    formData.category !== "" &&
     formData.email.trim() !== "" &&
     formData.phoneNumber.trim() !== "" &&
     formData.location !== "" &&
@@ -69,20 +97,15 @@ function CreateEvent() {
           message: "Form Incomplete",
           extraMessage: "Please complete all event details before continuing.",
           type: "error",
-        })
+        }),
       );
       return;
     }
 
-    dispatch(
-      newNotification({
-        message: "Event details saved!",
-        extraMessage: `${formData.eventName} is ready for the next step.`,
-        type: "success",
-      })
-    );
+    // All inputs are submitted together in a single POST /v1/organiser/events/ call at Step 2.
+    saveCreateEventBasics(draftKey, formData);
     navigate("/admin/dashboard/event-organizers/create/details", {
-      state: { eventBasics: formData, editEvent },
+      state: { eventBasics: formData, eventDetails: savedDetails, editEvent },
     });
   };
 
@@ -93,13 +116,14 @@ function CreateEvent() {
         <header className="flex items-center gap-4">
           <button
             type="button"
-            onClick={() =>
+            onClick={() => {
+              clearCreateEventDraft();
               navigate(
                 editEvent
                   ? "/admin/dashboard/event-organizers/events"
-                  : "/admin/dashboard/event-organizers"
-              )
-            }
+                  : "/admin/dashboard/event-organizers",
+              );
+            }}
             aria-label="Back"
             className="w-10 h-10 rounded-[10px] border border-zinc-400 bg-white flex items-center justify-center hover:bg-gray-50 active:scale-95 transition"
           >
@@ -110,7 +134,7 @@ function CreateEvent() {
           </h1>
         </header>
 
-        {/* Create Event Form */}
+        {/* Create Event Form — Step 1 */}
         <form
           onSubmit={handleSubmit}
           noValidate
@@ -128,9 +152,41 @@ function CreateEvent() {
               type="text"
               value={formData.eventName}
               onChange={handleFieldChange("eventName")}
-              placeholder="Enter Event name"
+              placeholder="Tech Innovators Conference"
               className={fieldInputClass}
             />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label
+              htmlFor="eventCategory"
+              className="text-black text-base font-medium font-poppins"
+            >
+              Category
+            </Label>
+            <Select
+              value={formData.category}
+              onValueChange={(value) =>
+                setFormData((prev) => ({ ...prev, category: value }))
+              }
+            >
+              <SelectTrigger
+                id="eventCategory"
+                className={cn(
+                  fieldInputClass,
+                  "data-[placeholder]:text-stone-400",
+                )}
+              >
+                <SelectValue placeholder="Select category" />
+              </SelectTrigger>
+              <SelectContent>
+                {EVENT_CATEGORIES.map((cat) => (
+                  <SelectItem key={cat.value} value={cat.value}>
+                    {cat.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -145,7 +201,7 @@ function CreateEvent() {
               type="email"
               value={formData.email}
               onChange={handleFieldChange("email")}
-              placeholder="Enter Email"
+              placeholder="organiser@example.com"
               className={fieldInputClass}
             />
           </div>
@@ -162,7 +218,7 @@ function CreateEvent() {
               type="tel"
               value={formData.phoneNumber}
               onChange={handleFieldChange("phoneNumber")}
-              placeholder="09067 767 0988"
+              placeholder="+2349067767098"
               className={fieldInputClass}
             />
           </div>
@@ -184,10 +240,10 @@ function CreateEvent() {
                 id="eventLocation"
                 className={cn(
                   fieldInputClass,
-                  "data-[placeholder]:text-stone-400"
+                  "data-[placeholder]:text-stone-400",
                 )}
               >
-                <SelectValue placeholder="Landmark, Lekki Phase 1, Lagos, Nigeria" />
+                <SelectValue placeholder="Ikeja, Lagos" />
               </SelectTrigger>
               <SelectContent>
                 {DUMMY_LOCATIONS.map((loc) => (
@@ -216,7 +272,7 @@ function CreateEvent() {
                 id="estimatedAttendees"
                 className={cn(
                   fieldInputClass,
-                  "data-[placeholder]:text-stone-400"
+                  "data-[placeholder]:text-stone-400",
                 )}
               >
                 <SelectValue placeholder="2,500" />
@@ -238,7 +294,7 @@ function CreateEvent() {
                 "w-full h-14 px-4 rounded-[30px] text-white text-lg font-bold transition-colors",
                 isFormComplete
                   ? "bg-stone-900 hover:bg-stone-800"
-                  : "bg-gray-400 hover:bg-gray-500"
+                  : "bg-gray-400 hover:bg-gray-500",
               )}
             >
               Save and Continue
@@ -253,4 +309,3 @@ function CreateEvent() {
 }
 
 export default CreateEvent;
-

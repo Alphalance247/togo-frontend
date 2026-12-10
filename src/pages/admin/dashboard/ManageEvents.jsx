@@ -1,8 +1,14 @@
-import { useEffect, useState } from "react";
-import { Check, ChevronLeft, Link2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { format, isValid } from "date-fns";
+import { CalendarPlus, Check, ChevronLeft, Link2 } from "lucide-react";
 import { useDispatch } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
-import { AboutHero, TourHero } from "@assets";
+import { useNavigate } from "react-router-dom";
+import { AboutHero } from "@assets";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
+import { useEvents } from "@/hooks/useQuery/event-organizer/useEvents";
+import { getApiErrorMessage } from "@/lib/api-error";
+import { EventListSkeleton } from "./event-organizers/components/EventCardSkeleton";
 import {
   Dialog,
   DialogContent,
@@ -16,139 +22,105 @@ import {
   EVENT_ORGANIZER_NAV_ITEMS,
 } from "./event-organizers/navItems";
 
-const INITIAL_EVENT_GROUPS = [
-  {
-    id: "oct-nov-2025",
-    label: "Oct - Nov 2025",
-    events: [
-      {
-        id: "manage-evt-1",
-        category: "Conference",
-        title: "Wizkid Lagos Concert",
-        date: "Dec 29th, 2025",
-        venue: "TBS",
-        location: "Lagos, Nigeria",
-        fullLocation: "Tafawa Balewa Square (TBS), Lagos, Nigeria",
-        email: "events@stakesevents.com",
-        phoneNumber: "09067 767 0988",
-        estimatedAttendees: "2500",
-        venueAddress: "Tafawa Balewa Square, Lagos Island",
-        eventTime: "18:00",
-        ticketOptions: ["Regular", "VIP"],
-        selectedDays: ["Monday", "Tuesday", "Wednesday", "Thursday"],
-        slug: "wizkid-lagos-concert-oct-1",
-        image: AboutHero,
-        backdropClass: "from-[#2d2116] via-[#4a3723] to-[#1a1410]",
-      },
-      {
-        id: "manage-evt-2",
-        category: "Conference",
-        title: "Wizkid Lagos Concert",
-        date: "Dec 29th, 2025",
-        venue: "TBS",
-        location: "Lagos, Nigeria",
-        fullLocation: "Landmark, Lekki Phase 1, Lagos, Nigeria",
-        email: "events@stakesevents.com",
-        phoneNumber: "09067 767 0988",
-        estimatedAttendees: "5000",
-        venueAddress: "Landmark Centre, Lekki Phase 1",
-        eventTime: "19:00",
-        ticketOptions: ["General Admission", "Table"],
-        selectedDays: ["Friday", "Saturday"],
-        slug: "wizkid-lagos-concert-oct-2",
-        image: AboutHero,
-        backdropClass: "from-[#2d2116] via-[#4a3723] to-[#1a1410]",
-      },
-    ],
-  },
-  {
-    id: "nov-dec-2025",
-    label: "Nov - Dec 2025",
-    events: [
-      {
-        id: "manage-evt-3",
-        category: "Conference",
-        title: "Wizkid Lagos Concert",
-        date: "Dec 29th, 2025",
-        venue: "TBS",
-        location: "Lagos, Nigeria",
-        fullLocation: "Eko Convention Centre, Victoria Island, Lagos",
-        email: "events@stakesevents.com",
-        phoneNumber: "09067 767 0988",
-        estimatedAttendees: "2500",
-        venueAddress: "Eko Hotel & Suites, Victoria Island",
-        eventTime: "20:00",
-        ticketOptions: ["Standard", "VVIP"],
-        selectedDays: ["Saturday", "Sunday"],
-        slug: "wizkid-lagos-concert-nov-1",
-        image: TourHero,
-        backdropClass: "from-[#120b2e] via-[#2c1250] to-[#0b1f3a]",
-      },
-      {
-        id: "manage-evt-4",
-        category: "Conference",
-        title: "Wizkid Lagos Concert",
-        date: "Dec 29th, 2025",
-        venue: "TBS",
-        location: "Lagos, Nigeria",
-        fullLocation: "Muri Okunola Park, Victoria Island, Lagos",
-        email: "events@stakesevents.com",
-        phoneNumber: "09067 767 0988",
-        estimatedAttendees: "1000",
-        venueAddress: "Muri Okunola Park, Victoria Island",
-        eventTime: "16:00",
-        ticketOptions: ["Early Bird", "Regular"],
-        selectedDays: ["Monday", "Wednesday", "Friday"],
-        slug: "wizkid-lagos-concert-nov-2",
-        image: AboutHero,
-        backdropClass: "from-[#2d2116] via-[#4a3723] to-[#1a1410]",
-      },
-    ],
-  },
-];
+// Dummy content for anything the API does not return.
+const PLACEHOLDER = {
+  image: AboutHero,
+  backdropClass: "from-[#2d2116] via-[#4a3723] to-[#1a1410]",
+  category: "Event",
+  date: "Date to be announced",
+  venue: "Venue to be announced",
+  location: "Location to be announced",
+};
+
+const DAY_NAMES = {
+  sun: "Sunday",
+  mon: "Monday",
+  tue: "Tuesday",
+  wed: "Wednesday",
+  thu: "Thursday",
+  fri: "Friday",
+  sat: "Saturday",
+};
+
+const toDate = (value) => {
+  const date = value ? new Date(value) : null;
+  return date && isValid(date) ? date : null;
+};
+
+/** Map an API event to the shape this page (and the edit form) uses. */
+const toEventCard = (event) => {
+  const startsAt = toDate(event.starts_at);
+  return {
+    id: event.id,
+    category: event.category || PLACEHOLDER.category,
+    title: event.name,
+    date: startsAt ? format(startsAt, "MMM do, yyyy") : PLACEHOLDER.date,
+    venue: event.venue_address || PLACEHOLDER.venue,
+    location: event.location || PLACEHOLDER.location,
+    image: event.banner || PLACEHOLDER.image,
+    backdropClass: PLACEHOLDER.backdropClass,
+    startsAt,
+    // Fields used by the edit form (CreateEvent / CreateEventDetails)
+    fullLocation: event.location || "",
+    email: event.email || "",
+    phoneNumber: event.phone_no || "",
+    estimatedAttendees:
+      event.estimated_attendees != null ? String(event.estimated_attendees) : "",
+    venueAddress: event.venue_address || "",
+    eventTime: startsAt ? format(startsAt, "HH:mm") : "",
+    ticketOptions: (event.ticket_options || []).map((ticket) => ticket.name),
+    selectedDays: (event.event_days || [])
+      .map((day) => DAY_NAMES[day])
+      .filter(Boolean),
+  };
+};
+
+/** Group events by the month they start in, soonest first. */
+const groupByMonth = (cards) => {
+  const groups = new Map();
+  [...cards]
+    .sort((a, b) => (a.startsAt?.getTime() ?? Infinity) - (b.startsAt?.getTime() ?? Infinity))
+    .forEach((card) => {
+      const id = card.startsAt ? format(card.startsAt, "yyyy-MM") : "no-date";
+      const label = card.startsAt
+        ? format(card.startsAt, "MMM yyyy")
+        : PLACEHOLDER.date;
+      if (!groups.has(id)) groups.set(id, { id, label, events: [] });
+      groups.get(id).events.push(card);
+    });
+  return [...groups.values()];
+};
 
 function ManageEvents() {
   const navigate = useNavigate();
-  const location = useLocation();
   const dispatch = useDispatch();
 
-  const [eventGroups, setEventGroups] = useState(INITIAL_EVENT_GROUPS);
+  const {
+    data: events = [],
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useEvents();
   const [copiedId, setCopiedId] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);
+  // TODO: replace with the delete endpoint — for now it only hides the
+  // event on this screen (it comes back after a reload).
+  const [hiddenIds, setHiddenIds] = useState([]);
 
-  useEffect(() => {
-    const updatedEvent = location.state?.updatedEvent;
-    if (!updatedEvent?.id) return;
-
-    setEventGroups((prev) =>
-      prev.map((group) => ({
-        ...group,
-        events: group.events.map((item) =>
-          item.id === updatedEvent.id
-            ? {
-                ...item,
-                title: updatedEvent.eventName || item.title,
-                fullLocation: updatedEvent.location || item.fullLocation,
-                location: updatedEvent.location || item.location,
-                venue: updatedEvent.venueAddress || item.venue,
-                venueAddress: updatedEvent.venueAddress || item.venueAddress,
-                email: updatedEvent.email || item.email,
-                phoneNumber: updatedEvent.phoneNumber || item.phoneNumber,
-                estimatedAttendees:
-                  updatedEvent.estimatedAttendees || item.estimatedAttendees,
-                eventTime: updatedEvent.eventTime || item.eventTime,
-                ticketOptions: updatedEvent.ticketOptions || item.ticketOptions,
-                selectedDays: updatedEvent.selectedDays || item.selectedDays,
-              }
-            : item
-        ),
-      }))
-    );
-  }, [location.state]);
+  const eventGroups = useMemo(
+    () =>
+      groupByMonth(
+        events.filter((event) => !hiddenIds.includes(event.id)).map(toEventCard)
+      ),
+    [events, hiddenIds]
+  );
 
   const handleCopyLink = async (e, eventItem) => {
     e.stopPropagation();
-    const link = `${window.location.origin}/register-events?event=${eventItem.slug}`;
+    // The API has no slug / public link yet, so the event id is used.
+    const link = `${window.location.origin}/register-events?event=${eventItem.id}`;
     try {
       await navigator.clipboard.writeText(link);
       setCopiedId(eventItem.id);
@@ -186,14 +158,7 @@ function ManageEvents() {
     if (!selectedEvent) return;
     const target = selectedEvent;
 
-    setEventGroups((prev) =>
-      prev
-        .map((group) => ({
-          ...group,
-          events: group.events.filter((item) => item.id !== target.id),
-        }))
-        .filter((group) => group.events.length > 0)
-    );
+    setHiddenIds((prev) => [...prev, target.id]);
     setSelectedEvent(null);
 
     dispatch(
@@ -224,10 +189,30 @@ function ManageEvents() {
         </header>
 
         {/* Grouped Event Lists */}
-        {eventGroups.length === 0 ? (
-          <p className="py-16 text-center text-neutral-500 text-sm font-poppins">
-            No events available. Create a new event to get started.
-          </p>
+        {isLoading ? (
+          <EventListSkeleton />
+        ) : isError ? (
+          <ErrorState
+            title="Couldn't load your events"
+            description={getApiErrorMessage(error)}
+            onRetry={refetch}
+            isRetrying={isFetching}
+          />
+        ) : eventGroups.length === 0 ? (
+          <EmptyState
+            icon={CalendarPlus}
+            title="No events yet"
+            description="Create your first event and it will show up here."
+            action={
+              <button
+                type="button"
+                onClick={() => navigate(`${EVENT_ORGANIZER_BASE_PATH}/create`)}
+                className="h-11 px-6 rounded-[30px] bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition-colors"
+              >
+                Create event
+              </button>
+            }
+          />
         ) : (
           <div className="mt-7 flex flex-col gap-7">
             {eventGroups.map((group) => (
@@ -272,7 +257,7 @@ function ManageEvents() {
 
                         <div className="relative z-10 h-full p-4 flex flex-col justify-between">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="px-3 py-1 bg-[#9E933B]/90 backdrop-blur-xs rounded-2xl text-white text-xs font-medium font-poppins">
+                            <span className="capitalize px-3 py-1 bg-[#9E933B]/90 backdrop-blur-xs rounded-2xl text-white text-xs font-medium font-poppins">
                               {eventItem.category}
                             </span>
 

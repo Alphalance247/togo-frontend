@@ -1,18 +1,50 @@
+import dayjs from "dayjs";
 import { Calendar, ChevronLeft, Clock, MapPin, MoreVertical } from "lucide-react";
 import { useDispatch } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { newNotification } from "@/reducers/notificationReducer";
 import { EVENT_ORGANIZER_BASE_PATH } from "./event-organizers/navItems";
 import { ALL_EVENT_TICKETS } from "./event-organizers/ticketsData";
 
 function EventTicketDetails() {
   const { ticketId } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const ticket =
+  const apiTicket = location.state?.ticket || null;
+  const fallbackTicket =
     ALL_EVENT_TICKETS.find((item) => item.id === ticketId) ||
     ALL_EVENT_TICKETS[1];
+
+  const startsAt = apiTicket?.event_starts_at
+    ? dayjs(apiTicket.event_starts_at)
+    : null;
+
+  const ticket = apiTicket
+    ? {
+        id: apiTicket.id,
+        shortTitle: apiTicket.event_name || "Event Ticket",
+        title: apiTicket.event_name || "Untitled Event",
+        location: apiTicket.event_location || "Location TBA",
+        timeRange:
+          startsAt && startsAt.isValid() ? startsAt.format("h:mm A") : "Time TBA",
+        fullDate:
+          startsAt && startsAt.isValid()
+            ? startsAt.format("dddd MMM D YYYY")
+            : "Date TBA",
+        about: [
+          apiTicket.ticket_option && `Ticket Option: ${apiTicket.ticket_option}`,
+          apiTicket.price && `Price: ₦${Number(apiTicket.price).toLocaleString("en-NG")}`,
+          apiTicket.code && `Ticket Code: ${apiTicket.code}`,
+          apiTicket.used_at &&
+            dayjs(apiTicket.used_at).isValid() &&
+            `Used on: ${dayjs(apiTicket.used_at).format("MMM D, YYYY h:mm A")}`,
+        ]
+          .filter(Boolean)
+          .join(" • ") || "Event ticket details.",
+      }
+    : fallbackTicket;
 
   const handleActionClick = (label) => {
     dispatch(
