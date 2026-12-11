@@ -4,20 +4,11 @@ import { CalendarPlus, Check, ChevronLeft, Link2 } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { AboutHero } from "@assets";
-import { ConfirmModal } from "@/components/ui/confirm-modal";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
-import { useDeleteEvent } from "@/hooks/useQuery/event-organizer/useDeleteEvent";
 import { useEvents } from "@/hooks/useQuery/event-organizer/useEvents";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { EventListSkeleton } from "./event-organizers/components/EventCardSkeleton";
-import { clearCreateEventDraft } from "./event-organizers/createEventDraft";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { newNotification } from "@/reducers/notificationReducer";
 import { BottomNavBar } from "./components/common";
 import {
@@ -52,7 +43,7 @@ const toDate = (value) => {
 
 /** Map an API event to the shape this page (and the edit form) uses. */
 const toEventCard = (event) => {
-  const startsAt = toDate(event.starts_at);
+  const startsAt = toDate(event.event_date);
   return {
     id: event.id,
     category: event.category || PLACEHOLDER.category,
@@ -68,7 +59,9 @@ const toEventCard = (event) => {
     email: event.email || "",
     phoneNumber: event.phone_no || "",
     estimatedAttendees:
-      event.estimated_attendees != null ? String(event.estimated_attendees) : "",
+      event.estimated_attendees != null
+        ? String(event.estimated_attendees)
+        : "",
     venueAddress: event.venue_address || "",
     description: event.description || "",
     eventTime: startsAt ? format(startsAt, "HH:mm") : "",
@@ -86,7 +79,11 @@ const toEventCard = (event) => {
 const groupByMonth = (cards) => {
   const groups = new Map();
   [...cards]
-    .sort((a, b) => (a.startsAt?.getTime() ?? Infinity) - (b.startsAt?.getTime() ?? Infinity))
+    .sort(
+      (a, b) =>
+        (a.startsAt?.getTime() ?? Infinity) -
+        (b.startsAt?.getTime() ?? Infinity),
+    )
     .forEach((card) => {
       const id = card.startsAt ? format(card.startsAt, "yyyy-MM") : "no-date";
       const label = card.startsAt
@@ -111,13 +108,10 @@ function ManageEvents() {
     isFetching,
   } = useEvents();
   const [copiedId, setCopiedId] = useState(null);
-  const [selectedEvent, setSelectedEvent] = useState(null);
-  const [eventToDelete, setEventToDelete] = useState(null);
-  const deleteEventMutation = useDeleteEvent();
 
   const eventGroups = useMemo(
     () => groupByMonth(events.map(toEventCard)),
-    [events]
+    [events],
   );
 
   const handleCopyLink = async (e, eventItem) => {
@@ -135,7 +129,7 @@ function ManageEvents() {
           message: "Event link copied!",
           extraMessage: eventItem.title,
           type: "success",
-        })
+        }),
       );
     } catch {
       dispatch(
@@ -143,51 +137,15 @@ function ManageEvents() {
           message: "Unable to copy automatically",
           extraMessage: link,
           type: "warning",
-        })
+        }),
       );
     }
   };
 
-  const handleEditEvent = () => {
-    if (!selectedEvent) return;
-    const eventToEdit = selectedEvent;
-    setSelectedEvent(null);
-    clearCreateEventDraft();
-    navigate(`${EVENT_ORGANIZER_BASE_PATH}/events/${eventToEdit.id}/edit`, {
-      state: { editEvent: eventToEdit },
+  const handleOpenEventDetails = (eventItem) => {
+    navigate(`${EVENT_ORGANIZER_BASE_PATH}/events/${eventItem.id}`, {
+      state: { event: eventItem },
     });
-  };
-
-  const handleRequestDelete = () => {
-    if (!selectedEvent) return;
-    setEventToDelete(selectedEvent);
-    setSelectedEvent(null);
-  };
-
-  const handleConfirmDelete = async () => {
-    if (!eventToDelete) return;
-    const target = eventToDelete;
-    try {
-      await deleteEventMutation.mutateAsync(target.id);
-      dispatch(
-        newNotification({
-          message: "Event deleted",
-          extraMessage: `${target.title} has been permanently removed.`,
-          type: "success",
-        })
-      );
-      setEventToDelete(null);
-    } catch (err) {
-      const message = getApiErrorMessage(err, "Could not delete event.");
-      dispatch(
-        newNotification({
-          message: "Delete failed",
-          extraMessage: message,
-          type: "error",
-        })
-      );
-      throw new Error(message);
-    }
   };
 
   return (
@@ -256,11 +214,11 @@ function ManageEvents() {
                         key={eventItem.id}
                         role="button"
                         tabIndex={0}
-                        onClick={() => setSelectedEvent(eventItem)}
+                        onClick={() => handleOpenEventDetails(eventItem)}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
-                            setSelectedEvent(eventItem);
+                            handleOpenEventDetails(eventItem);
                           }
                         }}
                         className={`relative h-44 w-full rounded-[10px] overflow-hidden bg-gradient-to-br cursor-pointer focus:outline-none focus:ring-2 focus:ring-stone-900 ${eventItem.backdropClass}`}
@@ -321,57 +279,6 @@ function ManageEvents() {
       </main>
 
       <BottomNavBar items={EVENT_ORGANIZER_NAV_ITEMS} />
-
-      {/* Edit / Delete Event Action Modal */}
-      <Dialog
-        open={Boolean(selectedEvent)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedEvent(null);
-        }}
-      >
-        <DialogContent className="w-[calc(100%-2.5rem)] max-w-[340px] rounded-[28px] bg-white p-6 border-0 shadow-xl [&>button]:hidden">
-          <DialogTitle className="sr-only">
-            {selectedEvent?.title || "Event options"}
-          </DialogTitle>
-          <DialogDescription className="sr-only">
-            Choose to edit or delete this event.
-          </DialogDescription>
-
-          <div className="flex flex-col gap-3.5">
-            <button
-              type="button"
-              onClick={handleEditEvent}
-              className="w-full px-5 py-4 rounded-2xl bg-zinc-100 hover:bg-zinc-200/80 text-left text-stone-900 text-base font-medium font-poppins transition-colors"
-            >
-              Edit Event
-            </button>
-
-            <button
-              type="button"
-              onClick={handleRequestDelete}
-              className="w-full px-5 py-4 rounded-2xl bg-zinc-100 hover:bg-red-50 text-left text-red-500 text-base font-medium font-poppins transition-colors"
-            >
-              Delete Event
-            </button>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmModal
-        open={Boolean(eventToDelete)}
-        onOpenChange={(open) => {
-          if (!open) setEventToDelete(null);
-        }}
-        title="Delete event?"
-        description={
-          eventToDelete
-            ? `Are you sure you want to delete "${eventToDelete.title}"? This action cannot be undone.`
-            : ""
-        }
-        confirmLabel="Delete Event"
-        loadingLabel="Deleting..."
-        onConfirm={handleConfirmDelete}
-      />
     </div>
   );
 }

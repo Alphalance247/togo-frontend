@@ -1,32 +1,80 @@
 import { useMemo, useState } from "react";
-import { ChevronLeft } from "lucide-react";
+import { CalendarDays, ChevronLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
+import { useEvents } from "@/hooks/useQuery/event-organizer/useEvents";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { cn } from "@/lib/utils";
 import { BottomNavBar } from "@/pages/admin/dashboard/components/common";
-import {
-  EXPLORE_ATTENDEE_EVENTS,
-  EXPLORE_FILTER_TABS,
-} from "./attendeesData";
 import UpcomingEventRowCard from "./components/UpcomingEventRowCard";
+import { mapApiEventToAttendeeCard } from "./eventMapper";
 import {
   EVENT_ATTENDEE_BASE_PATH,
   EVENT_ATTENDEE_NAV_ITEMS,
 } from "./navItems";
 
+const BASE_FILTER_TABS = [
+  { key: "all", label: "All" },
+  { key: "concerts", label: "Concerts" },
+  { key: "conference", label: "Conference" },
+  { key: "workshop", label: "Workshop" },
+  { key: "webinars", label: "Webinars" },
+  { key: "ended", label: "Ended" },
+];
+
 function EventAttendeesExplore() {
   const navigate = useNavigate();
-  const [activeFilter, setActiveFilter] = useState("concerts");
+  const [activeFilter, setActiveFilter] = useState("all");
 
-  const filteredEvents = useMemo(
+  const {
+    data: rawEvents = [],
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useEvents();
+
+  const mappedEvents = useMemo(
     () =>
-      EXPLORE_ATTENDEE_EVENTS.filter(
-        (event) => event.filterGroup === activeFilter
-      ),
-    [activeFilter]
+      rawEvents
+        .map(mapApiEventToAttendeeCard)
+        .sort((a, b) => a.startsAtMs - b.startsAtMs),
+    [rawEvents]
   );
 
+  const endedCount = useMemo(
+    () => mappedEvents.filter((event) => event.isEnded).length,
+    [mappedEvents]
+  );
+
+  const filterTabs = useMemo(
+    () =>
+      BASE_FILTER_TABS.map((tab) =>
+        tab.key === "ended" && endedCount > 0
+          ? { ...tab, count: endedCount }
+          : tab
+      ),
+    [endedCount]
+  );
+
+  const filteredEvents = useMemo(() => {
+    if (activeFilter === "all") {
+      return mappedEvents.filter((event) => !event.isEnded);
+    }
+    if (activeFilter === "ended") {
+      return mappedEvents.filter((event) => event.isEnded);
+    }
+    return mappedEvents.filter(
+      (event) => !event.isEnded && event.categoryKey === activeFilter
+    );
+  }, [mappedEvents, activeFilter]);
+
   const handleEventSelect = (event) => {
-    navigate(`${EVENT_ATTENDEE_BASE_PATH}/events/${event.id}`);
+    navigate(`${EVENT_ATTENDEE_BASE_PATH}/events/${event.id}`, {
+      state: { event: event.raw || event },
+    });
   };
 
   return (
@@ -53,7 +101,7 @@ function EventAttendeesExplore() {
           aria-label="Event categories"
           className="mt-6 flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar"
         >
-          {EXPLORE_FILTER_TABS.map((tab) => {
+          {filterTabs.map((tab) => {
             const isSelected = activeFilter === tab.key;
             return (
               <button
@@ -81,15 +129,41 @@ function EventAttendeesExplore() {
         </div>
 
         {/* Event Cards */}
-        <section aria-label="Explore events" className="mt-5 flex flex-col gap-4">
-          {filteredEvents.map((event) => (
-            <UpcomingEventRowCard
-              key={event.id}
-              event={event}
-              onSelect={handleEventSelect}
+        {isLoading ? (
+          <div className="mt-5 flex flex-col gap-4 animate-pulse" aria-busy="true">
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={idx} className="h-24 w-full rounded-xl bg-zinc-100" />
+            ))}
+          </div>
+        ) : isError ? (
+          <div className="mt-5">
+            <ErrorState
+              title="Couldn't load events"
+              description={getApiErrorMessage(error)}
+              onRetry={refetch}
+              isRetrying={isFetching}
             />
-          ))}
-        </section>
+          </div>
+        ) : filteredEvents.length === 0 ? (
+          <EmptyState
+            icon={CalendarDays}
+            title="No events in this category"
+            description="Try selecting another category to explore more events."
+          />
+        ) : (
+          <section
+            aria-label="Explore events"
+            className="mt-5 flex flex-col gap-4"
+          >
+            {filteredEvents.map((event) => (
+              <UpcomingEventRowCard
+                key={event.id}
+                event={event}
+                onSelect={handleEventSelect}
+              />
+            ))}
+          </section>
+        )}
       </main>
 
       <BottomNavBar items={EVENT_ATTENDEE_NAV_ITEMS} />

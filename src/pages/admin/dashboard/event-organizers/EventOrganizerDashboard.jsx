@@ -124,6 +124,7 @@ const EventOrganizerDashboard = () => {
                 return (
                   <UpcomingEventCard
                     key={event.id}
+                    to={`${EVENT_ORGANIZER_BASE_PATH}/events/${event.id}`}
                     title={event.name || "Untitled Event"}
                     category={formatCategory(event.category)}
                     date={date}

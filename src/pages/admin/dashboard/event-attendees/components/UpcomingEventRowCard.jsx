@@ -3,6 +3,7 @@ import AvatarStack from "./AvatarStack";
 
 function UpcomingEventRowCard({ event, onSelect }) {
   const isLive = event.statusTone === "live";
+  const isEnded = event.statusTone === "ended";
 
   return (
     <article
@@ -39,7 +40,9 @@ function UpcomingEventRowCard({ event, onSelect }) {
               "px-2.5 py-0.5 rounded-xl text-[10px] font-medium font-poppins shrink-0",
               isLive
                 ? "bg-emerald-200 border border-green-400 text-emerald-700"
-                : "bg-amber-600 text-white"
+                : isEnded
+                  ? "bg-pink-700 text-white"
+                  : "bg-amber-600 text-white"
             )}
           >
             {event.status}

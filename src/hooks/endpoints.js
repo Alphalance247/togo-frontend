@@ -23,8 +23,14 @@ export const ENDPOINTS = Object.freeze({
   EVENTS_ORGANIZER: {
     CREATE_EVENT: "/v1/organiser/events/", // POST
     LIST_EVENTS: "/v1/events/", // GET
-    EVENT_DETAIL: (eventId) => `/v1/events/${eventId}/`, // GET, PATCH, DELETE
+    EVENT_DETAIL: (eventId) => `/v1/events/${eventId}/`, // GET, DELETE
+    UPDATE_EVENT: (eventId) => `/v1/organiser/events/${eventId}/`, // PATCH
+    EVENT_BOOKINGS: (eventId) => `/v1/organiser/events/${eventId}/bookings/`, // GET
     MY_EVENTS_TICKETS: "/v1/my-event-tickets/", // GET (?status=active|used)
+  },
+
+  EVENTS_ATTENDEE: {
+    BOOK_EVENT: (eventId) => `/v1/events/${eventId}/bookings/`, // POST
   },
 });
 

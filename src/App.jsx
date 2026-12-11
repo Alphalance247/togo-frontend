@@ -86,6 +86,14 @@ import Dashboard from "./pages/admin/dashboard/Dashboard";
 import EventOrganizerDashboard from "./pages/admin/dashboard/event-organizers/EventOrganizerDashboard";
 import EventTourGuideDashboard from "./pages/admin/dashboard/tour-guide/EventTourGuideDashboard";
 import TouristDashboard from "./pages/admin/dashboard/tourists/TouristDashboard";
+import TouristExplore from "./pages/admin/dashboard/tourists/TouristExplore";
+import TouristBookings from "./pages/admin/dashboard/tourists/TouristBookings";
+import TouristSaved from "./pages/admin/dashboard/tourists/TouristSaved";
+import TouristTourDetails from "./pages/admin/dashboard/tourists/TouristTourDetails";
+import TouristPackageBooking from "./pages/admin/dashboard/tourists/TouristPackageBooking";
+import TouristCheckout from "./pages/admin/dashboard/tourists/TouristCheckout";
+import TouristBookingDetails from "./pages/admin/dashboard/tourists/TouristBookingDetails";
+import { TOURIST_NAV_ITEMS } from "./pages/admin/dashboard/tourists/navItems";
 import PassengerDashboard from "./pages/admin/dashboard/passenger/PassengerDashboard";
 import PassengerV1Settings from "./pages/admin/dashboard/passenger/PassengerSettings";
 import PassengerV1EditProfile from "./pages/admin/dashboard/passenger/PassengerEditProfile";
@@ -410,7 +418,26 @@ const App = () => {
           element={<RequireAuth allowedUserTypes={[USER_TYPES.PASSENGER]} />}
         >
           <Route index element={<TouristDashboard />} />
-          <Route path="settings" element={<PassengerV1Settings />} />
+          <Route path="explore" element={<TouristExplore />} />
+          <Route path="bookings" element={<TouristBookings />} />
+          <Route
+            path="bookings/:bookingId"
+            element={<TouristBookingDetails />}
+          />
+          <Route path="saved" element={<TouristSaved />} />
+          <Route path="tours/:tourId" element={<TouristTourDetails />} />
+          <Route
+            path="tours/:tourId/book"
+            element={<TouristPackageBooking />}
+          />
+          <Route
+            path="tours/:tourId/checkout"
+            element={<TouristCheckout />}
+          />
+          <Route
+            path="settings"
+            element={<PassengerV1Settings navItems={TOURIST_NAV_ITEMS} />}
+          />
         </Route>
 
         {/* Event organiser mobile dashboard */}
@@ -542,6 +569,10 @@ const App = () => {
             element={<ManageEvents />}
           />
           <Route
+            path="/admin/dashboard/event-organizers/events/:eventId"
+            element={<EventTicketDetails />}
+          />
+          <Route
             path="/admin/dashboard/event-organizers/events/:eventId/edit"
             element={<CreateEvent />}
           />
@@ -562,7 +593,7 @@ const App = () => {
             element={<RideBookingAnalytics />}
           />
           <Route
-            path="/admin/dashboard/event-organizers/tickets/:ticketId/commission-history"
+            path="/admin/dashboard/event-organizers/tickets/:ticketId/payment-history"
             element={<PaymentHistory />}
           />
           <Route

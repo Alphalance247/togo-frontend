@@ -94,7 +94,9 @@ const createEvent = async ({
     formData.append("estimated_attendees", String(Number(estimated_attendees)));
     formData.append("event_date", event_date);
     formData.append("event_time", normalizedTime);
-    formData.append("event_days", JSON.stringify(normalizedDays));
+    normalizedDays.forEach((day) => {
+      formData.append("event_days", day);
+    });
     formData.append("description", description.trim());
     formData.append("banner", banner);
     formData.append("ticket_options", JSON.stringify(normalizedTickets));

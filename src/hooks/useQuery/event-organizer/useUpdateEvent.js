@@ -50,7 +50,7 @@ const updateEvent = async ({
   const normalizedDays = event_days.map((d) => String(d).toLowerCase());
   const normalizedTime = normalizeEventTime(event_time);
   const normalizedPhone = String(phone_no || "").replace(/\s+/g, "");
-  const url = ENDPOINTS.EVENTS_ORGANIZER.EVENT_DETAIL(eventId);
+  const url = ENDPOINTS.EVENTS_ORGANIZER.UPDATE_EVENT(eventId);
 
   if (banner instanceof File) {
     const formData = new FormData();

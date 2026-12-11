@@ -167,7 +167,7 @@ function RideBookingAnalytics() {
             type="button"
             onClick={() =>
               navigate(
-                `${EVENT_ORGANIZER_BASE_PATH}/tickets/${resolvedTicketId}/commission-history`
+                `${EVENT_ORGANIZER_BASE_PATH}/tickets/${resolvedTicketId}/payment-history`
               )
             }
             className="w-full h-14 px-4 rounded-[30px] bg-black hover:bg-stone-900 text-white text-lg font-bold transition-colors"

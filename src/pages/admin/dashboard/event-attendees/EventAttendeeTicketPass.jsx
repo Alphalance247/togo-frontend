@@ -1,32 +1,58 @@
 import { ChevronLeft, Share } from "lucide-react";
 import { useDispatch } from "react-redux";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
+import { useEventDetail } from "@/hooks/useQuery/event-organizer/useEventDetail";
 import { newNotification } from "@/reducers/notificationReducer";
-import { ALL_ATTENDEE_EVENTS } from "./attendeesData";
+import { mapApiEventToAttendeeCard } from "./eventMapper";
 import { EVENT_ATTENDEE_BASE_PATH } from "./navItems";
+
+const readStoredBooking = (eventId) => {
+  try {
+    const raw = window.sessionStorage.getItem("togo_pending_event_booking");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.eventId && eventId && String(parsed.eventId) !== String(eventId)) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+};
 
 function EventAttendeeTicketPass() {
   const { eventId } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
 
-  const eventItem =
-    ALL_ATTENDEE_EVENTS.find((item) => item.id === eventId) || {};
-  const booking = location.state?.booking || {};
+  const { data: fetchedEvent } = useEventDetail(eventId);
+  const eventItem = fetchedEvent ? mapApiEventToAttendeeCard(fetchedEvent) : {};
 
-  const category = booking.category || eventItem.category || "Conference";
-  const title = booking.title || eventItem.title || "Tech Innovators Conference";
-  const subtitle = booking.subtitle || "Tech Innovators Hangout";
-  const venue = booking.venue || "Land Mark Event Hub, Lagos, Nigeria.";
-  const date = booking.date || "23.10.2025";
-  const time = booking.time || "10:00 AM";
-  const orderNumber = booking.orderNumber || "207";
-  const eventLength = booking.eventLength || "3 days";
+  const storedBooking = readStoredBooking(eventId);
+  const booking = location.state?.booking || storedBooking || {};
+  const callbackReference =
+    searchParams.get("reference") || searchParams.get("trxref") || "";
+
+  const category = booking.category || eventItem.category || "Event";
+  const title = booking.title || eventItem.title || "Event Ticket";
+  const subtitle = booking.subtitle || booking.tierName || "";
+  const venue = booking.venue || eventItem.detailLocation || "Venue TBA";
+  const date = booking.date || eventItem.date || "Date TBA";
+  const time = booking.time || eventItem.timeRange || "Time TBA";
+  const orderNumber =
+    callbackReference || booking.paymentReference || booking.orderNumber || "—";
+  const eventLength = booking.eventLength || "1 day";
   const cost =
     booking.cost !== undefined
       ? `N${Number(booking.cost).toLocaleString("en-NG")}`
-      : "N12,500";
+      : eventItem.priceLabel || "—";
 
   const handleShare = async () => {
     const shareUrl = window.location.href;
@@ -55,7 +81,9 @@ function EventAttendeeTicketPass() {
   };
 
   const handleBookRide = () => {
-    navigate(`${EVENT_ATTENDEE_BASE_PATH}/events/${eventId}/book-ride`);
+    navigate(`${EVENT_ATTENDEE_BASE_PATH}/events/${eventId}/book-ride`, {
+      state: { event: fetchedEvent || booking?.raw?.event, booking },
+    });
   };
 
   return (
@@ -65,8 +93,8 @@ function EventAttendeeTicketPass() {
         <header className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => navigate(-1)}
-            aria-label="Go back"
+            onClick={() => navigate(EVENT_ATTENDEE_BASE_PATH)}
+            aria-label="Back to Events"
             className="w-10 h-10 shrink-0 rounded-[10px] border border-zinc-400 bg-white flex items-center justify-center hover:bg-gray-50 active:scale-95 transition"
           >
             <ChevronLeft className="w-5 h-5 text-zinc-800" />
