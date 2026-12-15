@@ -51,7 +51,7 @@ export const getCurrentTime = () => {
   return timeString;
 };
 
-export const signout = (navigate, dispatch, message = null, redirectTo = "/signin") => {
+export const signout = (navigate, dispatch, message = null, redirectTo = "/login") => {
   dispatch(
     newNotification({
       message: !message
@@ -115,7 +115,7 @@ export const useHttpErrorInterceptor = () => {
           navigate,
           dispatch,
           true,
-          isAdminPage ? "/admin/signin" : "/signin"
+          isAdminPage ? "/admin/signin" : "/login"
         );
       }
 

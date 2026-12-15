@@ -47,44 +47,28 @@ const Header = () => {
           ))}
         </ul>
         <div className="flex items-center gap-8 md:gap-6 lg:gap-8">
-          {/* TODO: Restore native sign-in/sign-up routes later */}
-          {/* <NavLink
-            to="/signin"
-            className={
-              location.pathname === "signin"
-                ? "text-gold-500 font-medium "
-                : "hover:text-gray-700 xmd:text-[19.2px]"
+          <NavLink
+            to="/login"
+            onClick={onClose}
+            className={({ isActive }) =>
+              isActive
+                ? "text-gold-500 font-medium xmd:text-[19.2px]"
+                : "text-gold-500 font-medium hover:text-gray-700 xmd:text-[19.2px]"
             }
           >
             Sign In
-          </NavLink> */}
-          <a
-            href="https://wa.me/message/RYV4SUA2AFILN1"
-            target="_blank"
-            rel="noopener noreferrer"
+          </NavLink>
+          <NavLink
+            to="/signup/v1/passenger"
             onClick={onClose}
-            className="text-gold-500  font-medium hover:text-gray-700 xmd:text-[19.2px]"
-          >
-            Sign In
-          </a>
-          {/* <NavLink
-            to="/signup/passenger"
-            className={
-              location.pathname === "/signup/passenger"
-                ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg "
+            className={({ isActive }) =>
+              isActive
+                ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg xmd:text-[19.2px]"
                 : "bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800 xmd:text-[19.2px]"
             }
           >
             Sign Up
-          </NavLink> */}
-          <a
-            href="https://wa.me/message/RYV4SUA2AFILN1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800 xmd:text-[19.2px]"
-          >
-            Sign Up
-          </a>
+          </NavLink>
         </div>
       </nav>
       {/* Mobile Navigation Menu */}
@@ -114,49 +98,30 @@ const Header = () => {
           </li>
         ))}
         <li className="w-full mt-auto">
-          {/* TODO: Restore native sign-in/sign-up routes later */}
-          {/* <NavLink
-            to="/signin"
+          <NavLink
+            to="/login"
             onClick={onClose}
-            className={
-              location.pathname === "signin"
-                ? "text-gold-500 font-medium"
+            className={({ isActive }) =>
+              isActive
+                ? "text-gold-500 font-medium w-full block text-center mx-auto max-w-lg"
                 : "hover:text-gray-700 w-full block text-center mx-auto max-w-lg"
             }
           >
             Sign In
-          </NavLink> */}
-          <a
-            href="https://wa.me/message/RYV4SUA2AFILN1"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="hover:text-gray-700 w-full block text-center mx-auto max-w-lg"
-          >
-            Sign In
-          </a>
+          </NavLink>
         </li>
         <li className="w-full mb-20">
-          {/* <NavLink
+          <NavLink
             onClick={onClose}
-            to="/signup/passenger"
-            className={
-              location.pathname === "/signup/passenger"
-                ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg"
+            to="/signup/v1/passenger"
+            className={({ isActive }) =>
+              isActive
+                ? "bg-gray-800 text-white font-semibold px-8 py-3 rounded-lg w-full block text-center mx-auto max-w-lg"
                 : "bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800 w-full block text-center mx-auto max-w-lg"
             }
           >
             Sign Up
-          </NavLink> */}
-          <a
-            href="https://wa.me/message/RYV4SUA2AFILN1"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="bg-gray-900 px-8 py-3 text-white rounded-lg hover:bg-gray-800 w-full block text-center mx-auto max-w-lg"
-          >
-            Sign Up
-          </a>
+          </NavLink>
         </li>
       </motion.ul>
     </header>

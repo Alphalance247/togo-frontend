@@ -111,7 +111,7 @@ const SwipeableComponent = () => {
 
     const visited = localStorage.getItem('visitedToGo');
     if (visited) {
-      navigate('/signin');
+      navigate('/login');
     } else {
       localStorage.setItem('visitedToGo', 'true');
     }
@@ -146,7 +146,7 @@ const SwipeableComponent = () => {
         </Swiper>
       </div>
 
-      <Link className="" to="/signup/passenger">
+      <Link className="" to="/signup/v1/passenger">
         <div className="h-[3rem] btn max-w-[640px] w-[85%]">
           <button className="typo-next w-[100%] xs:text-[.85rem]">
             Get Started
@@ -157,7 +157,7 @@ const SwipeableComponent = () => {
         <p className="typo xs:text-[.85rem]">
           Have an account?{' '}
           <Link
-            to="/signin"
+            to="/login"
             className="text-black font-bold xs:text-[.85rem]"
             href="#"
           >
