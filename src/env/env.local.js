@@ -6,7 +6,7 @@
  */
 
 const DEV_API_BASE_URL = "https://togo-development.togomobility.com/api";
-const PROD_API_BASE_URL = "https://togo-production.togomobility.com/api";
+const PROD_API_BASE_URL = "https://togo-development.togomobility.com/api";
 
 const isDev = Boolean(import.meta.env.DEV);
 
