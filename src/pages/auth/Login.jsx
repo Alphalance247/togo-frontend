@@ -182,7 +182,15 @@ const Login = () => {
       <div className="flex items-center justify-center my-3">
         <p className="typo">
           Don&apos;t have an account?{" "}
-          <Link to="/signup/event-organizer" className="text-black font-bold">
+          <Link
+            to={
+              location.state?.from?.pathname?.includes("/event-attendees/")
+                ? "/signup/v1/passenger"
+                : "/signup/event-organizer"
+            }
+            state={location.state}
+            className="text-black font-bold"
+          >
             Register
           </Link>
         </p>

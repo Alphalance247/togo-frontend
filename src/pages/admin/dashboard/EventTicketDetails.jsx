@@ -142,6 +142,30 @@ function EventTicketDetails() {
     ? `${EVENT_ORGANIZER_BASE_PATH}/events`
     : `${EVENT_ORGANIZER_BASE_PATH}/tickets`;
 
+  const handleCopyEventLink = async () => {
+    if (!resolvedEventId) return;
+    setShowOptionsModal(false);
+    const link = `${window.location.origin}/events/${resolvedEventId}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      dispatch(
+        newNotification({
+          message: "Event link copied!",
+          extraMessage: "Share it with attendees to view and book tickets.",
+          type: "success",
+        }),
+      );
+    } catch {
+      dispatch(
+        newNotification({
+          message: "Unable to copy automatically",
+          extraMessage: link,
+          type: "warning",
+        }),
+      );
+    }
+  };
+
   const handleEditEvent = () => {
     if (!resolvedEventId) return;
     setShowOptionsModal(false);
@@ -356,6 +380,14 @@ function EventTicketDetails() {
           </DialogDescription>
 
           <div className="flex flex-col gap-3.5">
+            <button
+              type="button"
+              onClick={handleCopyEventLink}
+              className="w-full px-5 py-4 rounded-2xl bg-zinc-100 hover:bg-zinc-200/80 text-left text-stone-900 text-base font-medium font-poppins transition-colors"
+            >
+              Copy Event Link
+            </button>
+
             <button
               type="button"
               onClick={handleEditEvent}

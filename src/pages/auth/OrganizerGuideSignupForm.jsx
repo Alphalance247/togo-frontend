@@ -3,7 +3,7 @@ import { FaRegEyeSlash } from "react-icons/fa";
 import { IoEyeOutline } from "react-icons/io5";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Upload from "../../../assets/gallery-import.png";
 import arrowDown from "../../../assets/rider-arrow-down.png";
 import { toggleLoader } from "../../reducers/loaderReducer.js";
@@ -112,6 +112,7 @@ const OrganizerGuideSignupForm = ({
   verificationPath,
 }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useDispatch();
 
   const userType = ROLE_TO_USER_TYPE[role] || USER_TYPES.EVENT_ORGANIZER;
@@ -144,6 +145,7 @@ const OrganizerGuideSignupForm = ({
         email: email.trim().toLowerCase(),
         userId: data?.user_id || data?.id || data?.user?.id,
         userType,
+        from: location.state?.from,
       },
     });
   };

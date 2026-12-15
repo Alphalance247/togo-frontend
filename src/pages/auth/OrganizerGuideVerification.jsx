@@ -43,9 +43,12 @@ const OrganizerGuideVerification = ({ signupPath, fallbackHomePath }) => {
               type: "success",
             })
           );
-          navigate(getHomePath(data?.user, fallbackHomePath), {
-            replace: true,
-          });
+          navigate(
+            state?.from?.pathname || getHomePath(data?.user, fallbackHomePath),
+            {
+              replace: true,
+            }
+          );
         },
         onError: (error) => {
           dispatch(

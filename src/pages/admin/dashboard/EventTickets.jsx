@@ -3,45 +3,45 @@ import dayjs from "dayjs";
 import { Calendar, ChevronLeft, MapPin } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { TourHero } from "@assets";
+import { useEvents } from "@/hooks/useQuery/event-organizer/useEvents";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { cn } from "@/lib/utils";
-import {
-  TICKET_STATUS,
-  useMyEventsTickets,
-} from "@/hooks/useQuery/event-organizer/useMyEventsTickets";
 import { BottomNavBar } from "./components/common";
 import {
   EVENT_ORGANIZER_BASE_PATH,
   EVENT_ORGANIZER_NAV_ITEMS,
 } from "./event-organizers/navItems";
 
-const formatTicketDate = (isoString) => {
-  if (!isoString) return "Date TBA";
-  const parsed = dayjs(isoString);
+const formatEventDate = (event) => {
+  const raw = event?.starts_at || event?.event_date;
+  if (!raw) return "Date TBA";
+  const parsed = dayjs(raw);
   return parsed.isValid() ? parsed.format("ddd, MMM D, h:mm A") : "Date TBA";
 };
 
-const formatTicketBadge = (ticket, activeTab) => {
-  if (ticket.ticket_option) return ticket.ticket_option;
-  if (ticket.price !== undefined && ticket.price !== null && ticket.price !== "") {
-    const numeric = Number(ticket.price);
-    return Number.isFinite(numeric)
-      ? `₦${numeric.toLocaleString("en-NG")}`
-      : String(ticket.price);
+const formatTicketBadge = (event, isActive) => {
+  if (event?.attendee_count != null) {
+    const count = Number(event.attendee_count);
+    return `${count} ${count === 1 ? "ticket" : "tickets"}`;
   }
-  return activeTab === TICKET_STATUS.USED ? "Used" : "Active";
+  if (Array.isArray(event?.ticket_options) && event.ticket_options.length > 0) {
+    const count = event.ticket_options.length;
+    return `${count} ${count === 1 ? "option" : "options"}`;
+  }
+  return isActive ? "Active" : "Used";
 };
 
 function EventTickets() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState(TICKET_STATUS.ACTIVE);
+  const [isActiveTab, setIsActiveTab] = useState(true);
 
   const {
-    data: tickets = [],
+    data: events = [],
     isLoading,
     isError,
     error,
     refetch,
-  } = useMyEventsTickets(activeTab);
+  } = useEvents({ is_active: isActiveTab });
 
   return (
     <div className="min-h-dvh bg-white flex flex-col">
@@ -68,11 +68,11 @@ function EventTickets() {
           <button
             type="button"
             role="tab"
-            aria-selected={activeTab === TICKET_STATUS.ACTIVE}
-            onClick={() => setActiveTab(TICKET_STATUS.ACTIVE)}
+            aria-selected={isActiveTab}
+            onClick={() => setIsActiveTab(true)}
             className={cn(
               "h-full rounded-[30px] text-sm sm:text-base font-medium font-poppins transition-colors",
-              activeTab === TICKET_STATUS.ACTIVE
+              isActiveTab
                 ? "bg-slate-950 text-white"
                 : "text-black hover:text-stone-700"
             )}
@@ -82,11 +82,11 @@ function EventTickets() {
           <button
             type="button"
             role="tab"
-            aria-selected={activeTab === TICKET_STATUS.USED}
-            onClick={() => setActiveTab(TICKET_STATUS.USED)}
+            aria-selected={!isActiveTab}
+            onClick={() => setIsActiveTab(false)}
             className={cn(
               "h-full rounded-[30px] text-sm sm:text-base font-medium font-poppins transition-colors",
-              activeTab === TICKET_STATUS.USED
+              !isActiveTab
                 ? "bg-slate-950 text-white"
                 : "text-black hover:text-stone-700"
             )}
@@ -95,13 +95,9 @@ function EventTickets() {
           </button>
         </div>
 
-        {/* Ticket Cards List */}
+        {/* Event Ticket Cards List */}
         <section
-          aria-label={
-            activeTab === TICKET_STATUS.ACTIVE
-              ? "Active event tickets"
-              : "Used event tickets"
-          }
+          aria-label={isActiveTab ? "Active event tickets" : "Used event tickets"}
           className="mt-6 flex flex-col gap-4"
         >
           {isLoading ? (
@@ -121,9 +117,7 @@ function EventTickets() {
           ) : isError ? (
             <div className="p-6 rounded-[10px] border border-red-200 bg-red-50/50 text-center flex flex-col items-center gap-3">
               <p className="text-sm text-red-700 font-poppins">
-                {error?.response?.data?.detail ||
-                  error?.message ||
-                  "Unable to load tickets right now."}
+                {getApiErrorMessage(error, "Unable to load tickets right now.")}
               </p>
               <button
                 type="button"
@@ -133,46 +127,46 @@ function EventTickets() {
                 Try again
               </button>
             </div>
-          ) : tickets.length === 0 ? (
+          ) : events.length === 0 ? (
             <p className="py-12 text-center text-neutral-500 text-sm font-poppins">
-              {activeTab === TICKET_STATUS.ACTIVE
+              {isActiveTab
                 ? "No active tickets found."
                 : "No used tickets found."}
             </p>
           ) : (
-            tickets.map((ticket) => (
+            events.map((event) => (
               <Link
-                key={ticket.id}
-                to={`${EVENT_ORGANIZER_BASE_PATH}/tickets/${ticket.id}`}
-                state={{ ticket }}
+                key={event.id}
+                to={`${EVENT_ORGANIZER_BASE_PATH}/events/${event.id}`}
+                state={{ event }}
                 className="w-full p-3 bg-white rounded-[10px] border border-gray-200 flex items-center gap-4 hover:border-zinc-300 active:scale-[0.99] transition"
               >
                 <div className="relative w-28 h-32 rounded-md overflow-hidden shrink-0 bg-zinc-100">
                   <img
-                    src={ticket.event_banner || TourHero}
-                    alt={ticket.event_name || "Event banner"}
+                    src={event.banner || TourHero}
+                    alt={event.name || "Event banner"}
                     className="w-full h-full object-cover"
                   />
                   <span className="absolute left-1.5 bottom-1.5 max-w-[calc(100%-0.75rem)] truncate px-2 py-1 bg-gold-500 rounded-[30px] text-stone-900 text-xs font-medium leading-none">
-                    {formatTicketBadge(ticket, activeTab)}
+                    {formatTicketBadge(event, isActiveTab)}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-2.5 min-w-0 flex-1">
                   <h2 className="text-black text-base font-semibold font-poppins leading-snug line-clamp-2">
-                    {ticket.event_name || "Untitled Event"}
+                    {event.name || "Untitled Event"}
                   </h2>
                   <div className="flex flex-col gap-1.5 text-zinc-800 text-sm font-normal font-poppins">
                     <p className="flex items-center gap-2 min-w-0">
                       <MapPin className="w-4 h-4 text-zinc-800 shrink-0" />
                       <span className="truncate">
-                        {ticket.event_location || "Location TBA"}
+                        {event.location || event.venue_address || "Location TBA"}
                       </span>
                     </p>
                     <p className="flex items-start gap-2 min-w-0">
                       <Calendar className="w-4 h-4 text-zinc-800 shrink-0 mt-0.5" />
                       <span className="leading-snug">
-                        {formatTicketDate(ticket.event_starts_at)}
+                        {formatEventDate(event)}
                       </span>
                     </p>
                   </div>

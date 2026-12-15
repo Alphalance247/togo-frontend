@@ -1,8 +1,12 @@
 import { Calendar, ChevronLeft, Clock, MapPin } from "lucide-react";
+import { useDispatch } from "react-redux";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { ErrorState } from "@/components/ui/error-state";
+import { getHomePath, LOGIN_PATH, USER_TYPES } from "@/constants/auth";
+import { useAuth } from "@/hooks/useAuth";
 import { useEventDetail } from "@/hooks/useQuery/event-organizer/useEventDetail";
 import { getApiErrorMessage } from "@/lib/api-error";
+import { newNotification } from "@/reducers/notificationReducer";
 import { mapApiEventToAttendeeCard } from "./eventMapper";
 import { EVENT_ATTENDEE_BASE_PATH } from "./navItems";
 
@@ -10,6 +14,8 @@ function EventAttendeeEventDetails() {
   const { eventId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { user, isAuthenticated } = useAuth();
 
   const {
     data: fetchedEvent,
@@ -24,6 +30,41 @@ function EventAttendeeEventDetails() {
   const sourceEvent = fetchedEvent || fallbackEvent;
   const details = sourceEvent ? mapApiEventToAttendeeCard(sourceEvent) : null;
 
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate(isAuthenticated ? getHomePath(user, "/") : "/");
+    }
+  };
+
+  const handleProtectedAction = (subPath) => {
+    const targetPath = `${EVENT_ATTENDEE_BASE_PATH}/events/${eventId}/${subPath}`;
+
+    if (!isAuthenticated) {
+      navigate(LOGIN_PATH, {
+        state: { from: { pathname: targetPath } },
+      });
+      return;
+    }
+
+    if (user?.user_type !== USER_TYPES.PASSENGER) {
+      dispatch(
+        newNotification({
+          message: "Explorer account required",
+          extraMessage:
+            "Please sign in with an Explorer account to book tickets or rides for this event.",
+          type: "warning",
+        })
+      );
+      return;
+    }
+
+    navigate(targetPath, {
+      state: { event: fetchedEvent || sourceEvent },
+    });
+  };
+
   return (
     <div className="min-h-dvh bg-white flex flex-col">
       <main className="mx-auto w-full max-w-[480px] px-4 pt-5 pb-10 flex-1 flex flex-col">
@@ -31,7 +72,7 @@ function EventAttendeeEventDetails() {
         <header className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            onClick={handleBack}
             aria-label="Go back"
             className="w-10 h-10 shrink-0 rounded-[10px] border border-zinc-400 bg-white flex items-center justify-center hover:bg-gray-50 active:scale-95 transition"
           >
@@ -130,24 +171,14 @@ function EventAttendeeEventDetails() {
             <div className="mt-auto pt-10 flex flex-col gap-3.5">
               <button
                 type="button"
-                onClick={() =>
-                  navigate(
-                    `${EVENT_ATTENDEE_BASE_PATH}/events/${eventId}/book`,
-                    { state: { event: fetchedEvent || sourceEvent } }
-                  )
-                }
+                onClick={() => handleProtectedAction("book")}
                 className="w-full h-14 px-4 rounded-[30px] bg-black hover:bg-stone-900 text-white text-base font-medium font-poppins transition-colors"
               >
                 Get Tickets
               </button>
               <button
                 type="button"
-                onClick={() =>
-                  navigate(
-                    `${EVENT_ATTENDEE_BASE_PATH}/events/${eventId}/book-ride`,
-                    { state: { event: fetchedEvent || sourceEvent } }
-                  )
-                }
+                onClick={() => handleProtectedAction("book-ride")}
                 className="w-full h-14 px-4 rounded-[30px] border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 text-base font-medium font-poppins transition-colors"
               >
                 Book ride for event

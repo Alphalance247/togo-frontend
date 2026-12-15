@@ -390,15 +390,12 @@ function CreateEventDetails() {
       {
         onSuccess: (data) => {
           clearCreateEventDraft();
-          const slug = (data?.slug || data?.id || stepOneData.eventName || "togo-event")
-            .toString()
-            .toLowerCase()
-            .trim()
-            .replace(/[^a-z0-9-]+/g, "-")
-            .replace(/^-|-$/g, "");
+          const createdId = data?.id || data?.data?.id;
           const generatedLink =
             data?.share_url ||
-            `${window.location.origin}/register-events?event=${slug || "event"}`;
+            (createdId
+              ? `${window.location.origin}/events/${createdId}`
+              : `${window.location.origin}/events`);
 
           setCreatedEventResponse(data);
           setEventLink(generatedLink);

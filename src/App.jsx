@@ -383,6 +383,10 @@ const App = () => {
 
         {/* NEW PAYMENT CALLBACK URL */}
 
+        {/* Public shareable event page — anyone with the link can preview; booking requires Explorer login */}
+        <Route path="/events/:eventId" element={<EventAttendeeEventDetails />} />
+        <Route path="/event/:eventId" element={<EventAttendeeEventDetails />} />
+
         {/* Event attendee mobile dashboard — protected for Passengers */}
         <Route
           path="/admin/dashboard/event-attendees"

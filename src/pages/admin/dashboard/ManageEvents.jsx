@@ -116,8 +116,7 @@ function ManageEvents() {
 
   const handleCopyLink = async (e, eventItem) => {
     e.stopPropagation();
-    // The API has no slug / public link yet, so the event id is used.
-    const link = `${window.location.origin}/register-events?event=${eventItem.id}`;
+    const link = `${window.location.origin}/events/${eventItem.id}`;
     try {
       await navigator.clipboard.writeText(link);
       setCopiedId(eventItem.id);
