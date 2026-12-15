@@ -82,22 +82,30 @@ const VARIANTS = {
   },
 };
 
-const ServiceBannerCard = ({ title, to, variant = "amber", illustration = "ride" }) => {
+const ServiceBannerCard = ({
+  title,
+  to,
+  onClick,
+  comingSoon = false,
+  variant = "amber",
+  illustration = "ride",
+}) => {
   const styles = VARIANTS[variant] || VARIANTS.amber;
   const Illustration = ILLUSTRATIONS[illustration] || RideIllustration;
 
-  return (
-    <Link
-      to={to}
-      className={cn(
-        "flex items-center justify-between gap-3 rounded-[16px] px-5 py-4 transition-colors",
-        styles.bg
-      )}
-    >
-      <div className="flex flex-col justify-between gap-5 min-w-0">
-        <h2 className="text-neutral-900 text-sm font-medium font-['Poppins'] leading-5">
-          {title}
-        </h2>
+  const content = (
+    <>
+      <div className="flex flex-col justify-between gap-4 min-w-0 text-left">
+        <div className="flex flex-col items-start gap-1.5">
+          <h2 className="text-neutral-900 text-sm font-medium font-['Poppins'] leading-5">
+            {title}
+          </h2>
+          {comingSoon && (
+            <span className="px-2 py-0.5 rounded-full bg-white/80 text-neutral-600 text-[10px] font-medium font-['Poppins']">
+              Coming soon
+            </span>
+          )}
+        </div>
         <ArrowRight
           aria-hidden="true"
           className={cn("size-5", styles.arrow)}
@@ -106,6 +114,25 @@ const ServiceBannerCard = ({ title, to, variant = "amber", illustration = "ride"
       </div>
 
       <Illustration />
+    </>
+  );
+
+  const sharedClass = cn(
+    "w-full flex items-center justify-between gap-3 rounded-[16px] px-5 py-4 transition-colors",
+    styles.bg
+  );
+
+  if (onClick || comingSoon) {
+    return (
+      <button type="button" onClick={onClick} className={sharedClass}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Link to={to} className={sharedClass}>
+      {content}
     </Link>
   );
 };

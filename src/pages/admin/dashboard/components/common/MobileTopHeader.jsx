@@ -38,7 +38,7 @@ const MobileTopHeader = ({
       className={cn("flex items-center justify-between gap-3", className)}
     >
       <div className="flex items-center gap-2 min-w-0">
-        <div className="size-14 shrink-0 rounded-full overflow-hidden bg-zinc-400 flex items-center justify-center">
+        <div className="size-14 shrink-0 rounded-full overflow-hidden bg-stone-900 flex items-center justify-center">
           {avatarSrc ? (
             <img
               src={avatarSrc}
@@ -46,7 +46,7 @@ const MobileTopHeader = ({
               className="size-full object-cover"
             />
           ) : (
-            <span className="text-white text-lg font-semibold">
+            <span className="text-gold-500 text-lg font-semibold font-['Poppins']">
               {getInitials(subtitle)}
             </span>
           )}

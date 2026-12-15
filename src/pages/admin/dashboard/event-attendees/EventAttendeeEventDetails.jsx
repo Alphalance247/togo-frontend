@@ -10,6 +10,8 @@ import { newNotification } from "@/reducers/notificationReducer";
 import { mapApiEventToAttendeeCard } from "./eventMapper";
 import { EVENT_ATTENDEE_BASE_PATH } from "./navItems";
 
+const WHATSAPP_RIDE_URL = "https://wa.me/+2348143912540";
+
 function EventAttendeeEventDetails() {
   const { eventId } = useParams();
   const location = useLocation();
@@ -178,7 +180,9 @@ function EventAttendeeEventDetails() {
               </button>
               <button
                 type="button"
-                onClick={() => handleProtectedAction("book-ride")}
+                onClick={() =>
+                  window.open(WHATSAPP_RIDE_URL, "_blank", "noopener,noreferrer")
+                }
                 className="w-full h-14 px-4 rounded-[30px] border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 text-base font-medium font-poppins transition-colors"
               >
                 Book ride for event

@@ -1,40 +1,56 @@
+import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import defaultAvatar from "@assets/Frame 260.png";
 import { useAuth } from "@/hooks/useAuth";
+import { newNotification } from "@/reducers/notificationReducer";
 import { BottomNavBar } from "@/pages/admin/dashboard/components/common";
 import RideHistoryCard from "./components/RideHistoryCard";
 import ServiceBannerCard from "./components/ServiceBannerCard";
 import { PASSENGER_BASE_PATH, PASSENGER_NAV_ITEMS } from "./navItems";
-import { RIDE_HISTORY_ITEMS } from "./passengerData";
 
 const SERVICE_CARDS = [
-  {
-    id: "ride",
-    title: "Order for Ride",
-    to: `${PASSENGER_BASE_PATH}/order`,
-    variant: "amber",
-    illustration: "ride",
-  },
   {
     id: "events",
     title: "Order for Events",
     to: "/admin/dashboard/event-attendees",
     variant: "green",
     illustration: "events",
+    comingSoon: false,
+  },
+  {
+    id: "ride",
+    title: "Order for Ride",
+    variant: "amber",
+    illustration: "ride",
+    comingSoon: true,
   },
   {
     id: "tour",
     title: "Get ready for tour",
-    to: "/admin/dashboard/tourists",
     variant: "amber",
     illustration: "tour",
+    comingSoon: true,
   },
 ];
 
+// Empty until the passenger ride history API is integrated.
+const RIDE_HISTORY = [];
+
 const PassengerDashboard = () => {
+  const dispatch = useDispatch();
   const { user } = useAuth();
   const displayName = user?.first_name || "Teju";
   const avatarSrc = user?.user_picture || defaultAvatar;
+
+  const handleComingSoon = (title) => {
+    dispatch(
+      newNotification({
+        message: title,
+        extraMessage: "Coming soon.",
+        type: "info",
+      })
+    );
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -70,6 +86,10 @@ const PassengerDashboard = () => {
               key={card.id}
               title={card.title}
               to={card.to}
+              comingSoon={card.comingSoon}
+              onClick={
+                card.comingSoon ? () => handleComingSoon(card.title) : undefined
+              }
               variant={card.variant}
               illustration={card.illustration}
             />
@@ -90,13 +110,15 @@ const PassengerDashboard = () => {
             </Link>
           </div>
 
-          {RIDE_HISTORY_ITEMS.length === 0 ? (
-            <p className="py-10 text-center text-neutral-500 text-sm font-['Poppins']">
-              You have no rides yet.
-            </p>
+          {RIDE_HISTORY.length === 0 ? (
+            <div className="rounded-[16px] border border-zinc-100 bg-zinc-50 py-10 px-4 text-center">
+              <p className="text-neutral-500 text-sm font-['Poppins']">
+                You have no rides yet.
+              </p>
+            </div>
           ) : (
             <div className="flex flex-col gap-3">
-              {RIDE_HISTORY_ITEMS.map((ride) => (
+              {RIDE_HISTORY.map((ride) => (
                 <RideHistoryCard key={ride.id} {...ride} />
               ))}
             </div>

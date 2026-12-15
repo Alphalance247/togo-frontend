@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { format, isValid, parseISO } from "date-fns";
 import { CalendarCog, CalendarPlus } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 import { useEvents } from "@/hooks/useQuery/event-organizer/useEvents";
 import { getApiErrorMessage } from "@/lib/api-error";
 import {
@@ -13,9 +14,6 @@ import {
   EVENT_ORGANIZER_BASE_PATH,
   EVENT_ORGANIZER_NAV_ITEMS,
 } from "./navItems";
-
-// TODO: replace with the organiser profile from the API.
-const ORGANIZER = { name: "Stakes Events", avatar: null };
 
 const formatCategory = (category) => {
   if (!category) return "Event";
@@ -49,6 +47,12 @@ const formatEventSchedule = (event) => {
 };
 
 const EventOrganizerDashboard = () => {
+  const { user } = useAuth();
+  const organizerName =
+    [user?.first_name, user?.last_name].filter(Boolean).join(" ") ||
+    user?.email ||
+    "Event Organiser";
+
   const {
     data: events = [],
     isLoading,
@@ -61,8 +65,8 @@ const EventOrganizerDashboard = () => {
     <div className="min-h-screen bg-white">
       <main className="mx-auto w-full max-w-[480px] px-4 pt-6 pb-36 flex flex-col gap-8">
         <MobileTopHeader
-          subtitle={ORGANIZER.name}
-          avatarSrc={ORGANIZER.avatar}
+          subtitle={organizerName}
+          avatarSrc={user?.user_picture || null}
         />
 
         <section aria-label="Quick actions" className="grid grid-cols-2 gap-4">

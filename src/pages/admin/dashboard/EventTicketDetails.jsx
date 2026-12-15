@@ -356,13 +356,20 @@ function EventTicketDetails() {
               <button
                 type="button"
                 onClick={() =>
-                  navigate(
-                    `${EVENT_ORGANIZER_BASE_PATH}/tickets/${details.id}/analytics`,
+                  dispatch(
+                    newNotification({
+                      message: "Ride Bookings Analytics",
+                      extraMessage: "Coming soon.",
+                      type: "info",
+                    }),
                   )
                 }
-                className="w-full h-14 px-4 rounded-[30px] border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 text-lg font-bold transition-colors"
+                className="w-full h-14 px-4 rounded-[30px] border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 text-lg font-bold inline-flex items-center justify-center gap-2 transition-colors"
               >
-                Ride Bookings Analytics
+                <span>Ride Bookings Analytics</span>
+                <span className="px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-500 text-xs font-medium">
+                  Coming soon
+                </span>
               </button>
             </div>
           </>
