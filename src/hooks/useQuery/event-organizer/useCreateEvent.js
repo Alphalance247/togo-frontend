@@ -99,7 +99,10 @@ const createEvent = async ({
     });
     formData.append("description", description.trim());
     formData.append("banner", banner);
-    formData.append("ticket_options", JSON.stringify(normalizedTickets));
+    normalizedTickets.forEach((ticket, index) => {
+      formData.append(`ticket_options[${index}]name`, ticket.name);
+      formData.append(`ticket_options[${index}]price`, ticket.price);
+    });
 
     const res = await axiosInstance.post(
       ENDPOINTS.EVENTS_ORGANIZER.CREATE_EVENT,

@@ -408,7 +408,9 @@ const App = () => {
           />
           <Route
             path="settings"
-            element={<PassengerV1Settings navItems={EVENT_ATTENDEE_NAV_ITEMS} />}
+            element={
+              <PassengerV1Settings navItems={EVENT_ATTENDEE_NAV_ITEMS} />
+            }
           />
         </Route>
 
@@ -430,10 +432,7 @@ const App = () => {
             path="tours/:tourId/book"
             element={<TouristPackageBooking />}
           />
-          <Route
-            path="tours/:tourId/checkout"
-            element={<TouristCheckout />}
-          />
+          <Route path="tours/:tourId/checkout" element={<TouristCheckout />} />
           <Route
             path="settings"
             element={<PassengerV1Settings navItems={TOURIST_NAV_ITEMS} />}

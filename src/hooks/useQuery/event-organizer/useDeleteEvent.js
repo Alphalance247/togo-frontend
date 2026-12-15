@@ -6,7 +6,7 @@ import { eventDetailQueryKey } from "./useEventDetail";
 
 const deleteEvent = async (eventId) => {
   const res = await axiosInstance.delete(
-    ENDPOINTS.EVENTS_ORGANIZER.EVENT_DETAIL(eventId)
+    ENDPOINTS.EVENTS_ORGANIZER.DELETE_EVENT(eventId),
   );
   return res.data;
 };
