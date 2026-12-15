@@ -477,6 +477,10 @@ const App = () => {
             }
           />
           <Route path="tickets" element={<PassengerV1Tickets />} />
+          <Route
+            path="payment-callback"
+            element={<EventAttendeeTicketPass />}
+          />
           <Route path="settings" element={<PassengerV1Settings />} />
           <Route
             path="settings/edit-profile"

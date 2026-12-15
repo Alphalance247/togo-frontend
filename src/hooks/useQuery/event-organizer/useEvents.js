@@ -3,9 +3,10 @@ import axiosInstance from "@/lib/axios";
 import { ENDPOINTS } from "@/hooks/endpoints";
 
 export const EVENTS_QUERY_KEY = ["events"];
+export const ORGANISER_EVENTS_QUERY_KEY = ["events", "organiser"];
 
 /**
- * Response: an array of events:
+ * Response: an array of the logged-in organiser's events:
  *   [{ id, name, category, email, phone_no, location, venue_address,
  *      estimated_attendees, banner, starts_at, ends_at, duration_minutes,
  *      event_days: ["mon", ...], description,
@@ -23,11 +24,13 @@ const fetchEvents = async (params) => {
   return [];
 };
 
-// GET /v1/events/ — list of events (supports optional query params, e.g. { is_active: true | false }).
+// GET /v1/organiser/events/ — list of the logged-in organiser's events (supports optional query params, e.g. { is_active: "True" | "False" }).
 export const useEvents = (params) => {
   const hasParams = params && Object.keys(params).length > 0;
   return useQuery({
-    queryKey: hasParams ? [...EVENTS_QUERY_KEY, params] : EVENTS_QUERY_KEY,
+    queryKey: hasParams
+      ? [...ORGANISER_EVENTS_QUERY_KEY, params]
+      : ORGANISER_EVENTS_QUERY_KEY,
     queryFn: () => fetchEvents(hasParams ? params : undefined),
   });
 };

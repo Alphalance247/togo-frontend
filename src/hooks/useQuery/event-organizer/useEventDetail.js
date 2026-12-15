@@ -2,7 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import axiosInstance from "@/lib/axios";
 import { ENDPOINTS } from "@/hooks/endpoints";
 
-export const eventDetailQueryKey = (eventId) => ["events", String(eventId)];
+export const eventDetailQueryKey = (eventId) => [
+  "events",
+  "organiser",
+  String(eventId),
+];
 
 const fetchEventDetail = async (eventId) => {
   const res = await axiosInstance.get(
@@ -11,7 +15,7 @@ const fetchEventDetail = async (eventId) => {
   return res.data;
 };
 
-// GET /v1/event/{event_id}/ — retrieves a single event to prefill edit forms.
+// GET /v1/organiser/events/{event_id}/ — retrieves a single organiser event.
 export const useEventDetail = (eventId) => {
   return useQuery({
     queryKey: eventDetailQueryKey(eventId),

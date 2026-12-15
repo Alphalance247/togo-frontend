@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useBookEventTicket } from "@/hooks/useQuery/event-attendee/useBookEventTicket";
-import { useEventDetail } from "@/hooks/useQuery/event-organizer/useEventDetail";
+import { usePublicEventDetail } from "@/hooks/useQuery/event-attendee/usePublicEventDetail";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { cn } from "@/lib/utils";
 import { newNotification } from "@/reducers/notificationReducer";
@@ -42,7 +42,7 @@ function EventAttendeeTicketBooking() {
     error,
     refetch,
     isFetching,
-  } = useEventDetail(eventId);
+  } = usePublicEventDetail(eventId);
   const bookTicketMutation = useBookEventTicket();
 
   const sourceEvent = fetchedEvent || location.state?.event || null;

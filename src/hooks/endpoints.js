@@ -22,8 +22,8 @@ export const ENDPOINTS = Object.freeze({
 
   EVENTS_ORGANIZER: {
     CREATE_EVENT: "/v1/organiser/events/", // POST
-    LIST_EVENTS: "/v1/events/", // GET
-    EVENT_DETAIL: (eventId) => `/v1/events/${eventId}/`, // GET, DELETE
+    LIST_EVENTS: "/v1/organiser/events/", // GET
+    EVENT_DETAIL: (eventId) => `/v1/organiser/events/${eventId}/`, // GET
     UPDATE_EVENT: (eventId) => `/v1/organiser/events/${eventId}/`, // PATCH
     EVENT_BOOKINGS: (eventId) => `/v1/organiser/events/${eventId}/bookings/`, // GET
     DELETE_EVENT: (eventId) => `/v1/organiser/events/${eventId}/`, // DELETE
@@ -31,7 +31,10 @@ export const ENDPOINTS = Object.freeze({
   },
 
   EVENTS_ATTENDEE: {
+    LIST_EVENTS: "/v1/events/", // GET (public / passenger / attendee events)
+    EVENT_DETAIL: (eventId) => `/v1/events/${eventId}/`, // GET (public / attendee event detail)
     BOOK_EVENT: (eventId) => `/v1/events/${eventId}/bookings/`, // POST
+    PAYMENT_CALLBACK: "/v1/payments/callback/", // GET (?reference=...&trxref=...)
   },
 });
 

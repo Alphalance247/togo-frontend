@@ -4,7 +4,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { ErrorState } from "@/components/ui/error-state";
 import { getHomePath, LOGIN_PATH, USER_TYPES } from "@/constants/auth";
 import { useAuth } from "@/hooks/useAuth";
-import { useEventDetail } from "@/hooks/useQuery/event-organizer/useEventDetail";
+import { usePublicEventDetail } from "@/hooks/useQuery/event-attendee/usePublicEventDetail";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { newNotification } from "@/reducers/notificationReducer";
 import { mapApiEventToAttendeeCard } from "./eventMapper";
@@ -24,7 +24,7 @@ function EventAttendeeEventDetails() {
     error,
     refetch,
     isFetching,
-  } = useEventDetail(eventId);
+  } = usePublicEventDetail(eventId);
 
   const fallbackEvent = location.state?.event || null;
   const sourceEvent = fetchedEvent || fallbackEvent;

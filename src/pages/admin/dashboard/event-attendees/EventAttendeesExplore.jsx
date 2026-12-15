@@ -3,7 +3,7 @@ import { CalendarDays, ChevronLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
-import { useEvents } from "@/hooks/useQuery/event-organizer/useEvents";
+import { usePublicEvents } from "@/hooks/useQuery/event-attendee/usePublicEvents";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { cn } from "@/lib/utils";
 import { BottomNavBar } from "@/pages/admin/dashboard/components/common";
@@ -34,7 +34,7 @@ function EventAttendeesExplore() {
     error,
     refetch,
     isFetching,
-  } = useEvents();
+  } = usePublicEvents();
 
   const mappedEvents = useMemo(
     () =>

@@ -41,7 +41,7 @@ function EventTickets() {
     isError,
     error,
     refetch,
-  } = useEvents({ is_active: isActiveTab });
+  } = useEvents({ is_active: isActiveTab ? "True" : "False" });
 
   return (
     <div className="min-h-dvh bg-white flex flex-col">
