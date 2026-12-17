@@ -19,7 +19,7 @@ import { newNotification } from "@/reducers/notificationReducer";
 import { mapApiEventToAttendeeCard } from "./eventMapper";
 import { EVENT_ATTENDEE_BASE_PATH } from "./navItems";
 
-const SERVICE_FEE = 500;
+const SERVICE_FEE_RATE = 0.05;
 
 const parsePrice = (raw) => {
   const num = Number(String(raw ?? 0).replace(/,/g, ""));
@@ -75,7 +75,10 @@ function EventAttendeeTicketBooking() {
   const qtyNumber = Number(quantity) || 1;
   const unitPrice = selectedTier?.price ?? 0;
   const ticketsSubtotal = unitPrice * qtyNumber;
-  const grandTotal = ticketsSubtotal + (selectedTier ? SERVICE_FEE : 0);
+  const serviceFee = selectedTier
+    ? Math.round(ticketsSubtotal * SERVICE_FEE_RATE * 100) / 100
+    : 0;
+  const grandTotal = ticketsSubtotal + serviceFee;
 
   const handleOrderTicket = () => {
     if (!selectedTier || bookTicketMutation.isPending) return;
@@ -118,7 +121,7 @@ function EventAttendeeTicketBooking() {
             ticketSubtotal: parsePrice(
               apiBooking?.ticket_subtotal ?? ticketsSubtotal
             ),
-            serviceFee: parsePrice(apiBooking?.service_fee ?? SERVICE_FEE),
+            serviceFee: parsePrice(apiBooking?.service_fee ?? serviceFee),
             cost: parsePrice(
               apiBooking?.total_amount ?? apiBooking?.amount ?? grandTotal
             ),
@@ -344,9 +347,9 @@ function EventAttendeeTicketBooking() {
                 </div>
 
                 <div className="flex items-center justify-between gap-4">
-                  <span>Fees</span>
+                  <span>Fees (5%)</span>
                   <span className="font-semibold shrink-0">
-                    {formatNairaPlain(selectedTier ? SERVICE_FEE : 0)}
+                    {formatNairaPlain(serviceFee)}
                   </span>
                 </div>
 
