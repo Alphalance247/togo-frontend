@@ -53,11 +53,7 @@ const EventLogistics = () => {
           ))}
         </div>
         <div className="mt-8 md:mt-16">
-          <Link 
-          // to={"/register-events"}
-          to="https://forms.gle/j17jpkZTspU9XmGh9"
-          target="_blank"
-          >
+          <Link to="/signup/event-organizer">
             <button className="relative block w-full px-6 py-3 font-semibold text-white bg-black  rounded-[10px] custom-button md:w-fit">
               Register your event today
             </button>
