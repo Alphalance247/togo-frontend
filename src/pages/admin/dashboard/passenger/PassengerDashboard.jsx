@@ -1,12 +1,12 @@
-import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import defaultAvatar from "@assets/Frame 260.png";
 import { useAuth } from "@/hooks/useAuth";
-import { newNotification } from "@/reducers/notificationReducer";
 import { BottomNavBar } from "@/pages/admin/dashboard/components/common";
 import RideHistoryCard from "./components/RideHistoryCard";
 import ServiceBannerCard from "./components/ServiceBannerCard";
 import { PASSENGER_BASE_PATH, PASSENGER_NAV_ITEMS } from "./navItems";
+
+const WHATSAPP_URL = "https://wa.me/+2348143912540";
 
 const SERVICE_CARDS = [
   {
@@ -15,21 +15,20 @@ const SERVICE_CARDS = [
     to: "/admin/dashboard/event-attendees",
     variant: "green",
     illustration: "events",
-    comingSoon: false,
   },
   {
     id: "ride",
     title: "Order for Ride",
+    externalUrl: WHATSAPP_URL,
     variant: "amber",
     illustration: "ride",
-    comingSoon: true,
   },
   {
     id: "tour",
     title: "Get ready for tour",
+    externalUrl: WHATSAPP_URL,
     variant: "amber",
     illustration: "tour",
-    comingSoon: true,
   },
 ];
 
@@ -37,20 +36,9 @@ const SERVICE_CARDS = [
 const RIDE_HISTORY = [];
 
 const PassengerDashboard = () => {
-  const dispatch = useDispatch();
   const { user } = useAuth();
   const displayName = user?.first_name || "Teju";
   const avatarSrc = user?.user_picture || defaultAvatar;
-
-  const handleComingSoon = (title) => {
-    dispatch(
-      newNotification({
-        message: title,
-        extraMessage: "Coming soon.",
-        type: "info",
-      })
-    );
-  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -86,9 +74,15 @@ const PassengerDashboard = () => {
               key={card.id}
               title={card.title}
               to={card.to}
-              comingSoon={card.comingSoon}
               onClick={
-                card.comingSoon ? () => handleComingSoon(card.title) : undefined
+                card.externalUrl
+                  ? () =>
+                      window.open(
+                        card.externalUrl,
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
+                  : undefined
               }
               variant={card.variant}
               illustration={card.illustration}

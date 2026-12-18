@@ -64,7 +64,9 @@ function EventAttendeeTicketPass() {
 
   const verifiedBooking = verification?.booking || {};
   const issuedTickets = verification?.tickets || [];
-  const resolvedEventId = verifiedBooking.event || eventId || "";
+  const primaryTicket = issuedTickets[0] || {};
+  const resolvedEventId =
+    verifiedBooking.event || primaryTicket.event_id || eventId || "";
 
   const paymentState = !hasRequiredParams
     ? "missing_params"
@@ -77,39 +79,43 @@ function EventAttendeeTicketPass() {
   const category =
     verifiedBooking.category || verifiedBooking.event_category || "Event";
   const title =
-    verifiedBooking.event_name || verifiedBooking.title || "Event Ticket";
-  const subtitle = verifiedBooking.ticket_option_name || "";
+    verifiedBooking.event_name ||
+    primaryTicket.event_name ||
+    verifiedBooking.title ||
+    "Event Ticket";
+  const subtitle =
+    verifiedBooking.ticket_option_name || primaryTicket.ticket_option || "";
+  const banner = primaryTicket.event_banner || verifiedBooking.banner || null;
   const venue =
+    primaryTicket.event_location ||
     verifiedBooking.venue ||
     verifiedBooking.venue_address ||
     verifiedBooking.event_location ||
     verifiedBooking.location ||
     "—";
   const date = formatDateValue(
-    verifiedBooking.event_date ||
+    primaryTicket.event_date ||
+      verifiedBooking.event_date ||
       verifiedBooking.starts_at ||
       verifiedBooking.date ||
       verifiedBooking.created_at
   );
-  const time = formatTimeValue(verifiedBooking);
+  const time = formatTimeValue({
+    ...verifiedBooking,
+    event_time: primaryTicket.event_time || verifiedBooking.event_time,
+  });
   const orderNumber =
-    issuedTickets[0]?.ticket_number ||
     verifiedBooking.payment_reference ||
-    verifiedBooking.id ||
     reference ||
+    verifiedBooking.id ||
     "—";
-  const attendeeName = issuedTickets[0]?.attendee_name || "";
-  const eventLength =
-    verifiedBooking.event_length ||
-    (Array.isArray(verifiedBooking.event_days) &&
-    verifiedBooking.event_days.length > 0
-      ? `${verifiedBooking.event_days.length} ${
-          verifiedBooking.event_days.length === 1 ? "day" : "days"
-        }`
-      : "—");
+  const quantity = verifiedBooking.quantity ?? (issuedTickets.length || 1);
   const cost = formatCostValue(
-    verifiedBooking.total_amount ?? verifiedBooking.amount
+    verifiedBooking.total_amount ??
+      verifiedBooking.amount ??
+      primaryTicket.price
   );
+  const ticketCode = primaryTicket.code || primaryTicket.ticket_number || "";
 
   const handleShare = async () => {
     const shareUrl = resolvedEventId
@@ -339,8 +345,19 @@ function EventAttendeeTicketPass() {
                 </button>
               </div>
 
+              {/* Optional Event Banner */}
+              {banner && (
+                <div className="mt-5 h-36 w-full rounded-[10px] overflow-hidden bg-zinc-200">
+                  <img
+                    src={banner}
+                    alt={title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+
               {/* Title & Subtitle */}
-              <div className="mt-6 flex flex-col gap-1">
+              <div className="mt-5 flex flex-col gap-1">
                 <h2 className="text-neutral-900 text-base font-semibold font-poppins">
                   {title}
                 </h2>
@@ -385,41 +402,41 @@ function EventAttendeeTicketPass() {
 
                   <div className="flex flex-col gap-1 min-w-0">
                     <span className="text-neutral-600 text-sm font-normal font-poppins">
-                      {issuedTickets.length > 0 ? "Ticket number" : "Order number"}
+                      Order number
                     </span>
                     <span className="text-neutral-700 text-sm font-semibold font-poppins truncate">
                       {orderNumber}
                     </span>
                   </div>
 
-                  {attendeeName && (
-                    <div className="flex flex-col gap-1 min-w-0">
-                      <span className="text-neutral-600 text-sm font-normal font-poppins">
-                        Attendee
-                      </span>
-                      <span className="text-neutral-700 text-sm font-semibold font-poppins truncate">
-                        {attendeeName}
-                      </span>
-                    </div>
-                  )}
-
                   <div className="flex flex-col gap-1">
                     <span className="text-neutral-600 text-sm font-normal font-poppins">
-                      Event length
+                      Quantity
                     </span>
                     <span className="text-neutral-700 text-sm font-semibold font-poppins">
-                      {eventLength}
+                      {quantity} {quantity === 1 ? "ticket" : "tickets"}
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-1">
                     <span className="text-neutral-600 text-sm font-normal font-poppins">
-                      Cost
+                      Total Paid
                     </span>
                     <span className="text-neutral-700 text-sm font-semibold font-poppins">
                       {cost}
                     </span>
                   </div>
+
+                  {ticketCode && issuedTickets.length === 1 && (
+                    <div className="flex flex-col gap-1 min-w-0">
+                      <span className="text-neutral-600 text-sm font-normal font-poppins">
+                        Ticket code
+                      </span>
+                      <span className="text-neutral-700 text-xs font-semibold font-poppins truncate">
+                        {ticketCode}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {issuedTickets.length > 1 && (
@@ -428,16 +445,16 @@ function EventAttendeeTicketPass() {
                       Issued Tickets ({issuedTickets.length})
                     </span>
                     <div className="flex flex-col gap-1.5">
-                      {issuedTickets.map((t) => (
+                      {issuedTickets.map((t, idx) => (
                         <div
-                          key={t.id || t.ticket_number}
-                          className="flex items-center justify-between text-xs font-poppins bg-white rounded-lg px-3 py-2 border border-zinc-200"
+                          key={t.id || t.code || idx}
+                          className="flex items-center justify-between text-xs font-poppins bg-white rounded-lg px-3 py-2 border border-zinc-200 gap-2"
                         >
-                          <span className="font-semibold text-stone-900">
-                            {t.ticket_number}
+                          <span className="font-semibold text-stone-900 truncate">
+                            {t.code || t.ticket_number || `Ticket ${idx + 1}`}
                           </span>
-                          <span className="text-neutral-500 truncate ml-2">
-                            {t.attendee_name}
+                          <span className="text-neutral-500 shrink-0">
+                            {t.ticket_option || subtitle}
                           </span>
                         </div>
                       ))}
