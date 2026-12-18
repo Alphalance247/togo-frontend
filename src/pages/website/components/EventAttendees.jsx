@@ -3,7 +3,7 @@ import React from "react";
 const EventAttendees = () => {
   const rideBookingContent = [
     {
-      heading: "Customised Ride - Booking",
+      heading: "Customised Ride Bookings",
       subhead:
         " Schedule your trip effortlessly, choose your pick-up and destination point, select your bus stop, for a personalized and stress-free ride.",
     },
