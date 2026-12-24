@@ -26,6 +26,9 @@ export const ENDPOINTS = Object.freeze({
     EVENT_DETAIL: (eventId) => `/v1/organiser/events/${eventId}/`, // GET
     UPDATE_EVENT: (eventId) => `/v1/organiser/events/${eventId}/`, // PATCH
     EVENT_BOOKINGS: (eventId) => `/v1/organiser/events/${eventId}/bookings/`, // GET
+    BOOKING_DETAIL: (bookingId) => `/v1/event-bookings/${bookingId}/`, // GET
+    UPDATE_TICKET_STATUS: (ticketId) =>
+      `/v1/organiser/event-tickets/${ticketId}/`, // PATCH
     DELETE_EVENT: (eventId) => `/v1/organiser/events/${eventId}/`, // DELETE
     MY_EVENTS_TICKETS: "/v1/my-event-tickets/", // GET (?status=active|used)
   },

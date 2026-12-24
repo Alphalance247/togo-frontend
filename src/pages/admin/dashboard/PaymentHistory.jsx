@@ -1,5 +1,13 @@
+import { useMemo, useState } from "react";
 import dayjs from "dayjs";
-import { ChevronLeft, Download, ReceiptText } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  ReceiptText,
+  Search,
+  X,
+} from "lucide-react";
 import { useDispatch } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -45,6 +53,7 @@ const toPaymentRecord = (booking) => {
     id: booking.id,
     name: attendeeName || email || "Attendee",
     email,
+    phone: booking?.attendee?.phone_no || "",
     ticketOption: booking?.ticket_option?.name || "",
     quantity: booking?.quantity ?? 0,
     amount: formatAmount(booking?.amount, booking?.currency),
@@ -62,6 +71,7 @@ function PaymentHistory() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
+  const [searchQuery, setSearchQuery] = useState("");
   const resolvedEventId = eventId || ticketId;
   const {
     data,
@@ -72,10 +82,24 @@ function PaymentHistory() {
     isFetching,
   } = useEventBookings(resolvedEventId);
 
-  const records = (data?.results || []).map(toPaymentRecord);
+  const records = useMemo(
+    () => (data?.results || []).map(toPaymentRecord),
+    [data]
+  );
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredRecords = useMemo(() => {
+    if (!normalizedQuery) return records;
+    return records.filter(
+      (item) =>
+        item.name.toLowerCase().includes(normalizedQuery) ||
+        item.email.toLowerCase().includes(normalizedQuery) ||
+        item.reference.toLowerCase().includes(normalizedQuery)
+    );
+  }, [records, normalizedQuery]);
 
   const handleExportCsv = () => {
-    if (records.length === 0) return;
+    if (filteredRecords.length === 0) return;
 
     const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
     const header = [
@@ -88,7 +112,7 @@ function PaymentHistory() {
       "Reference",
       "Date",
     ];
-    const rows = records.map((item) => [
+    const rows = filteredRecords.map((item) => [
       escapeCsv(item.name),
       escapeCsv(item.email),
       escapeCsv(item.ticketOption),
@@ -142,7 +166,7 @@ function PaymentHistory() {
 
           <button
             type="button"
-            disabled={records.length === 0}
+            disabled={filteredRecords.length === 0}
             onClick={handleExportCsv}
             className="h-8 px-3.5 rounded-[10px] bg-stone-900 hover:bg-black text-white text-xs font-normal font-poppins inline-flex items-center gap-1.5 shrink-0 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
@@ -150,6 +174,31 @@ function PaymentHistory() {
             <span>Export CSV</span>
           </button>
         </header>
+
+        {/* Search Bar */}
+        {!isLoading && !isError && records.length > 0 && (
+          <div className="mt-5 relative">
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by attendee name..."
+              aria-label="Search payment history by attendee name"
+              className="w-full h-11 pl-10 pr-10 rounded-[10px] bg-gray-50 border border-gray-300 text-sm text-zinc-900 placeholder:text-neutral-400 font-poppins focus:outline-none focus:border-stone-900 focus:bg-white transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-neutral-400 hover:text-zinc-800 hover:bg-zinc-200/70 transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Payment Records List */}
         {isLoading ? (
@@ -176,17 +225,39 @@ function PaymentHistory() {
             title="No payment history yet"
             description="Bookings and payments for this event will show up here."
           />
+        ) : filteredRecords.length === 0 ? (
+          <EmptyState
+            icon={Search}
+            title="No matching tickets"
+            description={`No attendee found matching "${searchQuery.trim()}".`}
+            action={
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="px-4 py-2 rounded-[10px] bg-stone-900 text-white text-xs font-medium font-poppins hover:bg-black transition-colors"
+              >
+                Clear search
+              </button>
+            }
+          />
         ) : (
           <section
             aria-label="Commission payment history"
-            className="mt-7 flex flex-col gap-4"
+            className="mt-5 flex flex-col gap-4"
           >
-            {records.map((record) => (
-              <article
+            {filteredRecords.map((record) => (
+              <button
                 key={record.id}
-                className="px-4 py-5 bg-gray-50 rounded-[10px] border border-gray-300 flex flex-col gap-3"
+                type="button"
+                onClick={() =>
+                  navigate(
+                    `/admin/dashboard/event-organizers/tickets/${resolvedEventId}/payment-history/${record.id}`,
+                    { state: { record } }
+                  )
+                }
+                className="w-full text-left px-4 py-5 bg-gray-50 hover:bg-gray-100/90 active:scale-[0.99] rounded-[10px] border border-gray-300 flex flex-col gap-3 transition"
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-3 w-full">
                   <div className="flex flex-col gap-1 min-w-0">
                     <h2 className="text-zinc-900 text-base font-medium truncate">
                       {record.name}
@@ -216,17 +287,16 @@ function PaymentHistory() {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-2 w-full">
                   <p className="text-black text-lg font-semibold">
                     {record.amount}
                   </p>
-                  {record.date && (
-                    <span className="text-xs text-neutral-400">
-                      {record.date}
-                    </span>
-                  )}
+                  <div className="inline-flex items-center gap-1.5 text-xs text-neutral-400">
+                    {record.date && <span>{record.date}</span>}
+                    <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                  </div>
                 </div>
-              </article>
+              </button>
             ))}
           </section>
         )}
