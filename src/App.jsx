@@ -141,6 +141,7 @@ import EventTickets from "./pages/admin/dashboard/EventTickets";
 import EventTicketDetails from "./pages/admin/dashboard/EventTicketDetails";
 import RideBookingAnalytics from "./pages/admin/dashboard/RideBookingAnalytics";
 import PaymentHistory from "./pages/admin/dashboard/PaymentHistory";
+import PaymentBookingDetails from "./pages/admin/dashboard/PaymentBookingDetails";
 import EventOrganizerSettings from "./pages/admin/dashboard/EventOrganizerSettings";
 import EventOrganizerSettlement from "./pages/admin/dashboard/EventOrganizerSettlement";
 import EventAttendeesDashboard from "./pages/admin/dashboard/event-attendees/EventAttendeesDashboard";
@@ -604,6 +605,10 @@ const App = () => {
           <Route
             path="/admin/dashboard/event-organizers/tickets/:ticketId/payment-history"
             element={<PaymentHistory />}
+          />
+          <Route
+            path="/admin/dashboard/event-organizers/tickets/:ticketId/payment-history/:bookingId"
+            element={<PaymentBookingDetails />}
           />
           <Route
             path="/admin/dashboard/event-organizers/settings"

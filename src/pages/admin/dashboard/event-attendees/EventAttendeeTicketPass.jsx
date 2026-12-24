@@ -1,11 +1,12 @@
+import { useState } from "react";
 import dayjs from "dayjs";
 import {
   AlertTriangle,
   CheckCircle2,
   ChevronLeft,
+  Download,
   Loader2,
   RefreshCw,
-  Share,
   XCircle,
 } from "lucide-react";
 import { useDispatch } from "react-redux";
@@ -13,6 +14,7 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useVerifyEventPayment } from "@/hooks/useQuery/event-attendee/useVerifyEventPayment";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { newNotification } from "@/reducers/notificationReducer";
+import { downloadEventTicketPdf } from "./eventTicketPdf";
 import { EVENT_ATTENDEE_BASE_PATH } from "./navItems";
 
 const WHATSAPP_RIDE_URL = "https://wa.me/+2348143912540";
@@ -48,6 +50,7 @@ function EventAttendeeTicketPass() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const reference = searchParams.get("reference") || "";
   const trxref = searchParams.get("trxref") || "";
@@ -117,31 +120,42 @@ function EventAttendeeTicketPass() {
   );
   const ticketCode = primaryTicket.code || primaryTicket.ticket_number || "";
 
-  const handleShare = async () => {
-    const shareUrl = resolvedEventId
-      ? `${window.location.origin}/events/${resolvedEventId}`
-      : window.location.origin;
+  const handleDownloadTicket = async () => {
+    if (isDownloading) return;
+    setIsDownloading(true);
     try {
-      if (navigator.share) {
-        await navigator.share({ title, url: shareUrl });
-        return;
-      }
-      await navigator.clipboard.writeText(shareUrl);
+      await downloadEventTicketPdf({
+        category,
+        title,
+        subtitle,
+        banner,
+        venue,
+        date,
+        time,
+        orderNumber,
+        quantity,
+        cost,
+        ticketCode,
+        issuedTickets,
+        status: verifiedBooking.status || "CONFIRMED",
+      });
       dispatch(
         newNotification({
-          message: "Event link copied!",
-          extraMessage: title,
+          message: "Ticket downloaded!",
+          extraMessage: "Your PDF ticket pass has been saved.",
           type: "success",
         })
       );
     } catch {
       dispatch(
         newNotification({
-          message: "Share link ready",
-          extraMessage: shareUrl,
-          type: "info",
+          message: "Download failed",
+          extraMessage: "Could not generate the ticket PDF. Please try again.",
+          type: "error",
         })
       );
+    } finally {
+      setIsDownloading(false);
     }
   };
 
@@ -329,7 +343,7 @@ function EventAttendeeTicketPass() {
               aria-label="Booked ticket summary"
               className="mt-5 relative bg-zinc-100 rounded-t-[16px] px-6 pt-6 pb-10 overflow-hidden"
             >
-              {/* Top badge + Share */}
+              {/* Top badge + Download */}
               <div className="flex items-center justify-between gap-3">
                 <span className="capitalize px-3 py-1 bg-gold-500 rounded-[10px] text-stone-900 text-sm font-semibold font-poppins">
                   {category}
@@ -337,11 +351,17 @@ function EventAttendeeTicketPass() {
 
                 <button
                   type="button"
-                  onClick={handleShare}
-                  className="inline-flex items-center gap-1.5 text-black text-base font-normal hover:opacity-75 transition-opacity"
+                  disabled={isDownloading}
+                  onClick={handleDownloadTicket}
+                  aria-label="Download ticket PDF"
+                  className="inline-flex items-center gap-1.5 text-black text-base font-normal hover:opacity-75 transition-opacity disabled:opacity-60"
                 >
-                  <Share className="w-4 h-4 text-zinc-800" />
-                  <span>Share</span>
+                  {isDownloading ? (
+                    <Loader2 className="w-4 h-4 text-zinc-800 animate-spin" />
+                  ) : (
+                    <Download className="w-4 h-4 text-zinc-800" />
+                  )}
+                  <span>{isDownloading ? "Downloading..." : "Download"}</span>
                 </button>
               </div>
 
