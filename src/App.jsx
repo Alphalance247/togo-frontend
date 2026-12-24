@@ -151,6 +151,7 @@ import EventAttendeeTicketBooking from "./pages/admin/dashboard/event-attendees/
 import EventAttendeeTicketPass from "./pages/admin/dashboard/event-attendees/EventAttendeeTicketPass";
 import EventAttendeeRideOptions from "./pages/admin/dashboard/event-attendees/EventAttendeeRideOptions";
 import EventAttendeeBookings from "./pages/admin/dashboard/event-attendees/EventAttendeeBookings";
+import EventAttendeeBookingDetails from "./pages/admin/dashboard/event-attendees/EventAttendeeBookingDetails";
 import { EVENT_ATTENDEE_NAV_ITEMS } from "./pages/admin/dashboard/event-attendees/navItems";
 
 // import PromptCart from "./pages/admin/dashboard/PromptCards";
@@ -397,6 +398,10 @@ const App = () => {
           <Route index element={<EventAttendeesDashboard />} />
           <Route path="explore" element={<EventAttendeesExplore />} />
           <Route path="bookings" element={<EventAttendeeBookings />} />
+          <Route
+            path="bookings/:bookingId"
+            element={<EventAttendeeBookingDetails />}
+          />
           <Route
             path="events/:eventId"
             element={<EventAttendeeEventDetails />}
