@@ -37,6 +37,8 @@ export const ENDPOINTS = Object.freeze({
     LIST_EVENTS: "/v1/events/", // GET (public / passenger / attendee events)
     EVENT_DETAIL: (eventId) => `/v1/events/${eventId}/`, // GET (public / attendee event detail)
     BOOK_EVENT: (eventId) => `/v1/events/${eventId}/bookings/`, // POST
+    LIST_BOOKINGS: "/v1/event-attendee/bookings/", // GET
+    BOOKING_DETAIL: (bookingId) => `/v1/event-bookings/${bookingId}/`, // GET
     PAYMENT_CALLBACK: "/v1/payments/callback/", // GET (?reference=...&trxref=...)
   },
 });
