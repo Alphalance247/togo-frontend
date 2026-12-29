@@ -41,6 +41,13 @@ export const ENDPOINTS = Object.freeze({
     BOOKING_DETAIL: (bookingId) => `/v1/event-bookings/${bookingId}/`, // GET
     PAYMENT_CALLBACK: "/v1/payments/callback/", // GET (?reference=...&trxref=...)
   },
+
+  BANK_ACCOUNT: {
+    LIST_BANKS: "/v1/banks/", // GET
+    GET_ACCOUNT: "/v1/bank-account/", // GET
+    SAVE_ACCOUNT: "/v1/bank-account/", // POST
+    VERIFY_ACCOUNT: "/v1/bank-account/verify/", // POST
+  },
 });
 
 /**
